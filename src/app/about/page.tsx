@@ -11,11 +11,6 @@ export const metadata: Metadata = {
 
 const TEAM = [
   {
-    name: "K. Chauhan",
-    role: "Founder & Principal Director",
-    bio: "Leads design strategy, turnkey execution standards, and client partnerships across Lucknow residential & commercial projects.",
-  },
-  {
     name: "Prasoon Singh",
     role: "Design Mentor & Architectural Advisor",
     bio: "Guides spatial planning, Vastu integration, and material engineering for villas, salons, and hospitality spaces.",
@@ -82,7 +77,7 @@ export default function AboutPage() {
               People Behind Every Space
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {TEAM.map((member) => (
               <div
                 key={member.name}
