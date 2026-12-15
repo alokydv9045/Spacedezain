@@ -7,22 +7,27 @@ import {
   CheckCircle2,
   Download,
   FolderKanban,
+  KeyRound,
   LayoutDashboard,
   Loader2,
   LogOut,
   MessageCircle,
   Phone,
+  Plus,
   RefreshCw,
   Search,
   Settings2,
+  ShieldCheck,
   SlidersHorizontal,
   Trash2,
   TrendingUp,
+  UserCog,
   Users,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
 import type { LeadStatus, StoredLead } from "@/lib/lead-store";
+import type { AdminRole, SafeAdminUser } from "@/lib/admin-users-store";
 import { LUCKNOW_LOCALITIES, PROJECTS, SERVICES } from "@/data/site-data";
 import { Button } from "@/components/ui/button";
 import { NodeXLogo } from "@/components/shared/NodeXLogo";
@@ -38,7 +43,14 @@ const STATUS_TOKENS: Record<LeadStatus, string> = {
   Lost: "bg-[var(--palette-crimson)]/12 text-[var(--palette-crimson)] border-[var(--palette-crimson)]/30",
 };
 
-type AdminTab = "overview" | "leads" | "catalog" | "integrations";
+type AdminTab = "overview" | "leads" | "users" | "catalog" | "integrations";
+
+const ROLE_LABELS: Record<AdminRole, string> = {
+  SUPER_ADMIN: "Super Admin",
+  OPERATION_HEAD: "Operation Head",
+  SALES_MANAGER: "Sales Manager",
+  CONTENT_EDITOR: "Content Editor",
+};
 
 export interface IntegrationHealth {
   whatsappCallMeBot: boolean;
@@ -63,6 +75,21 @@ export function AdminConsole({
   const [selectedLead, setSelectedLead] = useState<StoredLead | null>(null);
   const [notesDraft, setNotesDraft] = useState("");
   const [savingNotes, setSavingNotes] = useState(false);
+
+  // Admin Users state
+  const [adminUsers, setAdminUsers] = useState<SafeAdminUser[]>([]);
+  const [usersLoading, setUsersLoading] = useState(true);
+  const [addUserOpen, setAddUserOpen] = useState(false);
+  const [creatingUser, setCreatingUser] = useState(false);
+  const [newUserForm, setNewUserForm] = useState({
+    fullName: "",
+    username: "",
+    email: "",
+    role: "SALES_MANAGER" as AdminRole,
+    password: "",
+  });
+  const [resetTarget, setResetTarget] = useState<SafeAdminUser | null>(null);
+  const [resetPasswordVal, setResetPasswordVal] = useState("");
 
   const fetchLeads = async () => {
     setLoading(true);
@@ -100,10 +127,82 @@ export function AdminConsole({
       .finally(() => {
         if (active) setLoading(false);
       });
+    fetch("/api/admin/users")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (active && json?.success) setAdminUsers(json.data);
+      })
+      .finally(() => {
+        if (active) setUsersLoading(false);
+      });
+
     return () => {
       active = false;
     };
   }, [router]);
+
+  const handleCreateAdminUser = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCreatingUser(true);
+    try {
+      const res = await fetch("/api/admin/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newUserForm),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.message);
+      setAdminUsers((prev) => [...prev, json.data]);
+      setAddUserOpen(false);
+      setNewUserForm({
+        fullName: "",
+        username: "",
+        email: "",
+        role: "SALES_MANAGER",
+        password: "",
+      });
+      toast.success("Admin user created successfully");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not create user");
+    } finally {
+      setCreatingUser(false);
+    }
+  };
+
+  const handleUpdateAdminUser = async (
+    id: string,
+    updates: { role?: AdminRole; active?: boolean; password?: string }
+  ) => {
+    try {
+      const res = await fetch("/api/admin/users", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, ...updates }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.message);
+      setAdminUsers((prev) => prev.map((u) => (u.id === id ? json.data : u)));
+      toast.success("Admin user updated");
+      return true;
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to update user");
+      return false;
+    }
+  };
+
+  const handleDeleteAdminUser = async (id: string) => {
+    try {
+      const res = await fetch(`/api/admin/users?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.message);
+      setAdminUsers((prev) => prev.filter((u) => u.id !== id));
+      toast.success("Admin user removed");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not delete user");
+    }
+  };
 
   const handleSignOut = async () => {
     await fetch("/api/admin/auth", { method: "DELETE" });
@@ -232,6 +331,7 @@ export function AdminConsole({
   const navItems: { id: AdminTab; label: string; icon: React.ReactNode }[] = [
     { id: "overview", label: "Overview", icon: <LayoutDashboard className="h-4 w-4" /> },
     { id: "leads", label: "Leads CRM", icon: <Users className="h-4 w-4" /> },
+    { id: "users", label: "Admin Users", icon: <UserCog className="h-4 w-4" /> },
     { id: "catalog", label: "Catalog & SEO", icon: <FolderKanban className="h-4 w-4" /> },
     { id: "integrations", label: "Integrations", icon: <Settings2 className="h-4 w-4" /> },
   ];
@@ -421,6 +521,118 @@ export function AdminConsole({
           </div>
         )}
 
+        {/* Admin Users Tab */}
+        {tab === "users" && (
+          <div className="rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-5 sm:p-6 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p className="text-micro text-[var(--accent-brass)]">Team &amp; Access Control</p>
+                <h2 className="font-editorial text-2xl font-bold text-[var(--text-charcoal)]">
+                  Admin Users ({adminUsers.length})
+                </h2>
+              </div>
+              <Button variant="brass" size="sm" onClick={() => setAddUserOpen(true)}>
+                <Plus className="h-4 w-4" /> Add Admin User
+              </Button>
+            </div>
+
+            {usersLoading ? (
+              <div className="py-12 flex justify-center">
+                <Loader2 className="h-6 w-6 animate-spin text-[var(--accent-brass)]" />
+              </div>
+            ) : (
+              <div className="overflow-x-auto rounded-xl border border-[var(--border-stone)] bg-white">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-[var(--bg-stone)] text-xs uppercase text-[var(--text-ladder-grey)]">
+                    <tr>
+                      <th className="px-4 py-3">User</th>
+                      <th className="px-4 py-3">Admin ID</th>
+                      <th className="px-4 py-3">Role</th>
+                      <th className="px-4 py-3">Status</th>
+                      <th className="px-4 py-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-stone)]">
+                    {adminUsers.map((u) => {
+                      const isSelf = u.username.toLowerCase() === operator.toLowerCase();
+                      return (
+                        <tr key={u.id} className="hover:bg-[var(--bg-offwhite)]">
+                          <td className="px-4 py-3">
+                            <p className="font-semibold text-[var(--text-charcoal)]">
+                              {u.fullName}{" "}
+                              {isSelf && (
+                                <span className="ml-1 rounded-full bg-[var(--bg-stone)] px-2 py-0.5 text-[10px] font-bold text-[var(--accent-brass)]">
+                                  You
+                                </span>
+                              )}
+                            </p>
+                            <p className="text-xs text-[var(--text-ladder-grey)]">{u.email}</p>
+                          </td>
+                          <td className="px-4 py-3 font-mono text-xs">{u.username}</td>
+                          <td className="px-4 py-3">
+                            <select
+                              value={u.role}
+                              onChange={(e) =>
+                                handleUpdateAdminUser(u.id, { role: e.target.value as AdminRole })
+                              }
+                              className="rounded-lg border border-[var(--border-stone)] bg-[var(--bg-offwhite)] px-2.5 py-1 text-xs font-semibold"
+                            >
+                              {(Object.keys(ROLE_LABELS) as AdminRole[]).map((r) => (
+                                <option key={r} value={r}>
+                                  {ROLE_LABELS[r]}
+                                </option>
+                              ))}
+                            </select>
+                          </td>
+                          <td className="px-4 py-3">
+                            <button
+                              type="button"
+                              disabled={isSelf}
+                              onClick={() => handleUpdateAdminUser(u.id, { active: !u.active })}
+                              className={`rounded-full px-3 py-1 text-xs font-semibold border cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                                u.active
+                                  ? "bg-[var(--accent-sage)]/15 text-[var(--accent-sage)] border-[var(--accent-sage)]/30"
+                                  : "bg-[var(--palette-crimson)]/12 text-[var(--palette-crimson)] border-[var(--palette-crimson)]/30"
+                              }`}
+                            >
+                              {u.active ? "Active" : "Disabled"}
+                            </button>
+                          </td>
+                          <td className="px-4 py-3 text-right">
+                            <div className="inline-flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setResetTarget(u);
+                                  setResetPasswordVal("");
+                                }}
+                                title="Reset Password"
+                                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-stone)] px-2.5 py-1 text-xs font-semibold hover:bg-[var(--bg-stone)] cursor-pointer"
+                              >
+                                <KeyRound className="h-3.5 w-3.5 text-[var(--accent-brass)]" />
+                                Reset
+                              </button>
+                              <button
+                                type="button"
+                                disabled={isSelf}
+                                onClick={() => handleDeleteAdminUser(u.id)}
+                                aria-label={`Delete user ${u.username}`}
+                                className="rounded-lg p-1.5 text-[var(--palette-crimson)] hover:bg-red-50 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Catalog & SEO Tab */}
         {tab === "catalog" && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -584,6 +796,150 @@ export function AdminConsole({
                 {savingNotes ? "Saving..." : "Save Notes"}
               </Button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Add Admin User Modal */}
+      {addUserOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+          onClick={() => setAddUserOpen(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-6 shadow-2xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="h-5 w-5 text-[var(--accent-brass)]" />
+                <h2 className="font-editorial text-2xl font-bold">Add Admin User</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAddUserOpen(false)}
+                className="rounded-lg p-1.5 hover:bg-[var(--bg-stone)] cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateAdminUser} className="space-y-3">
+              <div>
+                <label className="block text-xs font-semibold mb-1">Full Name *</label>
+                <input
+                  required
+                  value={newUserForm.fullName}
+                  onChange={(e) => setNewUserForm({ ...newUserForm, fullName: e.target.value })}
+                  placeholder="e.g., Yash Singh"
+                  className="w-full rounded-xl border border-[var(--border-stone)] bg-white px-3.5 py-2 text-sm"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Admin ID *</label>
+                  <input
+                    required
+                    value={newUserForm.username}
+                    onChange={(e) => setNewUserForm({ ...newUserForm, username: e.target.value })}
+                    placeholder="yash.singh"
+                    className="w-full rounded-xl border border-[var(--border-stone)] bg-white px-3.5 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Role *</label>
+                  <select
+                    value={newUserForm.role}
+                    onChange={(e) =>
+                      setNewUserForm({ ...newUserForm, role: e.target.value as AdminRole })
+                    }
+                    className="w-full rounded-xl border border-[var(--border-stone)] bg-white px-3 py-2 text-sm"
+                  >
+                    {(Object.keys(ROLE_LABELS) as AdminRole[]).map((r) => (
+                      <option key={r} value={r}>
+                        {ROLE_LABELS[r]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">Email *</label>
+                <input
+                  required
+                  type="email"
+                  value={newUserForm.email}
+                  onChange={(e) => setNewUserForm({ ...newUserForm, email: e.target.value })}
+                  placeholder="name@grayladderinterirors.com"
+                  className="w-full rounded-xl border border-[var(--border-stone)] bg-white px-3.5 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">Password (min 8 chars) *</label>
+                <input
+                  required
+                  type="password"
+                  minLength={8}
+                  value={newUserForm.password}
+                  onChange={(e) => setNewUserForm({ ...newUserForm, password: e.target.value })}
+                  placeholder="••••••••"
+                  className="w-full rounded-xl border border-[var(--border-stone)] bg-white px-3.5 py-2 text-sm"
+                />
+              </div>
+              <Button type="submit" variant="brass" className="w-full" disabled={creatingUser}>
+                {creatingUser ? "Creating..." : "Create Admin Account"}
+              </Button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Reset Password Modal */}
+      {resetTarget && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+          onClick={() => setResetTarget(null)}
+        >
+          <div
+            className="w-full max-w-sm rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-6 shadow-2xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="font-editorial text-xl font-bold">
+                Reset Password ({resetTarget.username})
+              </h2>
+              <button
+                type="button"
+                onClick={() => setResetTarget(null)}
+                className="rounded-lg p-1 hover:bg-[var(--bg-stone)] cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <input
+              type="password"
+              minLength={8}
+              value={resetPasswordVal}
+              onChange={(e) => setResetPasswordVal(e.target.value)}
+              placeholder="New password (min 8 characters)"
+              className="w-full rounded-xl border border-[var(--border-stone)] bg-white px-3.5 py-2.5 text-sm"
+            />
+            <Button
+              variant="charcoal"
+              className="w-full"
+              onClick={async () => {
+                if (resetPasswordVal.length < 8) {
+                  toast.error("Password must be at least 8 characters");
+                  return;
+                }
+                const ok = await handleUpdateAdminUser(resetTarget.id, {
+                  password: resetPasswordVal,
+                });
+                if (ok) setResetTarget(null);
+              }}
+            >
+              Update Password
+            </Button>
           </div>
         </div>
       )}

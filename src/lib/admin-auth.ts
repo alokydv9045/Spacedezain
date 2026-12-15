@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
+import { findAdminByCredentials, type SafeAdminUser } from "@/lib/admin-users-store";
 
 export const ADMIN_COOKIE_NAME = "gl_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24; // 24 hours
@@ -12,24 +13,18 @@ function getSessionSecret(): string {
   );
 }
 
-function getExpectedUsername(): string {
-  return process.env.ADMIN_USERNAME?.trim() || "admin";
-}
-
-function getExpectedPassword(): string {
-  return process.env.ADMIN_PASSWORD?.trim() || "GrayLadder@2026";
-}
-
 function safeCompare(a: string, b: string): boolean {
   const hashA = crypto.createHash("sha256").update(a).digest();
   const hashB = crypto.createHash("sha256").update(b).digest();
   return crypto.timingSafeEqual(hashA, hashB);
 }
 
+export function authenticateAdmin(username: string, password: string): SafeAdminUser | null {
+  return findAdminByCredentials(username, password);
+}
+
 export function verifyAdminCredentials(username: string, password: string): boolean {
-  const userOk = safeCompare(username.trim(), getExpectedUsername());
-  const passOk = safeCompare(password, getExpectedPassword());
-  return userOk && passOk;
+  return Boolean(findAdminByCredentials(username, password));
 }
 
 export function createAdminSessionToken(username: string): string {
