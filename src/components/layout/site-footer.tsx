@@ -212,9 +212,20 @@ export function SiteFooter() {
             </Link>
           </div>
 
-          <p className="text-center">
-            © 2020–2026 Gray Ladder Interior · Lucknow, Uttar Pradesh · GST Registered
-          </p>
+          <div className="text-center space-y-1">
+            <p>© 2020–2026 Gray Ladder Interior · Lucknow, Uttar Pradesh · GST Registered</p>
+            <p className="text-[11px] text-[var(--text-muted-on-dark)]">
+              Developed by{" "}
+              <a
+                href="https://alokydv.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[var(--accent-brass)] hover:underline"
+              >
+                Rao Alok Yadav
+              </a>
+            </p>
+          </div>
 
           <div className="flex items-center gap-2">
             {[
