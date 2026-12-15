@@ -210,10 +210,6 @@ export function SiteFooter() {
             <Link href="/areas/gomti-nagar" className="hover:text-white transition-colors">
               Areas Served
             </Link>
-            <span>·</span>
-            <Link href="/admin" className="hover:text-white transition-colors">
-              Admin CRM
-            </Link>
           </div>
 
           <p className="text-center">

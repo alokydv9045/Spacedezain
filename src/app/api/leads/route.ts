@@ -1,10 +1,22 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { quoteFormSchema } from "@/lib/schemas";
-import { addLead, listLeads, updateLeadStatus } from "@/lib/lead-store";
+import {
+  addLead,
+  deleteLead,
+  listLeads,
+  updateLeadDetails,
+} from "@/lib/lead-store";
 import { dispatchLeadNotifications } from "@/lib/notifications";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
 
 export async function GET() {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized", data: null, meta: null },
+      { status: 401 }
+    );
+  }
   const leads = listLeads();
   return NextResponse.json({
     success: true,
@@ -72,20 +84,30 @@ export async function POST(req: Request) {
 
 const patchSchema = z.object({
   id: z.string().min(1),
-  status: z.enum(["New", "Contacted", "Quoted", "Won", "Lost"]),
+  status: z.enum(["New", "Contacted", "Quoted", "Won", "Lost"]).optional(),
+  notes: z.string().max(1000).optional(),
 });
 
 export async function PATCH(req: Request) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized", data: null, meta: null },
+      { status: 401 }
+    );
+  }
   try {
     const body = await req.json();
     const parsed = patchSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { success: false, message: "Invalid status update", data: null, meta: null },
+        { success: false, message: "Invalid lead update", data: null, meta: null },
         { status: 400 }
       );
     }
-    const updated = updateLeadStatus(parsed.data.id, parsed.data.status);
+    const updated = updateLeadDetails(parsed.data.id, {
+      status: parsed.data.status,
+      notes: parsed.data.notes,
+    });
     if (!updated) {
       return NextResponse.json(
         { success: false, message: "Lead not found", data: null, meta: null },
@@ -94,13 +116,50 @@ export async function PATCH(req: Request) {
     }
     return NextResponse.json({
       success: true,
-      message: "Lead status updated",
+      message: "Lead updated",
       data: updated,
       meta: null,
     });
   } catch {
     return NextResponse.json(
       { success: false, message: "Failed to update lead", data: null, meta: null },
+      { status: 500 }
+    );
+  }
+}
+
+export async function DELETE(req: Request) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized", data: null, meta: null },
+      { status: 401 }
+    );
+  }
+  try {
+    const { searchParams } = new URL(req.url);
+    const id = searchParams.get("id")?.trim();
+    if (!id) {
+      return NextResponse.json(
+        { success: false, message: "Lead ID required", data: null, meta: null },
+        { status: 400 }
+      );
+    }
+    const removed = deleteLead(id);
+    if (!removed) {
+      return NextResponse.json(
+        { success: false, message: "Lead not found", data: null, meta: null },
+        { status: 404 }
+      );
+    }
+    return NextResponse.json({
+      success: true,
+      message: "Lead deleted",
+      data: { id },
+      meta: null,
+    });
+  } catch {
+    return NextResponse.json(
+      { success: false, message: "Failed to delete lead", data: null, meta: null },
       { status: 500 }
     );
   }

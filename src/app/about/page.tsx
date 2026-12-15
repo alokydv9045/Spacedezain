@@ -16,6 +16,11 @@ const TEAM = [
     bio: "Guides spatial planning, Vastu integration, and material engineering for villas, salons, and hospitality spaces.",
   },
   {
+    name: "Yash Singh",
+    role: "Operation Head",
+    bio: "Oversees site execution, vendor coordination, material quality control, and on-time project handovers across Lucknow.",
+  },
+  {
     name: "Gray Ladder Execution Guild",
     role: "Modular Carpenters, Civil & MEP Specialists",
     bio: "In-house Lucknow workshop and site supervision team ensuring 25–35 day modular kitchen turnarounds.",
@@ -77,7 +82,7 @@ export default function AboutPage() {
               People Behind Every Space
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {TEAM.map((member) => (
               <div
                 key={member.name}

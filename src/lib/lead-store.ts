@@ -73,3 +73,23 @@ export function updateLeadStatus(id: string, status: LeadStatus): StoredLead | n
   target.status = status;
   return target;
 }
+
+export function updateLeadDetails(
+  id: string,
+  updates: { status?: LeadStatus; notes?: string }
+): StoredLead | null {
+  const store = getStore();
+  const target = store.find((l) => l.id === id);
+  if (!target) return null;
+  if (updates.status !== undefined) target.status = updates.status;
+  if (updates.notes !== undefined) target.notes = updates.notes;
+  return target;
+}
+
+export function deleteLead(id: string): boolean {
+  const store = getStore();
+  const idx = store.findIndex((l) => l.id === id);
+  if (idx === -1) return false;
+  store.splice(idx, 1);
+  return true;
+}
