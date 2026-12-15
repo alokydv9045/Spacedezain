@@ -88,7 +88,7 @@ function getInitialUsers(): AdminUserRecord[] {
       username: "prasoon.singh",
       fullName: "Prasoon Singh",
       email: "prasoon@grayladderinterirors.com",
-      role: "CONTENT_EDITOR",
+      role: "SUPER_ADMIN",
       active: true,
       passwordHash: hashPassword("PrasoonDesign@2026"),
       createdAt: "2026-12-08T11:15:00Z",

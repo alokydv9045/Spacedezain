@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 const TEAM = [
   {
     name: "Prasoon Singh",
-    role: "Design Mentor & Architectural Advisor",
-    bio: "Guides spatial planning, Vastu integration, and material engineering for villas, salons, and hospitality spaces.",
+    role: "Founder, CEO & Principal Architectural Advisor",
+    bio: "Leads design vision, spatial planning, Vastu integration, and material engineering for residences, salons, and hospitality spaces.",
   },
   {
     name: "Yash Singh",
