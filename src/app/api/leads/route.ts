@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { quoteFormSchema } from "@/lib/schemas";
 import { addLead, listLeads, updateLeadStatus } from "@/lib/lead-store";
+import { dispatchLeadNotifications } from "@/lib/notifications";
 
 export async function GET() {
   const leads = listLeads();
@@ -41,12 +42,18 @@ export async function POST(req: Request) {
       notes: v.message || undefined,
     });
 
+    const notifications = await dispatchLeadNotifications({
+      ...lead,
+      preferredDate: v.preferredDate,
+      preferredSlot: v.preferredSlot,
+    });
+
     return NextResponse.json(
       {
         success: true,
         message: "Consultation request created successfully",
         data: lead,
-        meta: null,
+        meta: { notifications },
       },
       { status: 201 }
     );

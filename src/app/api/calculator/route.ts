@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { calculatorLeadSchema } from "@/lib/schemas";
 import { addLead } from "@/lib/lead-store";
+import { dispatchLeadNotifications } from "@/lib/notifications";
 import { formatINR } from "@/lib/utils";
 
 export async function POST(req: Request) {
@@ -31,12 +32,14 @@ export async function POST(req: Request) {
       notes: `${v.carpetArea} sq.ft · Scope: ${v.scope.join(", ")}`,
     });
 
+    const notifications = await dispatchLeadNotifications(lead);
+
     return NextResponse.json(
       {
         success: true,
         message: "Cost estimate saved and routed to design team",
         data: lead,
-        meta: null,
+        meta: { notifications },
       },
       { status: 201 }
     );
