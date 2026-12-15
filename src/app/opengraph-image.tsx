@@ -85,7 +85,7 @@ export default function OpenGraphImage() {
         >
           <span>140+ Spaces Delivered</span>
           <span>·</span>
-          <span>4.9★ Google Rating</span>
+          <span>4.9/5 Google Rating</span>
           <span>·</span>
           <span>5-Year Warranty</span>
         </div>
