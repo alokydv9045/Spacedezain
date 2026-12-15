@@ -44,8 +44,8 @@
   --color-whatsapp: var(--accent-whatsapp);
   --color-border-stone: var(--border-stone);
 
-  --font-serif: var(--font-slab), var(--font-cormorant), "Noto Serif Devanagari", Georgia, serif;
-  --font-sans: var(--font-poppins), var(--font-manrope), "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-serif: var(--font-slab), "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: var(--font-poppins), "Noto Sans Devanagari", system-ui, sans-serif;
   --font-poppins: var(--font-poppins), system-ui, sans-serif;
   --font-slab: var(--font-slab), Georgia, serif;
 }

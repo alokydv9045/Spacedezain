@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import {
-  Cormorant_Garamond,
-  Manrope,
   Noto_Sans_Devanagari,
-  Noto_Serif_Devanagari,
   Poppins,
   Roboto_Slab,
 } from "next/font/google";
@@ -11,27 +8,12 @@ import "./globals.css";
 import { AppProviders } from "@/components/providers/app-providers";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { CommandSearch } from "@/components/layout/command-search";
-import { QuoteDrawer } from "@/components/layout/quote-drawer";
 import { FloatingFunnel } from "@/components/layout/floating-funnel";
+import { LazyGlobalOverlays } from "@/components/layout/lazy-global-overlays";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { SITE_CONFIG } from "@/lib/utils";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
-  display: "swap",
-});
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -49,16 +31,10 @@ const robotoSlab = Roboto_Slab({
 
 const notoSansDevanagari = Noto_Sans_Devanagari({
   subsets: ["devanagari"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
   variable: "--font-devanagari-sans",
   display: "swap",
-});
-
-const notoSerifDevanagari = Noto_Serif_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["500", "600", "700"],
-  variable: "--font-devanagari-serif",
-  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -186,7 +162,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${manrope.variable} ${poppins.variable} ${robotoSlab.variable} ${notoSansDevanagari.variable} ${notoSerifDevanagari.variable} h-full antialiased`}
+      className={`${poppins.variable} ${robotoSlab.variable} ${notoSansDevanagari.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[var(--bg-offwhite)] text-[var(--text-charcoal)]">
         <script
@@ -198,8 +174,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />
-          <CommandSearch />
-          <QuoteDrawer />
+          <LazyGlobalOverlays />
           <FloatingFunnel />
         </AppProviders>
         <SpeedInsights />

@@ -50,6 +50,9 @@ export function HeroSection() {
                 alt={slide.alt}
                 fill
                 priority={idx === 0}
+                fetchPriority={idx === 0 ? "high" : "low"}
+                loading={idx === 0 ? "eager" : "lazy"}
+                quality={85}
                 sizes="100vw"
                 className="object-cover object-center"
               />
