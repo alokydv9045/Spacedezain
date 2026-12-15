@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { BLOG_POSTS } from "@/data/site-data";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
+import { JsonLd } from "@/components/seo/json-ld";
+import { SITE_CONFIG } from "@/lib/utils";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((b) => ({ slug: b.slug }));
@@ -17,7 +19,18 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = BLOG_POSTS.find((b) => b.slug === slug);
   if (!post) return { title: "Article Not Found" };
-  return { title: post.title, description: post.excerpt };
+  return {
+    title: post.title,
+    description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: "article",
+      url: `${SITE_CONFIG.url}/blog/${post.slug}`,
+      images: [{ url: post.image, alt: post.title }],
+    },
+  };
 }
 
 export default async function BlogArticlePage({
@@ -29,8 +42,32 @@ export default async function BlogArticlePage({
   const post = BLOG_POSTS.find((b) => b.slug === slug);
   if (!post) notFound();
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: post.title,
+        description: post.excerpt,
+        image: `${SITE_CONFIG.url}${post.image}`,
+        author: { "@id": `${SITE_CONFIG.url}/#business` },
+        publisher: { "@id": `${SITE_CONFIG.url}/#business` },
+        mainEntityOfPage: `${SITE_CONFIG.url}/blog/${post.slug}`,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_CONFIG.url}/blog` },
+          { "@type": "ListItem", position: 3, name: post.title, item: `${SITE_CONFIG.url}/blog/${post.slug}` },
+        ],
+      },
+    ],
+  };
+
   return (
     <article className="py-16 bg-[var(--bg-offwhite)]">
+      <JsonLd data={articleSchema} />
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="space-y-3">
           <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent-brass)]">

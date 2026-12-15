@@ -15,13 +15,15 @@ export function formatINR(amount: number): string {
 
 export const SITE_CONFIG = {
   name: "Gray Ladder Interior",
+  domain: "grayladderinterirors.com",
+  url: "https://grayladderinterirors.com",
   tagline: "Interiors designed around the way you live.",
   city: "Lucknow, Uttar Pradesh",
   since: 2020,
   phone: "+91 98390 00000",
   phoneRaw: "919839000000",
   whatsappNumber: "919839000000",
-  email: "hello@grayladder.in",
+  email: "hello@grayladderinterirors.com",
   address: "Gomti Nagar, Lucknow, Uttar Pradesh 226010",
   hours: "Mon – Sat: 10:00 AM – 7:30 PM",
   gstNote: "GST Registered (2023) · Serving Lucknow Since 2020 · IndiaMART Trust Seal Verified",

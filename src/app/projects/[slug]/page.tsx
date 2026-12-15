@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { MapPin, Clock, IndianRupee, Layers } from "lucide-react";
 import { PROJECTS } from "@/data/site-data";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
+import { JsonLd } from "@/components/seo/json-ld";
+import { SITE_CONFIG } from "@/lib/utils";
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -20,6 +22,13 @@ export async function generateMetadata({
   return {
     title: `${project.title} (${project.locality})`,
     description: project.summary,
+    alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: {
+      title: `${project.title} | Gray Ladder Interior`,
+      description: project.summary,
+      url: `${SITE_CONFIG.url}/projects/${project.slug}`,
+      images: [{ url: project.image, alt: project.title }],
+    },
   };
 }
 
@@ -32,8 +41,31 @@ export default async function ProjectDetailPage({
   const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) notFound();
 
+  const projectSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        name: project.title,
+        description: project.summary,
+        image: `${SITE_CONFIG.url}${project.image}`,
+        creator: { "@id": `${SITE_CONFIG.url}/#business` },
+        locationCreated: project.locality,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+          { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE_CONFIG.url}/projects` },
+          { "@type": "ListItem", position: 3, name: project.title, item: `${SITE_CONFIG.url}/projects/${project.slug}` },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="py-16 bg-[var(--bg-offwhite)]">
+      <JsonLd data={projectSchema} />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">

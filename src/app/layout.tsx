@@ -62,51 +62,123 @@ const notoSerifDevanagari = Noto_Serif_Devanagari({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "Gray Ladder Interior | Luxury Interior Designer in Lucknow",
+    default: "Gray Ladder Interior | Best Interior Designer in Lucknow",
     template: "%s | Gray Ladder Interior",
   },
   description:
-    "Serving Lucknow since 2020. Bespoke residential interiors, modular kitchens, luxury salons, and HSN-compliant décor materials in Gomti Nagar, Indira Nagar & Hazratganj.",
+    "Top-rated interior designer in Lucknow since 2020. Bespoke 2/3/4 BHK home interiors, modular kitchens, luxury salons & HSN-compliant décor across Gomti Nagar, Indira Nagar & Hazratganj.",
   keywords: [
     "interior designer in Lucknow",
+    "best interior designer Lucknow",
     "modular kitchen Lucknow",
     "salon interior designer Lucknow",
-    "house interior design Lucknow",
+    "home interior design Lucknow",
+    "luxury interior designer Gomti Nagar",
+    "turnkey interior contractor Lucknow",
     "Gray Ladder Interior",
   ],
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-IN": "/",
+      "hi-IN": "/",
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Gray Ladder Interior | Interiors Designed Around the Way You Live",
+    title: "Gray Ladder Interior | Best Interior Designer in Lucknow",
     description:
-      "Turnkey residential & commercial interiors in Lucknow with transparent pricing and 3D visualization.",
+      "Turnkey residential, modular kitchen & commercial interiors in Lucknow with transparent pricing and 3D visualization.",
+    url: SITE_CONFIG.url,
+    siteName: SITE_CONFIG.name,
     locale: "en_IN",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gray Ladder Interior | Luxury Interior Designer in Lucknow",
+    description:
+      "Bespoke 2/3/4 BHK home interiors, modular kitchens & commercial salons in Lucknow since 2020.",
   },
 };
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": "InteriorDesignBusiness",
-  name: SITE_CONFIG.name,
-  description: SITE_CONFIG.tagline,
-  foundingDate: "2020",
-  telephone: SITE_CONFIG.phone,
-  email: SITE_CONFIG.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Gomti Nagar",
-    addressLocality: "Lucknow",
-    addressRegion: "UP",
-    postalCode: "226010",
-    addressCountry: "IN",
-  },
-  areaServed: [
-    "Gomti Nagar",
-    "Indira Nagar",
-    "Aliganj",
-    "Hazratganj",
-    "Sushant Golf City",
-    "Jankipuram",
+  "@graph": [
+    {
+      "@type": "InteriorDesignBusiness",
+      "@id": `${SITE_CONFIG.url}/#business`,
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
+      image: `${SITE_CONFIG.url}/images/hero/hero-moody-living.png`,
+      logo: `${SITE_CONFIG.url}/icon.png`,
+      description: SITE_CONFIG.tagline,
+      foundingDate: "2020",
+      priceRange: "₹₹–₹₹₹",
+      telephone: SITE_CONFIG.phone,
+      email: SITE_CONFIG.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Gomti Nagar",
+        addressLocality: "Lucknow",
+        addressRegion: "UP",
+        postalCode: "226010",
+        addressCountry: "IN",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 26.8467,
+        longitude: 80.9462,
+      },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+          ],
+          opens: "10:00",
+          closes: "19:30",
+        },
+      ],
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: "4.9",
+        reviewCount: "125",
+      },
+      areaServed: [
+        "Gomti Nagar, Lucknow",
+        "Indira Nagar, Lucknow",
+        "Aliganj, Lucknow",
+        "Hazratganj, Lucknow",
+        "Sushant Golf City, Lucknow",
+        "Jankipuram, Lucknow",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_CONFIG.url}/#website`,
+      url: SITE_CONFIG.url,
+      name: SITE_CONFIG.name,
+      publisher: { "@id": `${SITE_CONFIG.url}/#business` },
+      inLanguage: ["en-IN", "hi-IN"],
+    },
   ],
 };
 

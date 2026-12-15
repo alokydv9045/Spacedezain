@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { CheckCircle2, Clock, IndianRupee } from "lucide-react";
 import { PROJECTS, SERVICES } from "@/data/site-data";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
+import { JsonLd } from "@/components/seo/json-ld";
+import { SITE_CONFIG } from "@/lib/utils";
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -20,7 +22,14 @@ export async function generateMetadata({
   if (!svc) return { title: "Service Not Found" };
   return {
     title: `${svc.title} in Lucknow`,
-    description: svc.overview,
+    description: `${svc.overview} Pricing: ${svc.priceRange} · Timeline: ${svc.timeline}.`,
+    alternates: { canonical: `/services/${svc.slug}` },
+    openGraph: {
+      title: `${svc.title} in Lucknow | Gray Ladder Interior`,
+      description: svc.overview,
+      url: `${SITE_CONFIG.url}/services/${svc.slug}`,
+      images: [{ url: svc.image, alt: svc.title }],
+    },
   };
 }
 
@@ -34,9 +43,31 @@ export default async function ServiceDetailPage({
   if (!svc) notFound();
 
   const related = PROJECTS.slice(0, 3);
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: `${svc.title} in Lucknow`,
+        description: svc.overview,
+        provider: { "@id": `${SITE_CONFIG.url}/#business` },
+        areaServed: "Lucknow, Uttar Pradesh",
+        serviceType: svc.group,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_CONFIG.url}/services` },
+          { "@type": "ListItem", position: 3, name: svc.title, item: `${SITE_CONFIG.url}/services/${svc.slug}` },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="py-16 bg-[var(--bg-offwhite)]">
+      <JsonLd data={serviceSchema} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
