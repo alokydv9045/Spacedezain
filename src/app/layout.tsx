@@ -16,6 +16,8 @@ import { QuoteDrawer } from "@/components/layout/quote-drawer";
 import { FloatingFunnel } from "@/components/layout/floating-funnel";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { SITE_CONFIG } from "@/lib/utils";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -128,6 +130,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <QuoteDrawer />
           <FloatingFunnel />
         </AppProviders>
+        <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );
