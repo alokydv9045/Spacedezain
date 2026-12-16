@@ -6,6 +6,7 @@ import { ArrowLeft, Clock, Factory, Layers } from "lucide-react";
 import { PROJECTS } from "@/data/site-data";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
 import { JsonLd } from "@/components/seo/json-ld";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -20,17 +21,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) return { title: "Project Not Found" };
-  return {
+  return buildPageMetadata({
     title: `${project.title} (${project.scopeLabel})`,
     description: project.summary,
-    alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: {
-      title: `${project.title} | Space Dezain`,
-      description: project.summary,
-      url: `${SITE_CONFIG.url}/projects/${project.slug}`,
-      images: [{ url: project.image, alt: project.title }],
-    },
-  };
+    path: `/projects/${project.slug}`,
+    keywords: [project.title, project.category, project.scopeLabel, ...project.materials],
+    image: project.image,
+  });
 }
 
 export default async function ProjectDetailPage({
@@ -52,14 +49,11 @@ export default async function ProjectDetailPage({
         image: `${SITE_CONFIG.url}${project.image}`,
         creator: { "@id": `${SITE_CONFIG.url}/#business` },
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
-          { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE_CONFIG.url}/projects` },
-          { "@type": "ListItem", position: 3, name: project.title, item: `${SITE_CONFIG.url}/projects/${project.slug}` },
-        ],
-      },
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Projects", path: "/projects" },
+        { name: project.title, path: `/projects/${project.slug}` },
+      ]),
     ],
   };
 

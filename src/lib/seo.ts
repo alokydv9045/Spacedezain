@@ -119,6 +119,8 @@ export function buildProductJsonLd({
   material,
   categoryPath,
   categoryName,
+  finishOptions,
+  leadTime,
 }: {
   name: string;
   description: string;
@@ -128,6 +130,8 @@ export function buildProductJsonLd({
   material: string;
   categoryPath: string;
   categoryName: string;
+  finishOptions?: string;
+  leadTime?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -138,6 +142,7 @@ export function buildProductJsonLd({
         name,
         description,
         image: `${SITE_CONFIG.url}${image}`,
+        url: `${SITE_CONFIG.url}${path}`,
         category,
         material,
         brand: {
@@ -145,13 +150,19 @@ export function buildProductJsonLd({
           name: SITE_CONFIG.name,
         },
         manufacturer: { "@id": `${SITE_CONFIG.url}/#business` },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "INR",
-          availability: "https://schema.org/InStock",
-          url: `${SITE_CONFIG.url}${path}`,
-          seller: { "@id": `${SITE_CONFIG.url}/#business` },
-        },
+        additionalProperty: [
+          {
+            "@type": "PropertyValue",
+            name: "Core Material",
+            value: material,
+          },
+          ...(finishOptions
+            ? [{ "@type": "PropertyValue", name: "Finish Options", value: finishOptions }]
+            : []),
+          ...(leadTime
+            ? [{ "@type": "PropertyValue", name: "Factory Lead Time", value: leadTime }]
+            : []),
+        ],
       },
       buildBreadcrumbJsonLd([
         { name: "Home", path: "/" },

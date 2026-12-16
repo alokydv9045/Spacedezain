@@ -77,12 +77,14 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     locale: "en_IN",
     type: "website",
+    images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Space Dezain | We Shape What You Imagine",
     description:
       "Factory-direct modular kitchens, wardrobes, custom furniture, wall paneling, ceilings, flooring & exterior elevations through a single-window system.",
+    images: ["/opengraph-image"],
   },
 };
 
@@ -90,20 +92,49 @@ const localBusinessSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["InteriorDesignBusiness", "HomeAndConstructionBusiness", "Organization"],
+      "@type": ["HomeAndConstructionBusiness", "GeneralContractor", "FurnitureStore", "Organization"],
       "@id": `${SITE_CONFIG.url}/#business`,
       name: SITE_CONFIG.name,
       url: SITE_CONFIG.url,
       image: `${SITE_CONFIG.url}/images/brand/spacedezain-plaque-3d.jpg`,
-      logo: `${SITE_CONFIG.url}/icon.png`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_CONFIG.url}/icon.png`,
+      },
       description:
         "Turnkey interior design and construction firm with 15 years of industry experience, in-house civil engineers and designers, and an in-house manufacturing plant for modular kitchens, wardrobes, and custom furniture.",
       slogan: SITE_CONFIG.tagline,
       telephone: [SITE_CONFIG.phone, SITE_CONFIG.phoneSecondary],
       email: SITE_CONFIG.email,
-      priceRange: "Factory Direct",
-      sameAs: [SITE_CONFIG.googleMapsUrl],
+      priceRange: "₹₹ - ₹₹₹",
+      areaServed: {
+        "@type": "Country",
+        name: "India",
+      },
+      knowsAbout: [
+        "Turnkey Interior Design & Civil Construction",
+        "In-House Modular Kitchen Manufacturing",
+        "Custom Wardrobes & Furniture",
+        "Wall Paneling, Ceilings & Flooring",
+        "Exterior Elevations",
+      ],
       hasMap: SITE_CONFIG.googleMapsUrl,
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: SITE_CONFIG.phone,
+          contactType: "sales",
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi"],
+        },
+        {
+          "@type": "ContactPoint",
+          telephone: SITE_CONFIG.phoneSecondary,
+          contactType: "customer service",
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi"],
+        },
+      ],
       address: {
         "@type": "PostalAddress",
         streetAddress: SITE_CONFIG.address,

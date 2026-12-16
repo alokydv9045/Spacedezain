@@ -61,6 +61,8 @@ export default async function ProductDetailPage({
     material: product.specs.coreMaterial,
     categoryPath: `/products/${categoryMeta.slug}`,
     categoryName: categoryMeta.title,
+    finishOptions: product.specs.finishOptions,
+    leadTime: product.specs.factoryLeadTime,
   });
 
   const specRows = [

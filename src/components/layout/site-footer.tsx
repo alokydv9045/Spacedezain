@@ -6,14 +6,12 @@ import { motion } from "motion/react";
 import { ARCH_EASE } from "@/lib/motion";
 import {
   ArrowRight,
-  Camera,
   Globe,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
-  Play,
 } from "lucide-react";
+import { FaInstagram, FaWhatsapp, FaYoutube } from "react-icons/fa";
 import { toast } from "sonner";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 import { HOMEPAGE_WHAT_WE_DO } from "@/data/site-data";
@@ -276,26 +274,42 @@ export function SiteFooter() {
               {
                 label: "Instagram",
                 href: "https://instagram.com",
-                icon: <Camera className="h-4 w-4" />,
+                external: true,
+                icon: <FaInstagram className="h-4 w-4" />,
               },
               {
                 label: "YouTube",
                 href: "https://youtube.com",
-                icon: <Play className="h-4 w-4" />,
+                external: true,
+                icon: <FaYoutube className="h-4 w-4" />,
               },
               {
                 label: "WhatsApp",
                 href: buildWhatsAppUrl(SITE_CONFIG.whatsappIntroMessage),
-                icon: <MessageCircle className="h-4 w-4" />,
+                external: true,
+                icon: <FaWhatsapp className="h-4 w-4" />,
+              },
+              {
+                label: "Email Space Dezain",
+                href: `mailto:${SITE_CONFIG.email}`,
+                external: false,
+                icon: <Mail className="h-4 w-4" />,
+              },
+              {
+                label: "Call Space Dezain",
+                href: `tel:${SITE_CONFIG.phoneRaw}`,
+                external: false,
+                icon: <Phone className="h-4 w-4" />,
               },
             ].map((soc) => (
               <a
                 key={soc.label}
                 href={soc.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={soc.external ? "_blank" : undefined}
+                rel={soc.external ? "noopener noreferrer" : undefined}
                 aria-label={soc.label}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.06] text-[var(--plum-100)] hover:text-white hover:border-[var(--gold-500)] transition-colors"
+                title={soc.label}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.06] text-[var(--plum-100)] hover:text-white hover:border-[var(--gold-500)] hover:bg-white/12 transition-colors"
               >
                 {soc.icon}
               </a>

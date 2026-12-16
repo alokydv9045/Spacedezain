@@ -1,18 +1,47 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { JsonLd } from "@/components/seo/json-ld";
 import { PROJECTS } from "@/data/site-data";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { SITE_CONFIG } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Photos & Gallery",
+export const metadata = buildPageMetadata({
+  title: "Photos & Visual Gallery — Completed Residences, Kitchens & Commercial Spaces",
   description:
-    "Explore turnkey residential, modular kitchen, wardrobe, paneling, commercial, and executive studio photography by Space Dezain.",
+    "Explore Space Dezain's turnkey residential, modular kitchen, wardrobe, wall paneling, commercial salon, and executive office photography.",
+  path: "/photos",
+  keywords: [
+    "Space Dezain photo gallery",
+    "modular kitchen interior photos",
+    "turnkey home interior photography",
+  ],
+});
+
+const gallerySchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ImageGallery",
+      name: "Space Dezain Completed Interiors Gallery",
+      url: `${SITE_CONFIG.url}/photos`,
+      associatedMedia: PROJECTS.map((p) => ({
+        "@type": "ImageObject",
+        name: p.title,
+        contentUrl: `${SITE_CONFIG.url}${p.image}`,
+      })),
+    },
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Gallery", path: "/photos" },
+    ]),
+  ],
 };
 
 export default function PhotosPage() {
   return (
     <div className="py-16 bg-[var(--bg)]">
+      <JsonLd data={gallerySchema} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="max-w-2xl space-y-3">

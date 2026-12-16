@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Clock, Factory } from "lucide-react";
 import { LEGACY_SERVICE_REDIRECTS, PROJECTS, SERVICES } from "@/data/site-data";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
@@ -40,7 +40,7 @@ export default async function ServiceDetailPage({
 
   const legacyTarget = LEGACY_SERVICE_REDIRECTS[slug];
   if (legacyTarget) {
-    redirect(legacyTarget);
+    permanentRedirect(legacyTarget);
   }
 
   const svc = SERVICES.find((s) => s.slug === slug);
