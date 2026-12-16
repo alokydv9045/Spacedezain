@@ -67,8 +67,8 @@ export default function ManufacturingFacilityPage() {
 
           <div className="lg:col-span-6 relative h-80 sm:h-[440px] overflow-hidden rounded-3xl border border-[var(--border)] shadow-xl bg-[var(--plum-900)]">
             <Image
-              src="/images/kitchen-greige-led.png"
-              alt="Factory-manufactured modular kitchen and calibrated shutters by Space Dezain"
+              src="/images/wardrobes/factory-built-four-door-modular-wardrobe-open-shelving.jpeg"
+              alt="Factory-manufactured four-door modular wardrobe inside Space Dezain's in-house plant"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -80,7 +80,7 @@ export default function ManufacturingFacilityPage() {
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-300)]">
                   Visit &amp; Inspect Firsthand
                 </p>
-                <p className="text-sm font-semibold mt-0.5">{SITE_CONFIG.address}</p>
+                <p className="text-sm font-semibold mt-0.5">{SITE_CONFIG.plantAddress}</p>
               </div>
               <ShieldCheck className="h-6 w-6 text-[var(--gold-500)] shrink-0" />
             </div>
@@ -129,6 +129,7 @@ export default function ManufacturingFacilityPage() {
                 "Inspect BWP 710 plywood, HDHMR density, acrylic/PU finishes & hardware before order lock",
                 "Site civil work runs in parallel with factory joinery—saving weeks on handover schedules",
                 "Clear factory-direct pricing eliminates third-party dealer & broker commissions",
+                "Also includes direct China import of designer lighting & luxury furniture—from supply to complete on-site installation",
               ].map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5">
                   <CheckCircle2 className="h-4 w-4 text-[var(--gold-500)] shrink-0 mt-0.5" />
@@ -136,12 +137,21 @@ export default function ManufacturingFacilityPage() {
                 </li>
               ))}
             </ul>
+            <div className="pt-2">
+              <Link
+                href="/imports"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--gold-300)] hover:text-white transition-colors"
+              >
+                Explore Direct China Imports &amp; On-Site Installation
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
 
           <div className="lg:col-span-5 rounded-2xl border border-white/15 bg-white/[0.06] p-6 space-y-4">
             <p className="flex items-start gap-2.5 text-sm text-[var(--plum-50)]">
               <MapPin className="h-5 w-5 text-[var(--gold-300)] shrink-0 mt-0.5" />
-              <span>{SITE_CONFIG.address}</span>
+              <span>{SITE_CONFIG.plantAddress}</span>
             </p>
             <div className="flex flex-wrap gap-3">
               <ServiceQuoteButton

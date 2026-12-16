@@ -66,11 +66,13 @@ export default async function ProductDetailPage({
   });
 
   const specRows = [
+    { label: "Origin & Sourcing", value: product.sourcingOrigin },
     { label: "Core Material", value: product.specs.coreMaterial },
     { label: "Finish Options", value: product.specs.finishOptions },
     { label: "Hardware & Joinery", value: product.specs.hardwareAndFit },
     { label: "Custom Sizing", value: product.specs.customSizing },
-    { label: "Factory Lead Time", value: product.specs.factoryLeadTime },
+    { label: "Supply & Installation", value: product.specs.supplyAndInstall },
+    { label: "Lead Time", value: product.specs.factoryLeadTime },
     { label: "Suitable Rooms", value: product.rooms.join(", ") },
   ];
 
@@ -109,7 +111,9 @@ export default async function ProductDetailPage({
             <div className="space-y-3">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--plum-50)] border border-[var(--plum-100)] px-3 py-1 text-xs font-semibold text-[var(--plum-700)]">
                 <Factory className="h-3.5 w-3.5 text-[var(--gold-700)]" />
-                Factory Direct · Zero Middlemen
+                {product.sourcingOrigin === "Direct China Import"
+                  ? "Direct China Import · Complete On-Site Installation"
+                  : "Factory Direct · Zero Middlemen"}
               </span>
               <h1 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text)] leading-tight">
                 {product.name}

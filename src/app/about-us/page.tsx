@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Award, Building2, CheckCircle2, Factory, HardHat, ShieldCheck } from "lucide-react";
+import { Award, Building2, CheckCircle2, Compass, Factory, HardHat, Palette, ShieldCheck } from "lucide-react";
+import { ExperienceTimeline } from "@/components/about/experience-timeline";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -19,22 +20,28 @@ export const metadata = buildPageMetadata({
   ],
 });
 
-const PILLARS = [
+const ENGINEERING_AND_PLANT = [
   {
+    icon: HardHat,
     role: "In-House Civil Engineering",
     title: "Qualified Civil Engineers",
     bio: "Every structural layout, masonry work, plumbing routing, electrical load plan, flooring level, and exterior elevation is supervised directly by our in-house civil engineering team.",
   },
   {
-    role: "Interior Designer · Space Dezain",
-    title: "Vivek Gupta & Design Team",
-    bio: "Led by Interior Designer Vivek Gupta, our experienced design team combines spatial ergonomics with deep knowledge of thousands of interior materials—wall paneling, ceilings, flooring, lighting, and custom furniture.",
-  },
-  {
+    icon: Factory,
     role: "Direct Manufacturing",
     title: "In-House Manufacturing Plant",
     bio: "We manufacture modular kitchens, wardrobes, and full custom furniture under our own roof—removing middlemen and vendor commissions so your budget stays easy to manage.",
   },
+];
+
+const DESIGN_DISCIPLINES = [
+  "Spatial Ergonomics",
+  "Wall Paneling",
+  "False Ceilings",
+  "Flooring & Surfaces",
+  "Architectural Lighting",
+  "Custom Furniture",
 ];
 
 const aboutSchema = {
@@ -72,7 +79,7 @@ export default function AboutUsPage() {
               Space Dezain is a turnkey interior design and construction firm backed by 15 years of industry experience and a dedicated in-house team of qualified civil engineers and experienced designers. From structural layouts and exterior elevations to wall paneling, false ceilings, flooring, and custom joinery, every stage runs smoothly under one roof.
             </p>
             <p className="text-base text-[var(--text-muted)] leading-relaxed">
-              Alongside deep knowledge of thousands of interior materials, we operate our own manufacturing plant for modular kitchens, wardrobes, and full custom furniture—removing middlemen and vendor commissions so your budget stays easy to manage and your project finishes on schedule.
+              Alongside deep knowledge of thousands of interior materials, we operate our own manufacturing plant for modular kitchens, wardrobes, and full custom furniture—and we also directly import premium furniture and designer lighting from China, handling everything from supply to complete on-site installation without middleman commissions.
             </p>
 
             <div className="grid grid-cols-3 gap-3 pt-2">
@@ -118,43 +125,100 @@ export default function AboutUsPage() {
                   className="object-cover object-center"
                 />
               </div>
-              <div className="border-t border-[var(--gold-500)]/25 bg-[var(--plum-900)] p-5 text-white">
+              <div className="border-t border-[var(--gold-500)]/25 bg-[var(--plum-900)] p-5 text-white space-y-1">
                 <p className="text-sm font-semibold text-[var(--gold-300)]">
                   Space Dezain Studio &amp; Plant
                 </p>
-                <p className="text-xs text-[var(--plum-100)] mt-0.5">{SITE_CONFIG.address}</p>
+                <p className="text-xs text-[var(--plum-100)]">
+                  <strong className="text-white">Office:</strong> {SITE_CONFIG.address}
+                </p>
+                <p className="text-xs text-[var(--plum-100)]">
+                  <strong className="text-white">Plant:</strong> {SITE_CONFIG.plantAddress}
+                </p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Core Teams */}
+        {/* Dedicated Design Leadership Spotlight — Vivek Gupta & Design Team */}
+        <section className="rounded-3xl bg-[var(--plum-900)] text-white p-8 sm:p-12 border border-[var(--gold-500)]/35 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 space-y-4">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--gold-500)]/40 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--gold-300)]">
+              <Palette className="h-3.5 w-3.5" />
+              Interior Designer · Space Dezain
+            </span>
+            <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-white">
+              Vivek Gupta &amp; Design Team
+            </h2>
+            <p className="text-base text-[var(--plum-100)] leading-relaxed max-w-3xl">
+              Led by Interior Designer Vivek Gupta, our experienced design team combines spatial ergonomics with deep knowledge of thousands of interior materials—wall paneling, ceilings, flooring, lighting, and custom furniture.
+            </p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              {DESIGN_DISCIPLINES.map((item) => (
+                <span
+                  key={item}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1 text-xs font-medium text-[var(--plum-50)]"
+                >
+                  <Compass className="h-3 w-3 text-[var(--gold-400)]" />
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 rounded-2xl border border-white/15 bg-white/[0.06] p-6 space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-300)]">
+              Design Consultation
+            </p>
+            <p className="text-sm text-[var(--plum-100)] leading-relaxed">
+              Discuss your floor plan, material palette, and custom furniture dimensions directly with Vivek Gupta&apos;s design studio.
+            </p>
+            <ServiceQuoteButton
+              label="Consult Vivek Gupta & Team"
+              context="About Us: Design Team Spotlight"
+              variant="gold"
+            />
+          </div>
+        </section>
+
+        {/* 20-Year Experience Timeline (2006 – 2026) */}
+        <ExperienceTimeline />
+
+        {/* Engineering & Manufacturing Teams */}
         <div className="space-y-8">
           <div>
             <span className="text-micro text-[var(--gold-700)]">
               One Roof · Zero Middlemen
             </span>
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[var(--text)] mt-2">
-              Our In-House Engineering, Design &amp; Manufacturing Teams
+              In-House Civil Engineering &amp; Manufacturing Teams
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PILLARS.map((member) => (
-              <div
-                key={member.title}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-3 shadow-xs"
-              >
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-700)]">
-                  {member.role}
-                </p>
-                <h3 className="font-editorial text-2xl font-bold text-[var(--text)]">
-                  {member.title}
-                </h3>
-                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                  {member.bio}
-                </p>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {ENGINEERING_AND_PLANT.map((member) => {
+              const Icon = member.icon;
+              return (
+                <div
+                  key={member.title}
+                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 space-y-3 shadow-xs"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--plum-50)] text-[var(--plum-700)]">
+                      <Icon className="h-4.5 w-4.5" />
+                    </span>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-700)]">
+                      {member.role}
+                    </p>
+                  </div>
+                  <h3 className="font-editorial text-2xl font-bold text-[var(--text)]">
+                    {member.title}
+                  </h3>
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                    {member.bio}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -166,7 +230,7 @@ export default function AboutUsPage() {
               Direct Manufacturer Advantage
             </h3>
             <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-              Everything runs through a single-window system directly from our factory—no middleman commissions, faster timelines, and controlled budgets.
+              Everything runs through a single-window system directly from our factory—plus direct China imports of designer lighting and luxury furniture, handled through complete on-site installation.
             </p>
           </div>
           <div className="space-y-2">

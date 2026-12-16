@@ -68,7 +68,7 @@ export const HOMEPAGE_WHAT_WE_DO = [
     href: "/products/modular-kitchens-wardrobes",
     title: "Modular kitchens",
     description: "Built in our own plant.",
-    image: "/images/kitchen-greige-led.png",
+    image: "/images/kitchens/kitchen-greige-led.png",
     catalogFilter: "Modular Kitchens & Wardrobes",
   },
   {
@@ -76,7 +76,7 @@ export const HOMEPAGE_WHAT_WE_DO = [
     href: "/products/modular-kitchens-wardrobes",
     title: "Wardrobes",
     description: "Made to fit your room.",
-    image: "/images/master-suite-marble.png",
+    image: "/images/wardrobes/walk-in-wardrobe-fluted-glass-profile-shutters.jpeg",
     catalogFilter: "Modular Kitchens & Wardrobes",
   },
   {
@@ -84,7 +84,7 @@ export const HOMEPAGE_WHAT_WE_DO = [
     href: "/products/furniture",
     title: "Custom furniture",
     description: "Full custom pieces, factory direct.",
-    image: "/images/hero/Warm Modern Luxury Living Room.png",
+    image: "/images/living-and-dining/modern-white-marble-tv-unit-fluted-wood-display-shelves.jpeg",
     catalogFilter: "Furniture",
   },
   {
@@ -92,7 +92,7 @@ export const HOMEPAGE_WHAT_WE_DO = [
     href: "/products/wall-paneling",
     title: "Wall paneling and ceilings",
     description: "A wide choice of materials.",
-    image: "/images/bedroom-tufted-chandelier.png",
+    image: "/images/ceilings-and-lighting/spiral-sculptural-false-ceiling-backlit-led-corridor.jpeg",
     catalogFilter: "Wall Paneling & Luxury Paneling",
   },
   {
@@ -100,7 +100,7 @@ export const HOMEPAGE_WHAT_WE_DO = [
     href: "/products/flooring-and-surfaces",
     title: "Flooring",
     description: "Options for every space.",
-    image: "/images/salon-brass-led.png",
+    image: "/images/foyer-hall-and-panels/foyer-lobby-marble-flooring-brass-inlay-doors-elevator.jpeg",
     catalogFilter: "Flooring & Surfaces",
   },
   {
@@ -108,7 +108,7 @@ export const HOMEPAGE_WHAT_WE_DO = [
     href: "/services/turnkey-interior-design",
     title: "Exterior elevations",
     description: "A finished look from outside.",
-    image: "/images/studio-office-fluted.png",
+    image: "/images/exteriors-and-entrances/modern-villa-exterior-facade-glass-balcony-dusk.jpeg",
     catalogFilter: "Doors & Windows",
   },
 ] as const;
@@ -122,7 +122,7 @@ export const SERVICES: ServiceItem[] = [
       "End-to-end plot-to-key execution led by in-house civil engineers, designers, and our own plant.",
     overview:
       "Complete turnkey interior design and civil construction under a single window—from structural layout, masonry, MEP, and exterior elevations to flooring, ceilings, doors/windows, and factory-built kitchens, wardrobes, and custom furniture.",
-    image: "/images/hero/Warm Modern Luxury Living Room.png",
+    image: "/images/exteriors-and-entrances/luxury-villa-exterior-landscaped-lawn-garden-view.jpeg",
     priceRange: "Single-Window Turnkey",
     timeline: "6 – 16 Weeks",
     subServices: [
@@ -155,7 +155,7 @@ export const SERVICES: ServiceItem[] = [
       "Complete residence interiors spanning living room, dining, bedrooms, ceilings, walls & furnishings.",
     overview:
       "Cohesive full-home design and execution across apartments, villas, and independent floors—combining bespoke sofas, beds, dining tables, wardrobes, WPC/marble wall paneling, gypsum cove ceilings, SPC/marble flooring, lighting, and custom drapes.",
-    image: "/images/master-suite-marble.png",
+    image: "/images/living-and-dining/living-tv-unit-marble-cladding-fluted-wall-shelves.jpeg",
     priceRange: "Factory Direct",
     timeline: "5 – 10 Weeks",
     subServices: [
@@ -188,7 +188,7 @@ export const SERVICES: ServiceItem[] = [
       "Master & kids' bedrooms with hydraulic beds, custom wardrobes, acoustic paneling & cove lighting.",
     overview:
       "Peaceful, storage-rich bedrooms crafted under one roof: custom hydraulic king/queen beds, cushioned or backlit onyx headboards, floor-to-ceiling hinged or sliding wardrobes, walk-in closets, dressing consoles, wooden flooring, and warm 3000K lighting.",
-    image: "/images/bedroom-tufted-chandelier.png",
+    image: "/images/bedrooms/master-bedroom-diamond-upholstered-headboard-mosaic-mirror.jpeg",
     priceRange: "Factory Direct",
     timeline: "3 – 5 Weeks",
     subServices: [
@@ -221,7 +221,7 @@ export const SERVICES: ServiceItem[] = [
       "Straight, L-shaped, U-shaped, parallel & island kitchens fabricated in our own plant.",
     overview:
       "Automated factory fabrication on calibrated BWP 710 marine plywood and HDHMR cores—featuring high-gloss acrylic, multi-coat dust-free PU paint, membrane, laminate, and aluminium glass-profile shutters built directly in our manufacturing plant.",
-    image: "/images/kitchen-greige-led.png",
+    image: "/images/kitchens/kitchen-greige-led.png",
     priceRange: "Factory Direct",
     timeline: "25 – 35 Days",
     subServices: [
@@ -254,7 +254,7 @@ export const SERVICES: ServiceItem[] = [
       "End-to-end kitchen civil, plumbing, electrical, countertops, backsplash & built-in appliance integration.",
     overview:
       "Beyond cabinets: our civil engineers and kitchen specialists handle complete kitchen renovation and civil prep—plumbing lines, concealed electrical load distribution for chimneys/hobs/ovens, utility sinks, dado tiling, flooring, and lighting.",
-    image: "/images/kitchen-teal-brass.png",
+    image: "/images/kitchens/sage-green-modular-kitchen-dining-pantry-cove-ceiling.jpeg",
     priceRange: "Custom Scope",
     timeline: "3 – 5 Weeks",
     subServices: [
@@ -287,7 +287,7 @@ export const SERVICES: ServiceItem[] = [
       "High-craft turnkey fit-outs for hair salons, beauty studios, wellness spas & aesthetic clinics.",
     overview:
       "Specialized commercial salon and spa interiors balancing serene ambiance with heavy daily wet-zone performance—custom styling stations with brass inlay backlit mirrors, shampoo plumbing prep, terrazzo/waterproof flooring, acoustic ceilings, and crisp CRI 90+ lighting.",
-    image: "/images/salon-brass-led.png",
+    image: "/images/commercial-and-office/salon-brass-led.png",
     priceRange: "Turnkey Commercial",
     timeline: "4 – 8 Weeks",
     subServices: [
@@ -320,7 +320,7 @@ export const SERVICES: ServiceItem[] = [
       "Corporate offices, executive cabins, showrooms, retail stores & exterior commercial facades.",
     overview:
       "Fast-track commercial interior design and turnkey construction backed by 15 years of industry experience—featuring executive tables, workstations, acoustic glass-partition cabins, magnetic track lighting, commercial flooring, and exterior elevations.",
-    image: "/images/studio-office-fluted.png",
+    image: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
     priceRange: "Turnkey Commercial",
     timeline: "4 – 10 Weeks",
     subServices: [
@@ -394,25 +394,25 @@ export const MATERIALS_SHOWCASE_BOARD = [
     title: "WPC Fluted & Charcoal Louvers",
     categorySlug: "wall-paneling",
     tags: "Termite-Proof · Dry-Fix Cladding",
-    image: "/images/studio-office-fluted.png",
+    image: "/images/living-and-dining/living-tv-unit-fluted-panel-brass-inlay-door.jpeg",
   },
   {
-    title: "Book-Matched Marble & Backlit Onyx",
+    title: "Book-Matched Marble & Backlit Panels",
     categorySlug: "wall-paneling",
-    tags: "Natural Stone · Ambient LED Slab",
-    image: "/images/bedroom-tufted-chandelier.png",
+    tags: "Natural Stone · Ambient LED Wall",
+    image: "/images/foyer-hall-and-panels/double-height-backlit-geometric-wall-chandelier.jpeg",
   },
   {
     title: "High-Gloss Acrylic, PU & Glass Shutters",
     categorySlug: "modular-kitchens-wardrobes",
     tags: "BWP 710 Plywood · HDHMR Core",
-    image: "/images/kitchen-greige-led.png",
+    image: "/images/wardrobes/tall-glass-profile-wardrobe-warm-led-strip-lighting.jpeg",
   },
   {
     title: "Italian Marble, SPC & Quartz Surfaces",
     categorySlug: "flooring-and-surfaces",
     tags: "Waterproof Planks · Stain-Proof Stone",
-    image: "/images/salon-brass-led.png",
+    image: "/images/foyer-hall-and-panels/foyer-lobby-marble-flooring-brass-inlay-doors-elevator.jpeg",
   },
 ] as const;
 
@@ -426,8 +426,8 @@ export const PROJECTS: ProjectItem[] = [
     bhkOrArea: "4 BHK Residence · 2,600 sq.ft",
     duration: "10 Weeks",
     budgetRange: "Factory-Direct Turnkey",
-    image: "/images/hero/Warm Modern Luxury Living Room.png",
-    beforeImage: "/images/master-suite-marble.png",
+    image: "/images/living-and-dining/living-tv-unit-fluted-panel-brass-inlay-door.jpeg",
+    beforeImage: "/images/bedrooms/master-suite-marble.png",
     summary:
       "End-to-end residential execution featuring book-matched marble walls, custom living room seating, recessed ceiling profiles, and factory-built wardrobes.",
     challenge:
@@ -451,8 +451,8 @@ export const PROJECTS: ProjectItem[] = [
     bhkOrArea: "150 sq.ft L-Shaped Kitchen",
     duration: "28 Days",
     budgetRange: "Factory Direct",
-    image: "/images/kitchen-greige-led.png",
-    beforeImage: "/images/kitchen-teal-brass.png",
+    image: "/images/kitchens/kitchen-greige-led.png",
+    beforeImage: "/images/kitchens/kitchen-teal-brass.png",
     summary:
       "Precision L-shaped modular kitchen manufactured in our plant with high-gloss acrylic shutters, black glass-profile uppers, quartz counters, and plinth LEDs.",
     challenge:
@@ -476,8 +476,8 @@ export const PROJECTS: ProjectItem[] = [
     bhkOrArea: "Master Bedroom Suite",
     duration: "4 Weeks",
     budgetRange: "Factory Direct",
-    image: "/images/bedroom-tufted-chandelier.png",
-    beforeImage: "/images/master-suite-marble.png",
+    image: "/images/bedrooms/bedroom-tufted-chandelier.png",
+    beforeImage: "/images/bedrooms/master-suite-marble.png",
     summary:
       "Serene master bedroom integrating a backlit onyx/marble feature wall, custom hydraulic double bed, bedside units, and walk-in wardrobe.",
     challenge:
@@ -501,8 +501,8 @@ export const PROJECTS: ProjectItem[] = [
     bhkOrArea: "1,150 sq.ft Commercial",
     duration: "5 Weeks",
     budgetRange: "Turnkey Commercial",
-    image: "/images/salon-brass-led.png",
-    beforeImage: "/images/studio-office-fluted.png",
+    image: "/images/commercial-and-office/salon-brass-led.png",
+    beforeImage: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
     summary:
       "Turnkey commercial interior featuring brushed brass inlay mirrors, seamless terrazzo flooring, custom styling consoles, and high-CRI lighting.",
     challenge:
@@ -526,8 +526,8 @@ export const PROJECTS: ProjectItem[] = [
     bhkOrArea: "135 sq.ft Kitchen",
     duration: "30 Days",
     budgetRange: "Factory Direct",
-    image: "/images/kitchen-teal-brass.png",
-    beforeImage: "/images/kitchen-greige-led.png",
+    image: "/images/kitchens/kitchen-teal-brass.png",
+    beforeImage: "/images/kitchens/kitchen-greige-led.png",
     summary:
       "Rich PU-painted teal lower cabinetry paired with glass-profile uppers, subway tile backsplash, brushed brass pulls, and patterned flooring.",
     challenge:
@@ -545,8 +545,8 @@ export const PROJECTS: ProjectItem[] = [
     bhkOrArea: "650 sq.ft Executive Suite",
     duration: "3 Weeks",
     budgetRange: "Factory Direct",
-    image: "/images/studio-office-fluted.png",
-    beforeImage: "/images/hero/Warm Modern Luxury Living Room.png",
+    image: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
+    beforeImage: "/images/commercial-and-office/home-office-fluted-walnut-floating-desk.jpg",
     summary:
       "Executive workspace pairing WPC fluted louvers, custom natural-veneer executive tables, ergonomic seating, and linear architectural lighting.",
     challenge:
@@ -554,6 +554,82 @@ export const PROJECTS: ProjectItem[] = [
     solution:
       "Combined WPC fluted acoustic wall panels with factory-built cable-managed desks and magnetic track/linear pendant lights.",
     materials: ["WPC Fluted Panels", "Natural Veneer", "Tinted Glass", "Linear LED Profiles"],
+  },
+  {
+    slug: "walk-in-glass-wardrobe-master-suite",
+    title: "Walk-In Glass Closet & Arched Vanity Suite",
+    category: "Residential",
+    style: "Modern",
+    scopeLabel: "Wardrobe & Dressing Suite",
+    bhkOrArea: "Master Dressing Room",
+    duration: "3 Weeks",
+    budgetRange: "Factory Direct",
+    image: "/images/wardrobes/walk-in-wardrobe-glass-shutters-arched-vanity-mirror.jpeg",
+    beforeImage: "/images/wardrobes/walk-in-wardrobe-fluted-glass-profile-shutters.jpeg",
+    summary:
+      "L-shaped walk-in dressing room fabricated in our plant with slim aluminium tinted glass shutters, warm 3000K internal LED profiles, and a custom arched vanity mirror console.",
+    challenge:
+      "Maximizing vertical storage and display clarity inside a dedicated dressing room without making the space feel enclosed.",
+    solution:
+      "Combined smoked glass-profile shutters, high-gloss overhead lofts, and warm internal strip lighting aligned with a bespoke arched dressing counter.",
+    materials: ["Tinted Glass Shutters", "HDHMR", "Warm 3000K LED", "High-Gloss Loft Laminate"],
+  },
+  {
+    slug: "private-acoustic-home-theater",
+    title: "Acoustic Teal Velvet Home Cinema",
+    category: "Residential",
+    style: "Contemporary",
+    scopeLabel: "Home Theater Turnkey",
+    bhkOrArea: "420 sq.ft Private Cinema",
+    duration: "4 Weeks",
+    budgetRange: "Turnkey + Direct Import",
+    image: "/images/home-theaters/home-theater-tier-recliners-brass-inlay-acoustic-paneling.jpeg",
+    beforeImage: "/images/home-theaters/home-theater-screen-acoustic-teal-velvet-loungers.jpeg",
+    summary:
+      "Sound-isolated private home theater featuring geometric teal velvet acoustic wall paneling with brass inlays, tiered motorized recliners, floor loungers, and 4K projection.",
+    challenge:
+      "Achieving cinema-grade acoustic dampening, stepped floor sightlines, and concealed AV wiring in a residential villa room.",
+    solution:
+      "Built stepped acoustic platforms with plush carpet, custom quilted wall panels, and installed imported motorized recliners and floor loungers.",
+    materials: ["Acoustic Velvet Panels", "Brushed Brass Inlay", "Motorized Recliners", "Acoustic Carpet"],
+  },
+  {
+    slug: "double-height-chandelier-foyer-villa",
+    title: "Double-Height Chandelier & 3D Backlit Foyer",
+    category: "Turnkey & Exterior",
+    style: "Modern",
+    scopeLabel: "Foyer Architecture + Direct Import",
+    bhkOrArea: "Double-Height Villa Atrium",
+    duration: "5 Weeks",
+    budgetRange: "Turnkey + Direct Import",
+    image: "/images/foyer-hall-and-panels/double-height-foyer-crystal-chandelier-3d-wall.jpeg",
+    beforeImage: "/images/foyer-hall-and-panels/double-height-backlit-geometric-wall-chandelier.jpeg",
+    summary:
+      "Dramatic double-height villa foyer pairing staggered backlit 3D wall panels, structural spider-glazed curtain wall, and a suspended China-imported crystal cascade chandelier.",
+    challenge:
+      "Rigging a heavy multi-tier crystal chandelier at 22 ft height alongside concealed backlit wall panel wiring.",
+    solution:
+      "Engineered ceiling anchor plates during civil execution and installed the imported crystal chandelier and warm LED wall panels cleanly.",
+    materials: ["3D Backlit Wall Panels", "Crystal Cascade Chandelier", "Toughened Curtain Glass", "Textured Plaster"],
+  },
+  {
+    slug: "modern-villa-exterior-and-landscape",
+    title: "Contemporary Villa Facade & Landscape",
+    category: "Turnkey & Exterior",
+    style: "Contemporary",
+    scopeLabel: "Exterior Elevation + Civil",
+    bhkOrArea: "Independent Villa & Lawn",
+    duration: "12 Weeks",
+    budgetRange: "Turnkey Construction",
+    image: "/images/exteriors-and-entrances/modern-villa-exterior-facade-glass-balcony-dusk.jpeg",
+    beforeImage: "/images/exteriors-and-entrances/luxury-villa-exterior-landscaped-lawn-garden-view.jpeg",
+    summary:
+      "Complete exterior elevation featuring cantilevered terraces, toughened glass balcony railings, stone-clad columns, vertical facade fins, and landscaped lawn sit-outs.",
+    challenge:
+      "Creating a weather-durable modern architectural elevation that balances large daylight glazing with thermal comfort.",
+    solution:
+      "Executed structural projections, exterior stone and textured cladding, frameless glass railings, and landscaped perimeter lighting under one window.",
+    materials: ["Toughened Glass Railing", "Exterior Stone Cladding", "Vertical Facade Fins", "Weatherproof Texture"],
   },
 ];
 
@@ -608,6 +684,52 @@ export const PROCESS_STEPS = [
   },
 ] as const;
 
+export const DIRECT_IMPORT_WORKFLOW = [
+  {
+    step: "01",
+    title: "3D & Dimension Match",
+    description:
+      "Select China-imported chandeliers, pendants, sconces, or luxury furniture tailored to your room proportions and 3D lighting layout.",
+  },
+  {
+    step: "02",
+    title: "Direct China Sourcing",
+    description:
+      "Procured directly from vetted partner manufacturers in China—bypassing retail showroom markups and distributor commissions.",
+  },
+  {
+    step: "03",
+    title: "QC & Protected Transit",
+    description:
+      "Pre-dispatch inspection, reinforced export foam/wooden crating, and 220–240V India electrical driver verification.",
+  },
+  {
+    step: "04",
+    title: "Complete On-Site Installation",
+    description:
+      "Heavy-chandelier ceiling reinforcement, electrical hookup, furniture assembly, room placement, and final testing handled by our team.",
+  },
+] as const;
+
+export const IMPORT_FAQS = [
+  {
+    q: "What lighting and furniture products do you import directly from China?",
+    a: "We directly import designer chandeliers, double-height cascades, alabaster/fluted pendants, wall sconces, 48V magnetic tracks, as well as luxury sofas, accent armchairs, sintered-stone/marble dining sets, and consoles.",
+  },
+  {
+    q: "Does Space Dezain handle shipping, customs, and complete on-site installation?",
+    a: "Yes. From China factory sourcing and protective export crating to safe delivery, ceiling reinforcement, electrical driver hookups, and furniture assembly on-site—our team handles everything end-to-end.",
+  },
+  {
+    q: "Are China-imported lights compatible with Indian 220–240V power?",
+    a: "Yes. Every chandelier, pendant, and magnetic track system is specified and tested with 220–240V Indian-compatible LED drivers and warm 3000K/tri-color dimming before site installation.",
+  },
+  {
+    q: "Can we order imported designer lights or furniture without a full home renovation?",
+    a: "Yes. Homeowners, villas, salons, and commercial offices can book standalone imported lighting or furniture supply with complete on-site installation via our Direct Imports team.",
+  },
+] as const;
+
 export const FAQS = [
   {
     q: "What makes Space Dezain different from typical interior designers or contractors?",
@@ -637,6 +759,7 @@ export const FAQS = [
     q: "How does your direct manufacturer pricing keep project budgets predictable?",
     a: "Because Space Dezain operates its own plant for modular kitchens, wardrobes, and custom furniture alongside direct sourcing across thousands of materials, you avoid multiple vendor commissions and middleman markups—with clear scope specifications locked before production begins.",
   },
+  ...IMPORT_FAQS,
 ] as const;
 
 export const UI_COPY = {
@@ -644,6 +767,7 @@ export const UI_COPY = {
   navProjects: "Projects",
   navServices: "Services",
   navProducts: "Products",
+  navImports: "Imports",
   navManufacturing: "Manufacturing",
   navAbout: "About Us",
   navContact: "Contact",

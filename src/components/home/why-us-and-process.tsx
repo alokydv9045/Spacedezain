@@ -17,12 +17,12 @@ const WHY_US = [
     badge: "In-House Engineers & Designers",
   },
   {
-    title: "Own Manufacturing Plant",
+    title: "Own Plant + Direct China Imports",
     description:
-      "Modular kitchens, wardrobes, and custom furniture built in our own factory with precision machinery and calibrated materials.",
+      "Modular kitchens, wardrobes, and custom furniture built in our own factory—paired with direct China imports of designer lighting and luxury furniture with complete on-site installation.",
     icon: <Factory className="h-6 w-6" />,
     className: "md:col-span-1",
-    badge: "Factory Direct",
+    badge: "Factory + Direct Import",
   },
   {
     title: "Thousands of Interior Materials",

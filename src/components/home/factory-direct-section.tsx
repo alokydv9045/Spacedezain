@@ -10,6 +10,7 @@ import { useApp } from "@/components/providers/app-providers";
 
 const FACTORY_POINTS = [
   "Direct manufacturing plant for modular kitchens, wardrobes, and full custom furniture",
+  "Direct China import of designer lighting & premium furniture—supply to complete on-site installation",
   "Zero middlemen and zero vendor commissions — keeping your budget easy to manage",
   "In-house civil engineers and experienced designers coordinating every stage",
   "Deep knowledge of thousands of interior materials across paneling, ceilings, flooring & elevations",
@@ -62,6 +63,14 @@ export function FactoryDirectSection() {
               className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
             >
               <Link href="/manufacturing">Tour Manufacturing Facility</Link>
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              asChild
+              className="border-[var(--gold-500)]/45 bg-[var(--gold-500)]/12 text-[var(--gold-300)] hover:bg-[var(--gold-500)]/22 hover:text-white"
+            >
+              <Link href="/imports">Direct China Imports</Link>
             </Button>
           </div>
         </Reveal>

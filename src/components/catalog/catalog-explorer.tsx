@@ -28,6 +28,7 @@ import {
   type FinishTag,
   type MaterialTag,
   type RoomTag,
+  type SourcingOrigin,
 } from "@/data/catalog-data";
 import { ARCH_EASE, ARCH_SPRING } from "@/lib/motion";
 import { Button } from "@/components/ui/button";
@@ -87,6 +88,7 @@ export function CatalogExplorer({
     parseTagList(searchParams.get("finish"), searchParams.get("finishes"), FINISH_FILTER_TAGS)
   );
   const [query, setQuery] = useState(() => searchParams.get("q") ?? "");
+  const [originFilter, setOriginFilter] = useState<"All" | SourcingOrigin>("All");
   const [compareOpen, setCompareOpen] = useState(false);
   const [wishlistOpen, setWishlistOpen] = useState(false);
 
@@ -138,6 +140,7 @@ export function CatalogExplorer({
 
   const clearFilters = () => {
     if (!lockedCategory) setCategory("All");
+    setOriginFilter("All");
     setSelectedRooms([]);
     setSelectedMaterials([]);
     setSelectedFinishes([]);
@@ -149,6 +152,7 @@ export function CatalogExplorer({
     const q = query.trim().toLowerCase();
     return PRODUCT_ITEMS.filter((item) => {
       if (activeCategory !== "All" && item.category !== activeCategory) return false;
+      if (originFilter !== "All" && item.sourcingOrigin !== originFilter) return false;
       if (
         selectedRooms.length > 0 &&
         !selectedRooms.some((r) => item.rooms.includes(r))
@@ -173,10 +177,11 @@ export function CatalogExplorer({
       }
       return true;
     });
-  }, [activeCategory, selectedRooms, selectedMaterials, selectedFinishes, query]);
+  }, [activeCategory, originFilter, selectedRooms, selectedMaterials, selectedFinishes, query]);
 
   const activeFilterCount =
     (!lockedCategory && activeCategory !== "All" ? 1 : 0) +
+    (originFilter !== "All" ? 1 : 0) +
     selectedRooms.length +
     selectedMaterials.length +
     selectedFinishes.length +
@@ -308,6 +313,24 @@ export function CatalogExplorer({
               </button>
             )}
           </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 pt-2">
+          <span className="text-xs font-semibold text-[var(--text-muted)] mr-1">Origin:</span>
+          {(["All", "In-House Plant", "Direct China Import"] as const).map((orig) => (
+            <button
+              key={orig}
+              type="button"
+              onClick={() => setOriginFilter(orig)}
+              className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                originFilter === orig
+                  ? "bg-[var(--gold-500)] text-[var(--plum-900)]"
+                  : "border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:bg-[var(--plum-50)]"
+              }`}
+            >
+              {orig === "All" ? "All Origins" : orig}
+            </button>
+          ))}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-4 border-t border-[var(--border)]">

@@ -14,6 +14,7 @@ export const quoteFormSchema = z.object({
     "Modular Kitchen & Wardrobes",
     "Custom Furniture",
     "Wall Paneling, Ceilings & Flooring",
+    "Imported Designer Lighting & Furniture",
     "Commercial / Office / Salon",
     "Exterior Elevation",
   ]),

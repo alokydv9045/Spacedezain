@@ -75,8 +75,17 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
             >
               {product.category}
             </Link>
-            <span className="text-[var(--text-muted)] shrink-0">
-              {product.specs.factoryLeadTime}
+            <span
+              className={cn(
+                "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold",
+                product.sourcingOrigin === "Direct China Import"
+                  ? "bg-[var(--gold-100)] text-[var(--gold-900)]"
+                  : "text-[var(--text-muted)]"
+              )}
+            >
+              {product.sourcingOrigin === "Direct China Import"
+                ? "China Direct Import"
+                : product.specs.factoryLeadTime}
             </span>
           </div>
 

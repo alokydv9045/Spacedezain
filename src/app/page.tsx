@@ -27,12 +27,14 @@ const ConversionSections = dynamic(
 export const metadata = buildPageMetadata({
   title: "We Shape What You Imagine — Turnkey Interior Design, Construction & Manufacturing",
   description:
-    "Space Dezain delivers complete turnkey residential and commercial interiors, modular kitchens, wardrobes, and custom furniture straight from our in-house plant with 15 years of experience and zero middleman commissions.",
+    "Space Dezain delivers turnkey residential and commercial interiors, plant-built modular kitchens, wardrobes & custom furniture, plus direct China imports of designer lighting and luxury furniture with complete on-site installation.",
   path: "/",
   keywords: [
     "turnkey interior design firm",
     "in-house modular kitchen factory",
     "custom furniture manufacturer",
+    "direct China furniture and lighting import",
+    "imported chandeliers on-site installation",
     "home renovation and civil contractors",
     "commercial office and salon interiors",
   ],

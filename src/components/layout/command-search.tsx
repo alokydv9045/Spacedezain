@@ -64,6 +64,23 @@ export function CommandSearch() {
                 </Command.Empty>
 
                 <Command.Group
+                  heading="Direct Imports & Collections"
+                  className="text-xs font-semibold text-[var(--gold-700)] px-2 py-1"
+                >
+                  <Command.Item
+                    value="Direct China Imports Designer Lighting Luxury Furniture On-Site Installation"
+                    onSelect={() => go("/imports")}
+                    className="flex items-center justify-between rounded-xl px-3 py-2 text-sm text-[var(--text)] aria-selected:bg-[var(--plum-50)] cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Layers className="h-4 w-4 text-[var(--gold-700)]" />
+                      Direct China Imports — Lighting &amp; Furniture
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+                  </Command.Item>
+                </Command.Group>
+
+                <Command.Group
                   heading="7 Product Categories"
                   className="text-xs font-semibold text-[var(--gold-700)] px-2 py-1"
                 >

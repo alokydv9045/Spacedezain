@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useSyncExternalStore } from "react";
 import Image from "next/image";
@@ -124,20 +124,20 @@ export function ConversionSections() {
                   className="h-full w-full"
                   itemOne={
                     <ReactCompareSliderImage
-                      src="/images/kitchen-teal-brass.png"
+                      src="/images/kitchens/kitchen-teal-brass.png"
                       alt="PU-painted teal and brass modular kitchen manufactured by Space Dezain"
                     />
                   }
                   itemTwo={
                     <ReactCompareSliderImage
-                      src="/images/kitchen-greige-led.png"
+                      src="/images/kitchens/kitchen-greige-led.png"
                       alt="High-gloss acrylic greige modular kitchen with glass-profile uppers and LED lighting"
                     />
                   }
                 />
               ) : (
                 <Image
-                  src="/images/kitchen-teal-brass.png"
+                  src="/images/kitchens/kitchen-teal-brass.png"
                   alt="PU-painted teal and brass modular kitchen manufactured by Space Dezain"
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"

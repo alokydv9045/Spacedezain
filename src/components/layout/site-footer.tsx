@@ -97,12 +97,20 @@ export function SiteFooter() {
             <BrandLogo tone="light" />
             <p className="text-xs sm:text-sm text-[var(--plum-100)] leading-relaxed">
               <strong className="text-[var(--gold-300)] font-semibold">We shape what you imagine.</strong>{" "}
-              Turnkey interior design and construction with 15 years of experience, in-house civil engineers and designers, and our own manufacturing plant.
+              Turnkey interior design and construction with 15 years of experience, in-house civil engineers and manufacturing plant—plus direct China imports of designer lighting and luxury furniture with complete on-site installation.
             </p>
             <div className="space-y-2.5 pt-1 text-xs text-[var(--plum-100)]">
               <p className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 text-[var(--gold-500)] shrink-0 mt-0.5" />
-                <span>{SITE_CONFIG.address}</span>
+                <span>
+                  <strong className="text-white">Office:</strong> {SITE_CONFIG.address}
+                </span>
+              </p>
+              <p className="flex items-start gap-2.5">
+                <MapPin className="h-4 w-4 text-[var(--gold-500)] shrink-0 mt-0.5" />
+                <span>
+                  <strong className="text-white">Plant Address:</strong> {SITE_CONFIG.plantAddress}
+                </span>
               </p>
               <p className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 text-[var(--gold-500)] shrink-0" />
@@ -193,6 +201,7 @@ export function SiteFooter() {
                 { href: "/projects", label: "Projects" },
                 { href: "/services", label: "Services" },
                 { href: "/products", label: "Product Catalogue" },
+                { href: "/imports", label: "Direct China Imports" },
                 { href: "/manufacturing", label: "Manufacturing Facility" },
                 { href: "/our-process", label: "Our Process" },
                 { href: "/testimonials", label: "Testimonials" },

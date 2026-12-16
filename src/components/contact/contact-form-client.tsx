@@ -177,6 +177,9 @@ export function ContactFormClient() {
             <option value="Wall Paneling, Ceilings & Flooring">
               Wall Paneling, Ceilings &amp; Flooring
             </option>
+            <option value="Imported Designer Lighting & Furniture">
+              Imported Designer Lighting &amp; Furniture
+            </option>
             <option value="Commercial / Office / Salon">Commercial / Office / Salon</option>
             <option value="Exterior Elevation">Exterior Elevation</option>
           </select>

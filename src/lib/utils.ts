@@ -21,15 +21,16 @@ export const SITE_CONFIG = {
   email: "Spacedezain25@gmail.com",
   // Note: Exact client-provided address string (confirm "Shyam Shyam" spelling with client if needed)
   address: "Bhoorarani road, opp Shyam Shyam phase 1",
+  plantAddress: "Sanjay Nagar, Tulsaherpur Road, Bareilly",
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Bhoorarani+road+opp+Shyam+Shyam+phase+1",
   googleMapsEmbedUrl:
     "https://maps.google.com/maps?q=Bhoorarani%20road%20opp%20Shyam%20Shyam%20phase%201&t=&z=14&ie=UTF8&iwloc=&output=embed",
   hours: "Mon – Sat: 10:00 AM – 7:30 PM",
   trustNote:
-    "15 Years Experience · In-House Civil Engineers & Designers · Own Manufacturing Plant · Single-Window System",
+    "15 Years Experience · In-House Civil Engineers & Designers · Own Manufacturing Plant · Direct China Furniture & Designer Lighting Imports · Complete On-Site Installation",
   whatsappIntroMessage:
-    "We're Space Dezain, a turnkey interior design and construction firm with 15 years of experience and our own civil engineers and design team. With our in-house plant for modular kitchens, wardrobes and custom furniture, plus wall paneling, ceilings, flooring and exterior elevations, everything runs through a single window straight from our factory. No middleman commissions, faster timelines and a budget that stays easy to manage.\n\nPlanning a home or commercial project? I'd like to share my plot size / floor plan and schedule a free consultation or factory visit.",
+    "We're Space Dezain, a turnkey interior design and construction firm with 15 years of experience and our own civil engineers and design team. With our in-house plant for modular kitchens, wardrobes and custom furniture, plus wall paneling, ceilings, flooring and exterior elevations, everything runs through a single window straight from our factory.\n\nWe also import designer lighting and furniture directly from China, handling everything from supply to complete on-site installation.\n\nPlanning a home or commercial project? I'd like to share my plot size / floor plan and schedule a free consultation or factory visit.",
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {

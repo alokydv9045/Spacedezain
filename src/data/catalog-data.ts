@@ -111,7 +111,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Factory-built living room seating, solid-wood and HDHMR TV consoles, marble-top center tables, and display shelving proportioned precisely to your floor plan.",
     factoryHighlight: "In-house upholstery & CNC joinery — zero middleman markup",
-    image: "/images/hero/Warm Modern Luxury Living Room.png",
+    image: "/images/living-and-dining/living-tv-unit-marble-cladding-fluted-wall-shelves.jpeg",
     rooms: ["Living Room"],
     materials: ["Solid Wood", "HDHMR", "BWP Plywood", "Quartz", "Glass"],
     finishes: ["Matte", "Natural Veneer", "PU", "Fluted", "Textured"],
@@ -132,7 +132,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Engineered king and queen beds with heavy-duty hydraulic lifts, cushioned headboards, integrated bedside units, mirrors, and custom storage ottomans.",
     factoryHighlight: "Calibrated BWP & HDHMR frames built in our own plant",
-    image: "/images/bedroom-tufted-chandelier.png",
+    image: "/images/bedrooms/bedroom-tufted-chandelier.png",
     rooms: ["Master Bedroom", "Kids' Room"],
     materials: ["Solid Wood", "BWP Plywood", "HDHMR", "Glass"],
     finishes: ["Matte", "PU", "Natural Veneer", "Textured"],
@@ -153,7 +153,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Bespoke 4, 6, and 8-seater dining tables paired with ergonomic upholstered chairs, glass-front crockery displays, and home bar counters.",
     factoryHighlight: "Custom dimensions & stone/wood tops direct from factory",
-    image: "/images/master-suite-marble.png",
+    image: "/images/bedrooms/master-suite-marble.png",
     rooms: ["Dining", "Kitchen", "Living Room"],
     materials: ["Solid Wood", "Quartz", "HDHMR", "Glass"],
     finishes: ["Natural Veneer", "PU", "Matte", "High-Gloss Acrylic"],
@@ -173,7 +173,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Clean wire-managed executive tables, compact study desks, floor-to-ceiling bookshelves, and lockable filing units for homes and commercial offices.",
     factoryHighlight: "Factory-finished edge-banding & concealed cable channels",
-    image: "/images/studio-office-fluted.png",
+    image: "/images/commercial-and-office/home-office-fluted-walnut-floating-desk.jpg",
     rooms: ["Office", "Kids' Room", "Master Bedroom"],
     materials: ["HDHMR", "BWP Plywood", "Solid Wood", "Aluminium"],
     finishes: ["Matte", "Natural Veneer", "Fluted"],
@@ -195,7 +195,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Precision-planned kitchen layouts engineered around the cooking work triangle—straight, L-shaped, U-shaped, parallel galley, and statement island kitchens.",
     factoryHighlight: "Manufactured in our in-house automated plant",
-    image: "/images/kitchen-greige-led.png",
+    image: "/images/kitchens/kitchen-greige-led.png",
     rooms: ["Kitchen", "Dining"],
     materials: ["BWP Plywood", "HDHMR", "Quartz"],
     finishes: ["High-Gloss Acrylic", "Matte", "PU"],
@@ -215,7 +215,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Moisture-resistant kitchen carcasses dressed in zero-bubble acrylic, multi-coat PU paint, seamless membrane, matte laminates, or slim aluminium glass-profile shutters.",
     factoryHighlight: "Direct factory pressing & dust-free PU paint booth",
-    image: "/images/kitchen-teal-brass.png",
+    image: "/images/kitchens/kitchen-teal-brass.png",
     rooms: ["Kitchen"],
     materials: ["BWP Plywood", "HDHMR", "Aluminium", "Glass"],
     finishes: ["High-Gloss Acrylic", "PU", "Matte", "Fluted"],
@@ -237,7 +237,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Soft-close tandem drawer systems, tall pull-out larders, magic-corner carousels, cutlery trays, and seamlessly integrated chimneys, hobs, and built-in ovens.",
     factoryHighlight: "Pre-drilled CNC accuracy for smooth, rattle-free fittings",
-    image: "/images/kitchen-greige-led.png",
+    image: "/images/kitchens/kitchen-greige-led.png",
     rooms: ["Kitchen"],
     materials: ["Aluminium", "BWP Plywood", "Glass"],
     finishes: ["Matte", "High-Gloss Acrylic"],
@@ -258,7 +258,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Floor-to-ceiling hinged, sliding, and tinted glass-profile wardrobes with custom lofts, sensor lighting, saree/trouser pull-outs, and lockable drawer organizers.",
     factoryHighlight: "Made to exact room millimeter dimensions in our plant",
-    image: "/images/master-suite-marble.png",
+    image: "/images/bedrooms/master-suite-marble.png",
     rooms: ["Master Bedroom", "Kids' Room"],
     materials: ["BWP Plywood", "HDHMR", "Aluminium", "Glass"],
     finishes: ["Matte", "High-Gloss Acrylic", "PU", "Natural Veneer", "Fluted"],
@@ -282,7 +282,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Grand solid-wood main entrances, calibrated flush/laminate/veneer bedroom doors, 100% waterproof WPC bathroom doors, and slim fluted-glass partitions.",
     factoryHighlight: "Single-window supply + civil frame alignment",
-    image: "/images/bedroom-tufted-chandelier.png",
+    image: "/images/bedrooms/bedroom-tufted-chandelier.png",
     rooms: ["Living Room", "Master Bedroom", "Bathroom", "Office", "Balcony"],
     materials: ["Solid Wood", "WPC", "BWP Plywood", "Glass", "Aluminium"],
     finishes: ["Natural Veneer", "Matte", "PU", "Fluted"],
@@ -302,7 +302,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Acoustic and thermal-insulated uPVC sliding/casement systems, ultra-slim architectural aluminium frames, bay windows, and built-in pleated mosquito mesh.",
     factoryHighlight: "Site-measured by our civil engineers for weatherproofing",
-    image: "/images/master-suite-marble.png",
+    image: "/images/bedrooms/master-suite-marble.png",
     rooms: ["Living Room", "Master Bedroom", "Balcony", "Kitchen", "Office"],
     materials: ["uPVC", "Aluminium", "Glass"],
     finishes: ["Matte", "Textured"],
@@ -322,7 +322,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Biometric/PIN smart locks, ergonomic mortise lever handles, heavy-duty concealed hinges, hydraulic closers, and precision tower bolts.",
     factoryHighlight: "Matched finish palettes across all rooms",
-    image: "/images/studio-office-fluted.png",
+    image: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
     rooms: ["Living Room", "Master Bedroom", "Office", "Bathroom"],
     materials: ["Aluminium", "Solid Wood"],
     finishes: ["Matte", "Textured"],
@@ -344,7 +344,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Termite-proof WPC fluted panels, high-definition charcoal louvers, CNC-grooved MDF/HDHMR panelling, and 3D sculptural wall boards for TV walls and lobbies.",
     factoryHighlight: "Wide stock of profiles & rapid site installation",
-    image: "/images/studio-office-fluted.png",
+    image: "/images/commercial-and-office/home-office-fluted-walnut-floating-desk.jpg",
     rooms: ["Living Room", "Master Bedroom", "Office", "Dining"],
     materials: ["WPC", "HDHMR"],
     finishes: ["Fluted", "Matte", "Textured"],
@@ -365,7 +365,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Statement feature walls crafted with book-matched marble, translucent backlit onyx, brushed brass/SS inlays, natural wood veneers, acoustic quilting, and tinted mirrors.",
     factoryHighlight: "Precision substrate backing & lighting coordination",
-    image: "/images/bedroom-tufted-chandelier.png",
+    image: "/images/bedrooms/bedroom-tufted-chandelier.png",
     rooms: ["Living Room", "Master Bedroom", "Dining", "Office"],
     materials: ["Quartz", "BWP Plywood", "Glass", "Solid Wood"],
     finishes: ["Natural Veneer", "High-Gloss Acrylic", "Textured", "PU"],
@@ -384,7 +384,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Breathable limewash textures, rustic architectural troweled paints, metallic accent washes, and bespoke washable vinyl murals.",
     factoryHighlight: "Prepared by trained surface applicators under designer sign-off",
-    image: "/images/hero/Warm Modern Luxury Living Room.png",
+    image: "/images/bedrooms/bedroom-botanical-wallpaper-linear-ceiling-light.jpeg",
     rooms: ["Living Room", "Master Bedroom", "Kids' Room", "Dining", "Office"],
     materials: ["HDHMR", "WPC"],
     finishes: ["Textured", "Matte"],
@@ -407,7 +407,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Crack-resistant gypsum and moulded POP ceilings, warm wooden slat soffits, weatherproof exterior/interior louvers, translucent stretch ceilings, and office acoustic grids.",
     factoryHighlight: "Civil + MEP AC ducting & electrical coordinated in-house",
-    image: "/images/studio-office-fluted.png",
+    image: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
     rooms: ["Living Room", "Master Bedroom", "Dining", "Office", "Balcony"],
     materials: ["WPC", "Solid Wood", "Aluminium"],
     finishes: ["Matte", "Natural Veneer", "Fluted"],
@@ -426,7 +426,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Seamless perimeter cove lighting troughs, razor-clean recessed LED profile channels, floating island canopies, and classical ceiling medallions.",
     factoryHighlight: "True-level laser alignment by our site engineers",
-    image: "/images/master-suite-marble.png",
+    image: "/images/bedrooms/master-suite-marble.png",
     rooms: ["Living Room", "Master Bedroom", "Dining", "Kitchen"],
     materials: ["HDHMR", "Aluminium"],
     finishes: ["Matte", "PU"],
@@ -449,7 +449,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Large-format vitrified slabs, mirror-polished Italian marble, heavy-duty granite, warm engineered wood, 100% waterproof SPC planks, and AC4/AC5 wooden laminates.",
     factoryHighlight: "Civil levelling, waterproofing & joint-free laying included",
-    image: "/images/salon-brass-led.png",
+    image: "/images/commercial-and-office/salon-brass-led.png",
     rooms: ["Living Room", "Master Bedroom", "Kids' Room", "Kitchen", "Bathroom", "Balcony", "Office"],
     materials: ["Solid Wood", "Quartz", "WPC"],
     finishes: ["Matte", "High-Gloss Acrylic", "Textured", "Natural Veneer"],
@@ -468,7 +468,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Non-porous engineered quartz, high-strength granite, heat-proof sintered stone worktops, and handcrafted subway or mosaic tile backsplashes.",
     factoryHighlight: "Precision edge-profiling & undermount sink cutouts",
-    image: "/images/kitchen-teal-brass.png",
+    image: "/images/kitchens/kitchen-teal-brass.png",
     rooms: ["Kitchen", "Bathroom", "Dining", "Balcony"],
     materials: ["Quartz", "Glass"],
     finishes: ["Matte", "High-Gloss Acrylic", "Textured"],
@@ -492,7 +492,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Layered lighting plans combining 48V magnetic tracks, glare-free COB downlights, concealed profile strips, sculptural chandeliers, pendants, sconces, and floor lamps.",
     factoryHighlight: "Lux-planned electrical layouts by our design team",
-    image: "/images/hero/Warm Modern Luxury Living Room.png",
+    image: "/images/ceilings-and-lighting/ceiling-retractable-crystal-fandelier-cove-light.jpeg",
     rooms: ["Living Room", "Master Bedroom", "Dining", "Kitchen", "Office"],
     materials: ["Aluminium", "Glass"],
     finishes: ["Matte", "PU"],
@@ -513,7 +513,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Tailored window treatments—roller and zebra blinds, double-layer sheer + blackout drapes, motorized curtain tracks, hand-tufted rugs, and coordinated cushions.",
     factoryHighlight: "Exact window-drop measurement & complete hardware installation",
-    image: "/images/master-suite-marble.png",
+    image: "/images/bedrooms/master-suite-marble.png",
     rooms: ["Living Room", "Master Bedroom", "Kids' Room", "Dining", "Office", "Balcony"],
     materials: ["Aluminium"],
     finishes: ["Textured", "Matte"],
@@ -552,7 +552,7 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     eyebrow: "In-House Upholstery & CNC Joinery",
     intro:
       "Manufactured in our own plant to exact room dimensions—L-shaped and 3-seater sofas, hydraulic double beds, 4/6/8-seater dining sets, TV consoles, crockery units, and executive office desks without showroom markups.",
-    heroImage: "/images/hero/Warm Modern Luxury Living Room.png",
+    heroImage: "/images/living-and-dining/modern-white-marble-tv-unit-fluted-wood-display-shelves.jpeg",
     subcategories: [
       "Living room furniture",
       "Bedroom furniture",
@@ -579,7 +579,7 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     eyebrow: "Automated CNC & Dust-Free PU Finish",
     intro:
       "Straight, L-shaped, U-shaped, parallel, and island kitchens paired with acrylic, PU, membrane, laminate, or glass-profile shutters—plus custom hinged, sliding, and walk-in wardrobes built to fit your room.",
-    heroImage: "/images/kitchen-greige-led.png",
+    heroImage: "/images/kitchens/kitchen-greige-led.png",
     subcategories: [
       "L-shaped, U-shaped, island kitchens",
       "Kitchen cabinets and shutters",
@@ -606,7 +606,7 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     eyebrow: "Weatherproof Shell & Precision Fittings",
     intro:
       "Solid wooden main entrance doors, waterproof WPC bathroom doors, fluted glass partitions, acoustic uPVC sliding/casement windows, slim aluminium frames, and biometric smart locks aligned by our civil engineers.",
-    heroImage: "/images/bedroom-tufted-chandelier.png",
+    heroImage: "/images/exteriors-and-entrances/main-entrance-double-wooden-door-fluted-ceiling-lanterns.jpeg",
     subcategories: [
       "Wooden and flush doors",
       "WPC waterproof doors",
@@ -633,7 +633,7 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     eyebrow: "Thousands of Surface & Texture Solutions",
     intro:
       "From everyday WPC fluted louvers and MDF grooved walls to book-matched marble slabs, backlit onyx, brushed brass inlays, natural wood veneers, quilted acoustic panels, and limewash finishes.",
-    heroImage: "/images/studio-office-fluted.png",
+    heroImage: "/images/foyer-hall-and-panels/hall-cove-ceiling-diamond-backlit-wall-panel.jpeg",
     subcategories: [
       "WPC and PVC panels",
       "Charcoal louvers",
@@ -660,7 +660,7 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     eyebrow: "Laser-Levelled Civil + Lighting Execution",
     intro:
       "Crack-resistant gypsum board ceilings, moulded POP designs, warm wooden slat ceilings, exterior louver soffits, stretch ceilings, cove light channels, and recessed magnetic track profiles.",
-    heroImage: "/images/master-suite-marble.png",
+    heroImage: "/images/ceilings-and-lighting/spiral-sculptural-false-ceiling-backlit-led-corridor.jpeg",
     subcategories: [
       "Gypsum and POP ceilings",
       "Wooden slat ceilings",
@@ -687,7 +687,7 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     eyebrow: "Level-Calibrated Flooring & Countertops",
     intro:
       "Large-format vitrified tiles, mirror-polished Italian marble, granite, engineered hardwood, waterproof SPC planks, plus stain-proof quartz slabs, sintered stone counters, and mosaic backsplashes.",
-    heroImage: "/images/salon-brass-led.png",
+    heroImage: "/images/foyer-hall-and-panels/foyer-lobby-marble-flooring-brass-inlay-doors-elevator.jpeg",
     subcategories: [
       "Italian marble and granite",
       "Vitrified tiles",
@@ -714,7 +714,7 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     eyebrow: "Layered Lux & Custom Window Treatments",
     intro:
       "Magnetic track systems, recessed COB spotlights, linear LED strip profiles, sculptural dining chandeliers, plus custom roller/zebra blinds, sheer & blackout drapes, motorized tracks, and rugs.",
-    heroImage: "/images/kitchen-teal-brass.png",
+    heroImage: "/images/foyer-hall-and-panels/double-height-foyer-crystal-chandelier-3d-wall.jpeg",
     subcategories: [
       "Track and recessed lights",
       "Chandeliers and pendants",
@@ -745,12 +745,18 @@ export const CATEGORY_TO_SLUG: Record<CatalogCategory, ProductCategorySlug> = {
   "Lighting & Furnishings": "lighting-and-furnishings",
 };
 
+export type SourcingOrigin =
+  | "In-House Plant"
+  | "Direct China Import"
+  | "In-House + Direct Import";
+
 export interface ProductDetailItem {
   slug: string;
   name: string;
   categorySlug: ProductCategorySlug;
   category: CatalogCategory;
   subGroup: string;
+  sourcingOrigin: SourcingOrigin;
   description: string;
   highlights: string[];
   specs: {
@@ -759,6 +765,7 @@ export interface ProductDetailItem {
     hardwareAndFit: string;
     factoryLeadTime: string;
     customSizing: string;
+    supplyAndInstall: string;
   };
   image: string;
   rooms: RoomTag[];
@@ -773,12 +780,15 @@ interface RawProductSeed {
   slug: string;
   name: string;
   groupId: string;
+  sourcingOrigin?: SourcingOrigin;
+  image?: string;
   highlights: string[];
   coreMaterial: string;
   finishOptions: string;
   hardwareAndFit: string;
   factoryLeadTime: string;
   customSizing: string;
+  supplyAndInstall?: string;
   seoDescription?: string;
 }
 
@@ -810,6 +820,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "tv-console",
     name: "Wall-Mounted Fluted TV Console Unit",
     groupId: "furn-living",
+    image: "/images/living-and-dining/modern-white-marble-tv-unit-fluted-wood-display-shelves.jpeg",
     highlights: ["Concealed wire & router routing", "WPC fluted / natural veneer fronts", "Soft-close push-to-open drawers"],
     coreMaterial: "HDHMR / BWP 710 Marine Plywood",
     finishOptions: "PU Matte, Natural Veneer, Fluted Profile",
@@ -832,6 +843,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "king-size-bed",
     name: "King-Size Hydraulic Storage Double Bed",
     groupId: "furn-bedroom",
+    image: "/images/bedrooms/master-bedroom-diamond-upholstered-headboard-mosaic-mirror.jpeg",
     highlights: ["Heavy-duty 150 kg gas-lift hydraulics", "Cushioned vertical fluted headboard", "Termite & moisture resistant storage box"],
     coreMaterial: "BWP 710 Plywood + HDHMR Headboard",
     finishOptions: "Textured Suede, Matte Laminate, PU Polish",
@@ -843,6 +855,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "dressing-table-with-mirror",
     name: "Backlit Dressing Table & Drawer Chest",
     groupId: "furn-bedroom",
+    image: "/images/wardrobes/walk-in-wardrobe-glass-shutters-arched-vanity-mirror.jpeg",
     highlights: ["Integrated 3000K touch sensor mirror LED", "Velvet jewellery organizer trays", "Matched bedside tables"],
     coreMaterial: "HDHMR / BWP Plywood + Crystal Glass",
     finishOptions: "PU Matte, High-Gloss Acrylic, Fluted",
@@ -854,6 +867,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "dining-table-set",
     name: "6-Seater / 8-Seater Stone & Solid Wood Dining Table",
     groupId: "furn-dining",
+    image: "/images/living-and-dining/01-dining-staircase-window-wide-view.jpeg",
     highlights: ["Heat & stain-resistant quartz/marble top", "Ergonomic upholstered dining chairs", "Matching bar & crockery unit"],
     coreMaterial: "Solid Wood + Quartz Slab",
     finishOptions: "Natural Veneer, PU, Honed Matte Stone",
@@ -865,6 +879,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "executive-work-desk",
     name: "Executive Office Desk & Study Workstation",
     groupId: "furn-office",
+    image: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
     highlights: ["Concealed flip-top power grommet box", "Lockable file pedestal", "Acoustic modesty panel"],
     coreMaterial: "HDHMR / Solid Wood / Aluminium",
     finishOptions: "Matte, Natural Veneer, Fluted Apron",
@@ -889,6 +904,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "u-shaped-kitchen",
     name: "U-Shaped & Parallel Galley Modular Kitchen",
     groupId: "kit-layouts",
+    image: "/images/kitchens/u-shaped-modular-kitchen-taupe-sage-acrylic-cabinets.jpeg",
     highlights: ["Maximum counter & pantry storage", "Tall built-in OTG/microwave appliance column", "Wet-zone BWP sink module"],
     coreMaterial: "BWP 710 Plywood + Quartz Countertop",
     finishOptions: "Matte, PU, Membrane, Glass-Profile",
@@ -900,6 +916,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "island-kitchen",
     name: "Island Modular Kitchen & Breakfast Counter",
     groupId: "kit-layouts",
+    image: "/images/kitchens/modular-kitchen-island-glass-pantry-globe-pendant.jpeg",
     highlights: ["Central prep/dining island counter", "Fluted island front with brass trim", "Downdraft or island chimney electrical prep"],
     coreMaterial: "BWP Plywood + HDHMR + Sintered Stone / Quartz",
     finishOptions: "PU, Fluted Veneer, High-Gloss Acrylic",
@@ -911,6 +928,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "kitchen-shutters-and-hardware",
     name: "Acrylic, PU & Glass-Profile Shutters + Tandem Hardware",
     groupId: "kit-shutters",
+    image: "/images/kitchens/grey-high-gloss-modular-kitchen-fluted-glass-cabinets.jpeg",
     highlights: ["Dust-free multi-coat PU spray bay", "Laser edge-banded acrylic fronts", "Slim aluminium tinted glass uppers"],
     coreMaterial: "HDHMR / Aluminium / Toughened Fluted Glass",
     finishOptions: "High-Gloss Acrylic, Satin PU, Matte, Membrane",
@@ -922,6 +940,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "sliding-wardrobe",
     name: "Floor-to-Ceiling Sliding Door Wardrobe",
     groupId: "kit-wardrobes",
+    image: "/images/wardrobes/tinted-glass-profile-wardrobe-bedroom-reflection.jpeg",
     highlights: ["Space-saving soft-close sliding tracks", "Integrated loft & internal drawer organizers", "Tinted glass / fluted laminate inlays"],
     coreMaterial: "BWP Plywood / HDHMR + Aluminium Profile",
     finishOptions: "Matte, High-Gloss Acrylic, PU, Glass, Fluted",
@@ -933,6 +952,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "hinged-wardrobe",
     name: "Hinged-Door Wardrobe with Loft Storage",
     groupId: "kit-wardrobes",
+    image: "/images/wardrobes/factory-built-four-door-modular-wardrobe-open-shelving.jpeg",
     highlights: ["110-degree wide soft-close access", "Full-height edge-pull or G-profile handles", "Lockable jewellery drawer & saree racks"],
     coreMaterial: "BWP 710 Plywood + HDHMR Shutters",
     finishOptions: "PU, Natural Veneer, Matte Laminate",
@@ -944,6 +964,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "walk-in-closet",
     name: "Glass-Profile Walk-In Closet System",
     groupId: "kit-wardrobes",
+    image: "/images/wardrobes/walk-in-wardrobe-fluted-glass-profile-shutters.jpeg",
     highlights: ["Open & tinted glass wardrobe bays", "Center island glass-top watch/accessory dresser", "Motion-sensor warm 3000K shelf lighting"],
     coreMaterial: "Aluminium Slim Frame + Tinted Glass + HDHMR",
     finishOptions: "Natural Veneer, Matte PU, Fluted Glass",
@@ -957,6 +978,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "wpc-door",
     name: "WPC 100% Waterproof Bathroom & Interior Door",
     groupId: "dw-doors",
+    image: "/images/foyer-hall-and-panels/elevator-granite-cladding-brass-inlay-wooden-door.jpeg",
     highlights: ["Zero swelling, zero termite guarantee", "High screw-holding solid WPC density", "Matches room laminate or CNC grooves"],
     coreMaterial: "Solid Extruded WPC (Wood Polymer Composite)",
     finishOptions: "Matte Woodgrain, PU Paint, CNC Grooved",
@@ -968,6 +990,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "main-entrance-wooden-door",
     name: "Main Entrance Wooden & Veneer Safety Door",
     groupId: "dw-doors",
+    image: "/images/exteriors-and-entrances/main-entrance-double-wooden-door-fluted-ceiling-lanterns.jpeg",
     highlights: ["Seasoned solid wood & veneer craftsmanship", "Digital smart lock mortise prep", "Brass inlay / fluted exterior slats"],
     coreMaterial: "Solid Wood + BWP Core Flush Construction",
     finishOptions: "Natural Veneer, Satin PU, Fluted Timber",
@@ -990,6 +1013,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "aluminium-slim-window",
     name: "Slim-Profile Architectural Aluminium Window & Glass Door",
     groupId: "dw-windows",
+    image: "/images/living-and-dining/living-room-retractable-fandelier-sliding-glass-door.jpeg",
     highlights: ["Ultra-slim 22 mm sightlines for daylight views", "Bay & balcony sliding glass partitions", "Heavy roller track for tall openings"],
     coreMaterial: "Thermal-Break Powder-Coated Aluminium + Fluted/Clear Glass",
     finishOptions: "Matte Black, Champagne Gold, Textured Anodized",
@@ -1014,6 +1038,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "wpc-fluted-panel",
     name: "WPC Fluted Wall Panels & Charcoal Louvers",
     groupId: "wall-everyday",
+    image: "/images/living-and-dining/living-tv-unit-fluted-panel-brass-inlay-door.jpeg",
     highlights: ["Termite-proof & damp-resistant cladding", "Clean interlocking dry-fix installation", "Ideal behind TV units, beds & lobbies"],
     coreMaterial: "WPC / Charcoal Polystyrene + HDHMR Grooves",
     finishOptions: "Fluted Teak, Walnut, Matte Charcoal, Metallic",
@@ -1025,6 +1050,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "marble-wall-panel",
     name: "Book-Matched Marble & Backlit Onyx Feature Wall",
     groupId: "wall-luxury",
+    image: "/images/foyer-hall-and-panels/double-height-backlit-geometric-wall-chandelier.jpeg",
     highlights: ["Mirror-symmetry vein book-matching", "Diffused 3000K/4000K backlit onyx panel system", "Brushed brass & stainless inlay borders"],
     coreMaterial: "Natural/Quartz Slab + Aluminum Honeycomb / Glass Backing",
     finishOptions: "High-Gloss Polished, Honed Matte, Translucent Onyx",
@@ -1036,6 +1062,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "acoustic-veneer-panel",
     name: "Natural Wood Veneer & Quilted Acoustic Wall Panels",
     groupId: "wall-luxury",
+    image: "/images/home-theaters/home-theater-recliners-floor-loungers-teal-acoustic-wall.jpeg",
     highlights: ["Acoustic sound dampening for bedrooms & boardrooms", "Genuine crown-cut wood veneer & leatherette quilting", "Tinted mirror & brass trim combinations"],
     coreMaterial: "BWP Plywood + Acoustic Foam + Solid Wood Veneer",
     finishOptions: "Natural Veneer, Textured Leatherette, Matte PU",
@@ -1049,6 +1076,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "gypsum-cove-ceiling",
     name: "Gypsum & POP Moulded Cove False Ceiling",
     groupId: "ceil-false",
+    image: "/images/ceilings-and-lighting/spiral-sculptural-false-ceiling-backlit-led-corridor.jpeg",
     highlights: ["Laser-levelled GI framing & crack-free taping", "Concealed AC grill slots & curtain pelmets", "Perimeter 3000K/4000K LED cove troughs"],
     coreMaterial: "Moisture-Resistant Gypsum Board / POP + GI Channel",
     finishOptions: "Matte Acrylic Emulsion, Limewash, Metallic Accents",
@@ -1060,6 +1088,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "wooden-slat-ceiling",
     name: "Wooden Slat & Exterior Louver Ceiling System",
     groupId: "ceil-false",
+    image: "/images/ceilings-and-lighting/kitchen-false-ceiling-cove-light.jpeg",
     highlights: ["Warm timber linear baffles indoors & outdoors", "Weather-resistant exterior balcony/porch soffits", "Integrated linear profile lights between slats"],
     coreMaterial: "WPC / Solid Wood / Coated Aluminium",
     finishOptions: "Fluted, Natural Veneer, Matte Teak",
@@ -1071,6 +1100,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "stretch-and-magnetic-ceiling",
     name: "Translucent Stretch Ceiling & Magnetic Track Grooves",
     groupId: "ceil-accents",
+    image: "/images/ceilings-and-lighting/hall-geometric-led-ceiling-luxury-fans.jpeg",
     highlights: ["Seamless glowing Barrisol-style light diffuser", "Flush-in-gypsum 48V magnetic track channels", "Zero visible glare hotspots"],
     coreMaterial: "Aluminium Extruded Profile + Stretch Membrane",
     finishOptions: "Matte Satin Diffuser, Anodized Matte Black Track",
@@ -1084,6 +1114,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "italian-marble-flooring",
     name: "Italian Marble & Large-Format Vitrified Slab Flooring",
     groupId: "floor-main",
+    image: "/images/foyer-hall-and-panels/foyer-lobby-marble-flooring-brass-inlay-doors-elevator.jpeg",
     highlights: ["Diamond-honed epoxy resin mirror polish", "Civil sub-floor screed levelling & damp proofing", "Seamless monolithic slab look"],
     coreMaterial: "Italian Marble / Full-Body Vitrified Slabs",
     finishOptions: "High-Gloss Mirror Polish, Satin Matte",
@@ -1130,6 +1161,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     slug: "dining-chandeliers-pendants",
     name: "Architectural Dining Chandeliers, Pendants & Wall Sconces",
     groupId: "light-arch",
+    image: "/images/foyer-hall-and-panels/double-height-foyer-crystal-chandelier-3d-wall.jpeg",
     highlights: ["Statement dining & staircase drop fixtures", "Alabaster, fluted glass & brushed brass accents", "Warm 3000K dimmable ambiance"],
     coreMaterial: "Glass + Brushed Brass Aluminium",
     finishOptions: "Matte Brass, Fluted Glass, Satin Black",
@@ -1148,6 +1180,91 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     factoryLeadTime: "7 – 12 Days",
     customSizing: "Custom measured width & floor-grazing ceiling drops",
   },
+  // Direct China Imports — Premium Furniture & Designer Lighting
+  {
+    slug: "imported-designer-furniture",
+    name: "Direct China-Imported Luxury Furniture Collection",
+    groupId: "furn-living",
+    sourcingOrigin: "Direct China Import",
+    image: "/images/home-theaters/home-theater-recliner-seating-front-loungers.jpeg",
+    highlights: [
+      "Directly imported from vetted China partner factories without middlemen",
+      "Curated curved sectionals, sculptural lounge chairs & console units",
+      "Complete crate-to-room delivery, assembly & on-site placement",
+    ],
+    coreMaterial: "Kiln-Dried Frame + Bouclé / Top-Grain Leather + Stone",
+    finishOptions: "Curated Matte, Natural Veneer, Brushed Brass & Stone",
+    hardwareAndFit: "Pre-dispatch QC, protective export crating & on-site assembly",
+    factoryLeadTime: "3 – 5 Weeks (Import & Install)",
+    customSizing: "Curated villa & apartment proportions matched to 3D layout",
+    supplyAndInstall:
+      "Direct China sourcing, transit protection & complete on-site installation by Space Dezain",
+    seoDescription:
+      "Direct China-imported luxury sofas, accent chairs, and statement furniture supplied and installed on-site by Space Dezain without middleman commissions.",
+  },
+  {
+    slug: "imported-marble-dining-sets",
+    name: "Imported Designer Marble & Sintered Stone Dining Sets",
+    groupId: "furn-dining",
+    sourcingOrigin: "Direct China Import",
+    image: "/images/bedrooms/master-suite-marble.png",
+    highlights: [
+      "Imported sintered-stone & natural marble tops with sculptural metal bases",
+      "Paired with ergonomic luxury dining chairs in leatherette or bouclé",
+      "Full transit safety crating & room-level on-site setup",
+    ],
+    coreMaterial: "Sintered Stone / Marble Slab + Powder-Coated Metal",
+    finishOptions: "Honed Matte Stone, High-Gloss Marble & Brushed Gold",
+    hardwareAndFit: "Precision-bolted pedestal assembly & floor-level adjustment",
+    factoryLeadTime: "3 – 5 Weeks (Import & Install)",
+    customSizing: "6-seater, 8-seater & 10-seater luxury dining formats",
+    supplyAndInstall:
+      "Direct China sourcing, heavy-slab handling & complete on-site installation",
+    seoDescription:
+      "Shop direct China-imported sintered stone and marble dining table sets with luxury chairs, handled from supply to complete on-site installation.",
+  },
+  {
+    slug: "imported-designer-chandeliers",
+    name: "Direct China-Imported Designer Chandeliers & Cascades",
+    groupId: "light-arch",
+    sourcingOrigin: "Direct China Import",
+    image: "/images/foyer-hall-and-panels/double-height-foyer-crystal-chandelier-3d-wall.jpeg",
+    highlights: [
+      "Double-height crystal, alabaster & fluted glass chandeliers imported from China",
+      "220–240V India electrical compatibility & warm 3000K dimmable drivers",
+      "Structural ceiling reinforcement, rigging & complete on-site installation",
+    ],
+    coreMaterial: "Optical Crystal / Alabaster / Brushed Brass Aluminium",
+    finishOptions: "PVD Brushed Gold, Champagne Brass, Smoked & Clear Glass",
+    hardwareAndFit: "Heavy-duty ceiling anchor plate, steel suspension & dimming driver",
+    factoryLeadTime: "2 – 4 Weeks (Supply & Rigging)",
+    customSizing: "Dining spans, living lounges & double-height foyer cascades",
+    supplyAndInstall:
+      "Direct China import, driver testing & complete on-site ceiling installation",
+    seoDescription:
+      "Direct China-imported designer chandeliers, double-height foyer cascades, and luxury lighting supplied and installed on-site by Space Dezain.",
+  },
+  {
+    slug: "imported-architectural-lighting",
+    name: "Imported Designer Pendant Lights, Sconces & Track Systems",
+    groupId: "light-arch",
+    sourcingOrigin: "Direct China Import",
+    image: "/images/ceilings-and-lighting/ceiling-retractable-crystal-fandelier-cove-light.jpeg",
+    highlights: [
+      "Curated designer island pendants, bedside wall sconces & 48V magnetic tracks",
+      "CRI 90+ warm architectural illumination matched to interior finishes",
+      "End-to-end electrical coordination & complete on-site installation",
+    ],
+    coreMaterial: "Anodized Aluminium + Fluted Glass / Alabaster Diffusers",
+    finishOptions: "Matte Black, Satin Brass, Warm Bronze",
+    hardwareAndFit: "220–240V isolated LED drivers & flush ceiling canopies",
+    factoryLeadTime: "2 – 4 Weeks (Supply & Install)",
+    customSizing: "Modular kitchen islands, bedroom sconces & salon stations",
+    supplyAndInstall:
+      "Direct China import, lux coordination & complete on-site electrician fitment",
+    seoDescription:
+      "Import architectural pendants, designer wall sconces, and magnetic track lights directly from China with full on-site installation by Space Dezain.",
+  },
 ];
 
 const GROUP_LOOKUP = new Map(CATALOG_ITEMS.map((g) => [g.id, g]));
@@ -1155,13 +1272,18 @@ const GROUP_LOOKUP = new Map(CATALOG_ITEMS.map((g) => [g.id, g]));
 export const PRODUCT_ITEMS: ProductDetailItem[] = RAW_PRODUCT_SEEDS.map((seed) => {
   const group = GROUP_LOOKUP.get(seed.groupId)!;
   const categorySlug = CATEGORY_TO_SLUG[group.category];
+  const origin: SourcingOrigin = seed.sourcingOrigin ?? "In-House Plant";
   return {
     slug: seed.slug,
     name: seed.name,
     categorySlug,
     category: group.category,
     subGroup: group.subGroup,
-    description: `${group.description} Configured in-house with ${seed.coreMaterial} and ${seed.finishOptions}.`,
+    sourcingOrigin: origin,
+    description:
+      origin === "Direct China Import"
+        ? `${seed.highlights[0]}. Configured with ${seed.coreMaterial} and ${seed.finishOptions}, handled from supply to complete on-site installation.`
+        : `${group.description} Configured in-house with ${seed.coreMaterial} and ${seed.finishOptions}.`,
     highlights: seed.highlights,
     specs: {
       coreMaterial: seed.coreMaterial,
@@ -1169,12 +1291,18 @@ export const PRODUCT_ITEMS: ProductDetailItem[] = RAW_PRODUCT_SEEDS.map((seed) =
       hardwareAndFit: seed.hardwareAndFit,
       factoryLeadTime: seed.factoryLeadTime,
       customSizing: seed.customSizing,
+      supplyAndInstall:
+        seed.supplyAndInstall ??
+        "In-house plant production & complete on-site installation",
     },
-    image: group.image,
+    image: seed.image ?? group.image,
     rooms: group.rooms,
     materials: group.materials,
     finishes: group.finishes,
-    seoTitle: `${seed.name} — Factory Direct ${group.category}`,
+    seoTitle:
+      origin === "Direct China Import"
+        ? `${seed.name} — Direct China Import & Installation`
+        : `${seed.name} — Factory Direct ${group.category}`,
     seoDescription:
       seed.seoDescription ??
       `${seed.name} manufactured & supplied by Space Dezain (${seed.coreMaterial}, ${seed.finishOptions}). Direct factory pricing with single-window installation.`,
@@ -1183,11 +1311,18 @@ export const PRODUCT_ITEMS: ProductDetailItem[] = RAW_PRODUCT_SEEDS.map((seed) =
       group.category,
       group.subGroup,
       seed.coreMaterial,
+      ...(origin === "Direct China Import"
+        ? ["direct China import", "imported designer lighting furniture", "on-site installation"]
+        : []),
       ...group.materials,
       ...group.finishes,
     ],
   };
 });
+
+export function getImportedProducts(): ProductDetailItem[] {
+  return PRODUCT_ITEMS.filter((p) => p.sourcingOrigin === "Direct China Import");
+}
 
 export function getProductCategoryBySlug(slug: string): ProductCategoryPageMeta | undefined {
   return PRODUCT_CATEGORY_PAGES.find((c) => c.slug === slug);
