@@ -100,11 +100,38 @@ export function listAdminUsers(): SafeAdminUser[] {
   return getStore().map(toSafeUser);
 }
 
+function safeStringEqual(a: string, b: string): boolean {
+  const hashA = crypto.createHash("sha256").update(a).digest();
+  const hashB = crypto.createHash("sha256").update(b).digest();
+  return crypto.timingSafeEqual(hashA, hashB);
+}
+
+export function isEnvAdminConfigured(): boolean {
+  return Boolean(process.env.ADMIN_PASSWORD?.trim());
+}
+
 export function findAdminByCredentials(
   username: string,
   password: string
 ): SafeAdminUser | null {
   const cleanUser = username.trim().toLowerCase();
+
+  // Always honor configured environment Super Admin first so env updates
+  // immediately apply even if .data/admin-users.json was previously seeded.
+  const envUser = (process.env.ADMIN_USERNAME?.trim() || "admin").toLowerCase();
+  const envPass = process.env.ADMIN_PASSWORD?.trim();
+  if (envPass && safeStringEqual(cleanUser, envUser) && safeStringEqual(password, envPass)) {
+    return {
+      id: "USR-ENV",
+      username: process.env.ADMIN_USERNAME?.trim() || "admin",
+      fullName: "Space Dezain Primary Admin",
+      email: "Spacedezain25@gmail.com",
+      role: "SUPER_ADMIN",
+      active: true,
+      createdAt: "2026-12-16T07:00:00Z",
+    };
+  }
+
   const user = getStore().find(
     (u) => u.username.toLowerCase() === cleanUser && u.active
   );

@@ -5,6 +5,7 @@ import {
   createAdminSessionToken,
   verifyAdminCredentials,
 } from "@/lib/admin-auth";
+import { isEnvAdminConfigured } from "@/lib/admin-users-store";
 
 const loginSchema = z.object({
   username: z.string().trim().min(1, "Admin ID is required"),
@@ -30,10 +31,14 @@ export async function POST(req: Request) {
 
     const { username, password } = parsed.data;
     if (!verifyAdminCredentials(username, password)) {
+      const missingProdEnv =
+        process.env.NODE_ENV === "production" && !isEnvAdminConfigured();
       return NextResponse.json(
         {
           success: false,
-          message: "Invalid Admin ID or Password",
+          message: missingProdEnv
+            ? "Admin credentials are not configured on this server. Set ADMIN_USERNAME, ADMIN_PASSWORD, and ADMIN_SESSION_SECRET in environment variables."
+            : "Invalid Admin ID or Password",
           data: null,
           meta: null,
         },
