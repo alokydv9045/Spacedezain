@@ -4,13 +4,18 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Activity,
+  Calendar,
+  CalendarCheck,
   CheckCircle2,
   Download,
+  Factory,
+  FileText,
   FolderKanban,
   KeyRound,
   LayoutDashboard,
   Loader2,
   LogOut,
+  Mail,
   MessageCircle,
   Phone,
   Plus,
@@ -28,22 +33,44 @@ import {
 import { toast } from "sonner";
 import type { LeadStatus, StoredLead } from "@/lib/lead-store";
 import type { AdminRole, SafeAdminUser } from "@/lib/admin-users-store";
-import { LUCKNOW_LOCALITIES, PROJECTS, SERVICES } from "@/data/site-data";
+import type { NewsletterSubscriber } from "@/lib/newsletter-store";
+import {
+  CATALOG_CATEGORIES,
+  CATALOG_ITEMS,
+  FINISH_FILTER_TAGS,
+  MATERIAL_FILTER_TAGS,
+  ROOM_FILTER_TAGS,
+} from "@/data/catalog-data";
+import { PROJECTS, SERVICES } from "@/data/site-data";
 import { Button } from "@/components/ui/button";
-import { NodeXLogo } from "@/components/shared/NodeXLogo";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 const STATUSES: LeadStatus[] = ["New", "Contacted", "Quoted", "Won", "Lost"];
+const VISIT_TYPES = [
+  "Free Consultation",
+  "Factory Visit",
+  "Site Visit",
+] as const;
+const TIME_SLOTS = ["11:00 AM", "01:30 PM", "04:00 PM", "06:00 PM"] as const;
 
 const STATUS_TOKENS: Record<LeadStatus, string> = {
-  New: "bg-[var(--palette-cerulean)]/12 text-[var(--palette-cerulean)] border-[var(--palette-cerulean)]/30",
-  Contacted: "bg-[var(--palette-gold)]/25 text-[var(--palette-ink)] border-[var(--palette-gold)]/50",
-  Quoted: "bg-[var(--accent-brass)]/15 text-[var(--accent-brass)] border-[var(--accent-brass)]/40",
-  Won: "bg-[var(--accent-sage)]/15 text-[var(--accent-sage)] border-[var(--accent-sage)]/40",
-  Lost: "bg-[var(--palette-crimson)]/12 text-[var(--palette-crimson)] border-[var(--palette-crimson)]/30",
+  New: "bg-[var(--info)]/12 text-[var(--info)] border-[var(--info)]/30",
+  Contacted: "bg-[var(--gold-100)] text-[var(--gold-900)] border-[var(--gold-300)]",
+  Quoted: "bg-[var(--plum-50)] text-[var(--plum-700)] border-[var(--plum-300)]",
+  Won: "bg-[var(--success)]/12 text-[var(--success)] border-[var(--success)]/30",
+  Lost: "bg-[var(--error)]/12 text-[var(--error)] border-[var(--error)]/30",
 };
 
-type AdminTab = "overview" | "leads" | "users" | "catalog" | "integrations";
+type AdminTab =
+  | "overview"
+  | "consultations"
+  | "factory-visits"
+  | "leads"
+  | "subscribers"
+  | "users"
+  | "catalog"
+  | "integrations";
 
 const ROLE_LABELS: Record<AdminRole, string> = {
   SUPER_ADMIN: "Super Admin",
@@ -71,12 +98,40 @@ export function AdminConsole({
   const [leads, setLeads] = useState<StoredLead[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<"All" | LeadStatus>("All");
+  const [visitFilter, setVisitFilter] = useState<string>("All");
+  const [floorPlanOnly, setFloorPlanOnly] = useState(false);
   const [search, setSearch] = useState("");
-  const [selectedLead, setSelectedLead] = useState<StoredLead | null>(null);
-  const [notesDraft, setNotesDraft] = useState("");
-  const [savingNotes, setSavingNotes] = useState(false);
 
-  // Admin Users state
+  // Booking Inspector Modal Draft State
+  const [selectedLead, setSelectedLead] = useState<StoredLead | null>(null);
+  const [editVisitType, setEditVisitType] = useState<string>("Free Consultation");
+  const [editDate, setEditDate] = useState<string>("");
+  const [editSlot, setEditSlot] = useState<string>("11:00 AM");
+  const [editPlotSize, setEditPlotSize] = useState<string>("");
+  const [notesDraft, setNotesDraft] = useState("");
+  const [savingBooking, setSavingBooking] = useState(false);
+
+  // Manual Booking Modal State
+  const [addBookingOpen, setAddBookingOpen] = useState(false);
+  const [creatingBooking, setCreatingBooking] = useState(false);
+  const [bookingForm, setBookingForm] = useState({
+    name: "",
+    phone: "",
+    city: "",
+    visitType: "Factory Visit" as "Free Consultation" | "Factory Visit" | "Site Visit",
+    propertyType: "Turnkey Home (Design + Construction)",
+    plotSize: "",
+    budget: "₹12L – ₹25 Lakhs",
+    preferredDate: "",
+    preferredSlot: "11:00 AM",
+    message: "",
+  });
+
+  // Subscribers State
+  const [subscribers, setSubscribers] = useState<NewsletterSubscriber[]>([]);
+  const [subscribersLoading, setSubscribersLoading] = useState(true);
+
+  // Admin Users State
   const [adminUsers, setAdminUsers] = useState<SafeAdminUser[]>([]);
   const [usersLoading, setUsersLoading] = useState(true);
   const [addUserOpen, setAddUserOpen] = useState(false);
@@ -91,20 +146,29 @@ export function AdminConsole({
   const [resetTarget, setResetTarget] = useState<SafeAdminUser | null>(null);
   const [resetPasswordVal, setResetPasswordVal] = useState("");
 
-  const fetchLeads = async () => {
+  const fetchAll = async () => {
     setLoading(true);
+    setSubscribersLoading(true);
     try {
-      const res = await fetch("/api/leads");
-      if (res.status === 401) {
+      const [leadsRes, subRes] = await Promise.all([
+        fetch("/api/leads"),
+        fetch("/api/newsletter"),
+      ]);
+      if (leadsRes.status === 401) {
         router.replace("/admin/login");
         return;
       }
-      const json = await res.json();
-      if (json.success) setLeads(json.data);
+      const leadsJson = await leadsRes.json();
+      if (leadsJson.success) setLeads(leadsJson.data);
+      if (subRes.ok) {
+        const subJson = await subRes.json();
+        if (subJson.success) setSubscribers(subJson.data);
+      }
     } catch {
-      toast.error("Failed to load leads");
+      toast.error("Failed to refresh bookings");
     } finally {
       setLoading(false);
+      setSubscribersLoading(false);
     }
   };
 
@@ -127,6 +191,16 @@ export function AdminConsole({
       .finally(() => {
         if (active) setLoading(false);
       });
+
+    fetch("/api/newsletter")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (active && json?.success) setSubscribers(json.data);
+      })
+      .finally(() => {
+        if (active) setSubscribersLoading(false);
+      });
+
     fetch("/api/admin/users")
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
@@ -140,6 +214,51 @@ export function AdminConsole({
       active = false;
     };
   }, [router]);
+
+  const openInspector = (lead: StoredLead) => {
+    setSelectedLead(lead);
+    setEditVisitType(lead.visitType || "Free Consultation");
+    setEditDate(lead.preferredDate || "");
+    setEditSlot(lead.preferredSlot || "11:00 AM");
+    setEditPlotSize(lead.plotSize || "");
+    setNotesDraft(lead.notes ?? "");
+  };
+
+  const handleCreateManualBooking = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCreatingBooking(true);
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...bookingForm,
+          utmSource: "Admin Manual Booking",
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.message);
+      setLeads((prev) => [json.data, ...prev]);
+      setAddBookingOpen(false);
+      setBookingForm({
+        name: "",
+        phone: "",
+        city: "",
+        visitType: "Factory Visit",
+        propertyType: "Turnkey Home (Design + Construction)",
+        plotSize: "",
+        budget: "₹12L – ₹25 Lakhs",
+        preferredDate: "",
+        preferredSlot: "11:00 AM",
+        message: "",
+      });
+      toast.success(`Booking ${json.data.id} logged successfully`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not create booking");
+    } finally {
+      setCreatingBooking(false);
+    }
+  };
 
   const handleCreateAdminUser = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -204,6 +323,20 @@ export function AdminConsole({
     }
   };
 
+  const handleDeleteSubscriber = async (email: string) => {
+    try {
+      const res = await fetch(`/api/newsletter?email=${encodeURIComponent(email)}`, {
+        method: "DELETE",
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.message);
+      setSubscribers((prev) => prev.filter((s) => s.email !== email));
+      toast.success("Subscriber removed");
+    } catch {
+      toast.error("Could not remove subscriber");
+    }
+  };
+
   const handleSignOut = async () => {
     await fetch("/api/admin/auth", { method: "DELETE" });
     toast.success("Signed out");
@@ -222,32 +355,37 @@ export function AdminConsole({
       if (!res.ok || !json.success) throw new Error(json.message);
       setLeads((prev) => prev.map((l) => (l.id === id ? { ...l, status } : l)));
       if (selectedLead?.id === id) setSelectedLead({ ...selectedLead, status });
-      toast.success(`Lead ${id} marked as ${status}`);
+      toast.success(`Booking ${id} marked as ${status}`);
     } catch {
       toast.error("Could not update status");
     }
   };
 
-  const saveLeadNotes = async () => {
+  const saveBookingChanges = async () => {
     if (!selectedLead) return;
-    setSavingNotes(true);
+    setSavingBooking(true);
     try {
       const res = await fetch("/api/leads", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: selectedLead.id, notes: notesDraft }),
+        body: JSON.stringify({
+          id: selectedLead.id,
+          visitType: editVisitType,
+          preferredDate: editDate,
+          preferredSlot: editSlot,
+          plotSize: editPlotSize,
+          notes: notesDraft,
+        }),
       });
       const json = await res.json();
       if (!res.ok || !json.success) throw new Error(json.message);
-      setLeads((prev) =>
-        prev.map((l) => (l.id === selectedLead.id ? { ...l, notes: notesDraft } : l))
-      );
-      setSelectedLead({ ...selectedLead, notes: notesDraft });
-      toast.success("Internal notes saved");
+      setLeads((prev) => prev.map((l) => (l.id === selectedLead.id ? json.data : l)));
+      setSelectedLead(json.data);
+      toast.success("Booking schedule & notes updated");
     } catch {
-      toast.error("Could not save notes");
+      toast.error("Could not save booking updates");
     } finally {
-      setSavingNotes(false);
+      setSavingBooking(false);
     }
   };
 
@@ -260,9 +398,9 @@ export function AdminConsole({
       if (!res.ok || !json.success) throw new Error(json.message);
       setLeads((prev) => prev.filter((l) => l.id !== id));
       if (selectedLead?.id === id) setSelectedLead(null);
-      toast.success(`Lead ${id} removed`);
+      toast.success(`Booking ${id} removed`);
     } catch {
-      toast.error("Could not delete lead");
+      toast.error("Could not delete booking");
     }
   };
 
@@ -272,7 +410,12 @@ export function AdminConsole({
       "Name",
       "Phone",
       "City",
+      "VisitType",
+      "PreferredDate",
+      "PreferredSlot",
       "PropertyType",
+      "PlotSize",
+      "FloorPlan",
       "Budget",
       "Source",
       "Status",
@@ -285,7 +428,12 @@ export function AdminConsole({
         l.name,
         l.phone,
         l.city,
+        l.visitType ?? "Free Consultation",
+        l.preferredDate ?? "",
+        l.preferredSlot ?? "",
         l.propertyType,
+        l.plotSize ?? "",
+        l.floorPlanName ?? "",
         l.budget,
         l.source,
         l.status,
@@ -300,65 +448,133 @@ export function AdminConsole({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "grayladder-leads.csv";
+    a.download = "spacedezain-bookings.csv";
     a.click();
     URL.revokeObjectURL(url);
   };
 
   const stats = useMemo(() => {
     const total = leads.length;
-    const newCount = leads.filter((l) => l.status === "New").length;
-    const quotedCount = leads.filter((l) => l.status === "Quoted" || l.status === "Contacted").length;
+    const factoryVisits = leads.filter((l) => l.visitType === "Factory Visit").length;
+    const consultations = leads.filter(
+      (l) => !l.visitType || l.visitType === "Free Consultation" || l.visitType === "Site Visit"
+    ).length;
+    const floorPlans = leads.filter((l) => Boolean(l.floorPlanName || l.plotSize)).length;
     const wonCount = leads.filter((l) => l.status === "Won").length;
     const rate = total > 0 ? Math.round((wonCount / total) * 100) : 0;
-    return { total, newCount, quotedCount, wonCount, rate };
+    return { total, factoryVisits, consultations, floorPlans, wonCount, rate };
   }, [leads]);
 
   const visibleLeads = useMemo(() => {
     const q = search.trim().toLowerCase();
     return leads.filter((l) => {
+      if (tab === "factory-visits" && l.visitType !== "Factory Visit") return false;
+      if (
+        tab === "consultations" &&
+        l.visitType !== "Free Consultation" &&
+        l.visitType !== "Site Visit" &&
+        Boolean(l.visitType)
+      ) {
+        return false;
+      }
+      if (visitFilter !== "All" && (l.visitType || "Free Consultation") !== visitFilter) {
+        return false;
+      }
+      if (floorPlanOnly && !l.floorPlanName && !l.plotSize) return false;
       const matchStatus = filter === "All" || l.status === filter;
       const matchSearch =
         !q ||
         l.name.toLowerCase().includes(q) ||
         l.phone.includes(q) ||
         l.city.toLowerCase().includes(q) ||
+        (l.plotSize ?? "").toLowerCase().includes(q) ||
+        (l.floorPlanName ?? "").toLowerCase().includes(q) ||
         l.id.toLowerCase().includes(q);
       return matchStatus && matchSearch;
     });
-  }, [leads, filter, search]);
+  }, [leads, tab, filter, visitFilter, floorPlanOnly, search]);
 
-  const navItems: { id: AdminTab; label: string; icon: React.ReactNode }[] = [
+  const navItems: { id: AdminTab; label: string; badge?: number; icon: React.ReactNode }[] = [
     { id: "overview", label: "Overview", icon: <LayoutDashboard className="h-4 w-4" /> },
-    { id: "leads", label: "Leads CRM", icon: <Users className="h-4 w-4" /> },
+    {
+      id: "factory-visits",
+      label: "Factory Visits",
+      badge: stats.factoryVisits,
+      icon: <Factory className="h-4 w-4" />,
+    },
+    {
+      id: "consultations",
+      label: "Consultations",
+      badge: stats.consultations,
+      icon: <CalendarCheck className="h-4 w-4" />,
+    },
+    {
+      id: "leads",
+      label: "All Leads & Plans",
+      badge: stats.total,
+      icon: <Users className="h-4 w-4" />,
+    },
+    {
+      id: "subscribers",
+      label: "Subscribers",
+      badge: subscribers.length,
+      icon: <Mail className="h-4 w-4" />,
+    },
     { id: "users", label: "Admin Users", icon: <UserCog className="h-4 w-4" /> },
-    { id: "catalog", label: "Catalog & SEO", icon: <FolderKanban className="h-4 w-4" /> },
+    { id: "catalog", label: "7-Cat Catalog", icon: <FolderKanban className="h-4 w-4" /> },
     { id: "integrations", label: "Integrations", icon: <Settings2 className="h-4 w-4" /> },
   ];
 
+  const isBookingTab =
+    tab === "overview" ||
+    tab === "factory-visits" ||
+    tab === "consultations" ||
+    tab === "leads";
+
   return (
-    <div className="min-h-[85vh] bg-[var(--bg-stone)]/40 py-8">
+    <div className="min-h-[85vh] bg-[var(--plum-50)]/55 py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-        {/* Top Console Bar */}
-        <div className="rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
+        {/* Top Plum Command Bar */}
+        <div className="rounded-3xl border border-[var(--gold-500)]/40 bg-[var(--plum-900)] text-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
           <div className="flex items-center gap-4">
-            <NodeXLogo tone="dark" />
-            <div className="border-l border-[var(--border-stone)] pl-4">
-              <p className="text-micro text-[var(--accent-brass)]">Admin Control Panel</p>
-              <p className="text-xs text-[var(--text-ladder-grey)]">
-                Signed in as <strong className="text-[var(--text-charcoal)]">{operator}</strong>
+            <BrandLogo tone="light" compact />
+            <div className="border-l border-white/15 pl-4">
+              <p className="text-micro text-[var(--gold-300)]">
+                Space Dezain Operations CRM
+              </p>
+              <p className="text-xs text-[var(--plum-100)] mt-0.5">
+                Signed in as <strong className="text-white">{operator}</strong> · Consultations, Factory Visits &amp; Floor Plans
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Button variant="outline" size="sm" onClick={fetchLeads}>
+            <Button variant="gold" size="sm" onClick={() => setAddBookingOpen(true)}>
+              <Plus className="h-3.5 w-3.5" /> Add Booking
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={fetchAll}
+              className="border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+            >
               <RefreshCw className="h-3.5 w-3.5" /> Refresh
             </Button>
-            <Button variant="brass" size="sm" onClick={exportCsv} disabled={leads.length === 0}>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={exportCsv}
+              disabled={leads.length === 0}
+              className="border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+            >
               <Download className="h-3.5 w-3.5" /> Export CSV
             </Button>
-            <Button variant="charcoal" size="sm" onClick={handleSignOut}>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleSignOut}
+              className="border-[var(--gold-500)]/50 bg-transparent text-[var(--gold-300)] hover:bg-[var(--plum-700)] hover:text-white"
+            >
               <LogOut className="h-3.5 w-3.5" /> Sign Out
             </Button>
           </div>
@@ -370,48 +586,82 @@ export function AdminConsole({
             <button
               key={item.id}
               type="button"
-              onClick={() => setTab(item.id)}
+              onClick={() => {
+                setTab(item.id);
+                setVisitFilter("All");
+              }}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold cursor-pointer transition-colors ${
                 tab === item.id
-                  ? "bg-[var(--bg-charcoal)] text-white shadow-xs"
-                  : "bg-[var(--bg-offwhite)] border border-[var(--border-stone)] text-[var(--text-charcoal)] hover:bg-[var(--bg-stone)]"
+                  ? "bg-[var(--plum-700)] text-white shadow-xs"
+                  : "bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] hover:bg-[var(--plum-50)]"
               }`}
             >
               {item.icon}
-              {item.label}
+              <span>{item.label}</span>
+              {typeof item.badge === "number" && (
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    tab === item.id
+                      ? "bg-[var(--gold-500)] text-[var(--plum-900)]"
+                      : "bg-[var(--plum-50)] text-[var(--plum-700)]"
+                  }`}
+                >
+                  {item.badge}
+                </span>
+              )}
             </button>
           ))}
         </div>
 
-        {/* Overview KPIs */}
-        {(tab === "overview" || tab === "leads") && (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-5">
-              <p className="text-xs text-[var(--text-ladder-grey)]">Total Leads</p>
-              <p className="font-editorial text-3xl font-bold tabular-nums mt-1">{stats.total}</p>
+        {/* Overview & Booking KPIs */}
+        {isBookingTab && (
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <p className="text-xs font-semibold text-[var(--text-muted)]">Total Enquiries</p>
+              <p className="font-editorial text-3xl font-bold tabular-nums mt-1 text-[var(--text)]">
+                {stats.total}
+              </p>
             </div>
-            <div className="rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-5">
-              <p className="text-xs text-[var(--palette-cerulean)] font-semibold">New Inquiries</p>
-              <p className="font-editorial text-3xl font-bold tabular-nums mt-1">{stats.newCount}</p>
+            <div className="rounded-2xl border border-[var(--plum-700)] bg-[var(--plum-700)] text-white p-5">
+              <p className="text-xs font-semibold text-[var(--gold-300)] flex items-center gap-1.5">
+                <Factory className="h-3.5 w-3.5" /> Factory Visits
+              </p>
+              <p className="font-editorial text-3xl font-bold tabular-nums mt-1">
+                {stats.factoryVisits}
+              </p>
             </div>
-            <div className="rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-5">
-              <p className="text-xs text-[var(--accent-brass)] font-semibold">Contacted / Quoted</p>
-              <p className="font-editorial text-3xl font-bold tabular-nums mt-1">{stats.quotedCount}</p>
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <p className="text-xs font-semibold text-[var(--plum-700)] flex items-center gap-1.5">
+                <CalendarCheck className="h-3.5 w-3.5" /> Consultations
+              </p>
+              <p className="font-editorial text-3xl font-bold tabular-nums mt-1 text-[var(--text)]">
+                {stats.consultations}
+              </p>
             </div>
-            <div className="rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-5">
-              <p className="text-xs text-[var(--accent-sage)] font-semibold flex items-center gap-1">
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <p className="text-xs font-semibold text-[var(--gold-700)] flex items-center gap-1.5">
+                <FileText className="h-3.5 w-3.5" /> Plot / Floor Plans
+              </p>
+              <p className="font-editorial text-3xl font-bold tabular-nums mt-1 text-[var(--text)]">
+                {stats.floorPlans}
+              </p>
+            </div>
+            <div className="col-span-2 lg:col-span-1 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <p className="text-xs text-[var(--success)] font-semibold flex items-center gap-1">
                 <TrendingUp className="h-3.5 w-3.5" /> Won ({stats.rate}%)
               </p>
-              <p className="font-editorial text-3xl font-bold tabular-nums mt-1">{stats.wonCount}</p>
+              <p className="font-editorial text-3xl font-bold tabular-nums mt-1 text-[var(--text)]">
+                {stats.wonCount}
+              </p>
             </div>
           </div>
         )}
 
-        {/* Leads CRM Table */}
-        {(tab === "overview" || tab === "leads") && (
-          <div className="rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-5 space-y-4">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-2">
+        {/* Bookings & Leads CRM Table */}
+        {isBookingTab && (
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
                 {(["All", ...STATUSES] as const).map((s) => (
                   <button
                     key={s}
@@ -419,63 +669,115 @@ export function AdminConsole({
                     onClick={() => setFilter(s)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
                       filter === s
-                        ? "bg-[var(--bg-charcoal)] text-white"
-                        : "bg-[var(--bg-stone)] text-[var(--text-charcoal)]"
+                        ? "bg-[var(--plum-700)] text-white"
+                        : "bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] hover:bg-[var(--plum-50)]"
                     }`}
                   >
                     {s}
                   </button>
                 ))}
+
+                {tab === "overview" || tab === "leads" ? (
+                  <select
+                    value={visitFilter}
+                    onChange={(e) => setVisitFilter(e.target.value)}
+                    aria-label="Filter by booking type"
+                    className="rounded-full border border-[var(--plum-300)] bg-[var(--plum-50)] px-3.5 py-1.5 text-xs font-semibold text-[var(--plum-900)]"
+                  >
+                    <option value="All">All Booking Types</option>
+                    {VISIT_TYPES.map((vt) => (
+                      <option key={vt} value={vt}>
+                        {vt}
+                      </option>
+                    ))}
+                  </select>
+                ) : null}
+
+                <button
+                  type="button"
+                  onClick={() => setFloorPlanOnly((v) => !v)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer border ${
+                    floorPlanOnly
+                      ? "bg-[var(--gold-500)] text-[var(--plum-900)] border-[var(--gold-500)]"
+                      : "bg-[var(--bg)] border-[var(--border)] text-[var(--text)] hover:bg-[var(--gold-50)]"
+                  }`}
+                >
+                  Has Plot / Floor Plan
+                </button>
               </div>
 
-              <div className="relative w-full md:w-72">
-                <Search className="h-4 w-4 text-[var(--text-ladder-grey)] absolute left-3 top-2.5" />
+              <div className="relative w-full lg:w-72">
+                <Search className="h-4 w-4 text-[var(--text-muted)] absolute left-3 top-2.5" />
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search name, phone, locality..."
-                  className="w-full rounded-xl border border-[var(--border-stone)] bg-white pl-9 pr-3 py-2 text-xs focus:border-[var(--accent-brass)] focus:outline-none"
+                  placeholder="Search client, phone, plot, file..."
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] pl-9 pr-3 py-2 text-xs focus:border-[var(--plum-700)] focus:outline-none"
                 />
               </div>
             </div>
 
             {loading ? (
               <div className="py-16 flex justify-center">
-                <Loader2 className="h-6 w-6 animate-spin text-[var(--accent-brass)]" />
+                <Loader2 className="h-6 w-6 animate-spin text-[var(--plum-700)]" />
               </div>
             ) : visibleLeads.length === 0 ? (
-              <div className="py-12 text-center text-sm text-[var(--text-ladder-grey)]">
-                No leads match your current filter.
+              <div className="py-12 text-center text-sm text-[var(--text-muted)]">
+                No bookings match your current filters.
               </div>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-[var(--border-stone)] bg-white">
+              <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-[var(--bg-stone)] text-xs uppercase text-[var(--text-ladder-grey)]">
+                  <thead className="bg-[var(--plum-900)] text-xs uppercase text-[var(--gold-300)]">
                     <tr>
                       <th className="px-4 py-3">ID</th>
                       <th className="px-4 py-3">Client</th>
-                      <th className="px-4 py-3">Scope &amp; Budget</th>
-                      <th className="px-4 py-3">Source</th>
+                      <th className="px-4 py-3">Booking &amp; Schedule</th>
+                      <th className="px-4 py-3">Scope, Plot &amp; Plan</th>
                       <th className="px-4 py-3">Status</th>
                       <th className="px-4 py-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--border-stone)]">
+                  <tbody className="divide-y divide-[var(--border)]">
                     {visibleLeads.map((lead) => (
-                      <tr key={lead.id} className="hover:bg-[var(--bg-offwhite)]">
-                        <td className="px-4 py-3 font-mono text-xs">{lead.id}</td>
+                      <tr key={lead.id} className="hover:bg-[var(--plum-50)]/40">
+                        <td className="px-4 py-3 font-mono text-xs font-semibold text-[var(--plum-700)]">
+                          {lead.id}
+                        </td>
                         <td className="px-4 py-3">
-                          <p className="font-semibold">{lead.name}</p>
-                          <p className="text-xs text-[var(--text-ladder-grey)]">
-                            {lead.phone} · {lead.city}
+                          <p className="font-semibold text-[var(--text)]">{lead.name}</p>
+                          <p className="text-xs text-[var(--text-muted)]">
+                            +91 {lead.phone} · {lead.city}
                           </p>
                         </td>
                         <td className="px-4 py-3">
-                          <p className="font-medium">{lead.propertyType}</p>
-                          <p className="text-xs text-[var(--accent-brass)]">{lead.budget}</p>
+                          <span
+                            className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                              lead.visitType === "Factory Visit"
+                                ? "bg-[var(--plum-700)] text-white"
+                                : "bg-[var(--gold-50)] text-[var(--gold-700)] border border-[var(--gold-100)]"
+                            }`}
+                          >
+                            {lead.visitType || "Free Consultation"}
+                          </span>
+                          <p className="text-xs text-[var(--text-muted)] mt-1 flex items-center gap-1">
+                            <Calendar className="h-3 w-3 text-[var(--plum-700)]" />
+                            {lead.preferredDate || "Flexible"}
+                            {lead.preferredSlot ? ` · ${lead.preferredSlot}` : ""}
+                          </p>
                         </td>
-                        <td className="px-4 py-3 text-xs text-[var(--text-ladder-grey)]">
-                          {lead.source}
+                        <td className="px-4 py-3">
+                          <p className="font-semibold text-[var(--text)]">{lead.propertyType}</p>
+                          <p className="text-xs text-[var(--gold-700)]">
+                            {lead.budget}
+                            {lead.plotSize ? ` · ${lead.plotSize}` : ""}
+                          </p>
+                          {lead.floorPlanName && (
+                            <p className="text-[11px] text-[var(--plum-700)] font-semibold mt-0.5 flex items-center gap-1">
+                              <FileText className="h-3 w-3" />
+                              {lead.floorPlanName}
+                            </p>
+                          )}
                         </td>
                         <td className="px-4 py-3">
                           <select
@@ -494,19 +796,16 @@ export function AdminConsole({
                           <div className="inline-flex items-center gap-1.5">
                             <button
                               type="button"
-                              onClick={() => {
-                                setSelectedLead(lead);
-                                setNotesDraft(lead.notes ?? "");
-                              }}
-                              className="rounded-lg border border-[var(--border-stone)] px-2.5 py-1 text-xs font-semibold hover:bg-[var(--bg-stone)] cursor-pointer"
+                              onClick={() => openInspector(lead)}
+                              className="rounded-lg border border-[var(--plum-300)] bg-[var(--plum-50)] px-2.5 py-1 text-xs font-semibold text-[var(--plum-700)] hover:bg-[var(--plum-700)] hover:text-white transition-colors cursor-pointer"
                             >
                               Manage
                             </button>
                             <button
                               type="button"
                               onClick={() => handleDeleteLead(lead.id)}
-                              aria-label={`Delete lead ${lead.id}`}
-                              className="rounded-lg p-1.5 text-[var(--palette-crimson)] hover:bg-red-50 cursor-pointer"
+                              aria-label={`Delete booking ${lead.id}`}
+                              className="rounded-lg p-1.5 text-[var(--error)] hover:bg-[var(--error)]/10 cursor-pointer"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -521,29 +820,85 @@ export function AdminConsole({
           </div>
         )}
 
-        {/* Admin Users Tab */}
-        {tab === "users" && (
-          <div className="rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-5 sm:p-6 space-y-5">
+        {/* Newsletter Subscribers Tab */}
+        {tab === "subscribers" && (
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <p className="text-micro text-[var(--accent-brass)]">Team &amp; Access Control</p>
-                <h2 className="font-editorial text-2xl font-bold text-[var(--text-charcoal)]">
+                <p className="text-micro text-[var(--gold-700)]">Footer Newsletter Signups</p>
+                <h2 className="font-editorial text-2xl font-bold text-[var(--text)]">
+                  Subscribed Contacts ({subscribers.length})
+                </h2>
+              </div>
+            </div>
+
+            {subscribersLoading ? (
+              <div className="py-12 flex justify-center">
+                <Loader2 className="h-6 w-6 animate-spin text-[var(--plum-700)]" />
+              </div>
+            ) : subscribers.length === 0 ? (
+              <div className="py-12 text-center text-sm text-[var(--text-muted)]">
+                No newsletter subscribers recorded yet.
+              </div>
+            ) : (
+              <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-[var(--plum-900)] text-xs uppercase text-[var(--gold-300)]">
+                    <tr>
+                      <th className="px-4 py-3">Email Address</th>
+                      <th className="px-4 py-3">Subscribed At</th>
+                      <th className="px-4 py-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border)]">
+                    {subscribers.map((sub) => (
+                      <tr key={sub.email} className="hover:bg-[var(--plum-50)]/40">
+                        <td className="px-4 py-3 font-semibold text-[var(--text)]">{sub.email}</td>
+                        <td className="px-4 py-3 text-xs text-[var(--text-muted)]">
+                          {new Date(sub.subscribedAt).toLocaleString()}
+                        </td>
+                        <td className="px-4 py-3 text-right">
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteSubscriber(sub.email)}
+                            aria-label={`Remove ${sub.email}`}
+                            className="rounded-lg p-1.5 text-[var(--error)] hover:bg-[var(--error)]/10 cursor-pointer"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Admin Users Tab */}
+        {tab === "users" && (
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p className="text-micro text-[var(--gold-700)]">Team &amp; Access Control</p>
+                <h2 className="font-editorial text-2xl font-bold text-[var(--text)]">
                   Admin Users ({adminUsers.length})
                 </h2>
               </div>
-              <Button variant="brass" size="sm" onClick={() => setAddUserOpen(true)}>
+              <Button variant="primary" size="sm" onClick={() => setAddUserOpen(true)}>
                 <Plus className="h-4 w-4" /> Add Admin User
               </Button>
             </div>
 
             {usersLoading ? (
               <div className="py-12 flex justify-center">
-                <Loader2 className="h-6 w-6 animate-spin text-[var(--accent-brass)]" />
+                <Loader2 className="h-6 w-6 animate-spin text-[var(--plum-700)]" />
               </div>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-[var(--border-stone)] bg-white">
+              <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-[var(--bg-stone)] text-xs uppercase text-[var(--text-ladder-grey)]">
+                  <thead className="bg-[var(--plum-900)] text-xs uppercase text-[var(--gold-300)]">
                     <tr>
                       <th className="px-4 py-3">User</th>
                       <th className="px-4 py-3">Admin ID</th>
@@ -552,21 +907,21 @@ export function AdminConsole({
                       <th className="px-4 py-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--border-stone)]">
+                  <tbody className="divide-y divide-[var(--border)]">
                     {adminUsers.map((u) => {
                       const isSelf = u.username.toLowerCase() === operator.toLowerCase();
                       return (
-                        <tr key={u.id} className="hover:bg-[var(--bg-offwhite)]">
+                        <tr key={u.id} className="hover:bg-[var(--plum-50)]/40">
                           <td className="px-4 py-3">
-                            <p className="font-semibold text-[var(--text-charcoal)]">
+                            <p className="font-semibold text-[var(--text)]">
                               {u.fullName}{" "}
                               {isSelf && (
-                                <span className="ml-1 rounded-full bg-[var(--bg-stone)] px-2 py-0.5 text-[10px] font-bold text-[var(--accent-brass)]">
+                                <span className="ml-1 rounded-full bg-[var(--plum-50)] px-2 py-0.5 text-[10px] font-bold text-[var(--plum-700)]">
                                   You
                                 </span>
                               )}
                             </p>
-                            <p className="text-xs text-[var(--text-ladder-grey)]">{u.email}</p>
+                            <p className="text-xs text-[var(--text-muted)]">{u.email}</p>
                           </td>
                           <td className="px-4 py-3 font-mono text-xs">{u.username}</td>
                           <td className="px-4 py-3">
@@ -575,7 +930,7 @@ export function AdminConsole({
                               onChange={(e) =>
                                 handleUpdateAdminUser(u.id, { role: e.target.value as AdminRole })
                               }
-                              className="rounded-lg border border-[var(--border-stone)] bg-[var(--bg-offwhite)] px-2.5 py-1 text-xs font-semibold"
+                              className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs font-semibold"
                             >
                               {(Object.keys(ROLE_LABELS) as AdminRole[]).map((r) => (
                                 <option key={r} value={r}>
@@ -591,8 +946,8 @@ export function AdminConsole({
                               onClick={() => handleUpdateAdminUser(u.id, { active: !u.active })}
                               className={`rounded-full px-3 py-1 text-xs font-semibold border cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                                 u.active
-                                  ? "bg-[var(--accent-sage)]/15 text-[var(--accent-sage)] border-[var(--accent-sage)]/30"
-                                  : "bg-[var(--palette-crimson)]/12 text-[var(--palette-crimson)] border-[var(--palette-crimson)]/30"
+                                  ? "bg-[var(--success)]/12 text-[var(--success)] border-[var(--success)]/30"
+                                  : "bg-[var(--error)]/12 text-[var(--error)] border-[var(--error)]/30"
                               }`}
                             >
                               {u.active ? "Active" : "Disabled"}
@@ -607,9 +962,9 @@ export function AdminConsole({
                                   setResetPasswordVal("");
                                 }}
                                 title="Reset Password"
-                                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-stone)] px-2.5 py-1 text-xs font-semibold hover:bg-[var(--bg-stone)] cursor-pointer"
+                                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] px-2.5 py-1 text-xs font-semibold hover:bg-[var(--plum-50)] cursor-pointer"
                               >
-                                <KeyRound className="h-3.5 w-3.5 text-[var(--accent-brass)]" />
+                                <KeyRound className="h-3.5 w-3.5 text-[var(--plum-700)]" />
                                 Reset
                               </button>
                               <button
@@ -617,7 +972,7 @@ export function AdminConsole({
                                 disabled={isSelf}
                                 onClick={() => handleDeleteAdminUser(u.id)}
                                 aria-label={`Delete user ${u.username}`}
-                                className="rounded-lg p-1.5 text-[var(--palette-crimson)] hover:bg-red-50 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                                className="rounded-lg p-1.5 text-[var(--error)] hover:bg-[var(--error)]/10 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -635,26 +990,41 @@ export function AdminConsole({
 
         {/* Catalog & SEO Tab */}
         {tab === "catalog" && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-6 space-y-2">
-              <p className="text-micro text-[var(--accent-brass)]">Services Tree</p>
-              <p className="font-editorial text-3xl font-bold">{SERVICES.length}</p>
-              <p className="text-xs text-[var(--text-ladder-grey)]">
-                Consolidated across Residential, Kitchens, Commercial &amp; Specialty.
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-2">
+              <p className="text-micro text-[var(--gold-700)]">Services Tree</p>
+              <p className="font-editorial text-3xl font-bold text-[var(--plum-700)]">
+                {SERVICES.length}
+              </p>
+              <p className="text-xs text-[var(--text-muted)]">
+                Turnkey Home, Commercial, Kitchens, Wardrobes, Custom Furniture, Paneling, Flooring &amp; Elevations.
               </p>
             </div>
-            <div className="rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-6 space-y-2">
-              <p className="text-micro text-[var(--accent-brass)]">Portfolio Projects</p>
-              <p className="font-editorial text-3xl font-bold">{PROJECTS.length}</p>
-              <p className="text-xs text-[var(--text-ladder-grey)]">
-                Full case studies with Lucknow localities, budgets &amp; materials.
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-2">
+              <p className="text-micro text-[var(--gold-700)]">7-Category Catalog</p>
+              <p className="font-editorial text-3xl font-bold text-[var(--plum-700)]">
+                {CATALOG_CATEGORIES.length} / {CATALOG_ITEMS.length}
+              </p>
+              <p className="text-xs text-[var(--text-muted)]">
+                7 product categories across {CATALOG_ITEMS.length} filterable product groups.
               </p>
             </div>
-            <div className="rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-6 space-y-2">
-              <p className="text-micro text-[var(--accent-brass)]">Local SEO Areas</p>
-              <p className="font-editorial text-3xl font-bold">{LUCKNOW_LOCALITIES.length}</p>
-              <p className="text-xs text-[var(--text-ladder-grey)]">
-                Gomti Nagar, Indira Nagar, Aliganj, Hazratganj, Sushant Golf City &amp; Jankipuram.
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-2">
+              <p className="text-micro text-[var(--gold-700)]">3-Axis Filter Tags</p>
+              <p className="font-editorial text-3xl font-bold text-[var(--plum-700)]">
+                {ROOM_FILTER_TAGS.length + MATERIAL_FILTER_TAGS.length + FINISH_FILTER_TAGS.length}
+              </p>
+              <p className="text-xs text-[var(--text-muted)]">
+                {ROOM_FILTER_TAGS.length} Room · {MATERIAL_FILTER_TAGS.length} Material · {FINISH_FILTER_TAGS.length} Finish tags.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-2">
+              <p className="text-micro text-[var(--gold-700)]">Portfolio Case Studies</p>
+              <p className="font-editorial text-3xl font-bold text-[var(--plum-700)]">
+                {PROJECTS.length}
+              </p>
+              <p className="text-xs text-[var(--text-muted)]">
+                Full turnkey residential, kitchen &amp; commercial fit-out case studies.
               </p>
             </div>
           </div>
@@ -662,9 +1032,9 @@ export function AdminConsole({
 
         {/* Integrations & Health Tab */}
         {tab === "integrations" && (
-          <div className="rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-6 space-y-5">
-            <div className="flex items-center gap-2 text-micro text-[var(--palette-ink)]">
-              <Activity className="h-4 w-4 text-[var(--accent-brass)]" />
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-5">
+            <div className="flex items-center gap-2 text-micro text-[var(--plum-700)]">
+              <Activity className="h-4 w-4 text-[var(--gold-700)]" />
               <span>Notification &amp; Security Channel Status</span>
             </div>
 
@@ -693,17 +1063,17 @@ export function AdminConsole({
               ].map((ch) => (
                 <div
                   key={ch.name}
-                  className="rounded-xl border border-[var(--border-stone)] bg-white p-4 flex items-center justify-between gap-3"
+                  className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 flex items-center justify-between gap-3"
                 >
                   <div>
-                    <p className="font-semibold text-[var(--text-charcoal)]">{ch.name}</p>
-                    <p className="text-xs font-mono text-[var(--text-ladder-grey)] mt-0.5">{ch.hint}</p>
+                    <p className="font-semibold text-[var(--text)]">{ch.name}</p>
+                    <p className="text-xs font-mono text-[var(--text-muted)] mt-0.5">{ch.hint}</p>
                   </div>
                   <span
                     className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
                       ch.active
-                        ? "bg-[var(--accent-sage)]/15 text-[var(--accent-sage)]"
-                        : "bg-[var(--palette-gold)]/25 text-[var(--palette-ink)]"
+                        ? "bg-[var(--success)]/12 text-[var(--success)]"
+                        : "bg-[var(--gold-100)] text-[var(--gold-900)]"
                     }`}
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
@@ -713,8 +1083,8 @@ export function AdminConsole({
               ))}
             </div>
 
-            <div className="rounded-xl border border-[var(--border-stone)] bg-[var(--palette-surface)] p-4 flex items-start gap-2.5 text-xs text-[var(--palette-slate)]">
-              <SlidersHorizontal className="h-4 w-4 text-[var(--accent-brass)] shrink-0 mt-0.5" />
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--plum-50)] p-4 flex items-start gap-2.5 text-xs text-[var(--text-muted)]">
+              <SlidersHorizontal className="h-4 w-4 text-[var(--plum-700)] shrink-0 mt-0.5" />
               <span>
                 Environment secrets are verified strictly on the server; values are never exposed to the browser.
               </span>
@@ -723,52 +1093,126 @@ export function AdminConsole({
         )}
       </div>
 
-      {/* Lead Inspector Modal */}
+      {/* Booking Inspector & Reschedule Modal */}
       {selectedLead && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--plum-900)]/60 backdrop-blur-xs p-4"
           onClick={() => setSelectedLead(null)}
         >
           <div
-            className="w-full max-w-lg rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-6 shadow-2xl space-y-4"
+            className="w-full max-w-xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="font-mono text-xs text-[var(--accent-brass)]">{selectedLead.id}</p>
-                <h2 className="font-editorial text-2xl font-bold">{selectedLead.name}</h2>
-                <p className="text-xs text-[var(--text-ladder-grey)]">
-                  +91 {selectedLead.phone} · {selectedLead.city}
+                <p className="font-mono text-xs font-semibold text-[var(--plum-700)]">
+                  {selectedLead.id}
+                </p>
+                <h2 className="font-editorial text-2xl font-bold text-[var(--text)]">
+                  {selectedLead.name}
+                </h2>
+                <p className="text-xs text-[var(--text-muted)]">
+                  +91 {selectedLead.phone} · {selectedLead.city} · {selectedLead.propertyType}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedLead(null)}
-                className="rounded-lg p-1.5 hover:bg-[var(--bg-stone)] cursor-pointer"
+                className="rounded-lg p-1.5 hover:bg-[var(--plum-50)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 rounded-xl bg-[var(--bg-stone)]/60 p-4 text-xs">
+            <div className="grid grid-cols-2 gap-3 rounded-xl bg-[var(--plum-50)] border border-[var(--plum-100)] p-4 text-xs">
               <div>
-                <span className="text-[var(--text-ladder-grey)]">Project Scope</span>
-                <p className="font-semibold mt-0.5">{selectedLead.propertyType}</p>
+                <span className="text-[var(--text-muted)]">Budget</span>
+                <p className="font-semibold text-[var(--gold-700)] mt-0.5">{selectedLead.budget}</p>
               </div>
               <div>
-                <span className="text-[var(--text-ladder-grey)]">Budget</span>
-                <p className="font-semibold text-[var(--accent-brass)] mt-0.5">{selectedLead.budget}</p>
+                <span className="text-[var(--text-muted)]">Floor Plan Attached</span>
+                <p className="font-semibold text-[var(--plum-700)] mt-0.5">
+                  {selectedLead.floorPlanName || "None uploaded"}
+                </p>
+                {selectedLead.floorPlanAttachment && (
+                  <a
+                    href={`/api/leads/attachment?id=${encodeURIComponent(selectedLead.id)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 mt-1 text-[11px] font-semibold text-[var(--gold-700)] hover:underline"
+                  >
+                    <Download className="h-3 w-3" />
+                    Download File
+                  </a>
+                )}
+              </div>
+              {selectedLead.wishlistItems && selectedLead.wishlistItems.length > 0 && (
+                <div className="col-span-2 pt-2 border-t border-[var(--plum-100)]">
+                  <span className="text-[var(--text-muted)]">Shortlisted Products</span>
+                  <p className="font-semibold text-[var(--text)] mt-0.5">
+                    {selectedLead.wishlistItems.join(", ")}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold mb-1">Booking Type</label>
+                <select
+                  value={editVisitType}
+                  onChange={(e) => setEditVisitType(e.target.value)}
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs font-semibold"
+                >
+                  {VISIT_TYPES.map((vt) => (
+                    <option key={vt} value={vt}>
+                      {vt}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">Plot Size / Area</label>
+                <input
+                  value={editPlotSize}
+                  onChange={(e) => setEditPlotSize(e.target.value)}
+                  placeholder="e.g., 30x50 ft"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">Scheduled Date</label>
+                <input
+                  type="date"
+                  value={editDate}
+                  onChange={(e) => setEditDate(e.target.value)}
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">Time Slot</label>
+                <select
+                  value={editSlot}
+                  onChange={(e) => setEditSlot(e.target.value)}
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs font-semibold"
+                >
+                  {TIME_SLOTS.map((slot) => (
+                    <option key={slot} value={slot}>
+                      {slot}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold">Internal Sales Notes</label>
+              <label className="block text-xs font-semibold">Internal Engineering &amp; Sales Notes</label>
               <textarea
                 rows={3}
                 value={notesDraft}
                 onChange={(e) => setNotesDraft(e.target.value)}
-                placeholder="Add site visit feedback, quote status, or follow-up date..."
-                className="w-full rounded-xl border border-[var(--border-stone)] bg-white p-3 text-sm focus:border-[var(--accent-brass)] focus:outline-none"
+                placeholder="Add factory visit feedback, civil engineer notes, or quote details..."
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-sm focus:border-[var(--plum-700)] focus:outline-none"
               />
             </div>
 
@@ -776,13 +1220,13 @@ export function AdminConsole({
               <div className="flex gap-2">
                 <a
                   href={`tel:+91${selectedLead.phone}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--bg-charcoal)] px-3.5 py-2 text-xs font-semibold text-white"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--plum-900)] px-3.5 py-2 text-xs font-semibold text-white"
                 >
                   <Phone className="h-3.5 w-3.5" /> Call
                 </a>
                 <a
                   href={buildWhatsAppUrl(
-                    `Hi ${selectedLead.name}, this is Gray Ladder Interior following up on your ${selectedLead.propertyType} enquiry.`
+                    `Hi ${selectedLead.name}, this is Space Dezain confirming your ${editVisitType}${editDate ? ` on ${editDate} at ${editSlot}` : ""} for ${selectedLead.propertyType}.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -792,10 +1236,178 @@ export function AdminConsole({
                 </a>
               </div>
 
-              <Button variant="brass" size="sm" onClick={saveLeadNotes} disabled={savingNotes}>
-                {savingNotes ? "Saving..." : "Save Notes"}
+              <Button variant="primary" size="sm" onClick={saveBookingChanges} disabled={savingBooking}>
+                {savingBooking ? "Saving..." : "Save Schedule & Notes"}
               </Button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Manual Consultation / Factory Visit Booking Modal */}
+      {addBookingOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--plum-900)]/60 backdrop-blur-xs p-4"
+          onClick={() => setAddBookingOpen(false)}
+        >
+          <div
+            className="w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <CalendarCheck className="h-5 w-5 text-[var(--plum-700)]" />
+                <h2 className="font-editorial text-2xl font-bold">
+                  New Consultation / Factory Visit
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAddBookingOpen(false)}
+                className="rounded-lg p-1.5 hover:bg-[var(--plum-50)] cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateManualBooking} className="space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Client Name *</label>
+                  <input
+                    required
+                    value={bookingForm.name}
+                    onChange={(e) => setBookingForm({ ...bookingForm, name: e.target.value })}
+                    placeholder="Client Full Name"
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1">10-Digit Mobile *</label>
+                  <input
+                    required
+                    pattern="[6-9][0-9]{9}"
+                    value={bookingForm.phone}
+                    onChange={(e) => setBookingForm({ ...bookingForm, phone: e.target.value })}
+                    placeholder="9897891918"
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold mb-1">City / Location *</label>
+                  <input
+                    required
+                    value={bookingForm.city}
+                    onChange={(e) => setBookingForm({ ...bookingForm, city: e.target.value })}
+                    placeholder="City & Sector"
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Booking Type *</label>
+                  <select
+                    value={bookingForm.visitType}
+                    onChange={(e) =>
+                      setBookingForm({
+                        ...bookingForm,
+                        visitType: e.target.value as
+                          | "Free Consultation"
+                          | "Factory Visit"
+                          | "Site Visit",
+                      })
+                    }
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm"
+                  >
+                    <option value="Factory Visit">Factory Visit</option>
+                    <option value="Free Consultation">Free Consultation</option>
+                    <option value="Site Visit">Site Visit</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Project Scope</label>
+                  <select
+                    value={bookingForm.propertyType}
+                    onChange={(e) =>
+                      setBookingForm({ ...bookingForm, propertyType: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm"
+                  >
+                    <option value="Turnkey Home (Design + Construction)">
+                      Turnkey Home (Design + Construction)
+                    </option>
+                    <option value="2 BHK / 3 BHK Interior">2 BHK / 3 BHK Interior</option>
+                    <option value="4+ BHK / Independent Villa">4+ BHK / Independent Villa</option>
+                    <option value="Modular Kitchen & Wardrobes">Modular Kitchen &amp; Wardrobes</option>
+                    <option value="Custom Furniture">Custom Furniture</option>
+                    <option value="Wall Paneling, Ceilings & Flooring">
+                      Wall Paneling, Ceilings &amp; Flooring
+                    </option>
+                    <option value="Commercial / Office / Salon">Commercial / Office / Salon</option>
+                    <option value="Exterior Elevation">Exterior Elevation</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Plot Size / Area</label>
+                  <input
+                    value={bookingForm.plotSize}
+                    onChange={(e) => setBookingForm({ ...bookingForm, plotSize: e.target.value })}
+                    placeholder="e.g., 30x50 ft"
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Preferred Date</label>
+                  <input
+                    type="date"
+                    value={bookingForm.preferredDate}
+                    onChange={(e) =>
+                      setBookingForm({ ...bookingForm, preferredDate: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Time Slot</label>
+                  <select
+                    value={bookingForm.preferredSlot}
+                    onChange={(e) =>
+                      setBookingForm({ ...bookingForm, preferredSlot: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm"
+                  >
+                    {TIME_SLOTS.map((slot) => (
+                      <option key={slot} value={slot}>
+                        {slot}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold mb-1">Notes</label>
+                <textarea
+                  rows={2}
+                  value={bookingForm.message}
+                  onChange={(e) => setBookingForm({ ...bookingForm, message: e.target.value })}
+                  placeholder="Material samples requested, floor plan notes..."
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm"
+                />
+              </div>
+
+              <Button type="submit" variant="primary" className="w-full" disabled={creatingBooking}>
+                {creatingBooking ? "Saving Booking..." : "Log Consultation / Factory Visit"}
+              </Button>
+            </form>
           </div>
         </div>
       )}
@@ -803,22 +1415,22 @@ export function AdminConsole({
       {/* Add Admin User Modal */}
       {addUserOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--plum-900)]/60 backdrop-blur-xs p-4"
           onClick={() => setAddUserOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-6 shadow-2xl space-y-4"
+            className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-[var(--accent-brass)]" />
+                <ShieldCheck className="h-5 w-5 text-[var(--plum-700)]" />
                 <h2 className="font-editorial text-2xl font-bold">Add Admin User</h2>
               </div>
               <button
                 type="button"
                 onClick={() => setAddUserOpen(false)}
-                className="rounded-lg p-1.5 hover:bg-[var(--bg-stone)] cursor-pointer"
+                className="rounded-lg p-1.5 hover:bg-[var(--plum-50)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -831,8 +1443,8 @@ export function AdminConsole({
                   required
                   value={newUserForm.fullName}
                   onChange={(e) => setNewUserForm({ ...newUserForm, fullName: e.target.value })}
-                  placeholder="e.g., Yash Singh"
-                  className="w-full rounded-xl border border-[var(--border-stone)] bg-white px-3.5 py-2 text-sm"
+                  placeholder="Full Name"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -842,8 +1454,8 @@ export function AdminConsole({
                     required
                     value={newUserForm.username}
                     onChange={(e) => setNewUserForm({ ...newUserForm, username: e.target.value })}
-                    placeholder="yash.singh"
-                    className="w-full rounded-xl border border-[var(--border-stone)] bg-white px-3.5 py-2 text-sm"
+                    placeholder="team.member"
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -853,7 +1465,7 @@ export function AdminConsole({
                     onChange={(e) =>
                       setNewUserForm({ ...newUserForm, role: e.target.value as AdminRole })
                     }
-                    className="w-full rounded-xl border border-[var(--border-stone)] bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm"
                   >
                     {(Object.keys(ROLE_LABELS) as AdminRole[]).map((r) => (
                       <option key={r} value={r}>
@@ -870,8 +1482,8 @@ export function AdminConsole({
                   type="email"
                   value={newUserForm.email}
                   onChange={(e) => setNewUserForm({ ...newUserForm, email: e.target.value })}
-                  placeholder="name@grayladderinterirors.com"
-                  className="w-full rounded-xl border border-[var(--border-stone)] bg-white px-3.5 py-2 text-sm"
+                  placeholder="member@spacedezain.com"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm"
                 />
               </div>
               <div>
@@ -883,10 +1495,10 @@ export function AdminConsole({
                   value={newUserForm.password}
                   onChange={(e) => setNewUserForm({ ...newUserForm, password: e.target.value })}
                   placeholder="••••••••"
-                  className="w-full rounded-xl border border-[var(--border-stone)] bg-white px-3.5 py-2 text-sm"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm"
                 />
               </div>
-              <Button type="submit" variant="brass" className="w-full" disabled={creatingUser}>
+              <Button type="submit" variant="primary" className="w-full" disabled={creatingUser}>
                 {creatingUser ? "Creating..." : "Create Admin Account"}
               </Button>
             </form>
@@ -897,11 +1509,11 @@ export function AdminConsole({
       {/* Reset Password Modal */}
       {resetTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--plum-900)]/60 backdrop-blur-xs p-4"
           onClick={() => setResetTarget(null)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-offwhite)] p-6 shadow-2xl space-y-4"
+            className="w-full max-w-sm rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -911,7 +1523,7 @@ export function AdminConsole({
               <button
                 type="button"
                 onClick={() => setResetTarget(null)}
-                className="rounded-lg p-1 hover:bg-[var(--bg-stone)] cursor-pointer"
+                className="rounded-lg p-1 hover:bg-[var(--plum-50)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -922,10 +1534,10 @@ export function AdminConsole({
               value={resetPasswordVal}
               onChange={(e) => setResetPasswordVal(e.target.value)}
               placeholder="New password (min 8 characters)"
-              className="w-full rounded-xl border border-[var(--border-stone)] bg-white px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm"
             />
             <Button
-              variant="charcoal"
+              variant="primary"
               className="w-full"
               onClick={async () => {
                 if (resetPasswordVal.length < 8) {

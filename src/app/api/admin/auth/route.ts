@@ -49,10 +49,14 @@ export async function POST(req: Request) {
       meta: null,
     });
 
+    const isHttps =
+      req.headers.get("x-forwarded-proto") === "https" ||
+      new URL(req.url).protocol === "https:";
+
     res.cookies.set(ADMIN_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
+      secure: isHttps,
       path: "/",
       maxAge: 60 * 60 * 24,
     });

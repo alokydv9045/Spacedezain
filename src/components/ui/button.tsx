@@ -8,18 +8,24 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        brass:
-          "bg-[var(--accent-brass)] text-white hover:bg-[var(--accent-brass-hover)] shadow-sm",
-        charcoal:
-          "bg-[var(--bg-charcoal)] text-[var(--text-on-dark)] hover:bg-[var(--bg-charcoal-soft)] shadow-sm",
+        // Primary button on light surfaces: white text on plum
+        primary:
+          "bg-[var(--plum-700)] text-white hover:bg-[var(--plum-900)] shadow-sm",
+        // Button on plum sections: dark text on gold
+        gold:
+          "bg-[var(--gold-500)] text-[var(--plum-900)] hover:bg-[var(--gold-300)] shadow-sm",
+        // Deep plum secondary dark button
+        plumDark:
+          "bg-[var(--plum-900)] text-white hover:bg-[var(--plum-700)] shadow-sm",
+        // Subtle plum-tinted surface button
+        plumTint:
+          "bg-[var(--plum-50)] text-[var(--plum-700)] border border-[var(--plum-100)] hover:bg-[var(--plum-100)]",
         outline:
-          "border border-[var(--border-stone)] bg-transparent text-[var(--text-charcoal)] hover:bg-[var(--bg-stone)]",
+          "border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--plum-50)] hover:border-[var(--plum-300)]",
         ghost:
-          "text-[var(--text-charcoal)] hover:bg-[var(--bg-stone)]",
+          "text-[var(--text)] hover:bg-[var(--plum-50)]",
         whatsapp:
           "bg-[var(--accent-whatsapp)] text-white hover:brightness-95 shadow-sm",
-        rainbow:
-          "btn-rainbow-border text-white shadow-md",
       },
       size: {
         default: "h-11 px-5 py-2.5",
@@ -29,7 +35,7 @@ const buttonVariants = cva(
       },
     },
     defaultVariants: {
-      variant: "brass",
+      variant: "primary",
       size: "default",
     },
   }

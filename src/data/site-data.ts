@@ -1,9 +1,12 @@
-export type ServiceGroup = "Residential" | "Kitchens" | "Commercial" | "Specialty";
+export type ServiceGroup =
+  | "Modular & Furniture"
+  | "Turnkey Residential"
+  | "Commercial & Civil"
+  | "Surfaces & Exterior";
 
 export interface ServiceItem {
   slug: string;
   title: string;
-  titleHi: string;
   group: ServiceGroup;
   shortDesc: string;
   overview: string;
@@ -12,14 +15,17 @@ export interface ServiceItem {
   timeline: string;
   subServices: string[];
   deliverables: string[];
+  seoTitle: string;
+  seoDescription: string;
+  keywords: string[];
 }
 
 export interface ProjectItem {
   slug: string;
   title: string;
-  category: "Home" | "Kitchen" | "Salon & Spa" | "Commercial";
+  category: "Residential" | "Modular Kitchen" | "Commercial" | "Turnkey & Exterior";
   style: "Modern" | "Contemporary" | "Classic" | "Minimalist";
-  locality: string;
+  scopeLabel: string;
   bhkOrArea: string;
   duration: string;
   budgetRange: string;
@@ -36,607 +42,617 @@ export interface ProjectItem {
   };
 }
 
-export interface MaterialItem {
-  id: string;
-  name: string;
-  category: "Wallpapers" | "Curtains & Blinds" | "Laminates & Plywood" | "Hardware & Lighting";
-  hsnCode: string;
-  modes: ("Retail" | "B2B Wholesale")[];
-  startingPrice: string;
-  image: string;
-  specs: string;
-}
+export const HERO_BACKGROUND = {
+  src: "/images/hero/Warm Modern Luxury Living Room.png",
+  alt: "Warm modern luxury living room by Space Dezain featuring WPC fluted wall paneling, backlit display shelving, gold-veined marble wall, custom sofa, and recessed track lighting",
+} as const;
 
-export interface LocalityItem {
-  slug: string;
-  name: string;
-  tagline: string;
-  landmarks: string;
-  popularProjects: string;
-  avgTimeline: string;
-}
-
-export interface BlogPostItem {
-  slug: string;
-  title: string;
-  category: string;
-  readTime: string;
-  date: string;
-  image: string;
-  excerpt: string;
-  highlights: string[];
-}
-
-export const HERO_SLIDES = [
+export const HOMEPAGE_HIGHLIGHTS = [
   {
-    src: "/images/hero/hero-moody-living.png",
-    alt: "Moody luxury living room with dark marble wall, circular halo chandelier, and warm curved shelving by Gray Ladder Interior",
-    label: "Gomti Nagar · Luxury Living",
+    title: "15 years",
+    text: "Industry experience",
   },
   {
-    src: "/images/hero/hero-sunlit-living.png",
-    alt: "Sunlit modern luxury living room with fluted walnut paneling, curved cove lighting, and ochre accent chair by Gray Ladder Interior",
-    label: "Sushant Golf City · Villa Lounge",
+    title: "In-house plant",
+    text: "Kitchens, wardrobes, furniture",
   },
   {
-    src: "/images/hero/hero-warm-living.png",
-    alt: "Warm modern living room with sculptural boucle sofa, marble coffee table, and backlit fluted arch by Gray Ladder Interior",
-    label: "Indira Nagar · Contemporary Residence",
+    title: "Single window",
+    text: "Design to execution",
+  },
+] as const;
+
+export const HOMEPAGE_WHAT_WE_DO = [
+  {
+    slug: "modular-kitchen-design",
+    href: "/products/modular-kitchens-wardrobes",
+    title: "Modular kitchens",
+    description: "Built in our own plant.",
+    image: "/images/kitchen-greige-led.png",
+    catalogFilter: "Modular Kitchens & Wardrobes",
+  },
+  {
+    slug: "bedroom-interior-design",
+    href: "/products/modular-kitchens-wardrobes",
+    title: "Wardrobes",
+    description: "Made to fit your room.",
+    image: "/images/master-suite-marble.png",
+    catalogFilter: "Modular Kitchens & Wardrobes",
+  },
+  {
+    slug: "full-house-interior-design",
+    href: "/products/furniture",
+    title: "Custom furniture",
+    description: "Full custom pieces, factory direct.",
+    image: "/images/hero/Warm Modern Luxury Living Room.png",
+    catalogFilter: "Furniture",
+  },
+  {
+    slug: "full-house-interior-design",
+    href: "/products/wall-paneling",
+    title: "Wall paneling and ceilings",
+    description: "A wide choice of materials.",
+    image: "/images/bedroom-tufted-chandelier.png",
+    catalogFilter: "Wall Paneling & Luxury Paneling",
+  },
+  {
+    slug: "turnkey-interior-design",
+    href: "/products/flooring-and-surfaces",
+    title: "Flooring",
+    description: "Options for every space.",
+    image: "/images/salon-brass-led.png",
+    catalogFilter: "Flooring & Surfaces",
+  },
+  {
+    slug: "turnkey-interior-design",
+    href: "/services/turnkey-interior-design",
+    title: "Exterior elevations",
+    description: "A finished look from outside.",
+    image: "/images/studio-office-fluted.png",
+    catalogFilter: "Doors & Windows",
   },
 ] as const;
 
 export const SERVICES: ServiceItem[] = [
   {
-    slug: "full-house-interior-design",
-    title: "Full House Interior Design",
-    titleHi: "संपूर्ण घर का इंटीरियर डिज़ाइन",
-    group: "Residential",
-    shortDesc: "End-to-end 2/3/4 BHK & villa interiors tailored to Lucknow lifestyles.",
+    slug: "turnkey-interior-design",
+    title: "Turnkey Interior Design & Construction",
+    group: "Turnkey Residential",
+    shortDesc:
+      "End-to-end plot-to-key execution led by in-house civil engineers, designers, and our own plant.",
     overview:
-      "Complete turnkey residential design from space planning and 3D visualization to false ceiling, electrical, custom carpentry, and soft furnishings.",
-    image: "/images/master-suite-marble.png",
-    priceRange: "₹6.5L – ₹28L+",
-    timeline: "6 – 10 Weeks",
+      "Complete turnkey interior design and civil construction under a single window—from structural layout, masonry, MEP, and exterior elevations to flooring, ceilings, doors/windows, and factory-built kitchens, wardrobes, and custom furniture.",
+    image: "/images/hero/Warm Modern Luxury Living Room.png",
+    priceRange: "Single-Window Turnkey",
+    timeline: "6 – 16 Weeks",
     subServices: [
-      "2 BHK / 3 BHK / 4 BHK Apartments",
-      "Independent Villas & Bungalows",
-      "Living & Dining Room Design",
-      "False Ceiling & Cove Lighting",
+      "Civil Structure, Masonry, Plumbing & Electrical Execution",
+      "Exterior Elevations, Facade Louvers & Architectural Glazing",
+      "3D Interior Visualization & Complete Working Drawings",
+      "Factory-Manufactured Kitchens, Wardrobes & Furniture",
     ],
     deliverables: [
-      "2D Furniture & Electrical Layouts",
-      "Photorealistic 3D Renders",
-      "BWP Marine Ply & Branded Hardware",
-      "5-Year Structural Warranty",
+      "Dedicated In-House Civil Engineer + Interior Designer Pair",
+      "Zero Middleman Commissions — Direct Manufacturer Pricing",
+      "Coordinated Milestone Schedule from Bare Shell to Handover",
+      "Single-Point Accountability Across Civil & Interiors",
+    ],
+    seoTitle: "Turnkey Interior Design & Construction Firm — Single-Window Execution",
+    seoDescription:
+      "Complete turnkey interior design & construction backed by 15 years experience, in-house civil engineers & designers, and direct factory manufacturing.",
+    keywords: [
+      "turnkey interior design and construction",
+      "home construction and interior company",
+      "single window turnkey interiors",
+      "exterior elevation and civil contractors",
+    ],
+  },
+  {
+    slug: "full-house-interior-design",
+    title: "Full House Interior Design",
+    group: "Turnkey Residential",
+    shortDesc:
+      "Complete residence interiors spanning living room, dining, bedrooms, ceilings, walls & furnishings.",
+    overview:
+      "Cohesive full-home design and execution across apartments, villas, and independent floors—combining bespoke sofas, beds, dining tables, wardrobes, WPC/marble wall paneling, gypsum cove ceilings, SPC/marble flooring, lighting, and custom drapes.",
+    image: "/images/master-suite-marble.png",
+    priceRange: "Factory Direct",
+    timeline: "5 – 10 Weeks",
+    subServices: [
+      "Living Room, Dining & Foyer Interior Architecture",
+      "Master Suite, Kids' Room & Study Furniture",
+      "Wall Paneling, False Ceilings & Italian/SPC Flooring",
+      "Architectural Lighting, Curtains, Blinds & Soft Furnishings",
+    ],
+    deliverables: [
+      "Full 3D Renders & Room-by-Room Material Boards",
+      "Factory-Built Custom Furniture Proportioned to Plan",
+      "Clean On-Site False Ceiling, Electrical & Painting Execution",
+      "Zero Vendor Markups Across 7 Product Categories",
+    ],
+    seoTitle: "Full House Interior Design — Factory-Built Furniture & Turnkey Finish",
+    seoDescription:
+      "Design and furnish your entire 2BHK, 3BHK, or independent villa with Space Dezain's in-house designers and direct manufacturing plant.",
+    keywords: [
+      "full house interior design",
+      "complete home interior designer",
+      "villa and apartment turnkey interiors",
+      "factory custom home furniture",
     ],
   },
   {
     slug: "bedroom-interior-design",
-    title: "Bedroom & Wardrobe Design",
-    titleHi: "बेडरूम और वार्डरोब डिज़ाइन",
-    group: "Residential",
-    shortDesc: "Serene master suites, backlit marble feature walls & floor-to-ceiling wardrobes.",
+    title: "Bedroom Interior Design",
+    group: "Modular & Furniture",
+    shortDesc:
+      "Master & kids' bedrooms with hydraulic beds, custom wardrobes, acoustic paneling & cove lighting.",
     overview:
-      "Thoughtfully proportioned bedrooms combining acoustic calm, warm cove lighting, upholstered headboards, and space-saving sliding or hinged wardrobes.",
+      "Peaceful, storage-rich bedrooms crafted under one roof: custom hydraulic king/queen beds, cushioned or backlit onyx headboards, floor-to-ceiling hinged or sliding wardrobes, walk-in closets, dressing consoles, wooden flooring, and warm 3000K lighting.",
     image: "/images/bedroom-tufted-chandelier.png",
-    priceRange: "₹1.8L – ₹5.5L",
+    priceRange: "Factory Direct",
     timeline: "3 – 5 Weeks",
     subServices: [
-      "Master Suite Interiors",
-      "Kids' & Guest Bedrooms",
-      "Walk-in & Sliding Wardrobes",
-      "Dressing Units & TV Consoles",
+      "King & Queen Hydraulic Storage Beds & Headboards",
+      "Hinged, Sliding & Glass-Profile Wardrobes with Lofts",
+      "Walk-In Closet Systems & Internal Drawer Organizers",
+      "Upholstered Headboards, WPC Louvers & Blackout Drapes",
     ],
     deliverables: [
-      "Custom Upholstered Bed & Backwall",
-      "Soft-Close Hettich / Blum Channels",
-      "Layered Ambient + Task Lighting",
-      "Curtains, Blinds & Sheers",
+      "Millimeter-Accurate Site Measurement & Ergonomics",
+      "Moisture-Safe BWP 710 Plywood & HDHMR Carcasses",
+      "Dressing Units, Bedside Tables & Study Corners",
+      "Warm Cove Ceiling & Motorized Curtain Track Prep",
+    ],
+    seoTitle: "Bedroom Interior Design — Hydraulic Beds, Wardrobes & Walk-In Closets",
+    seoDescription:
+      "Bespoke master bedroom and kids' room interiors with plant-made hydraulic beds, sliding wardrobes, acoustic headboards, and cove lighting.",
+    keywords: [
+      "bedroom interior design",
+      "master bedroom wardrobe and bed",
+      "walk in closet interior designer",
+      "hydraulic storage bed manufacturer",
     ],
   },
   {
     slug: "modular-kitchen-design",
-    title: "Modular Kitchens",
-    titleHi: "मॉड्यूलर किचन डिज़ाइन",
-    group: "Kitchens",
-    shortDesc: "L-shaped, U-shaped, parallel, straight & island kitchens built for Indian cooking.",
+    title: "Modular Kitchen Design",
+    group: "Modular & Furniture",
+    shortDesc:
+      "Straight, L-shaped, U-shaped, parallel & island kitchens fabricated in our own plant.",
     overview:
-      "Heavy-duty BWP 710 marine plywood carcasses paired with acrylic, PU, or matte laminate shutters, quartz countertops, and under-cabinet LED strips.",
+      "Automated factory fabrication on calibrated BWP 710 marine plywood and HDHMR cores—featuring high-gloss acrylic, multi-coat dust-free PU paint, membrane, laminate, and aluminium glass-profile shutters built directly in our manufacturing plant.",
     image: "/images/kitchen-greige-led.png",
-    priceRange: "₹1.4L – ₹4.8L",
+    priceRange: "Factory Direct",
     timeline: "25 – 35 Days",
     subServices: [
-      "L-Shaped & U-Shaped Kitchens",
-      "Parallel & Straight Kitchens",
-      "Island & Wooden Finish Kitchens",
-      "Pantry Tall Units & Magic Corners",
+      "Straight, L-Shaped, U-Shaped, Parallel & Island Layouts",
+      "Acrylic, PU-Painted, Membrane, Laminate & Glass Shutters",
+      "Tandem Drawers, Tall Pull-Out Pantries & Corner Carousels",
+      "Quartz, Granite & Sintered Stone Countertop Fabrication",
     ],
     deliverables: [
-      "Moisture & Termite Resistant Carcass",
-      "Soft-Close Tandem Drawers",
-      "Chimney, Hob & Appliance Integration",
-      "10-Year Hardware & Hinges Warranty",
+      "Zero-Bubble CNC Edge-Banding & Precision Drilling",
+      "Factory Inspection Before Dispatch",
+      "Direct Manufacturer Pricing — No Dealer Commission",
+      "Professional Installation by Plant Technicians",
+    ],
+    seoTitle: "Modular Kitchen Design & Factory Manufacturer — Zero Middlemen",
+    seoDescription:
+      "Plant-manufactured L-shaped, U-shaped, parallel & island modular kitchens with acrylic, PU & glass-profile shutters at factory-direct pricing.",
+    keywords: [
+      "modular kitchen design",
+      "in-house modular kitchen factory",
+      "L shaped and island modular kitchen",
+      "BWP plywood HDHMR kitchen cabinets",
     ],
   },
   {
     slug: "kitchen-design-services",
-    title: "Bespoke Kitchen Remodeling",
-    titleHi: "किचन रीमॉडलिंग सेवाएं",
-    group: "Kitchens",
-    shortDesc: "Patterned tile floors, brass hardware, and ergonomic wet/dry zones.",
+    title: "Kitchen Design Services",
+    group: "Surfaces & Exterior",
+    shortDesc:
+      "End-to-end kitchen civil, plumbing, electrical, countertops, backsplash & built-in appliance integration.",
     overview:
-      "Upgrade legacy kitchens in Lucknow with better ventilation, waterproof plumbing zones, fluted glass uppers, and statement floor tiling.",
+      "Beyond cabinets: our civil engineers and kitchen specialists handle complete kitchen renovation and civil prep—plumbing lines, concealed electrical load distribution for chimneys/hobs/ovens, utility sinks, dado tiling, flooring, and lighting.",
     image: "/images/kitchen-teal-brass.png",
-    priceRange: "₹1.2L – ₹3.5L",
-    timeline: "20 – 30 Days",
+    priceRange: "Custom Scope",
+    timeline: "3 – 5 Weeks",
     subServices: [
-      "Civil & Plumbing Rework",
-      "Designer Backsplash & Flooring",
-      "Glass-Front Display Cabinetry",
-      "Under-Cabinet Task Lighting",
+      "Work-Triangle Ergonomic Layout & Civil Wall Alterations",
+      "Concealed Plumbing, Chimney Ducting & Electrical Load Prep",
+      "Built-In Hob, Chimney, Dishwasher & Tall Appliance Units",
+      "Subway/Mosaic Backsplash, Utility Area & Task LED Lighting",
     ],
     deliverables: [
-      "Ergonomic Work-Triangle Plan",
-      "Anti-Skid & Stain-Resistant Tiles",
-      "Brushed Brass or Matte Black Pulls",
-      "Complete Civil + Carpentry Execution",
+      "Verified Civil & MEP Kitchen Execution Drawings",
+      "Seamless Countertop & Undermount Sink Integration",
+      "Single-Window Coordination Between Civil & Kitchen Fitters",
+      "Clean Snag-Free Handover Ready for Daily Indian Cooking",
+    ],
+    seoTitle: "Complete Kitchen Design Services — Civil, Plumbing, Countertops & Appliances",
+    seoDescription:
+      "Full-scope kitchen design and renovation covering civil modifications, MEP plumbing/electrical, sintered stone counters, backsplashes & built-in appliances.",
+    keywords: [
+      "kitchen design services",
+      "kitchen renovation turnkey contractor",
+      "built in hob chimney appliance kitchen",
+      "quartz and sintered stone kitchen counters",
     ],
   },
   {
     slug: "salon-and-spa-interiors",
     title: "Salon & Spa Interiors",
-    titleHi: "सैलून और स्पा इंटीरियर",
-    group: "Commercial",
-    shortDesc: "High-converting luxury salons with LED brass mirrors, terrazzo & hair-wash zones.",
+    group: "Commercial & Civil",
+    shortDesc:
+      "High-craft turnkey fit-outs for hair salons, beauty studios, wellness spas & aesthetic clinics.",
     overview:
-      "Specialized commercial interiors for unisex salons, skin clinics, and spas in Lucknow—engineered for lighting accuracy, plumbing durability, and Instagrammable appeal.",
+      "Specialized commercial salon and spa interiors balancing serene ambiance with heavy daily wet-zone performance—custom styling stations with brass inlay backlit mirrors, shampoo plumbing prep, terrazzo/waterproof flooring, acoustic ceilings, and crisp CRI 90+ lighting.",
     image: "/images/salon-brass-led.png",
-    priceRange: "₹4.5L – ₹18L",
-    timeline: "4 – 7 Weeks",
+    priceRange: "Turnkey Commercial",
+    timeline: "4 – 8 Weeks",
     subServices: [
-      "Unisex Salon Styling Stations",
-      "Backwash & Pedicure Plumbing",
-      "LED Oval Brass Mirrors",
-      "Reception & Retail Display Counters",
+      "Reception Lounge, Display Joinery & Custom Styling Stations",
+      "Shampoo Zone Plumbing, Waterproofing & Pedicure Fit-Outs",
+      "Brushed Brass Mirror Frames, Fluted Wall Cladding & Terrazzo",
+      "True-Color CRI 90+ Vanity Lighting & HVAC Ceiling Grids",
     ],
     deliverables: [
-      "CRI 90+ True-Tone Lighting Plan",
-      "Waterproof Terrazzo / Tile Flooring",
-      "Concealed Salon Electrical & Drainage",
-      "Turnkey Handover on Fixed Deadline",
+      "Factory Pre-Fabrication for Fast Commercial Opening",
+      "Wet-Zone Waterproof Civil & MEP Engineering",
+      "Exterior Storefront Glazing, Signage Wall & Lighting",
+      "Predictable Budget Directly from Our Plant",
+    ],
+    seoTitle: "Salon & Spa Interior Design — Commercial Turnkey Fit-Outs",
+    seoDescription:
+      "Luxury turnkey hair salon, beauty studio, and spa interior design with custom brass styling stations, waterproof flooring, MEP plumbing, and lighting.",
+    keywords: [
+      "salon interior design",
+      "spa and aesthetic clinic turnkey fit out",
+      "commercial salon styling station furniture",
+      "luxury salon interior contractor",
     ],
   },
   {
     slug: "office-and-commercial-interiors",
-    title: "Office, Café & Retail Interiors",
-    titleHi: "ऑफिस, कैफे और रिटेल इंटीरियर",
-    group: "Commercial",
-    shortDesc: "Executive cabins, fluted wood paneling, cafés, and showroom spaces.",
+    title: "Office & Commercial Interiors",
+    group: "Commercial & Civil",
+    shortDesc:
+      "Corporate offices, executive cabins, showrooms, retail stores & exterior commercial facades.",
     overview:
-      "Functional, brand-forward commercial environments for offices, cafés, boutiques, and showrooms across Gomti Nagar, Hazratganj, and Vibhuti Khand.",
+      "Fast-track commercial interior design and turnkey construction backed by 15 years of industry experience—featuring executive tables, workstations, acoustic glass-partition cabins, magnetic track lighting, commercial flooring, and exterior elevations.",
     image: "/images/studio-office-fluted.png",
-    priceRange: "₹3.5L – ₹25L+",
-    timeline: "4 – 8 Weeks",
+    priceRange: "Turnkey Commercial",
+    timeline: "4 – 10 Weeks",
     subServices: [
-      "Executive Cabins & Workstations",
-      "Acoustic Fluted Wall Paneling",
-      "Café & Restaurant Seating Zones",
-      "Retail Showroom Displays",
+      "Executive Cabins, Ergonomic Workstations & Boardrooms",
+      "Fluted Glass Partitions, Acoustic Panels & Grid Ceilings",
+      "Retail Showrooms, Café Fit-Outs & Exterior Facades",
+      "Structured IT/Power Cabling, Magnetic Tracks & HVAC Prep",
     ],
     deliverables: [
-      "Space Utilization & Traffic Flow Plan",
-      "Brand Signage & Linear Pendant Lighting",
-      "Fire-Retardant Laminates & Acoustics",
-      "B2B GST Invoicing & Turnkey Delivery",
+      "Parallel Civil Execution + Factory Workstation Production",
+      "Heavy-Duty Commercial Laminates, Veneer & Aluminium Frames",
+      "Single-Point Civil & Interior Engineering Supervision",
+      "Minimal Lease Downtime & Clear Milestone Handover",
     ],
-  },
-  {
-    slug: "interior-decorators-materials",
-    title: "Interior Décor & Materials (Retail & B2B)",
-    titleHi: "इंटीरियर डेकोर और मटेरियल",
-    group: "Specialty",
-    shortDesc: "HSN-compliant supply & installation of wallpapers, curtains, blinds & laminates.",
-    overview:
-      "Direct retail and wholesale sourcing of curated wallpapers, sheer & blackout curtains, motorized blinds, fluted panels, and architectural lighting.",
-    image: "/images/master-suite-marble.png",
-    priceRange: "₹25,000 – Wholesale",
-    timeline: "3 – 10 Days",
-    subServices: [
-      "Imported & Textured Wallpapers",
-      "Double-Layer Curtains & Motorized Blinds",
-      "PVC / WPC Fluted Panels & Louvers",
-      "3D Visualization & Turnkey Execution",
-    ],
-    deliverables: [
-      "HSN-Compliant GST Billing",
-      "On-Site Measurement & Installation",
-      "Architect & Builder Bulk Pricing",
-      "Curated Sample Book Consultation",
+    seoTitle: "Office & Commercial Interior Design — Executive Workspaces & Showrooms",
+    seoDescription:
+      "Turnkey office, showroom, and commercial interiors with factory-built executive desks, glass partitions, acoustic panels, and civil execution.",
+    keywords: [
+      "office interior design",
+      "commercial turnkey interior contractor",
+      "corporate workstation furniture manufacturer",
+      "retail showroom interior execution",
     ],
   },
 ];
 
+export const LEGACY_SERVICE_REDIRECTS: Record<string, string> = {
+  "modular-kitchens": "/services/modular-kitchen-design",
+  "wardrobes-and-closets": "/services/bedroom-interior-design",
+  "custom-furniture": "/products/furniture",
+  "wall-paneling-and-ceilings": "/products/wall-paneling",
+  "flooring-and-surfaces": "/products/flooring-and-surfaces",
+  "exterior-elevations": "/services/turnkey-interior-design",
+  "turnkey-home-interior-construction": "/services/turnkey-interior-design",
+  "commercial-turnkey-spaces": "/services/office-and-commercial-interiors",
+};
+
+export const MANUFACTURING_CAPABILITIES = [
+  {
+    code: "01",
+    title: "CNC Panel Sizing & Edge-Banding",
+    description:
+      "Automated cutting and zero-gap PUR edge-banding on calibrated BWP 710 marine plywood and HDHMR cores for kitchens, wardrobes, and TV units.",
+    spec: "Millimeter tolerance · Zero manual chipping",
+  },
+  {
+    code: "02",
+    title: "Dust-Free PU, Acrylic & Veneer Finish Bay",
+    description:
+      "Dedicated surface finishing setup for multi-coat satin/high-gloss PU paint, zero-bubble acrylic lamination, membrane pressing, and natural wood veneer.",
+    spec: "Uniform mirror / matte coat depth",
+  },
+  {
+    code: "03",
+    title: "Custom Furniture & Upholstery Line",
+    description:
+      "Kiln-dried solid timber joinery, 40-density seating upholstery, hydraulic king/queen beds, dining tables, and bespoke commercial stations.",
+    spec: "Made to your floor-plan dimensions",
+  },
+  {
+    code: "04",
+    title: "Pre-Dispatch Dry Fit & Hardware Check",
+    description:
+      "Tandem boxes, soft-close sliding channels, concealed hinges, and tall larder units are checked before dispatch—so site installation stays fast and clean.",
+    spec: "Zero middleman markups · Factory visit open",
+  },
+] as const;
+
+export const MATERIALS_SHOWCASE_BOARD = [
+  {
+    title: "WPC Fluted & Charcoal Louvers",
+    categorySlug: "wall-paneling",
+    tags: "Termite-Proof · Dry-Fix Cladding",
+    image: "/images/studio-office-fluted.png",
+  },
+  {
+    title: "Book-Matched Marble & Backlit Onyx",
+    categorySlug: "wall-paneling",
+    tags: "Natural Stone · Ambient LED Slab",
+    image: "/images/bedroom-tufted-chandelier.png",
+  },
+  {
+    title: "High-Gloss Acrylic, PU & Glass Shutters",
+    categorySlug: "modular-kitchens-wardrobes",
+    tags: "BWP 710 Plywood · HDHMR Core",
+    image: "/images/kitchen-greige-led.png",
+  },
+  {
+    title: "Italian Marble, SPC & Quartz Surfaces",
+    categorySlug: "flooring-and-surfaces",
+    tags: "Waterproof Planks · Stain-Proof Stone",
+    image: "/images/salon-brass-led.png",
+  },
+] as const;
+
 export const PROJECTS: ProjectItem[] = [
   {
-    slug: "gomti-nagar-backlit-master-suite",
-    title: "Backlit Marble Master Suite",
-    category: "Home",
+    slug: "turnkey-contemporary-residence",
+    title: "Turnkey Marble & Fluted Residence",
+    category: "Turnkey & Exterior",
     style: "Contemporary",
-    locality: "Gomti Nagar, Lucknow",
-    bhkOrArea: "4 BHK Villa · 2,600 sq.ft",
-    duration: "8 Weeks",
-    budgetRange: "₹16.5 Lakhs",
-    image: "/images/bedroom-tufted-chandelier.png",
-    beforeImage: "/images/studio-office-fluted.png",
+    scopeLabel: "Full Turnkey Civil + Interior",
+    bhkOrArea: "4 BHK Residence · 2,600 sq.ft",
+    duration: "10 Weeks",
+    budgetRange: "Factory-Direct Turnkey",
+    image: "/images/hero/Warm Modern Luxury Living Room.png",
+    beforeImage: "/images/master-suite-marble.png",
     summary:
-      "A calm sanctuary featuring a floor-to-ceiling backlit onyx-vein marble feature wall, custom tufted upholstery, and curved gypsum cove ceiling.",
+      "End-to-end residential execution featuring book-matched marble walls, custom living room seating, recessed ceiling profiles, and factory-built wardrobes.",
     challenge:
-      "The client wanted hotel-suite warmth without cluttering a compact 14x16 ft master bedroom.",
+      "Coordinating civil modifications, electrical automation, stone cladding, and bespoke furniture without contractor delays or cost escalations.",
     solution:
-      "We recessed warm 3000K LED profiles behind the headboard marble slab and paired sheer + blackout drapes to maximize natural daylight.",
-    materials: ["Backlit Porcelain Slab", "Velvet Tufted Bed", "3000K Profile LED", "Brushed Brass Chandelier"],
+      "Our in-house civil engineers executed structural and gypsum ceiling works on-site while our manufacturing plant built all kitchens, wardrobes, and sofas in parallel.",
+    materials: ["Book-Matched Marble", "BWP 710 Plywood", "Natural Wood Veneer", "Magnetic Track Lights"],
     testimonial: {
       quote:
-        "Gray Ladder transformed our bare shell into a calm luxury home on the exact promised date—with zero hidden costs.",
-      author: "Anurag & Priya Verma",
-      role: "Homeowners, Gomti Nagar",
+        "Having civil engineers, designers, and the furniture factory under one single window saved us months of follow-up and kept our budget completely predictable.",
+      author: "Homeowner",
+      role: "Turnkey Residential Client",
     },
   },
   {
-    slug: "indira-nagar-greige-modular-kitchen",
-    title: "Gloss Greige L-Shaped Kitchen",
-    category: "Kitchen",
+    slug: "factory-built-greige-modular-kitchen",
+    title: "Factory-Built Gloss Greige Modular Kitchen",
+    category: "Modular Kitchen",
     style: "Minimalist",
-    locality: "Indira Nagar, Lucknow",
-    bhkOrArea: "145 sq.ft Kitchen",
+    scopeLabel: "Modular Kitchen + Utility",
+    bhkOrArea: "150 sq.ft L-Shaped Kitchen",
     duration: "28 Days",
-    budgetRange: "₹3.4 Lakhs",
+    budgetRange: "Factory Direct",
     image: "/images/kitchen-greige-led.png",
     beforeImage: "/images/kitchen-teal-brass.png",
     summary:
-      "Sleek handleless greige acrylic shutters with black-framed fluted glass uppers, under-cabinet LED strips, and plinth glow lighting.",
+      "Precision L-shaped modular kitchen manufactured in our plant with high-gloss acrylic shutters, black glass-profile uppers, quartz counters, and plinth LEDs.",
     challenge:
-      "Limited natural light in a north-facing apartment kitchen and heavy daily Indian cooking needs.",
+      "Delivering heavy-duty daily Indian cooking durability alongside a clean, handleless architectural aesthetic.",
     solution:
-      "Installed BWP 710 marine ply carcasses, quartz countertops, high-suction concealed chimney, and 3-tier warm task lighting.",
-    materials: ["BWP 710 Marine Ply", "High-Gloss Acrylic", "Black Anodized Glass", "Hettich Soft-Close"],
+      "Used calibrated BWP plywood carcasses, zero-bubble acrylic fronts, tandem drawers, pull-out pantry units, and integrated chimney/hob plumbing.",
+    materials: ["BWP Plywood", "High-Gloss Acrylic", "Glass-Profile Shutters", "Quartz Countertop"],
     testimonial: {
       quote:
-        "The plinth lighting and tall pantry storage completely changed how our family uses the kitchen.",
-      author: "Dr. Shalini Srivastava",
-      role: "Indira Nagar",
+        "Seeing the shutters and hardware in the Space Dezain plant before installation gave us total confidence—the final fit is millimeter-accurate.",
+      author: "Residence Owner",
+      role: "Modular Kitchen Client",
     },
   },
   {
-    slug: "hazratganj-luxe-brass-salon",
-    title: "Aurelia Brass & Terrazzo Salon",
-    category: "Salon & Spa",
+    slug: "backlit-onyx-master-suite",
+    title: "Backlit Marble & Tufted Master Suite",
+    category: "Residential",
     style: "Modern",
-    locality: "Hazratganj, Lucknow",
-    bhkOrArea: "1,150 sq.ft Commercial",
-    duration: "5 Weeks",
-    budgetRange: "₹9.8 Lakhs",
-    image: "/images/salon-brass-led.png",
+    scopeLabel: "Master Suite + Walk-in Closet",
+    bhkOrArea: "Master Bedroom Suite",
+    duration: "4 Weeks",
+    budgetRange: "Factory Direct",
+    image: "/images/bedroom-tufted-chandelier.png",
     beforeImage: "/images/master-suite-marble.png",
     summary:
-      "A boutique unisex salon designed around custom brass-rimmed oval LED mirrors, terrazzo floors, and gold-accented styling stations.",
+      "Serene master bedroom integrating a backlit onyx/marble feature wall, custom hydraulic double bed, bedside units, and walk-in wardrobe.",
     challenge:
-      "Needed 6 styling stations, concealed hair-wash plumbing, and flattering CRI 90+ lighting within a 35-day lease fit-out window.",
+      "Balancing warm hotel-suite lighting and generous hydraulic storage without crowding circulation around the bed.",
     solution:
-      "Pre-fabricated the mirror consoles in our Lucknow workshop while civil and terrazzo work ran in parallel on-site.",
-    materials: ["PVD Gold Stainless Steel", "Terrazzo Vitrified Tiles", "CRI 90+ LED Mirrors", "PU Matte Consoles"],
+      "Fabricated a custom king hydraulic bed and sleek wall-mounted bedside tables in our plant, paired with recessed 3000K cove ceiling lighting.",
+    materials: ["Backlit Onyx Panel", "Upholstered Headboard", "HDHMR", "PU Matte Finish"],
     testimonial: {
       quote:
-        "Clients walk in and immediately take photos. Our bookings jumped within the first month of opening.",
-      author: "Ritu Kapoor",
-      role: "Founder, Aurelia Salon",
+        "Every piece—from the bed storage to the wardrobe organizers and lighting—was coordinated cleanly by one team.",
+      author: "Villa Client",
+      role: "Residential Interior",
     },
   },
   {
-    slug: "sushant-golf-city-marble-suite",
-    title: "Warm Cove & Marble Residence",
-    category: "Home",
+    slug: "brass-terrazzo-commercial-salon",
+    title: "Commercial Salon & Studio Fit-Out",
+    category: "Commercial",
     style: "Modern",
-    locality: "Sushant Golf City, Lucknow",
-    bhkOrArea: "3 BHK · 1,950 sq.ft",
-    duration: "7 Weeks",
-    budgetRange: "₹12.8 Lakhs",
-    image: "/images/master-suite-marble.png",
-    beforeImage: "/images/bedroom-tufted-chandelier.png",
+    scopeLabel: "Commercial Turnkey",
+    bhkOrArea: "1,150 sq.ft Commercial",
+    duration: "5 Weeks",
+    budgetRange: "Turnkey Commercial",
+    image: "/images/salon-brass-led.png",
+    beforeImage: "/images/studio-office-fluted.png",
     summary:
-      "Expansive Italian-vein marble flooring, recessed perimeter cove ceiling, and floor-to-ceiling layered drapery.",
+      "Turnkey commercial interior featuring brushed brass inlay mirrors, seamless terrazzo flooring, custom styling consoles, and high-CRI lighting.",
     challenge:
-      "Creating cohesive flow between the lounge seating, TV console, and sleeping zone.",
+      "Delivering concealed wet-zone plumbing, heavy electrical load balancing, and custom brass joinery on a tight commercial opening deadline.",
     solution:
-      "Used continuous marble flooring, concealed AC linear grilles, and neutral stone tones balanced with warm oak accents.",
-    materials: ["Italian-Look Vitrified Marble", "Gypsum Cove Ceiling", "Dual-Track Sheers", "Matte Veneer"],
+      "Our civil engineers handled MEP and terrazzo flooring on-site while our factory pre-fabricated all mirror frames, counters, and storage cabinets.",
+    materials: ["Brushed Brass Inlays", "Terrazzo Flooring", "CRI 90+ LED Profiles", "PU Consoles"],
+    testimonial: {
+      quote:
+        "Zero middlemen meant our commercial fit-out came in on budget and opened right on schedule.",
+      author: "Commercial Owner",
+      role: "Salon & Studio Fit-Out",
+    },
   },
   {
-    slug: "aliganj-teal-brass-kitchen",
-    title: "Teal & Brass Heritage Kitchen",
-    category: "Kitchen",
+    slug: "pu-shaker-heritage-kitchen",
+    title: "PU-Painted Teal & Brass Kitchen",
+    category: "Modular Kitchen",
     style: "Classic",
-    locality: "Aliganj, Lucknow",
-    bhkOrArea: "130 sq.ft Kitchen",
+    scopeLabel: "Modular Kitchen & Dining",
+    bhkOrArea: "135 sq.ft Kitchen",
     duration: "30 Days",
-    budgetRange: "₹2.9 Lakhs",
+    budgetRange: "Factory Direct",
     image: "/images/kitchen-teal-brass.png",
     beforeImage: "/images/kitchen-greige-led.png",
     summary:
-      "Deep peacock-teal shaker drawers with brushed brass handles, white beveled subway tiles, and patterned Moroccan floor tiles.",
+      "Rich PU-painted teal lower cabinetry paired with glass-profile uppers, subway tile backsplash, brushed brass pulls, and patterned flooring.",
     challenge:
-      "The homeowner wanted timeless character rather than an all-white modular look.",
+      "Achieving uniform satin PU depth and durable moisture protection in an actively used family kitchen.",
     solution:
-      "Paired rich teal lower cabinets with crisp white uppers and glass mullions to keep the space bright and airy.",
-    materials: ["PU Painted HDHMR", "Brushed Brass Hardware", "Beveled Subway Tile", "Nano White Quartz"],
+      "Sprayed HDHMR shutters in our controlled factory finish bay over waterproof BWP base units and quartz countertops.",
+    materials: ["PU-Painted HDHMR", "BWP Plywood", "Quartz Slab", "Subway Tiles"],
   },
   {
-    slug: "vibhuti-khand-gray-ladder-studio",
-    title: "Gray Ladder Executive Studio",
+    slug: "fluted-walnut-executive-office",
+    title: "Executive Office & Fluted Lounge",
     category: "Commercial",
     style: "Contemporary",
-    locality: "Vibhuti Khand, Lucknow",
-    bhkOrArea: "450 sq.ft Studio",
+    scopeLabel: "Office & Study Fit-Out",
+    bhkOrArea: "650 sq.ft Executive Suite",
     duration: "3 Weeks",
-    budgetRange: "₹3.8 Lakhs",
+    budgetRange: "Factory Direct",
     image: "/images/studio-office-fluted.png",
+    beforeImage: "/images/hero/Warm Modern Luxury Living Room.png",
     summary:
-      "Our own consultation & design studio featuring vertical walnut fluted paneling, linear suspended task lighting, and lacquered glass.",
+      "Executive workspace pairing WPC fluted louvers, custom natural-veneer executive tables, ergonomic seating, and linear architectural lighting.",
     challenge:
-      "Maximizing client meeting comfort, material sample storage, and executive workspace in a compact office.",
+      "Combining acoustic privacy, concealed IT cabling, and warm client-facing hospitality in a compact footprint.",
     solution:
-      "Integrated warm oak custom desking with concealed cable management and acoustic wall slats.",
-    materials: ["WPC Fluted Louvers", "Back-Painted Black Glass", "Natural Oak Laminate", "Linear Aluminum Pendant"],
+      "Combined WPC fluted acoustic wall panels with factory-built cable-managed desks and magnetic track/linear pendant lights.",
+    materials: ["WPC Fluted Panels", "Natural Veneer", "Tinted Glass", "Linear LED Profiles"],
   },
 ];
 
 export const PROCESS_STEPS = [
   {
     step: "01",
-    title: "Consultation & Site Visit",
+    title: "Consultation, Plot Size & Floor Plan Review",
     duration: "Day 1–3",
-    milestone: "Free Discovery",
+    milestone: "Free Consultation / Factory Visit",
     description:
-      "Meet our Lucknow design team at our studio or your site. We measure dimensions, review Vastu/lighting, and align on your target budget.",
+      "Share your plot size or floor plan and meet our in-house designers and civil engineers—or visit our manufacturing plant to inspect materials firsthand.",
   },
   {
     step: "02",
-    title: "Concept & Space Planning",
+    title: "Civil Assessment & Space Planning",
     duration: "Week 1",
-    milestone: "10% Booking",
+    milestone: "Single-Window Scope Lock",
     description:
-      "Receive 2D furniture layouts, moodboards, and an itemized cost estimate with zero hidden charges.",
+      "Our civil engineers and design team map room proportions, structural walls, plumbing/electrical points, and a transparent factory-direct budget.",
   },
   {
     step: "03",
-    title: "3D Visualization & Drawings",
+    title: "3D Visualization & Working Drawings",
     duration: "Week 2–3",
-    milestone: "30% Design Sign-off",
+    milestone: "Design Approval",
     description:
-      "Walk through photorealistic 3D renders of every room, kitchen, and ceiling before a single board is cut.",
+      "Review 3D interior and exterior elevation views alongside complete civil, false-ceiling, lighting, and furniture working drawings.",
   },
   {
     step: "04",
-    title: "Material & Décor Selection",
-    duration: "Week 3–4",
-    milestone: "Curated Sign-off",
+    title: "Material Lock Across 1,000+ Finishes",
+    duration: "Week 3",
+    milestone: "Direct Material Selection",
     description:
-      "Touch and finalize BWP plywood, laminates, quartz, wallpapers, curtains, blinds, and Hettich/Blum hardware at our studio.",
+      "Select BWP plywood, HDHMR, WPC fluted panels, marble, quartz, flooring, doors, uPVC/aluminium windows, lighting, and soft furnishings.",
   },
   {
     step: "05",
-    title: "Precision Execution",
-    duration: "Week 4–8",
-    milestone: "50% Execution Stages",
+    title: "In-House Factory Production & Site Civil Execution",
+    duration: "Week 4–9",
+    milestone: "Parallel Execution",
     description:
-      "Parallel factory-finish carpentry and supervised on-site civil, electrical, false ceiling, and painting with weekly WhatsApp photo updates.",
+      "While our civil team completes site masonry, flooring, ceilings, and exterior elevations, our own plant manufactures your kitchens, wardrobes, and custom furniture.",
   },
   {
     step: "06",
-    title: "Deep Clean & Handover",
+    title: "Installation, Quality Inspection & Key Handover",
     duration: "Final Week",
-    milestone: "10% Handover + Warranty",
+    milestone: "Turnkey Handover",
     description:
-      "Multi-point snag inspection, deep cleaning, key handover, and your 5-year structural & 10-year hardware warranty certificate.",
+      "Clean on-site installation by factory technicians, multi-point civil & carpentry snag checks, and coordinated single-window handover.",
   },
 ] as const;
 
-export const MATERIALS_CATALOG: MaterialItem[] = [
-  {
-    id: "mat-wallpapers",
-    name: "Imported Textured & 3D Wallpapers",
-    category: "Wallpapers",
-    hsnCode: "HSN 4814",
-    modes: ["Retail", "B2B Wholesale"],
-    startingPrice: "₹95 / sq.ft",
-    image: "/images/bedroom-tufted-chandelier.png",
-    specs: "Washable non-woven vinyl, linen textures & custom murals",
-  },
-  {
-    id: "mat-curtains",
-    name: "Sheer & Blackout Curtains + Blinds",
-    category: "Curtains & Blinds",
-    hsnCode: "HSN 6303",
-    modes: ["Retail", "B2B Wholesale"],
-    startingPrice: "₹650 / meter",
-    image: "/images/master-suite-marble.png",
-    specs: "Motorized tracks, zebra blinds, Roman shades & Belgian sheers",
-  },
-  {
-    id: "mat-laminates",
-    name: "BWP 710 Marine Ply & Acrylic Laminates",
-    category: "Laminates & Plywood",
-    hsnCode: "HSN 4412",
-    modes: ["Retail", "B2B Wholesale"],
-    startingPrice: "₹1,450 / sheet",
-    image: "/images/kitchen-greige-led.png",
-    specs: "IS:710 calibrated plywood, zero-bubble acrylic & fluted WPC panels",
-  },
-  {
-    id: "mat-hardware",
-    name: "Soft-Close Hardware & Architectural LEDs",
-    category: "Hardware & Lighting",
-    hsnCode: "HSN 8302",
-    modes: ["Retail", "B2B Wholesale"],
-    startingPrice: "₹450 / unit",
-    image: "/images/salon-brass-led.png",
-    specs: "PVD brass handles, tandem channels, CRI 90+ COB & profile lights",
-  },
-];
-
-export const LUCKNOW_LOCALITIES: LocalityItem[] = [
-  {
-    slug: "gomti-nagar",
-    name: "Gomti Nagar & Extension",
-    tagline: "Luxury 3/4 BHK villas, penthouses & boutique commercial studios",
-    landmarks: "Vibhuti Khand, Vineet Khand, Phoenix Palassio corridor",
-    popularProjects: "Backlit Marble Master Suites & Turnkey Villas",
-    avgTimeline: "6–9 Weeks",
-  },
-  {
-    slug: "indira-nagar",
-    name: "Indira Nagar",
-    tagline: "Modern modular kitchens & independent home renovations",
-    landmarks: "Munshi Pulia, Bhootnath Market, Sector 14–21",
-    popularProjects: "L-Shaped Gloss Greige Kitchens & Wardrobe Upgrades",
-    avgTimeline: "4–6 Weeks",
-  },
-  {
-    slug: "aliganj",
-    name: "Aliganj",
-    tagline: "Classic & contemporary family home interiors",
-    landmarks: "Kapoorthala, Sector A–Q, Engineering College Rd",
-    popularProjects: "Teal & Brass Kitchens & Pooja/Living Remodels",
-    avgTimeline: "5–7 Weeks",
-  },
-  {
-    slug: "hazratganj",
-    name: "Hazratganj",
-    tagline: "Flagship salons, cafés, clinics & heritage retail interiors",
-    landmarks: "MG Marg, Janpath, Ashok Marg",
-    popularProjects: "Aurelia Brass Salon & Boutique Showrooms",
-    avgTimeline: "4–6 Weeks",
-  },
-  {
-    slug: "sushant-golf-city",
-    name: "Sushant Golf City",
-    tagline: "Turnkey township apartments & luxury golf-view residences",
-    landmarks: "Shaheed Path, Lulu Mall, Ansal API",
-    popularProjects: "Full-Home Warm Stone & Marble Interiors",
-    avgTimeline: "7–9 Weeks",
-  },
-  {
-    slug: "jankipuram",
-    name: "Jankipuram & Vrindavan Yojana",
-    tagline: "Value-engineered 2/3 BHK modular homes with transparent pricing",
-    landmarks: "Kursi Road, Telibagh, Raebareli Road",
-    popularProjects: "Smart 2 BHK Packages & Modular Kitchens",
-    avgTimeline: "4–6 Weeks",
-  },
-];
-
-export const BLOG_POSTS: BlogPostItem[] = [
-  {
-    slug: "modular-kitchen-cost-in-lucknow-2026",
-    title: "Modular Kitchen Cost in Lucknow (2026 Complete Breakdown)",
-    category: "Cost Guide",
-    readTime: "5 min read",
-    date: "Dec 2026",
-    image: "/images/kitchen-greige-led.png",
-    excerpt:
-      "Compare BWP marine ply, HDHMR, laminate, and acrylic finishes with real Lucknow per-sq.ft rates and hardware costs.",
-    highlights: [
-      "Basic Laminate L-Shaped Kitchen: ₹1.35L – ₹1.90L",
-      "Premium Acrylic / PU Kitchen: ₹2.20L – ₹3.60L",
-      "Luxe Island + Built-in Appliances: ₹4.20L+",
-    ],
-  },
-  {
-    slug: "salon-interior-design-ideas-lucknow",
-    title: "Salon & Spa Interior Design Ideas That Double Client Retention",
-    category: "Commercial",
-    readTime: "4 min read",
-    date: "Nov 2026",
-    image: "/images/salon-brass-led.png",
-    excerpt:
-      "Why CRI 90+ mirror lighting, waterproof terrazzo, and brass accents turn first-time salon visitors into loyal regulars.",
-    highlights: [
-      "Use 3500K–4000K CRI 90+ LEDs for accurate hair & makeup color",
-      "Plan concealed backwash plumbing before tiling",
-      "Create one signature selfie/mirror wall near reception",
-    ],
-  },
-  {
-    slug: "vastu-and-modern-bedroom-lighting-guide",
-    title: "Vastu Tips & Layered Lighting for Calm Lucknow Bedrooms",
-    category: "Design Tips",
-    readTime: "6 min read",
-    date: "Oct 2026",
-    image: "/images/bedroom-tufted-chandelier.png",
-    excerpt:
-      "Balance South-West master bedroom orientation with warm cove lighting, sheer curtains, and clutter-free wardrobes.",
-    highlights: [
-      "Keep mirrors away from directly facing the bed",
-      "Combine warm 3000K cove ceiling with dimmable bedside lamps",
-      "Use floor-to-ceiling drapes to visually heighten standard 10ft ceilings",
-    ],
-  },
-];
-
 export const FAQS = [
   {
-    q: "How much does a 2 BHK or 3 BHK interior design cost in Lucknow?",
-    a: "A functional modular package (kitchen + wardrobes + TV unit + false ceiling) starts around ₹3.8 Lakhs for a 2 BHK and ₹5.5 Lakhs for a 3 BHK. Full turnkey luxury homes with custom upholstery, marble feature walls, and soft furnishings typically range from ₹10L to ₹25L+. Use our interactive Cost Calculator for an instant estimate.",
+    q: "What makes Space Dezain different from typical interior designers or contractors?",
+    a: "We are a complete turnkey interior design and construction firm with 15 years of industry experience, our own in-house civil engineers and designers, and our own manufacturing plant for modular kitchens, wardrobes, and custom furniture. Everything runs through a single-window system directly from our factory—eliminating middlemen and vendor commissions.",
   },
   {
-    q: "How long does Gray Ladder take to complete a project?",
-    a: "Modular kitchens are delivered in 25–35 days. Full 2/3 BHK residential interiors take 6–8 weeks, and commercial salons or offices take 4–7 weeks—backed by a milestone schedule.",
+    q: "Can we visit your manufacturing plant before finalizing our project?",
+    a: "Yes! We encourage homeowners, commercial clients, and architects to share their plot size or floor plan and book a free consultation or factory visit at Bhoorarani road, opp Shyam Shyam phase 1.",
   },
   {
-    q: "Do you supply wallpapers, curtains, and blinds separately (retail & wholesale)?",
-    a: "Yes. Alongside full design & turnkey execution, our Materials & Décor division supplies HSN-billed wallpapers, curtains, blinds, laminates, and hardware for both homeowners and B2B architects/builders.",
+    q: "Do you handle both civil construction / exterior elevations and interiors?",
+    a: "Yes. Our qualified civil engineers and designers handle complete turnkey scopes—from civil layout, exterior elevations, doors and uPVC/aluminium windows, false ceilings, and flooring to custom furniture, lighting, and soft furnishings.",
   },
   {
-    q: "What warranty and payment modes do you offer?",
-    a: "We provide up to a 5-year warranty on structural woodwork and up to 10 years on branded Hettich/Blum hardware. We accept Bank Transfer (NEFT/RTGS/UPI), Cheque, Demand Draft, Card, and Cash with GST invoicing.",
+    q: "What product categories and finishes can we select from Space Dezain?",
+    a: "We offer deep expertise across 7 complete categories: Custom Furniture, Modular Kitchens & Wardrobes, Doors & Windows, Wall Paneling & Luxury Paneling (from WPC fluted panels to backlit onyx & book-matched marble), Ceiling Designs, Flooring & Surfaces (Italian marble, SPC, quartz, vitrified tiles), and Lighting & Furnishings.",
   },
   {
-    q: "Can we visit your Lucknow studio before booking?",
-    a: "Absolutely. Visit our studio in Gomti Nagar, Lucknow (Mon–Sat, 10 AM – 7:30 PM) to inspect plywood, laminate, wallpaper, and fabric samples in person.",
+    q: "How do I start a consultation or get an estimate?",
+    a: "Click 'Book consultation' or 'Share floor plan' anywhere on the website, upload your floor plan or plot dimensions, or message us directly on WhatsApp (+91 6397525154 / +91 9897891918).",
+  },
+  {
+    q: "Do you supply and install custom furniture or kitchens without full house renovation?",
+    a: "Yes. Homeowners, interior buyers, and commercial clients can order standalone modular kitchens, wardrobes, custom sofas/beds/dining sets, WPC wall panels, false ceilings, or uPVC/aluminium windows directly from our product catalogue at factory-direct pricing.",
+  },
+  {
+    q: "How does your direct manufacturer pricing keep project budgets predictable?",
+    a: "Because Space Dezain operates its own plant for modular kitchens, wardrobes, and custom furniture alongside direct sourcing across thousands of materials, you avoid multiple vendor commissions and middleman markups—with clear scope specifications locked before production begins.",
   },
 ] as const;
 
 export const UI_COPY = {
-  en: {
-    navHome: "Home",
-    navServices: "Services",
-    navProjects: "Projects",
-    navAbout: "About",
-    navCalculator: "Cost Calculator",
-    navMaterials: "Materials",
-    navProcess: "How We Work",
-    navContact: "Contact",
-    ctaQuote: "Get Free Quote",
-    ctaProjects: "View Projects",
-    heroBadge: "Serving Lucknow Since 2020 · IndiaMART Trust Seal",
-    heroTitle: "Interiors designed around the way you live.",
-    heroSubtitle:
-      "Calm architectural residences, high-performance modular kitchens, and luxury salons across Gomti Nagar, Indira Nagar & Hazratganj—crafted with transparent pricing.",
-  },
-  hi: {
-    navHome: "होम",
-    navServices: "सेवाएं",
-    navProjects: "प्रोजेक्ट्स",
-    navAbout: "हमारे बारे में",
-    navCalculator: "लागत कैलकुलेटर",
-    navMaterials: "मटेरियल",
-    navProcess: "कार्य प्रक्रिया",
-    navContact: "संपर्क करें",
-    ctaQuote: "मुफ्त कोटेशन पाएं",
-    ctaProjects: "प्रोजेक्ट्स देखें",
-    heroBadge: "2020 से लखनऊ की सेवा में · इंडियामार्ट ट्रस्ट सील",
-    heroTitle: "आपकी जीवनशैली के अनुसार डिज़ाइन किए गए इंटीरियर।",
-    heroSubtitle:
-      "गोमती नगर, इंदिरा नगर और हज़रतगंज में आधुनिक मॉड्यूलर किचन, लग्ज़री घर और सैलून इंटीरियर—स्पष्ट कीमत और समय पर डिलीवरी के साथ।",
-  },
+  navHome: "Home",
+  navProjects: "Projects",
+  navServices: "Services",
+  navProducts: "Products",
+  navManufacturing: "Manufacturing",
+  navAbout: "About Us",
+  navContact: "Contact",
+  ctaQuote: "Book consultation",
+  ctaHero: "Get a free consultation",
+  ctaSharePlan: "Share floor plan",
+  ctaProjects: "View Projects",
+  heroBadge: "15 Years Experience · In-House Plant · Single-Window Turnkey",
+  heroTitle: "We shape what you imagine",
+  heroSubtitle:
+    "Turnkey interior design and construction for homes and commercial spaces, with 15 years of experience and our own civil engineers and designers.",
 } as const;

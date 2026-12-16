@@ -1,27 +1,79 @@
 import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/home/hero-section";
 import { ServicesShowcase } from "@/components/home/services-showcase";
+import { FactoryDirectSection } from "@/components/home/factory-direct-section";
+import { CatalogPreview } from "@/components/home/catalog-preview";
 import { FeaturedProjects } from "@/components/home/featured-projects";
+import { JsonLd } from "@/components/seo/json-ld";
+import { PRODUCT_CATEGORY_PAGES } from "@/data/catalog-data";
+import { FAQS } from "@/data/site-data";
+import { buildPageMetadata } from "@/lib/seo";
+import { SITE_CONFIG } from "@/lib/utils";
 
 const WhyUsAndProcess = dynamic(
   () => import("@/components/home/why-us-and-process").then((m) => m.WhyUsAndProcess),
   {
-    loading: () => <div className="h-[680px] bg-[var(--bg-offwhite)]" aria-hidden="true" />,
+    loading: () => <div className="h-[680px] bg-[var(--bg)]" aria-hidden="true" />,
   }
 );
 
 const ConversionSections = dynamic(
   () => import("@/components/home/conversion-sections").then((m) => m.ConversionSections),
   {
-    loading: () => <div className="h-[900px] bg-[var(--bg-offwhite)]" aria-hidden="true" />,
+    loading: () => <div className="h-[900px] bg-[var(--bg)]" aria-hidden="true" />,
   }
 );
+
+export const metadata = buildPageMetadata({
+  title: "We Shape What You Imagine — Turnkey Interior Design, Construction & Manufacturing",
+  description:
+    "Space Dezain delivers complete turnkey residential and commercial interiors, modular kitchens, wardrobes, and custom furniture straight from our in-house plant with 15 years of experience and zero middleman commissions.",
+  path: "/",
+  keywords: [
+    "turnkey interior design firm",
+    "in-house modular kitchen factory",
+    "custom furniture manufacturer",
+    "home renovation and civil contractors",
+    "commercial office and salon interiors",
+  ],
+});
+
+const homepageSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "OfferCatalog",
+      name: "Space Dezain 7-Category Product & Material Catalogue",
+      url: `${SITE_CONFIG.url}/products`,
+      itemListElement: PRODUCT_CATEGORY_PAGES.map((c) => ({
+        "@type": "OfferCatalog",
+        name: c.title,
+        url: `${SITE_CONFIG.url}/products/${c.slug}`,
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQS.slice(0, 5).map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    },
+  ],
+};
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={homepageSchema} />
+      {/* 01. Hero Section */}
       <HeroSection />
       <ServicesShowcase />
+      <FactoryDirectSection />
+      <CatalogPreview />
       <FeaturedProjects />
       <WhyUsAndProcess />
       <ConversionSections />

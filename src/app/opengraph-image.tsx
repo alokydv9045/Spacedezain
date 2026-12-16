@@ -18,9 +18,10 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          backgroundColor: "#1E2024",
-          color: "#FAF8F5",
-          fontFamily: "sans-serif",
+          backgroundColor: "#33071F",
+          color: "#FCFAFB",
+          fontFamily: "serif",
+          borderBottom: "10px solid #E2A03D",
         }}
       >
         <div
@@ -34,43 +35,47 @@ export default function OpenGraphImage() {
             style={{
               fontSize: 22,
               fontWeight: 700,
-              letterSpacing: "0.2em",
+              letterSpacing: "0.22em",
               textTransform: "uppercase",
-              color: "#B38B54",
+              color: "#E2A03D",
+              fontFamily: "sans-serif",
             }}
           >
-            GRAY LADDER INTERIOR · LUCKNOW
+            SPACE DEZAIN · TURNKEY INTERIORS & CONSTRUCTION
           </span>
           <span
             style={{
               fontSize: 18,
-              color: "#B5B8BE",
+              color: "#F0D9E7",
+              fontFamily: "sans-serif",
             }}
           >
-            grayladderinterirors.com
+            www.spacedezain.com
           </span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <h1
             style={{
-              fontSize: 64,
-              fontWeight: 800,
+              fontSize: 68,
+              fontWeight: 700,
               lineHeight: 1.08,
               margin: 0,
-              color: "#FAF8F5",
+              color: "#FFFFFF",
             }}
           >
-            Interiors designed around the way you live.
+            We shape what you imagine
           </h1>
           <p
             style={{
-              fontSize: 26,
-              color: "#B5B8BE",
+              fontSize: 25,
+              color: "#FAF0F6",
               margin: 0,
+              fontFamily: "sans-serif",
+              maxWidth: "960px",
             }}
           >
-            Bespoke Homes · Modular Kitchens · Luxury Salons · Serving Lucknow Since 2020
+            15 Years Experience · In-House Civil Engineers & Designers · Direct Manufacturing Plant
           </p>
         </div>
 
@@ -79,15 +84,16 @@ export default function OpenGraphImage() {
             display: "flex",
             gap: 24,
             fontSize: 20,
-            color: "#B38B54",
+            color: "#EEC27C",
             fontWeight: 600,
+            fontFamily: "sans-serif",
           }}
         >
-          <span>140+ Spaces Delivered</span>
+          <span>Modular Kitchens</span>
           <span>·</span>
-          <span>4.9/5 Google Rating</span>
+          <span>Wardrobes & Custom Furniture</span>
           <span>·</span>
-          <span>5-Year Warranty</span>
+          <span>Single-Window Execution</span>
         </div>
       </div>
     ),

@@ -5,116 +5,211 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
+  ArrowRight,
   CalendarCheck,
   ChevronDown,
-  Languages,
+  Factory,
   Menu,
   Phone,
   X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { ARCH_EASE, ARCH_SPRING } from "@/lib/motion";
 import { useApp } from "@/components/providers/app-providers";
 import { Button } from "@/components/ui/button";
-import { NodeXLogo } from "@/components/shared/NodeXLogo";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { SERVICES, UI_COPY, type ServiceGroup } from "@/data/site-data";
 import { cn, SITE_CONFIG } from "@/lib/utils";
 
-const GROUPS: ServiceGroup[] = ["Residential", "Kitchens", "Commercial", "Specialty"];
+const GROUPS: ServiceGroup[] = [
+  "Modular & Furniture",
+  "Turnkey Residential",
+  "Commercial & Civil",
+  "Surfaces & Exterior",
+];
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { locale, toggleLocale, openQuoteDrawer } = useApp();
-  const t = UI_COPY[locale];
+  const { openQuoteDrawer } = useApp();
+  const t = UI_COPY;
 
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const navLinks = [
-    { href: "/projects", label: t.navProjects },
-    { href: "/photos", label: locale === "hi" ? "गैलरी" : "Gallery" },
-    { href: "/about", label: t.navAbout },
-    { href: "/contact", label: t.navContact },
-  ];
+  const isHome = pathname === "/";
+  const isOverHero = isHome && !scrolled && !megaOpen && !mobileOpen;
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+
+  const navLinkClass = (active: boolean) =>
+    cn(
+      "relative px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap",
+      isOverHero
+        ? active
+          ? "text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]"
+          : "text-white/90 hover:text-white hover:bg-white/12 drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]"
+        : active
+          ? "text-[var(--plum-700)]"
+          : "text-[var(--text-muted)] hover:text-[var(--plum-700)] hover:bg-[var(--plum-50)]/60"
+    );
+
+  const activePillClass = cn(
+    "absolute inset-0 rounded-lg",
+    isOverHero
+      ? "bg-white/18 backdrop-blur-xs border border-white/20"
+      : "bg-[var(--plum-50)]"
+  );
 
   return (
     <header
-      className="sticky top-0 z-40 w-full border-b border-[var(--border-stone)] bg-[var(--bg-offwhite)]/92 backdrop-blur-md"
+      className={cn(
+        "top-0 left-0 right-0 z-40 w-full transition-all duration-300",
+        isHome ? "fixed" : "sticky",
+        isOverHero
+          ? "border-b border-transparent bg-gradient-to-b from-black/45 via-black/15 to-transparent"
+          : "border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md shadow-xs"
+      )}
       onMouseLeave={() => setMegaOpen(false)}
     >
-      <div className="mx-auto flex h-16 sm:h-18 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 sm:h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <Link href="/" className="group transition-transform hover:scale-[1.02] shrink-0">
-          <NodeXLogo tone="dark" />
+        <Link
+          href="/"
+          aria-label="Space Dezain Home"
+          className="group rounded-xl transition-transform hover:scale-[1.02] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--plum-700)]"
+        >
+          <BrandLogo tone={isOverHero ? "light" : "dark"} compact />
         </Link>
 
-        {/* Desktop Nav — Home, Services, Projects, Gallery, About, Contact */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
-          <Link
-            href="/"
-            className={cn(
-              "px-3 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap",
-              pathname === "/"
-                ? "text-[var(--text-charcoal)] bg-[var(--bg-stone)]"
-                : "text-[var(--text-ladder-grey)] hover:text-[var(--text-charcoal)]"
+        {/* Desktop Nav — Complete Navigation Links */}
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Main navigation">
+          <Link href="/" className={navLinkClass(pathname === "/")}>
+            {pathname === "/" && (
+              <motion.span
+                layoutId="desktop-nav-active"
+                transition={ARCH_SPRING}
+                className={activePillClass}
+                aria-hidden="true"
+              />
             )}
-          >
-            {t.navHome}
+            <span className="relative z-10">{t.navHome}</span>
           </Link>
 
-          {/* Mega Menu Trigger */}
-          <div
-            className="relative"
-            onMouseEnter={() => setMegaOpen(true)}
-          >
+          <Link href="/projects" className={navLinkClass(pathname.startsWith("/projects"))}>
+            {pathname.startsWith("/projects") && (
+              <motion.span
+                layoutId="desktop-nav-active"
+                transition={ARCH_SPRING}
+                className={activePillClass}
+                aria-hidden="true"
+              />
+            )}
+            <span className="relative z-10">{t.navProjects}</span>
+          </Link>
+
+          {/* Services Mega Menu Trigger */}
+          <div className="relative" onMouseEnter={() => setMegaOpen(true)}>
             <Link
               href="/services"
               className={cn(
-                "inline-flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap",
-                pathname.startsWith("/services")
-                  ? "text-[var(--text-charcoal)] bg-[var(--bg-stone)]"
-                  : "text-[var(--text-ladder-grey)] hover:text-[var(--text-charcoal)]"
+                navLinkClass(pathname.startsWith("/services") || megaOpen),
+                "inline-flex items-center gap-1"
               )}
             >
-              {t.navServices}
-              <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", megaOpen && "rotate-180")} />
+              {(pathname.startsWith("/services") || megaOpen) && (
+                <motion.span
+                  layoutId="desktop-nav-active"
+                  transition={ARCH_SPRING}
+                  className={activePillClass}
+                  aria-hidden="true"
+                />
+              )}
+              <span className="relative z-10 inline-flex items-center gap-1">
+                {t.navServices}
+                <ChevronDown
+                  className={cn("h-3.5 w-3.5 transition-transform duration-200", megaOpen && "rotate-180")}
+                />
+              </span>
             </Link>
           </div>
 
-          {navLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "px-3 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap",
-                pathname.startsWith(item.href)
-                  ? "text-[var(--text-charcoal)] bg-[var(--bg-stone)]"
-                  : "text-[var(--text-ladder-grey)] hover:text-[var(--text-charcoal)]"
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
+          <Link
+            href="/products"
+            className={navLinkClass(pathname.startsWith("/products"))}
+          >
+            {pathname.startsWith("/products") && (
+              <motion.span
+                layoutId="desktop-nav-active"
+                transition={ARCH_SPRING}
+                className={activePillClass}
+                aria-hidden="true"
+              />
+            )}
+            <span className="relative z-10">{t.navProducts}</span>
+          </Link>
+
+          <Link
+            href="/manufacturing"
+            className={navLinkClass(
+              pathname.startsWith("/manufacturing") || pathname.startsWith("/our-process")
+            )}
+          >
+            {(pathname.startsWith("/manufacturing") || pathname.startsWith("/our-process")) && (
+              <motion.span
+                layoutId="desktop-nav-active"
+                transition={ARCH_SPRING}
+                className={activePillClass}
+                aria-hidden="true"
+              />
+            )}
+            <span className="relative z-10">{t.navManufacturing}</span>
+          </Link>
+
+          <Link href="/about-us" className={navLinkClass(pathname.startsWith("/about"))}>
+            {pathname.startsWith("/about") && (
+              <motion.span
+                layoutId="desktop-nav-active"
+                transition={ARCH_SPRING}
+                className={activePillClass}
+                aria-hidden="true"
+              />
+            )}
+            <span className="relative z-10">{t.navAbout}</span>
+          </Link>
+
+          <Link href="/contact" className={navLinkClass(pathname.startsWith("/contact"))}>
+            {pathname.startsWith("/contact") && (
+              <motion.span
+                layoutId="desktop-nav-active"
+                transition={ARCH_SPRING}
+                className={activePillClass}
+                aria-hidden="true"
+              />
+            )}
+            <span className="relative z-10">{t.navContact}</span>
+          </Link>
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleLocale}
-            aria-label="Toggle English or Hindi language"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-stone)] px-2.5 py-2 text-xs font-semibold text-[var(--text-charcoal)] hover:bg-[var(--bg-stone)] transition-colors cursor-pointer"
-          >
-            <Languages className="h-3.5 w-3.5 text-[var(--accent-brass)]" />
-            <span>{locale === "en" ? "EN / हिं" : "हिं / EN"}</span>
-          </button>
-
+        <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
           <Button
             size="sm"
-            variant="brass"
+            variant={isOverHero ? "gold" : "primary"}
             className="hidden md:inline-flex"
-            onClick={() => openQuoteDrawer("Header CTA")}
+            onClick={() => openQuoteDrawer("Header: Book consultation")}
           >
-            <CalendarCheck className="h-3.5 w-3.5" />
+            <CalendarCheck
+              className={cn(
+                "h-3.5 w-3.5",
+                isOverHero ? "text-[var(--plum-900)]" : "text-[var(--gold-300)]"
+              )}
+            />
             {t.ctaQuote}
           </Button>
 
@@ -123,63 +218,111 @@ export function SiteHeader() {
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle mobile menu"
-            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-stone)] text-[var(--text-charcoal)] cursor-pointer"
+            className={cn(
+              "lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors cursor-pointer",
+              isOverHero
+                ? "border-white/30 bg-black/20 text-white hover:bg-white/15 backdrop-blur-xs"
+                : "border-[var(--border)] text-[var(--plum-700)] hover:bg-[var(--plum-50)]"
+            )}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Desktop Services Mega Menu */}
+      {/* Desktop Services Mega Menu — Space Dezain 60/30/10 Plum & Gold */}
       <AnimatePresence>
         {megaOpen && (
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="hidden lg:block absolute left-0 right-0 top-full border-b border-[var(--border-stone)] bg-[var(--bg-offwhite)] shadow-xl"
+            transition={{ duration: 0.24, ease: ARCH_EASE }}
+            className="hidden lg:block absolute left-0 right-0 top-full border-b-2 border-[var(--plum-700)] bg-[var(--plum-50)] shadow-2xl"
           >
-            <div className="mx-auto max-w-7xl px-8 py-7 grid grid-cols-4 gap-6">
-              {GROUPS.map((group) => {
-                const items = SERVICES.filter((s) => s.group === group);
-                return (
-                  <div key={group} className="space-y-3">
-                    <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent-brass)]">
-                      {group}
+            <div className="mx-auto max-w-7xl px-8 pt-7 pb-5 space-y-6">
+              <div className="grid grid-cols-4 gap-5">
+                {GROUPS.map((group) => {
+                  const items = SERVICES.filter((s) => s.group === group);
+                  return (
+                    <div key={group} className="space-y-3">
+                      <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--plum-100)]">
+                        <span className="h-2 w-2 rounded-full bg-[var(--gold-500)]" />
+                        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--plum-700)]">
+                          {group}
+                        </p>
+                      </div>
+                      <ul className="space-y-2">
+                        {items.map((svc) => (
+                          <li key={svc.slug}>
+                            <Link
+                              href={`/services/${svc.slug}`}
+                              onClick={() => setMegaOpen(false)}
+                              className="group flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2.5 hover:border-[var(--plum-500)] hover:shadow-sm transition-all"
+                            >
+                              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[var(--plum-100)]">
+                                <Image
+                                  src={svc.image}
+                                  alt={svc.title}
+                                  fill
+                                  sizes="48px"
+                                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                />
+                              </div>
+                              <div className="min-w-0">
+                                <span className="block text-sm font-semibold text-[var(--text)] group-hover:text-[var(--plum-700)] transition-colors truncate">
+                                  {svc.title}
+                                </span>
+                                <span className="block text-xs font-semibold text-[var(--gold-700)] mt-0.5">
+                                  {svc.timeline} · {svc.priceRange}
+                                </span>
+                              </div>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Plum & Gold Mega Menu Footer Strip */}
+              <div className="rounded-2xl bg-[var(--plum-900)] border border-[var(--gold-500)]/40 px-5 py-3.5 flex items-center justify-between gap-4 text-white">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-[var(--gold-500)]">
+                    <Factory className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold text-[var(--gold-300)] uppercase tracking-wider">
+                      Direct From Our Manufacturing Plant
                     </p>
-                    <ul className="space-y-2.5">
-                      {items.map((svc) => (
-                        <li key={svc.slug}>
-                          <Link
-                            href={`/services/${svc.slug}`}
-                            onClick={() => setMegaOpen(false)}
-                            className="group flex items-center gap-3 rounded-xl p-2 hover:bg-[var(--bg-stone)] transition-colors"
-                          >
-                            <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-[var(--border-stone)]">
-                              <Image
-                                src={svc.image}
-                                alt={svc.title}
-                                fill
-                                sizes="44px"
-                                className="object-cover"
-                              />
-                            </div>
-                            <div>
-                              <span className="block text-sm font-semibold text-[var(--text-charcoal)] group-hover:text-[var(--accent-brass)] transition-colors">
-                                {locale === "hi" ? svc.titleHi : svc.title}
-                              </span>
-                              <span className="block text-xs text-[var(--text-ladder-grey)]">
-                                {svc.priceRange}
-                              </span>
-                            </div>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+                    <p className="text-xs text-[var(--plum-100)]">
+                      In-house civil engineers &amp; designers · Zero middleman commissions · Single-window delivery
+                    </p>
                   </div>
-                );
-              })}
+                </div>
+
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <Link
+                    href="/products"
+                    onClick={() => setMegaOpen(false)}
+                    className="rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
+                  >
+                    7-Category Products
+                  </Link>
+                  <Button
+                    size="sm"
+                    variant="gold"
+                    onClick={() => {
+                      setMegaOpen(false);
+                      openQuoteDrawer("Mega Menu: Factory Visit / Consultation");
+                    }}
+                  >
+                    Book Factory Visit
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Button>
+                </div>
+              </div>
             </div>
           </motion.div>
         )}
@@ -192,37 +335,62 @@ export function SiteHeader() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden border-t border-[var(--border-stone)] bg-[var(--bg-offwhite)] overflow-hidden"
+            transition={{ duration: 0.3, ease: ARCH_EASE }}
+            className="lg:hidden border-t border-[var(--border)] bg-[var(--surface)] overflow-hidden"
           >
             <div className="px-4 py-5 space-y-2">
-              {[{ href: "/", label: t.navHome }, { href: "/services", label: t.navServices }, ...navLinks, { href: "/materials", label: t.navMaterials }, { href: "/how-we-work", label: t.navProcess }].map((link) => (
+              {[
+                { href: "/", label: t.navHome },
+                { href: "/projects", label: t.navProjects },
+                { href: "/services", label: t.navServices },
+                { href: "/products", label: "Product Catalogue" },
+                { href: "/manufacturing", label: "Manufacturing Facility" },
+                { href: "/our-process", label: "Our Process" },
+                { href: "/testimonials", label: "Testimonials" },
+                { href: "/about-us", label: t.navAbout },
+                { href: "/contact", label: t.navContact },
+              ].map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block rounded-xl px-4 py-3 text-base font-medium text-[var(--text-charcoal)] hover:bg-[var(--bg-stone)]"
+                  className={cn(
+                    "block rounded-xl px-4 py-2.5 text-base font-semibold transition-colors",
+                    pathname === link.href
+                      ? "bg-[var(--plum-50)] text-[var(--plum-700)]"
+                      : "text-[var(--text)] hover:bg-[var(--plum-50)]"
+                  )}
                 >
                   {link.label}
                 </Link>
               ))}
               <div className="pt-3 flex flex-col gap-2">
                 <Button
-                  variant="brass"
+                  variant="primary"
                   className="w-full"
                   onClick={() => {
                     setMobileOpen(false);
-                    openQuoteDrawer("Mobile Menu");
+                    openQuoteDrawer("Mobile Menu: Book consultation");
                   }}
                 >
                   {t.ctaQuote}
                 </Button>
-                <a
-                  href={`tel:${SITE_CONFIG.phoneRaw}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-stone)] py-2.5 text-sm font-semibold text-[var(--text-charcoal)]"
-                >
-                  <Phone className="h-4 w-4 text-[var(--accent-brass)]" />
-                  {SITE_CONFIG.phone}
-                </a>
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href={`tel:${SITE_CONFIG.phoneRaw}`}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] py-2.5 text-xs font-semibold text-[var(--text)]"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-[var(--plum-700)]" />
+                    {SITE_CONFIG.phone}
+                  </a>
+                  <a
+                    href={`tel:${SITE_CONFIG.phoneSecondaryRaw}`}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] py-2.5 text-xs font-semibold text-[var(--text)]"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-[var(--plum-700)]" />
+                    {SITE_CONFIG.phoneSecondary}
+                  </a>
+                </div>
               </div>
             </div>
           </motion.div>

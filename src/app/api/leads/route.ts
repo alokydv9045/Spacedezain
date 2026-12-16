@@ -6,9 +6,19 @@ import {
   deleteLead,
   listLeads,
   updateLeadDetails,
+  type LeadAttachmentMeta,
 } from "@/lib/lead-store";
+import { saveAttachmentFile } from "@/lib/file-store";
 import { dispatchLeadNotifications } from "@/lib/notifications";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+
+const ALLOWED_UPLOAD_TYPES = new Set([
+  "application/pdf",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+]);
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
@@ -28,8 +38,80 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const parsed = quoteFormSchema.safeParse(body);
+    const contentType = req.headers.get("content-type") ?? "";
+    let rawPayload: Record<string, unknown> = {};
+    let attachmentMeta: LeadAttachmentMeta | undefined;
+
+    if (contentType.includes("multipart/form-data")) {
+      const form = await req.formData();
+      const rawWishlist = form.get("wishlistItems");
+      let wishlistItems: string[] | undefined;
+      if (typeof rawWishlist === "string" && rawWishlist.trim()) {
+        try {
+          const parsedList = JSON.parse(rawWishlist);
+          if (Array.isArray(parsedList)) wishlistItems = parsedList.map(String);
+        } catch {
+          // Ignore malformed JSON list
+        }
+      }
+
+      rawPayload = {
+        name: form.get("name"),
+        phone: form.get("phone"),
+        city: form.get("city"),
+        propertyType: form.get("propertyType"),
+        visitType: form.get("visitType"),
+        plotSize: form.get("plotSize") || undefined,
+        floorPlanName: form.get("floorPlanName") || undefined,
+        budget: form.get("budget"),
+        message: form.get("message") || undefined,
+        preferredDate: form.get("preferredDate") || undefined,
+        preferredSlot: form.get("preferredSlot") || undefined,
+        utmSource: form.get("utmSource") || undefined,
+        wishlistItems,
+      };
+
+      const uploaded = form.get("file");
+      if (uploaded instanceof File && uploaded.size > 0) {
+        if (!ALLOWED_UPLOAD_TYPES.has(uploaded.type)) {
+          return NextResponse.json(
+            {
+              success: false,
+              message: "Invalid file type. Upload PDF, PNG, JPG, or WEBP only.",
+              data: null,
+              meta: null,
+            },
+            { status: 400 }
+          );
+        }
+        if (uploaded.size > MAX_UPLOAD_BYTES) {
+          return NextResponse.json(
+            {
+              success: false,
+              message: "Floor plan file must be under 5 MB.",
+              data: null,
+              meta: null,
+            },
+            { status: 400 }
+          );
+        }
+        const buffer = Buffer.from(await uploaded.arrayBuffer());
+        const saved = saveAttachmentFile(buffer, uploaded.name, uploaded.type);
+        if (saved) {
+          attachmentMeta = {
+            originalName: saved.originalName,
+            storedName: saved.storedName,
+            mimeType: uploaded.type,
+            size: uploaded.size,
+          };
+          rawPayload.floorPlanName = saved.originalName;
+        }
+      }
+    } else {
+      rawPayload = (await req.json()) as Record<string, unknown>;
+    }
+
+    const parsed = quoteFormSchema.safeParse(rawPayload);
 
     if (!parsed.success) {
       return NextResponse.json(
@@ -44,14 +126,27 @@ export async function POST(req: Request) {
     }
 
     const v = parsed.data;
+    const wishlistNote =
+      v.wishlistItems && v.wishlistItems.length > 0
+        ? `[Shortlisted Products: ${v.wishlistItems.join(", ")}]`
+        : "";
+    const combinedNotes = [v.message?.trim(), wishlistNote].filter(Boolean).join("\n");
+
     const lead = addLead({
       name: v.name,
       phone: v.phone,
       city: v.city,
       propertyType: v.propertyType,
+      visitType: v.visitType,
+      plotSize: v.plotSize || undefined,
+      floorPlanName: v.floorPlanName || undefined,
+      floorPlanAttachment: attachmentMeta,
+      wishlistItems: v.wishlistItems,
+      preferredDate: v.preferredDate || undefined,
+      preferredSlot: v.preferredSlot || undefined,
       budget: v.budget,
       source: v.utmSource || "Website Form",
-      notes: v.message || undefined,
+      notes: combinedNotes || undefined,
     });
 
     const notifications = await dispatchLeadNotifications({
@@ -63,7 +158,7 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         success: true,
-        message: "Consultation request created successfully",
+        message: "Booking request created successfully",
         data: lead,
         meta: { notifications },
       },
@@ -86,6 +181,12 @@ const patchSchema = z.object({
   id: z.string().min(1),
   status: z.enum(["New", "Contacted", "Quoted", "Won", "Lost"]).optional(),
   notes: z.string().max(1000).optional(),
+  visitType: z
+    .enum(["Free Consultation", "Factory Visit", "Site Visit"])
+    .optional(),
+  preferredDate: z.string().max(30).optional(),
+  preferredSlot: z.string().max(30).optional(),
+  plotSize: z.string().max(60).optional(),
 });
 
 export async function PATCH(req: Request) {
@@ -100,29 +201,33 @@ export async function PATCH(req: Request) {
     const parsed = patchSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { success: false, message: "Invalid lead update", data: null, meta: null },
+        { success: false, message: "Invalid booking update", data: null, meta: null },
         { status: 400 }
       );
     }
     const updated = updateLeadDetails(parsed.data.id, {
       status: parsed.data.status,
       notes: parsed.data.notes,
+      visitType: parsed.data.visitType,
+      preferredDate: parsed.data.preferredDate,
+      preferredSlot: parsed.data.preferredSlot,
+      plotSize: parsed.data.plotSize,
     });
     if (!updated) {
       return NextResponse.json(
-        { success: false, message: "Lead not found", data: null, meta: null },
+        { success: false, message: "Booking not found", data: null, meta: null },
         { status: 404 }
       );
     }
     return NextResponse.json({
       success: true,
-      message: "Lead updated",
+      message: "Booking updated",
       data: updated,
       meta: null,
     });
   } catch {
     return NextResponse.json(
-      { success: false, message: "Failed to update lead", data: null, meta: null },
+      { success: false, message: "Failed to update booking", data: null, meta: null },
       { status: 500 }
     );
   }
@@ -140,26 +245,26 @@ export async function DELETE(req: Request) {
     const id = searchParams.get("id")?.trim();
     if (!id) {
       return NextResponse.json(
-        { success: false, message: "Lead ID required", data: null, meta: null },
+        { success: false, message: "Booking ID required", data: null, meta: null },
         { status: 400 }
       );
     }
     const removed = deleteLead(id);
     if (!removed) {
       return NextResponse.json(
-        { success: false, message: "Lead not found", data: null, meta: null },
+        { success: false, message: "Booking not found", data: null, meta: null },
         { status: 404 }
       );
     }
     return NextResponse.json({
       success: true,
-      message: "Lead deleted",
+      message: "Booking deleted",
       data: { id },
       meta: null,
     });
   } catch {
     return NextResponse.json(
-      { success: false, message: "Failed to delete lead", data: null, meta: null },
+      { success: false, message: "Failed to delete booking", data: null, meta: null },
       { status: 500 }
     );
   }

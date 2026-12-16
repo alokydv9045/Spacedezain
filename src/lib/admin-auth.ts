@@ -2,15 +2,20 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { findAdminByCredentials, type SafeAdminUser } from "@/lib/admin-users-store";
 
-export const ADMIN_COOKIE_NAME = "gl_admin_session";
+export const ADMIN_COOKIE_NAME = "sd_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24; // 24 hours
 
+const globalForSecret = globalThis as unknown as { __sdEphemeralSecret?: string };
+
 function getSessionSecret(): string {
-  return (
-    process.env.ADMIN_SESSION_SECRET?.trim() ||
-    process.env.ADMIN_PASSWORD?.trim() ||
-    "grayladder-local-dev-session-secret-change-in-prod"
-  );
+  const configured =
+    process.env.ADMIN_SESSION_SECRET?.trim() || process.env.ADMIN_PASSWORD?.trim();
+  if (configured) return configured;
+
+  if (!globalForSecret.__sdEphemeralSecret) {
+    globalForSecret.__sdEphemeralSecret = crypto.randomBytes(32).toString("hex");
+  }
+  return globalForSecret.__sdEphemeralSecret;
 }
 
 function safeCompare(a: string, b: string): boolean {

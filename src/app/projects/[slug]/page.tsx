@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MapPin, Clock, IndianRupee, Layers } from "lucide-react";
+import { ArrowLeft, Clock, Factory, Layers } from "lucide-react";
 import { PROJECTS } from "@/data/site-data";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -20,11 +21,11 @@ export async function generateMetadata({
   const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) return { title: "Project Not Found" };
   return {
-    title: `${project.title} (${project.locality})`,
+    title: `${project.title} (${project.scopeLabel})`,
     description: project.summary,
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
-      title: `${project.title} | Gray Ladder Interior`,
+      title: `${project.title} | Space Dezain`,
       description: project.summary,
       url: `${SITE_CONFIG.url}/projects/${project.slug}`,
       images: [{ url: project.image, alt: project.title }],
@@ -50,7 +51,6 @@ export default async function ProjectDetailPage({
         description: project.summary,
         image: `${SITE_CONFIG.url}${project.image}`,
         creator: { "@id": `${SITE_CONFIG.url}/#business` },
-        locationCreated: project.locality,
       },
       {
         "@type": "BreadcrumbList",
@@ -64,31 +64,38 @@ export default async function ProjectDetailPage({
   };
 
   return (
-    <div className="py-16 bg-[var(--bg-offwhite)]">
+    <div className="py-16 bg-[var(--bg)]">
       <JsonLd data={projectSchema} />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+        <Link
+          href="/projects"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--plum-700)] hover:text-[var(--plum-900)] transition-colors"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to All Projects
+        </Link>
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-            <span className="rounded-full bg-[var(--accent-brass)] px-3 py-1 text-white">
+            <span className="rounded-full bg-[var(--plum-700)] px-3 py-1 text-white">
               {project.category}
             </span>
-            <span className="rounded-full bg-[var(--bg-stone)] px-3 py-1 text-[var(--text-charcoal)]">
+            <span className="rounded-full bg-[var(--plum-50)] border border-[var(--plum-100)] px-3 py-1 text-[var(--plum-700)]">
               {project.style}
             </span>
-            <span className="inline-flex items-center gap-1 text-[var(--text-ladder-grey)]">
-              <MapPin className="h-3.5 w-3.5 text-[var(--accent-brass)]" />
-              {project.locality}
+            <span className="inline-flex items-center gap-1 text-[var(--text-muted)]">
+              <Layers className="h-3.5 w-3.5 text-[var(--gold-700)]" />
+              {project.scopeLabel}
             </span>
           </div>
-          <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[var(--text-charcoal)]">
+          <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
             {project.title}
           </h1>
-          <p className="text-base text-[var(--text-ladder-grey)] max-w-3xl">
+          <p className="text-base text-[var(--text-muted)] max-w-3xl">
             {project.summary}
           </p>
         </div>
 
-        <div className="relative h-80 sm:h-[520px] overflow-hidden rounded-3xl border border-[var(--border-stone)] shadow-xl">
+        <div className="relative h-80 sm:h-[520px] overflow-hidden rounded-3xl border border-[var(--border)] shadow-xl">
           <Image
             src={project.image}
             alt={project.title}
@@ -100,42 +107,44 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* Specs Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-stone)]/50 p-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
           <div>
-            <p className="text-xs text-[var(--text-ladder-grey)] flex items-center gap-1">
-              <Layers className="h-3.5 w-3.5 text-[var(--accent-brass)]" /> Scope
+            <p className="text-xs text-[var(--text-muted)] flex items-center gap-1">
+              <Layers className="h-3.5 w-3.5 text-[var(--gold-700)]" /> Area / Scope
             </p>
-            <p className="text-sm font-semibold mt-1">{project.bhkOrArea}</p>
+            <p className="text-sm font-semibold mt-1 text-[var(--text)]">{project.bhkOrArea}</p>
           </div>
           <div>
-            <p className="text-xs text-[var(--text-ladder-grey)] flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5 text-[var(--accent-brass)]" /> Duration
+            <p className="text-xs text-[var(--text-muted)] flex items-center gap-1">
+              <Clock className="h-3.5 w-3.5 text-[var(--gold-700)]" /> Duration
             </p>
-            <p className="text-sm font-semibold mt-1">{project.duration}</p>
+            <p className="text-sm font-semibold mt-1 text-[var(--text)]">{project.duration}</p>
           </div>
           <div>
-            <p className="text-xs text-[var(--text-ladder-grey)] flex items-center gap-1">
-              <IndianRupee className="h-3.5 w-3.5 text-[var(--accent-brass)]" /> Budget
+            <p className="text-xs text-[var(--text-muted)] flex items-center gap-1">
+              <Factory className="h-3.5 w-3.5 text-[var(--gold-700)]" /> Delivery Model
             </p>
-            <p className="text-sm font-semibold mt-1">{project.budgetRange}</p>
+            <p className="text-sm font-semibold mt-1 text-[var(--text)]">{project.budgetRange}</p>
           </div>
           <div>
-            <p className="text-xs text-[var(--text-ladder-grey)]">Location</p>
-            <p className="text-sm font-semibold mt-1">{project.locality}</p>
+            <p className="text-xs text-[var(--text-muted)]">System</p>
+            <p className="text-sm font-semibold mt-1 text-[var(--text)]">Single-Window Execution</p>
           </div>
         </div>
 
         {/* Challenge & Solution */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="rounded-2xl border border-[var(--border-stone)] p-7 space-y-2">
-            <h2 className="font-editorial text-2xl font-semibold">The Challenge</h2>
-            <p className="text-sm text-[var(--text-ladder-grey)] leading-relaxed">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 space-y-2">
+            <h2 className="font-editorial text-2xl font-bold text-[var(--text)]">The Requirement</h2>
+            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
               {project.challenge}
             </p>
           </div>
-          <div className="rounded-2xl border border-[var(--border-stone)] p-7 space-y-2">
-            <h2 className="font-editorial text-2xl font-semibold">Our Solution</h2>
-            <p className="text-sm text-[var(--text-ladder-grey)] leading-relaxed">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 space-y-2">
+            <h2 className="font-editorial text-2xl font-bold text-[var(--text)]">
+              In-House Execution
+            </h2>
+            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
               {project.solution}
             </p>
           </div>
@@ -143,12 +152,14 @@ export default async function ProjectDetailPage({
 
         {/* Materials */}
         <div className="space-y-3">
-          <h2 className="font-editorial text-2xl font-semibold">Materials & Finishes Used</h2>
+          <h2 className="font-editorial text-2xl font-bold text-[var(--text)]">
+            Materials &amp; Finishes Used
+          </h2>
           <div className="flex flex-wrap gap-2">
             {project.materials.map((m) => (
               <span
                 key={m}
-                className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-stone)]/60 px-4 py-2 text-xs font-semibold"
+                className="rounded-xl border border-[var(--border)] bg-[var(--plum-50)] px-4 py-2 text-xs font-semibold text-[var(--plum-700)]"
               >
                 {m}
               </span>
@@ -157,11 +168,11 @@ export default async function ProjectDetailPage({
         </div>
 
         {project.testimonial && (
-          <blockquote className="rounded-3xl bg-[var(--bg-charcoal)] text-white p-8 sm:p-10 space-y-3">
+          <blockquote className="rounded-3xl bg-[var(--plum-900)] text-white p-8 sm:p-10 space-y-3 border border-[var(--gold-500)]/40">
             <p className="font-editorial text-2xl sm:text-3xl italic leading-snug">
               &ldquo;{project.testimonial.quote}&rdquo;
             </p>
-            <footer className="text-xs text-[var(--accent-brass)] font-semibold">
+            <footer className="text-xs text-[var(--gold-300)] font-semibold">
               — {project.testimonial.author}, {project.testimonial.role}
             </footer>
           </blockquote>
@@ -169,7 +180,7 @@ export default async function ProjectDetailPage({
 
         <div className="flex justify-center pt-4">
           <ServiceQuoteButton
-            label="Design a Similar Space"
+            label="Share Your Plot Size or Floor Plan"
             context={`Similar to ${project.title}`}
           />
         </div>

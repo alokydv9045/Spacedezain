@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ARCH_EASE, VIEWPORT_CONFIG } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -17,17 +17,23 @@ export function BlurFade({
   delay = 0,
   yOffset = 18,
 }: BlurFadeProps) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={cn(className)}>{children}</div>;
+  }
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: yOffset, filter: "blur(4px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={VIEWPORT_CONFIG}
       transition={{
-        duration: 0.45,
+        duration: 0.5,
         delay,
         ease: ARCH_EASE,
       }}
-      className={cn(className)}
+      className={cn("will-change-transform", className)}
     >
       {children}
     </motion.div>

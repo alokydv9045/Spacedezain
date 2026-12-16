@@ -1,0 +1,166 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, Factory, MapPin, ShieldCheck } from "lucide-react";
+import { JsonLd } from "@/components/seo/json-ld";
+import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
+import { MANUFACTURING_CAPABILITIES } from "@/data/site-data";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { SITE_CONFIG } from "@/lib/utils";
+
+export const metadata = buildPageMetadata({
+  title: "In-House Manufacturing Facility — Modular Kitchens, Wardrobes & Custom Furniture Plant",
+  description:
+    "Tour Space Dezain's own manufacturing plant for CNC-calibrated modular kitchens, wardrobes, and custom furniture. Skip middlemen and vendor commissions with single-window execution.",
+  path: "/manufacturing",
+  keywords: [
+    "modular kitchen manufacturing plant",
+    "in house furniture factory",
+    "CNC edge banding wardrobe manufacturer",
+    "factory visit interior design",
+  ],
+});
+
+const manufacturingSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      name: "Space Dezain In-House Manufacturing Facility",
+      url: `${SITE_CONFIG.url}/manufacturing`,
+      mainEntity: { "@id": `${SITE_CONFIG.url}/#business` },
+    },
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Manufacturing Facility", path: "/manufacturing" },
+    ]),
+  ],
+};
+
+export default function ManufacturingFacilityPage() {
+  return (
+    <div className="py-16 bg-[var(--bg)]">
+      <JsonLd data={manufacturingSchema} />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6 space-y-5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--gold-500)]/40 bg-[var(--plum-50)] px-3.5 py-1.5 text-xs font-semibold text-[var(--plum-700)]">
+              <Factory className="h-3.5 w-3.5 text-[var(--gold-700)]" />
+              Direct Manufacturer · Single-Window System
+            </span>
+            <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)] leading-tight">
+              In-House Manufacturing Plant for Kitchens, Wardrobes &amp; Furniture
+            </h1>
+            <p className="text-base text-[var(--text-muted)] leading-relaxed">
+              Because Space Dezain runs its own manufacturing facility alongside in-house civil engineers and interior designers, every modular kitchen, wardrobe, and bespoke furniture piece comes straight from our factory—removing middlemen and vendor commissions while keeping your budget predictable.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <ServiceQuoteButton label="Book a Factory Visit" context="Manufacturing Page: Plant Visit" />
+              <Link
+                href="/products"
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--text)] hover:bg-[var(--plum-50)] transition-colors"
+              >
+                Explore Factory Products
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 relative h-80 sm:h-[440px] overflow-hidden rounded-3xl border border-[var(--border)] shadow-xl bg-[var(--plum-900)]">
+            <Image
+              src="/images/kitchen-greige-led.png"
+              alt="Factory-manufactured modular kitchen and calibrated shutters by Space Dezain"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#33071F]/80 via-transparent to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/15 bg-[#33071F]/90 backdrop-blur-md p-4 text-white flex items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-300)]">
+                  Visit &amp; Inspect Firsthand
+                </p>
+                <p className="text-sm font-semibold mt-0.5">{SITE_CONFIG.address}</p>
+              </div>
+              <ShieldCheck className="h-6 w-6 text-[var(--gold-500)] shrink-0" />
+            </div>
+          </div>
+        </div>
+
+        {/* 4 Plant Capabilities */}
+        <section className="space-y-8">
+          <div className="max-w-2xl">
+            <span className="text-micro text-[var(--gold-700)]">Production Workflow</span>
+            <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[var(--text)] mt-2">
+              Inside Our Manufacturing Process
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {MANUFACTURING_CAPABILITIES.map((cap) => (
+              <div
+                key={cap.code}
+                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 space-y-3 shadow-xs"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--plum-700)] text-xs font-bold text-white">
+                    {cap.code}
+                  </span>
+                  <span className="text-xs font-semibold text-[var(--gold-700)]">{cap.spec}</span>
+                </div>
+                <h3 className="font-editorial text-2xl font-bold text-[var(--text)]">{cap.title}</h3>
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">{cap.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Direct Pricing vs Traditional Contractors */}
+        <section className="rounded-3xl bg-[var(--plum-900)] text-white p-8 sm:p-12 border border-[var(--gold-500)]/35 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-300)]">
+              Why Factory-Direct Matters
+            </span>
+            <h2 className="font-editorial text-3xl sm:text-4xl font-bold">
+              Zero Middlemen, Calibrated Materials &amp; Single-Window Execution
+            </h2>
+            <ul className="space-y-2.5 text-sm text-[var(--plum-100)]">
+              {[
+                "Inspect BWP 710 plywood, HDHMR density, acrylic/PU finishes & hardware before order lock",
+                "Site civil work runs in parallel with factory joinery—saving weeks on handover schedules",
+                "Clear factory-direct pricing eliminates third-party dealer & broker commissions",
+              ].map((pt) => (
+                <li key={pt} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-[var(--gold-500)] shrink-0 mt-0.5" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-5 rounded-2xl border border-white/15 bg-white/[0.06] p-6 space-y-4">
+            <p className="flex items-start gap-2.5 text-sm text-[var(--plum-50)]">
+              <MapPin className="h-5 w-5 text-[var(--gold-300)] shrink-0 mt-0.5" />
+              <span>{SITE_CONFIG.address}</span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <ServiceQuoteButton
+                label="Schedule Plant Visit"
+                context="Manufacturing CTA: Plant Visit"
+                variant="gold"
+              />
+              <a
+                href={SITE_CONFIG.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-3 text-xs font-semibold text-white hover:bg-white/20"
+              >
+                Open in Google Maps
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

@@ -40,27 +40,23 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "Gray Ladder Interior | Best Interior Designer in Lucknow",
-    template: "%s | Gray Ladder Interior",
+    default: "Space Dezain | We Shape What You Imagine — Turnkey Interiors & Construction",
+    template: "%s | Space Dezain",
   },
   description:
-    "Top-rated interior designer in Lucknow since 2020. Bespoke 2/3/4 BHK home interiors, modular kitchens, luxury salons & HSN-compliant décor across Gomti Nagar, Indira Nagar & Hazratganj.",
+    "Turnkey interior design and construction firm with 15 years of experience, in-house civil engineers & designers, and our own manufacturing plant for modular kitchens, wardrobes, custom furniture, wall paneling, ceilings, flooring, and exterior elevations.",
   keywords: [
-    "interior designer in Lucknow",
-    "best interior designer Lucknow",
-    "modular kitchen Lucknow",
-    "salon interior designer Lucknow",
-    "home interior design Lucknow",
-    "luxury interior designer Gomti Nagar",
-    "turnkey interior contractor Lucknow",
-    "Gray Ladder Interior",
+    "Space Dezain",
+    "spacedezain.com",
+    "turnkey interior design and construction",
+    "in-house modular kitchen manufacturer",
+    "factory direct wardrobes and custom furniture",
+    "wall paneling and luxury ceilings",
+    "exterior elevations and civil contractors",
+    "single window interior execution",
   ],
   alternates: {
     canonical: "/",
-    languages: {
-      "en-IN": "/",
-      "hi-IN": "/",
-    },
   },
   robots: {
     index: true,
@@ -74,9 +70,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Gray Ladder Interior | Best Interior Designer in Lucknow",
+    title: "Space Dezain | We Shape What You Imagine",
     description:
-      "Turnkey residential, modular kitchen & commercial interiors in Lucknow with transparent pricing and 3D visualization.",
+      "Turnkey interior design & construction with 15 years experience, in-house civil engineers & designers, and direct factory manufacturing.",
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.name,
     locale: "en_IN",
@@ -84,9 +80,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gray Ladder Interior | Luxury Interior Designer in Lucknow",
+    title: "Space Dezain | We Shape What You Imagine",
     description:
-      "Bespoke 2/3/4 BHK home interiors, modular kitchens & commercial salons in Lucknow since 2020.",
+      "Factory-direct modular kitchens, wardrobes, custom furniture, wall paneling, ceilings, flooring & exterior elevations through a single-window system.",
   },
 };
 
@@ -94,29 +90,24 @@ const localBusinessSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "InteriorDesignBusiness",
+      "@type": ["InteriorDesignBusiness", "HomeAndConstructionBusiness", "Organization"],
       "@id": `${SITE_CONFIG.url}/#business`,
       name: SITE_CONFIG.name,
       url: SITE_CONFIG.url,
-      image: `${SITE_CONFIG.url}/images/hero/hero-moody-living.png`,
+      image: `${SITE_CONFIG.url}/images/brand/spacedezain-plaque-3d.jpg`,
       logo: `${SITE_CONFIG.url}/icon.png`,
-      description: SITE_CONFIG.tagline,
-      foundingDate: "2020",
-      priceRange: "₹₹–₹₹₹",
-      telephone: SITE_CONFIG.phone,
+      description:
+        "Turnkey interior design and construction firm with 15 years of industry experience, in-house civil engineers and designers, and an in-house manufacturing plant for modular kitchens, wardrobes, and custom furniture.",
+      slogan: SITE_CONFIG.tagline,
+      telephone: [SITE_CONFIG.phone, SITE_CONFIG.phoneSecondary],
       email: SITE_CONFIG.email,
+      priceRange: "Factory Direct",
+      sameAs: [SITE_CONFIG.googleMapsUrl],
+      hasMap: SITE_CONFIG.googleMapsUrl,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Gomti Nagar",
-        addressLocality: "Lucknow",
-        addressRegion: "UP",
-        postalCode: "226010",
+        streetAddress: SITE_CONFIG.address,
         addressCountry: "IN",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 26.8467,
-        longitude: 80.9462,
       },
       openingHoursSpecification: [
         {
@@ -133,19 +124,6 @@ const localBusinessSchema = {
           closes: "19:30",
         },
       ],
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        reviewCount: "125",
-      },
-      areaServed: [
-        "Gomti Nagar, Lucknow",
-        "Indira Nagar, Lucknow",
-        "Aliganj, Lucknow",
-        "Hazratganj, Lucknow",
-        "Sushant Golf City, Lucknow",
-        "Jankipuram, Lucknow",
-      ],
     },
     {
       "@type": "WebSite",
@@ -153,7 +131,15 @@ const localBusinessSchema = {
       url: SITE_CONFIG.url,
       name: SITE_CONFIG.name,
       publisher: { "@id": `${SITE_CONFIG.url}/#business` },
-      inLanguage: ["en-IN", "hi-IN"],
+      inLanguage: "en-IN",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: `${SITE_CONFIG.url}/products?q={search_term_string}`,
+        },
+        "query-input": "required name=search_term_string",
+      },
     },
   ],
 };
@@ -164,7 +150,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${poppins.variable} ${robotoSlab.variable} ${notoSansDevanagari.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[var(--bg-offwhite)] text-[var(--text-charcoal)]">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--text)]"
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}

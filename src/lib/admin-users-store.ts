@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { readJsonStore, writeJsonStore } from "@/lib/file-store";
 
 export type AdminRole =
   | "SUPER_ADMIN"
@@ -26,6 +27,8 @@ export interface SafeAdminUser {
   active: boolean;
   createdAt: string;
 }
+
+const STORE_FILE = "admin-users.json";
 
 export function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString("hex");
@@ -55,52 +58,42 @@ function toSafeUser(u: AdminUserRecord): SafeAdminUser {
 }
 
 const globalForAdminUsers = globalThis as unknown as {
-  __grayLadderAdminUsers?: AdminUserRecord[];
+  __spaceDezainAdminUsers?: AdminUserRecord[];
 };
 
 function getInitialUsers(): AdminUserRecord[] {
   const defaultUsername = process.env.ADMIN_USERNAME?.trim() || "admin";
-  const defaultPassword = process.env.ADMIN_PASSWORD?.trim() || "GrayLadder@2026";
+  const envPassword = process.env.ADMIN_PASSWORD?.trim();
+  const initialPassword =
+    envPassword ||
+    (process.env.NODE_ENV !== "production" ? "SpaceDezain@2026" : crypto.randomBytes(24).toString("hex"));
 
   return [
     {
       id: "USR-101",
       username: defaultUsername,
-      fullName: "Primary Administrator",
-      email: "admin@grayladderinterirors.com",
+      fullName: "Space Dezain Primary Admin",
+      email: "Spacedezain25@gmail.com",
       role: "SUPER_ADMIN",
       active: true,
-      passwordHash: hashPassword(defaultPassword),
-      createdAt: "2026-12-01T09:00:00Z",
-    },
-    {
-      id: "USR-102",
-      username: "yash.singh",
-      fullName: "Yash Singh",
-      email: "yash@grayladderinterirors.com",
-      role: "OPERATION_HEAD",
-      active: true,
-      passwordHash: hashPassword("YashOps@2026"),
-      createdAt: "2026-12-05T10:30:00Z",
-    },
-    {
-      id: "USR-103",
-      username: "prasoon.singh",
-      fullName: "Prasoon Singh",
-      email: "prasoon@grayladderinterirors.com",
-      role: "SUPER_ADMIN",
-      active: true,
-      passwordHash: hashPassword("PrasoonDesign@2026"),
-      createdAt: "2026-12-08T11:15:00Z",
+      passwordHash: hashPassword(initialPassword),
+      createdAt: "2026-12-16T07:00:00Z",
     },
   ];
 }
 
 function getStore(): AdminUserRecord[] {
-  if (!globalForAdminUsers.__grayLadderAdminUsers) {
-    globalForAdminUsers.__grayLadderAdminUsers = getInitialUsers();
+  if (!globalForAdminUsers.__spaceDezainAdminUsers) {
+    globalForAdminUsers.__spaceDezainAdminUsers = readJsonStore<AdminUserRecord[]>(
+      STORE_FILE,
+      getInitialUsers
+    );
   }
-  return globalForAdminUsers.__grayLadderAdminUsers;
+  return globalForAdminUsers.__spaceDezainAdminUsers;
+}
+
+function persist(store: AdminUserRecord[]): void {
+  writeJsonStore(STORE_FILE, store);
 }
 
 export function listAdminUsers(): SafeAdminUser[] {
@@ -133,8 +126,13 @@ export function createAdminUser(input: {
     return { error: "An admin with this ID already exists" };
   }
 
+  const maxId = store.reduce((max, u) => {
+    const num = Number(u.id.replace(/^USR-/, ""));
+    return Number.isFinite(num) && num > max ? num : max;
+  }, 100);
+
   const record: AdminUserRecord = {
-    id: `USR-${101 + store.length}`,
+    id: `USR-${maxId + 1}`,
     username: cleanUsername,
     fullName: input.fullName.trim(),
     email: input.email.trim().toLowerCase(),
@@ -144,6 +142,7 @@ export function createAdminUser(input: {
     createdAt: new Date().toISOString(),
   };
   store.push(record);
+  persist(store);
   return { user: toSafeUser(record) };
 }
 
@@ -157,10 +156,14 @@ export function updateAdminUser(
   if (updates.role !== undefined) target.role = updates.role;
   if (updates.active !== undefined) target.active = updates.active;
   if (updates.password) target.passwordHash = hashPassword(updates.password);
+  persist(store);
   return toSafeUser(target);
 }
 
-export function deleteAdminUser(id: string, currentUsername: string): { ok: boolean; error?: string } {
+export function deleteAdminUser(
+  id: string,
+  currentUsername: string
+): { ok: boolean; error?: string } {
   const store = getStore();
   const idx = store.findIndex((u) => u.id === id);
   if (idx === -1) return { ok: false, error: "User not found" };
@@ -173,5 +176,6 @@ export function deleteAdminUser(id: string, currentUsername: string): { ok: bool
     return { ok: false, error: "At least one active Super Admin is required" };
   }
   store.splice(idx, 1);
+  persist(store);
   return { ok: true };
 }

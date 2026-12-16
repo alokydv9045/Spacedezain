@@ -4,6 +4,9 @@ export interface LeadNotificationPayload {
   phone: string;
   city: string;
   propertyType: string;
+  visitType?: string;
+  plotSize?: string;
+  floorPlanName?: string;
   budget: string;
   source: string;
   notes?: string;
@@ -30,18 +33,21 @@ function escapeHtml(value: string): string {
 
 function formatPlainLeadMessage(lead: LeadNotificationPayload): string {
   const lines = [
-    `*New Gray Ladder Lead (${lead.id})*`,
+    `*New Space Dezain Lead (${lead.id})*`,
     `Name: ${lead.name}`,
     `Phone: +91 ${lead.phone}`,
-    `Locality: ${lead.city}`,
+    `Location: ${lead.city}`,
+    `Visit Type: ${lead.visitType || "Free Consultation"}`,
     `Scope: ${lead.propertyType}`,
+    lead.plotSize ? `Plot Size / Area: ${lead.plotSize}` : null,
+    lead.floorPlanName ? `Floor Plan File: ${lead.floorPlanName}` : null,
     `Budget: ${lead.budget}`,
     `Source: ${lead.source}`,
-  ];
+  ].filter(Boolean) as string[];
 
   if (lead.preferredDate || lead.preferredSlot) {
     lines.push(
-      `Consultation: ${lead.preferredDate ?? "Flexible"} ${lead.preferredSlot ?? ""}`.trim()
+      `Preferred Slot: ${lead.preferredDate ?? "Flexible"} ${lead.preferredSlot ?? ""}`.trim()
     );
   }
   if (lead.notes) {
@@ -55,7 +61,10 @@ function formatLeadEmailHtml(lead: LeadNotificationPayload): string {
   const safeName = escapeHtml(lead.name);
   const safePhone = escapeHtml(lead.phone);
   const safeCity = escapeHtml(lead.city);
+  const safeVisit = escapeHtml(lead.visitType || "Free Consultation");
   const safeScope = escapeHtml(lead.propertyType);
+  const safePlot = lead.plotSize ? escapeHtml(lead.plotSize) : "—";
+  const safePlan = lead.floorPlanName ? escapeHtml(lead.floorPlanName) : "—";
   const safeBudget = escapeHtml(lead.budget);
   const safeSource = escapeHtml(lead.source);
   const safeNotes = lead.notes ? escapeHtml(lead.notes) : "—";
@@ -65,24 +74,27 @@ function formatLeadEmailHtml(lead: LeadNotificationPayload): string {
       : "—";
 
   return `
-    <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#FAF8F5;border:1px solid #DDD6CB;border-radius:12px;overflow:hidden;">
-      <div style="background:#1E2024;color:#FAF8F5;padding:20px 24px;">
-        <p style="margin:0;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#B38B54;">Gray Ladder Interior · Lead Alert</p>
+    <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#FCFAFB;border:1px solid #EADFE5;border-radius:12px;overflow:hidden;">
+      <div style="background:#33071F;color:#FCFAFB;padding:20px 24px;border-bottom:4px solid #E2A03D;">
+        <p style="margin:0;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#EEC27C;">Space Dezain · Lead Alert</p>
         <h2 style="margin:6px 0 0;font-size:20px;">New Enquiry (${escapeHtml(lead.id)})</h2>
       </div>
-      <div style="padding:24px;color:#1E2024;font-size:14px;line-height:1.6;">
+      <div style="padding:24px;color:#23272B;font-size:14px;line-height:1.6;">
         <table style="width:100%;border-collapse:collapse;">
-          <tr><td style="padding:6px 0;color:#6B7078;width:130px;">Client Name</td><td style="padding:6px 0;font-weight:600;">${safeName}</td></tr>
-          <tr><td style="padding:6px 0;color:#6B7078;">Mobile</td><td style="padding:6px 0;font-weight:600;">+91 ${safePhone}</td></tr>
-          <tr><td style="padding:6px 0;color:#6B7078;">Locality</td><td style="padding:6px 0;">${safeCity}</td></tr>
-          <tr><td style="padding:6px 0;color:#6B7078;">Project Scope</td><td style="padding:6px 0;">${safeScope}</td></tr>
-          <tr><td style="padding:6px 0;color:#6B7078;">Budget</td><td style="padding:6px 0;font-weight:600;color:#B38B54;">${safeBudget}</td></tr>
-          <tr><td style="padding:6px 0;color:#6B7078;">Consultation</td><td style="padding:6px 0;">${safeSlot}</td></tr>
-          <tr><td style="padding:6px 0;color:#6B7078;">Source</td><td style="padding:6px 0;">${safeSource}</td></tr>
-          <tr><td style="padding:6px 0;color:#6B7078;">Notes</td><td style="padding:6px 0;">${safeNotes}</td></tr>
+          <tr><td style="padding:6px 0;color:#6B5F66;width:140px;">Client Name</td><td style="padding:6px 0;font-weight:600;">${safeName}</td></tr>
+          <tr><td style="padding:6px 0;color:#6B5F66;">Mobile</td><td style="padding:6px 0;font-weight:600;">+91 ${safePhone}</td></tr>
+          <tr><td style="padding:6px 0;color:#6B5F66;">Location</td><td style="padding:6px 0;">${safeCity}</td></tr>
+          <tr><td style="padding:6px 0;color:#6B5F66;">Visit Type</td><td style="padding:6px 0;font-weight:600;color:#5E0E3F;">${safeVisit}</td></tr>
+          <tr><td style="padding:6px 0;color:#6B5F66;">Project Scope</td><td style="padding:6px 0;">${safeScope}</td></tr>
+          <tr><td style="padding:6px 0;color:#6B5F66;">Plot Size / Area</td><td style="padding:6px 0;">${safePlot}</td></tr>
+          <tr><td style="padding:6px 0;color:#6B5F66;">Floor Plan File</td><td style="padding:6px 0;">${safePlan}</td></tr>
+          <tr><td style="padding:6px 0;color:#6B5F66;">Budget</td><td style="padding:6px 0;font-weight:600;color:#8F5E12;">${safeBudget}</td></tr>
+          <tr><td style="padding:6px 0;color:#6B5F66;">Preferred Slot</td><td style="padding:6px 0;">${safeSlot}</td></tr>
+          <tr><td style="padding:6px 0;color:#6B5F66;">Source</td><td style="padding:6px 0;">${safeSource}</td></tr>
+          <tr><td style="padding:6px 0;color:#6B5F66;">Notes</td><td style="padding:6px 0;">${safeNotes}</td></tr>
         </table>
         <div style="margin-top:20px;">
-          <a href="tel:+91${safePhone}" style="display:inline-block;background:#1E2024;color:#FFFFFF;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;margin-right:8px;">Call Client</a>
+          <a href="tel:+91${safePhone}" style="display:inline-block;background:#5E0E3F;color:#FFFFFF;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;margin-right:8px;">Call Client</a>
           <a href="https://wa.me/91${safePhone}" style="display:inline-block;background:#25D366;color:#FFFFFF;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;">Reply on WhatsApp</a>
         </div>
       </div>
@@ -127,9 +139,9 @@ async function sendResendEmail(
   lead: LeadNotificationPayload
 ): Promise<NotificationChannelResult> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const toEmail = process.env.LEAD_NOTIFY_EMAIL?.trim();
+  const toEmail = process.env.LEAD_NOTIFY_EMAIL?.trim() || "Spacedezain25@gmail.com";
   const fromEmail =
-    process.env.RESEND_FROM_EMAIL?.trim() || "Gray Ladder Leads <onboarding@resend.dev>";
+    process.env.RESEND_FROM_EMAIL?.trim() || "Space Dezain Leads <onboarding@resend.dev>";
 
   if (!apiKey || !toEmail) {
     return { channel: "email_resend", status: "skipped", detail: "Missing env config" };
@@ -145,7 +157,7 @@ async function sendResendEmail(
       body: JSON.stringify({
         from: fromEmail,
         to: [toEmail],
-        subject: `New Lead (${lead.id}): ${lead.name} — ${lead.propertyType}`,
+        subject: `New Space Dezain Lead (${lead.id}): ${lead.name} — ${lead.propertyType}`,
         text: formatPlainLeadMessage(lead),
         html: formatLeadEmailHtml(lead),
       }),
@@ -178,12 +190,15 @@ async function sendWeb3FormsEmail(
       },
       body: JSON.stringify({
         access_key: accessKey,
-        subject: `New Gray Ladder Lead (${lead.id}): ${lead.name}`,
-        from_name: "Gray Ladder Interior Website",
+        subject: `New Space Dezain Lead (${lead.id}): ${lead.name}`,
+        from_name: "Space Dezain Website",
         name: lead.name,
         phone: `+91 ${lead.phone}`,
-        locality: lead.city,
+        location: lead.city,
+        visitType: lead.visitType || "Free Consultation",
         scope: lead.propertyType,
+        plotSize: lead.plotSize || "",
+        floorPlanName: lead.floorPlanName || "",
         budget: lead.budget,
         source: lead.source,
         message: formatPlainLeadMessage(lead),

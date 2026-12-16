@@ -2,6 +2,7 @@
 
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
+import { Reveal } from "@/components/motion/Reveal";
 
 export interface TimelineEntry {
   step: string;
@@ -22,48 +23,47 @@ export function ArchitecturalTimeline({ data }: { data: readonly TimelineEntry[]
 
   return (
     <div ref={containerRef} className="relative max-w-5xl mx-auto">
-      {/* Vertical brass track */}
-      <div className="hidden md:block absolute left-8 top-4 bottom-4 w-[2px] bg-[var(--border-stone)] overflow-hidden">
+      {/* Vertical plum-to-gold track */}
+      <div className="hidden md:block absolute left-8 top-4 bottom-4 w-[2px] bg-[var(--border)] overflow-hidden">
         <motion.div
           style={{ height: heightTransform }}
-          className="w-full bg-[var(--accent-brass)] origin-top"
+          className="w-full bg-gradient-to-b from-[var(--plum-700)] to-[var(--gold-500)] origin-top"
         />
       </div>
 
       <div className="space-y-8">
-        {data.map((item) => (
-          <div
-            key={item.step}
-            className="relative flex flex-col md:flex-row gap-4 md:gap-10 md:pl-20"
-          >
-            <div className="md:absolute md:left-0 md:top-1 flex items-center gap-3">
-              <div className="h-16 w-16 rounded-2xl bg-[var(--bg-charcoal)] text-[var(--text-on-dark)] flex flex-col items-center justify-center border border-[var(--accent-brass)]/40 shadow-sm shrink-0">
-                <span className="text-[10px] uppercase tracking-widest text-[var(--accent-brass)]">
-                  Step
-                </span>
-                <span className="text-lg font-semibold tabular-nums">{item.step}</span>
-              </div>
-            </div>
-
-            <div className="flex-1 rounded-2xl bg-[var(--bg-offwhite)] border border-[var(--border-stone)] p-6 shadow-sm hover:border-[var(--accent-brass)]/50 transition-colors">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <h3 className="font-editorial text-2xl font-semibold text-[var(--text-charcoal)]">
-                  {item.title}
-                </h3>
-                <div className="flex items-center gap-2 text-xs font-medium">
-                  <span className="px-3 py-1 rounded-full bg-[var(--bg-stone)] text-[var(--text-charcoal)]">
-                    {item.duration}
+        {data.map((item, idx) => (
+          <Reveal key={item.step} delay={idx * 0.05}>
+            <div className="relative flex flex-col md:flex-row gap-4 md:gap-10 md:pl-20">
+              <div className="md:absolute md:left-0 md:top-1 flex items-center gap-3">
+                <div className="h-16 w-16 rounded-2xl bg-[var(--plum-900)] text-white flex flex-col items-center justify-center border border-[var(--gold-500)]/50 shadow-sm shrink-0">
+                  <span className="text-[10px] uppercase tracking-widest text-[var(--gold-300)] font-semibold">
+                    Step
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-[var(--accent-sage)]/15 text-[var(--accent-sage)]">
-                    {item.milestone}
-                  </span>
+                  <span className="text-lg font-bold tabular-nums">{item.step}</span>
                 </div>
               </div>
-              <p className="text-sm text-[var(--text-ladder-grey)] leading-relaxed">
-                {item.description}
-              </p>
+
+              <div className="flex-1 rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-6 shadow-sm hover:border-[var(--plum-300)] hover:shadow-md transition-all">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h3 className="font-editorial text-2xl font-bold text-[var(--text)]">
+                    {item.title}
+                  </h3>
+                  <div className="flex items-center gap-2 text-xs font-semibold">
+                    <span className="px-3 py-1 rounded-full bg-[var(--plum-50)] text-[var(--plum-700)] border border-[var(--plum-100)]">
+                      {item.duration}
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-[var(--gold-50)] text-[var(--gold-700)] border border-[var(--gold-100)]">
+                      {item.milestone}
+                    </span>
+                  </div>
+                </div>
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
             </div>
-          </div>
+          </Reveal>
         ))}
       </div>
     </div>

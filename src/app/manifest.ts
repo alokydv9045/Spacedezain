@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Gray Ladder Interior | Lucknow",
-    short_name: "Gray Ladder",
+    name: "Space Dezain — We shape what you imagine",
+    short_name: "Space Dezain",
     description:
-      "Luxury residential interiors, modular kitchens, salons, and architectural décor in Lucknow.",
+      "Turnkey interior design and construction with 15 years of experience, in-house civil engineers & designers, and direct factory manufacturing.",
     start_url: "/",
     display: "standalone",
-    background_color: "#FAF8F5",
-    theme_color: "#1E2024",
+    background_color: "#FCFAFB",
+    theme_color: "#5E0E3F",
     icons: [
       {
         src: "/icon.png",

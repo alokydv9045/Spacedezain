@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { CheckCircle2, Clock, IndianRupee } from "lucide-react";
-import { PROJECTS, SERVICES } from "@/data/site-data";
+import { notFound, redirect } from "next/navigation";
+import { ArrowLeft, CheckCircle2, Clock, Factory } from "lucide-react";
+import { LEGACY_SERVICE_REDIRECTS, PROJECTS, SERVICES } from "@/data/site-data";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
 import { JsonLd } from "@/components/seo/json-ld";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -20,17 +21,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const svc = SERVICES.find((s) => s.slug === slug);
   if (!svc) return { title: "Service Not Found" };
-  return {
-    title: `${svc.title} in Lucknow`,
-    description: `${svc.overview} Pricing: ${svc.priceRange} · Timeline: ${svc.timeline}.`,
-    alternates: { canonical: `/services/${svc.slug}` },
-    openGraph: {
-      title: `${svc.title} in Lucknow | Gray Ladder Interior`,
-      description: svc.overview,
-      url: `${SITE_CONFIG.url}/services/${svc.slug}`,
-      images: [{ url: svc.image, alt: svc.title }],
-    },
-  };
+
+  return buildPageMetadata({
+    title: svc.seoTitle,
+    description: `${svc.seoDescription} Timeline: ${svc.timeline} · ${svc.priceRange}.`,
+    path: `/services/${svc.slug}`,
+    keywords: svc.keywords,
+    image: svc.image,
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -39,6 +37,12 @@ export default async function ServiceDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+
+  const legacyTarget = LEGACY_SERVICE_REDIRECTS[slug];
+  if (legacyTarget) {
+    redirect(legacyTarget);
+  }
+
   const svc = SERVICES.find((s) => s.slug === slug);
   if (!svc) notFound();
 
@@ -48,45 +52,51 @@ export default async function ServiceDetailPage({
     "@graph": [
       {
         "@type": "Service",
-        name: `${svc.title} in Lucknow`,
+        "@id": `${SITE_CONFIG.url}/services/${svc.slug}#service`,
+        name: svc.title,
         description: svc.overview,
         provider: { "@id": `${SITE_CONFIG.url}/#business` },
-        areaServed: "Lucknow, Uttar Pradesh",
         serviceType: svc.group,
+        areaServed: "IN",
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
-          { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_CONFIG.url}/services` },
-          { "@type": "ListItem", position: 3, name: svc.title, item: `${SITE_CONFIG.url}/services/${svc.slug}` },
-        ],
-      },
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+        { name: svc.title, path: `/services/${svc.slug}` },
+      ]),
     ],
   };
 
   return (
-    <div className="py-16 bg-[var(--bg-offwhite)]">
+    <div className="py-16 bg-[var(--bg)]">
       <JsonLd data={serviceSchema} />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+        <Link
+          href="/services"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--plum-700)] hover:text-[var(--plum-900)] transition-colors"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          All Turnkey Services
+        </Link>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <span className="inline-block rounded-full bg-[var(--bg-stone)] px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[var(--accent-brass)]">
+            <span className="inline-block rounded-full bg-[var(--plum-50)] border border-[var(--plum-100)] px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[var(--plum-700)]">
               {svc.group}
             </span>
-            <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[var(--text-charcoal)]">
+            <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
               {svc.title}
             </h1>
-            <p className="text-base text-[var(--text-ladder-grey)] leading-relaxed">
+            <p className="text-base text-[var(--text-muted)] leading-relaxed">
               {svc.overview}
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
-              <div className="flex items-center gap-2 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-stone)]/50 px-4 py-2.5 text-sm font-semibold">
-                <IndianRupee className="h-4 w-4 text-[var(--accent-brass)]" />
+              <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold">
+                <Factory className="h-4 w-4 text-[var(--gold-700)]" />
                 {svc.priceRange}
               </div>
-              <div className="flex items-center gap-2 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-stone)]/50 px-4 py-2.5 text-sm font-semibold">
-                <Clock className="h-4 w-4 text-[var(--accent-sage)]" />
+              <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold">
+                <Clock className="h-4 w-4 text-[var(--plum-700)]" />
                 {svc.timeline}
               </div>
             </div>
@@ -95,7 +105,7 @@ export default async function ServiceDetailPage({
             </div>
           </div>
 
-          <div className="lg:col-span-6 relative h-80 sm:h-[430px] overflow-hidden rounded-3xl border border-[var(--border-stone)] shadow-lg">
+          <div className="lg:col-span-6 relative h-80 sm:h-[430px] overflow-hidden rounded-3xl border border-[var(--border)] shadow-lg">
             <Image
               src={svc.image}
               alt={svc.title}
@@ -109,23 +119,27 @@ export default async function ServiceDetailPage({
 
         {/* Sub-services & Deliverables */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-stone)]/40 p-8 space-y-4">
-            <h2 className="font-editorial text-2xl font-semibold">Included Variations</h2>
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 space-y-4">
+            <h2 className="font-editorial text-2xl font-bold text-[var(--text)]">
+              Included Scope &amp; Variations
+            </h2>
             <ul className="space-y-3">
               {svc.subServices.map((item) => (
-                <li key={item} className="flex items-center gap-3 text-sm text-[var(--text-charcoal)]">
-                  <CheckCircle2 className="h-4 w-4 text-[var(--accent-brass)] shrink-0" />
+                <li key={item} className="flex items-center gap-3 text-sm text-[var(--text)]">
+                  <CheckCircle2 className="h-4 w-4 text-[var(--gold-700)] shrink-0" />
                   {item}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border border-[var(--border-stone)] bg-[var(--bg-stone)]/40 p-8 space-y-4">
-            <h2 className="font-editorial text-2xl font-semibold">Quality & Deliverables</h2>
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 space-y-4">
+            <h2 className="font-editorial text-2xl font-bold text-[var(--text)]">
+              Single-Window Deliverables
+            </h2>
             <ul className="space-y-3">
               {svc.deliverables.map((item) => (
-                <li key={item} className="flex items-center gap-3 text-sm text-[var(--text-charcoal)]">
-                  <CheckCircle2 className="h-4 w-4 text-[var(--accent-sage)] shrink-0" />
+                <li key={item} className="flex items-center gap-3 text-sm text-[var(--text)]">
+                  <CheckCircle2 className="h-4 w-4 text-[var(--success)] shrink-0" />
                   {item}
                 </li>
               ))}
@@ -135,13 +149,15 @@ export default async function ServiceDetailPage({
 
         {/* Related Projects */}
         <div className="space-y-6">
-          <h2 className="font-editorial text-3xl font-semibold">Recent Lucknow Projects</h2>
+          <h2 className="font-editorial text-3xl font-bold text-[var(--text)]">
+            Selected Turnkey Executions
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {related.map((p) => (
               <Link
                 key={p.slug}
                 href={`/projects/${p.slug}`}
-                className="group rounded-2xl border border-[var(--border-stone)] overflow-hidden bg-[var(--bg-offwhite)] hover:shadow-md transition-all"
+                className="group rounded-2xl border border-[var(--border)] overflow-hidden bg-[var(--surface)] hover:border-[var(--plum-300)] hover:shadow-md transition-all"
               >
                 <div className="relative h-52 w-full">
                   <Image
@@ -153,8 +169,10 @@ export default async function ServiceDetailPage({
                   />
                 </div>
                 <div className="p-5">
-                  <p className="text-xs text-[var(--accent-brass)] font-semibold">{p.locality}</p>
-                  <h3 className="font-editorial text-xl font-semibold mt-1">{p.title}</h3>
+                  <p className="text-xs text-[var(--gold-700)] font-semibold">{p.scopeLabel}</p>
+                  <h3 className="font-editorial text-xl font-bold text-[var(--text)] mt-1">
+                    {p.title}
+                  </h3>
                 </div>
               </Link>
             ))}

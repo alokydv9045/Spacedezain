@@ -5,28 +5,31 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatINR(amount: number): string {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
-
 export const SITE_CONFIG = {
-  name: "Gray Ladder Interior",
-  domain: "grayladderinterirors.com",
-  url: "https://grayladderinterirors.com",
-  tagline: "Interiors designed around the way you live.",
-  city: "Lucknow, Uttar Pradesh",
-  since: 2020,
-  phone: "+91 98390 00000",
-  phoneRaw: "919839000000",
-  whatsappNumber: "919839000000",
-  email: "hello@grayladderinterirors.com",
-  address: "Gomti Nagar, Lucknow, Uttar Pradesh 226010",
+  name: "Space Dezain",
+  principalDesigner: "Vivek Gupta",
+  principalRole: "Interior Designer",
+  domain: "www.spacedezain.com",
+  url: "https://www.spacedezain.com",
+  tagline: "We shape what you imagine",
+  experienceYears: 15,
+  phone: "+91 6397525154",
+  phoneSecondary: "+91 9897891918",
+  phoneRaw: "916397525154",
+  phoneSecondaryRaw: "919897891918",
+  whatsappNumber: "916397525154",
+  email: "Spacedezain25@gmail.com",
+  // Note: Exact client-provided address string (confirm "Shyam Shyam" spelling with client if needed)
+  address: "Bhoorarani road, opp Shyam Shyam phase 1",
+  googleMapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Bhoorarani+road+opp+Shyam+Shyam+phase+1",
+  googleMapsEmbedUrl:
+    "https://maps.google.com/maps?q=Bhoorarani%20road%20opp%20Shyam%20Shyam%20phase%201&t=&z=14&ie=UTF8&iwloc=&output=embed",
   hours: "Mon – Sat: 10:00 AM – 7:30 PM",
-  gstNote: "GST Registered (2023) · Serving Lucknow Since 2020 · IndiaMART Trust Seal Verified",
+  trustNote:
+    "15 Years Experience · In-House Civil Engineers & Designers · Own Manufacturing Plant · Single-Window System",
+  whatsappIntroMessage:
+    "We're Space Dezain, a turnkey interior design and construction firm with 15 years of experience and our own civil engineers and design team. With our in-house plant for modular kitchens, wardrobes and custom furniture, plus wall paneling, ceilings, flooring and exterior elevations, everything runs through a single window straight from our factory. No middleman commissions, faster timelines and a budget that stays easy to manage.\n\nPlanning a home or commercial project? I'd like to share my plot size / floor plan and schedule a free consultation or factory visit.",
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {

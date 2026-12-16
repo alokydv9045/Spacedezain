@@ -14,12 +14,12 @@ const QuoteDrawer = dynamic(
 );
 
 export function LazyGlobalOverlays() {
-  const { commandOpen, quoteOpen } = useApp();
+  const { commandMounted, quoteMounted } = useApp();
 
   return (
     <>
-      {commandOpen && <CommandSearch />}
-      {quoteOpen && <QuoteDrawer />}
+      {commandMounted && <CommandSearch />}
+      {quoteMounted && <QuoteDrawer />}
     </>
   );
 }
