@@ -136,11 +136,11 @@ export function QuoteDrawer() {
             </Dialog.Overlay>
             <Dialog.Content asChild data-lenis-prevent>
               <motion.div
-                initial={{ x: "100%" }}
-                animate={{ x: 0 }}
-                exit={{ x: "100%" }}
+                initial={{ opacity: 0, scale: 0.96, y: 14 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 10 }}
                 transition={ARCH_SPRING}
-                className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-md bg-[var(--bg)] border-l border-[var(--border)] p-6 sm:p-8 overflow-y-auto shadow-2xl"
+                className="fixed inset-0 m-auto h-fit z-50 w-[94vw] max-w-2xl max-h-[88vh] overflow-y-auto no-scrollbar rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-6 sm:p-8 shadow-2xl"
               >
           <div className="flex items-start justify-between gap-4 mb-6">
             <div>

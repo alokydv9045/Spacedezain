@@ -156,3 +156,12 @@ h3,
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+
+/* Hide scrollbars cleanly while keeping wheel/touch scrolling active */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

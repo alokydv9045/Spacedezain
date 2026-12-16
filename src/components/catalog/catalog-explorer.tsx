@@ -432,7 +432,7 @@ export function CatalogExplorer({
           <Dialog.Overlay className="fixed inset-0 z-50 bg-[var(--plum-900)]/55 backdrop-blur-xs" />
           <Dialog.Content
             data-lenis-prevent
-            className="fixed left-1/2 top-1/2 z-50 w-[95vw] max-w-4xl -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 shadow-2xl max-h-[88vh] overflow-y-auto space-y-6"
+            className="fixed left-1/2 top-1/2 z-50 w-[95vw] max-w-4xl -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 shadow-2xl max-h-[88vh] overflow-y-auto no-scrollbar space-y-6"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -579,7 +579,7 @@ export function CatalogExplorer({
           <Dialog.Overlay className="fixed inset-0 z-50 bg-[var(--plum-900)]/55 backdrop-blur-xs" />
           <Dialog.Content
             data-lenis-prevent
-            className="fixed left-1/2 top-1/2 z-50 w-[94vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 shadow-2xl max-h-[86vh] overflow-y-auto space-y-5"
+            className="fixed left-1/2 top-1/2 z-50 w-[94vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 shadow-2xl max-h-[86vh] overflow-y-auto no-scrollbar space-y-5"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
