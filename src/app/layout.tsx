@@ -47,7 +47,12 @@ export const metadata: Metadata = {
     "Turnkey interior design and construction firm with 15 years of experience, in-house civil engineers & designers, and our own manufacturing plant for modular kitchens, wardrobes, custom furniture, wall paneling, ceilings, flooring, and exterior elevations.",
   keywords: [
     "Space Dezain",
+    "SpaceDezain",
+    "spacedezain",
     "spacedezain.com",
+    "Space Dezain Bareilly",
+    "interior designer in Bareilly",
+    "modular kitchen manufacturer Bareilly",
     "turnkey interior design and construction",
     "in-house modular kitchen manufacturer",
     "factory direct wardrobes and custom furniture",
@@ -58,6 +63,13 @@ export const metadata: Metadata = {
     "exterior elevations and civil contractors",
     "single window interior execution",
   ],
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   alternates: {
     canonical: "/",
   },
@@ -98,7 +110,13 @@ const localBusinessSchema = {
       "@type": ["HomeAndConstructionBusiness", "GeneralContractor", "FurnitureStore", "Organization"],
       "@id": `${SITE_CONFIG.url}/#business`,
       name: SITE_CONFIG.name,
+      alternateName: ["SpaceDezain", "spacedezain.com", "Space Dezain Bareilly", "Space Dezain Turnkey Interiors"],
       url: SITE_CONFIG.url,
+      founder: {
+        "@type": "Person",
+        name: SITE_CONFIG.principalDesigner,
+        jobTitle: "Principal Interior Designer",
+      },
       image: `${SITE_CONFIG.url}/images/brand/spacedezain-plaque-3d.jpg`,
       logo: {
         "@type": "ImageObject",
@@ -143,7 +161,21 @@ const localBusinessSchema = {
       address: {
         "@type": "PostalAddress",
         streetAddress: SITE_CONFIG.address,
+        addressLocality: "Bareilly",
+        addressRegion: "Uttar Pradesh",
         addressCountry: "IN",
+      },
+      department: {
+        "@type": "LocalBusiness",
+        name: "Space Dezain In-House Manufacturing Plant",
+        telephone: SITE_CONFIG.phone,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: SITE_CONFIG.plantAddress,
+          addressLocality: "Bareilly",
+          addressRegion: "Uttar Pradesh",
+          addressCountry: "IN",
+        },
       },
       openingHoursSpecification: [
         {
@@ -166,6 +198,7 @@ const localBusinessSchema = {
       "@id": `${SITE_CONFIG.url}/#website`,
       url: SITE_CONFIG.url,
       name: SITE_CONFIG.name,
+      alternateName: ["SpaceDezain", "spacedezain.com"],
       publisher: { "@id": `${SITE_CONFIG.url}/#business` },
       inLanguage: "en-IN",
       potentialAction: {

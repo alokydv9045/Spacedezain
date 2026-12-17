@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/home/hero-section";
 import { ServicesShowcase } from "@/components/home/services-showcase";
+import { CorporateClientsStrip } from "@/components/home/corporate-clients-strip";
 import { FactoryDirectSection } from "@/components/home/factory-direct-section";
 import { CatalogPreview } from "@/components/home/catalog-preview";
 import { FeaturedProjects } from "@/components/home/featured-projects";
@@ -74,6 +75,7 @@ export default function HomePage() {
       {/* 01. Hero Section */}
       <HeroSection />
       <ServicesShowcase />
+      <CorporateClientsStrip />
       <FactoryDirectSection />
       <CatalogPreview />
       <FeaturedProjects />

@@ -28,12 +28,19 @@ export async function GET() {
     );
   }
   const leads = listLeads();
-  return NextResponse.json({
-    success: true,
-    message: "Leads fetched successfully",
-    data: leads,
-    meta: { total: leads.length },
-  });
+  return NextResponse.json(
+    {
+      success: true,
+      message: "Leads fetched successfully",
+      data: leads,
+      meta: { total: leads.length },
+    },
+    {
+      headers: {
+        "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+      },
+    }
+  );
 }
 
 export async function POST(req: Request) {

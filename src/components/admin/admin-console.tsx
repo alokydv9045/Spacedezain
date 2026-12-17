@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Activity,
@@ -145,21 +145,26 @@ export function AdminConsole({
   });
   const [resetTarget, setResetTarget] = useState<SafeAdminUser | null>(null);
   const [resetPasswordVal, setResetPasswordVal] = useState("");
+  const knownLeadIdsRef = useRef<Set<string> | null>(null);
 
   const fetchAll = async () => {
     setLoading(true);
     setSubscribersLoading(true);
     try {
       const [leadsRes, subRes] = await Promise.all([
-        fetch("/api/leads"),
-        fetch("/api/newsletter"),
+        fetch("/api/leads", { cache: "no-store" }),
+        fetch("/api/newsletter", { cache: "no-store" }),
       ]);
       if (leadsRes.status === 401) {
         router.replace("/admin/login");
         return;
       }
       const leadsJson = await leadsRes.json();
-      if (leadsJson.success) setLeads(leadsJson.data);
+      if (leadsJson.success) {
+        const incoming: StoredLead[] = leadsJson.data;
+        knownLeadIdsRef.current = new Set(incoming.map((l) => l.id));
+        setLeads(incoming);
+      }
       if (subRes.ok) {
         const subJson = await subRes.json();
         if (subJson.success) setSubscribers(subJson.data);
@@ -174,25 +179,41 @@ export function AdminConsole({
 
   useEffect(() => {
     let active = true;
-    fetch("/api/leads")
-      .then((res) => {
+
+    const syncLeadsSilently = async (isInitial = false) => {
+      try {
+        const res = await fetch("/api/leads", { cache: "no-store" });
         if (res.status === 401) {
           router.replace("/admin/login");
-          return null;
+          return;
         }
-        return res.json();
-      })
-      .then((json) => {
-        if (active && json?.success) setLeads(json.data);
-      })
-      .catch(() => {
-        if (active) toast.error("Failed to load leads");
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
+        const json = await res.json();
+        if (!active || !json?.success) return;
 
-    fetch("/api/newsletter")
+        const incoming: StoredLead[] = json.data;
+        if (knownLeadIdsRef.current && !isInitial) {
+          const newlyArrived = incoming.filter(
+            (l) => !knownLeadIdsRef.current?.has(l.id)
+          );
+          if (newlyArrived.length > 0) {
+            const latest = newlyArrived[0];
+            toast.success(
+              `New booking: ${latest.name} (${latest.visitType || "Consultation"})`
+            );
+          }
+        }
+        knownLeadIdsRef.current = new Set(incoming.map((l) => l.id));
+        setLeads(incoming);
+      } catch {
+        if (active && isInitial) toast.error("Failed to load leads");
+      } finally {
+        if (active && isInitial) setLoading(false);
+      }
+    };
+
+    void syncLeadsSilently(true);
+
+    fetch("/api/newsletter", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
         if (active && json?.success) setSubscribers(json.data);
@@ -201,7 +222,7 @@ export function AdminConsole({
         if (active) setSubscribersLoading(false);
       });
 
-    fetch("/api/admin/users")
+    fetch("/api/admin/users", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
         if (active && json?.success) setAdminUsers(json.data);
@@ -210,8 +231,25 @@ export function AdminConsole({
         if (active) setUsersLoading(false);
       });
 
+    const pollInterval = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void syncLeadsSilently(false);
+      }
+    }, 5000);
+
+    const onFocusOrVisible = () => {
+      if (document.visibilityState === "visible") {
+        void syncLeadsSilently(false);
+      }
+    };
+    window.addEventListener("focus", onFocusOrVisible);
+    document.addEventListener("visibilitychange", onFocusOrVisible);
+
     return () => {
       active = false;
+      window.clearInterval(pollInterval);
+      window.removeEventListener("focus", onFocusOrVisible);
+      document.removeEventListener("visibilitychange", onFocusOrVisible);
     };
   }, [router]);
 
@@ -549,6 +587,13 @@ export function AdminConsole({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <span
+              title="Auto-syncing new leads every 5 seconds"
+              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1.5 text-[11px] font-semibold text-emerald-200"
+            >
+              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+              Live Sync
+            </span>
             <Button variant="gold" size="sm" onClick={() => setAddBookingOpen(true)}>
               <Plus className="h-3.5 w-3.5" /> Add Booking
             </Button>

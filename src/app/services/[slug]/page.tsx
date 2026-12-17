@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Clock, Factory } from "lucide-react";
 import { LEGACY_SERVICE_REDIRECTS, PROJECTS, SERVICES } from "@/data/site-data";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
+import { CorporateClientsStrip } from "@/components/home/corporate-clients-strip";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
@@ -178,6 +179,10 @@ export default async function ServiceDetailPage({
             ))}
           </div>
         </div>
+
+        {svc.slug === "office-and-commercial-interiors" && (
+          <CorporateClientsStrip compact />
+        )}
       </div>
     </div>
   );

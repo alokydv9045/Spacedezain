@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" fill="none">
+  <path d="M18 38C22 44 38 44 44 38M22 33C26 30 34 30 40 33" stroke="#3F3F46" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="28" cy="25" r="2.8" fill="#3F3F46"/>
+  <circle cx="35" cy="24" r="3" fill="#3F3F46"/>
+  <text x="56" y="40" fill="#27272A" font-family="Georgia, Times, serif" font-size="27" font-weight="700" letter-spacing="0.5">Nestlé</text>
+</svg>

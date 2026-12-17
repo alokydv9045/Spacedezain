@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" fill="none">
+  <path d="M18 20L30 44L42 20" stroke="#0284C7" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="30" cy="17" r="3" fill="#0EA5E9"/>
+  <text x="54" y="39" fill="#0F4C81" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" letter-spacing="1.8">VOLTAS</text>
+</svg>

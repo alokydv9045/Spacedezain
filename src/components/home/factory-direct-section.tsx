@@ -77,14 +77,25 @@ export function FactoryDirectSection() {
 
         <Reveal variant="scale" delay={0.1} className="lg:col-span-6 space-y-4">
           <div className="group rounded-3xl overflow-hidden border border-[var(--gold-500)]/35 bg-[#250416] shadow-2xl">
-            <div className="relative h-64 sm:h-[320px] w-full overflow-hidden">
-              <Image
-                src="/images/brand/spacedezain-plaque-3d.jpg"
-                alt="Space Dezain architectural plaque — direct manufacturing and turnkey design"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-              />
+            <div className="grid grid-cols-12 gap-1.5 p-1.5 bg-[#1b0310]">
+              <div className="col-span-7 relative h-64 sm:h-[340px] overflow-hidden rounded-2xl">
+                <Image
+                  src="/images/factory/factory2.jpg"
+                  alt="Space Dezain in-house manufacturing plant and design mezzanine"
+                  fill
+                  sizes="(max-width: 1024px) 60vw, 30vw"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="col-span-5 relative h-64 sm:h-[340px] overflow-hidden rounded-2xl">
+                <Image
+                  src="/images/factory/factory.jpg"
+                  alt="Space Dezain Bareilly manufacturing bay and precision timber workstations"
+                  fill
+                  sizes="(max-width: 1024px) 40vw, 20vw"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
             </div>
             <div className="border-t border-white/10 bg-[#33071F] p-5 sm:p-6 flex items-center justify-between gap-4">
               <div>

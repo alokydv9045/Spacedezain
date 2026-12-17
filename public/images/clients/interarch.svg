@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" fill="none">
+  <path d="M14 44L27 18L40 44H33L27 31L21 44H14Z" fill="#0F172A"/>
+  <path d="M22 37H32" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+  <text x="50" y="34" fill="#0F172A" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="800" letter-spacing="1.2">INTERARCH</text>
+  <text x="50" y="47" fill="#64748B" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.8">BUILDING SOLUTIONS</text>
+</svg>

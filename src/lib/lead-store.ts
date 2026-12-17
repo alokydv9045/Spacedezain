@@ -71,16 +71,16 @@ const INITIAL_LEADS: StoredLead[] = [
 const globalForLeads = globalThis as unknown as { __spaceDezainLeads?: StoredLead[] };
 
 function getStore(): StoredLead[] {
-  if (!globalForLeads.__spaceDezainLeads) {
-    globalForLeads.__spaceDezainLeads = readJsonStore<StoredLead[]>(
-      STORE_FILE,
-      () => [...INITIAL_LEADS]
-    );
-  }
-  return globalForLeads.__spaceDezainLeads;
+  const diskData = readJsonStore<StoredLead[]>(
+    STORE_FILE,
+    () => globalForLeads.__spaceDezainLeads ?? [...INITIAL_LEADS]
+  );
+  globalForLeads.__spaceDezainLeads = diskData;
+  return diskData;
 }
 
 function persist(store: StoredLead[]): void {
+  globalForLeads.__spaceDezainLeads = store;
   writeJsonStore(STORE_FILE, store);
 }
 

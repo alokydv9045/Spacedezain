@@ -780,3 +780,67 @@ export const UI_COPY = {
   heroSubtitle:
     "Turnkey interior design and construction for homes and commercial spaces, with 15 years of experience and our own civil engineers and designers.",
 } as const;
+
+export interface CorporateClient {
+  name: string;
+  sector: string;
+  scope: string;
+  logo: string;
+}
+
+export const CORPORATE_CLIENTS: CorporateClient[] = [
+  {
+    name: "Tata Motors",
+    sector: "Automotive & Mobility",
+    scope: "Office Furniture & Interiors",
+    logo: "/images/clients/tata-motors.svg",
+  },
+  {
+    name: "Bajaj Auto",
+    sector: "Automotive Manufacturing",
+    scope: "Office Furniture & Interiors",
+    logo: "/images/clients/bajaj-auto.svg",
+  },
+  {
+    name: "Voltas",
+    sector: "Engineering & Cooling",
+    scope: "Office Furniture & Interiors",
+    logo: "/images/clients/voltas.svg",
+  },
+  {
+    name: "Greenply",
+    sector: "Architectural Surfaces",
+    scope: "Office Furniture & Interiors",
+    logo: "/images/clients/greenply.svg",
+  },
+  {
+    name: "Parle",
+    sector: "FMCG & Foods",
+    scope: "Office Furniture & Interiors",
+    logo: "/images/clients/parle.svg",
+  },
+  {
+    name: "Nestlé",
+    sector: "Global FMCG & Nutrition",
+    scope: "Office Furniture & Interiors",
+    logo: "/images/clients/nestle.svg",
+  },
+  {
+    name: "Interarch",
+    sector: "Pre-Engineered Buildings",
+    scope: "Office Furniture & Interiors",
+    logo: "/images/clients/interarch.svg",
+  },
+  {
+    name: "Minda Industries",
+    sector: "Automotive Systems",
+    scope: "Office Furniture & Interiors",
+    logo: "/images/clients/minda-industries.svg",
+  },
+  {
+    name: "Endurance",
+    sector: "Auto Components",
+    scope: "Office Furniture & Interiors",
+    logo: "/images/clients/endurance.svg",
+  },
+];

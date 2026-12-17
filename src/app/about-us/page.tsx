@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Award, Building2, CheckCircle2, Compass, Factory, HardHat, Palette, ShieldCheck } from "lucide-react";
 import { ExperienceTimeline } from "@/components/about/experience-timeline";
+import { CorporateClientsStrip } from "@/components/home/corporate-clients-strip";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -52,7 +53,15 @@ const aboutSchema = {
       "@id": `${SITE_CONFIG.url}/about-us#page`,
       name: "About Space Dezain",
       url: `${SITE_CONFIG.url}/about-us`,
-      mainEntity: { "@id": `${SITE_CONFIG.url}/#business` },
+      mainEntity: {
+        "@id": `${SITE_CONFIG.url}/#business`,
+        founder: {
+          "@type": "Person",
+          name: SITE_CONFIG.principalDesigner,
+          jobTitle: "Founder & Interior Designer",
+          image: `${SITE_CONFIG.url}/images/team/founder-vivek-gupta.jpeg`,
+        },
+      },
     },
     buildBreadcrumbJsonLd([
       { name: "Home", path: "/" },
@@ -140,9 +149,37 @@ export default function AboutUsPage() {
           </div>
         </div>
 
-        {/* Dedicated Design Leadership Spotlight — Vivek Gupta & Design Team */}
-        <section className="rounded-3xl bg-[var(--plum-900)] text-white p-8 sm:p-12 border border-[var(--gold-500)]/35 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-8 space-y-4">
+        {/* Dedicated Design Leadership Spotlight — Founder Vivek Gupta & Design Team */}
+        <section className="rounded-3xl bg-[var(--plum-900)] text-white p-7 sm:p-10 lg:p-12 border border-[var(--gold-500)]/35 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-4">
+            <div className="overflow-hidden rounded-2xl border border-[var(--gold-500)]/45 bg-[#230415] shadow-lg">
+              <div className="relative aspect-[4/5] w-full overflow-hidden">
+                <Image
+                  src="/images/team/founder-vivek-gupta.jpeg"
+                  alt="Vivek Gupta — Founder & Interior Designer at Space Dezain"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 32vw"
+                  className="object-cover object-top"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1f0313]/90 to-transparent" />
+              </div>
+              <div className="border-t border-[var(--gold-500)]/25 px-4 py-3 flex items-center justify-between gap-2">
+                <div>
+                  <p className="font-editorial text-base font-bold text-white leading-tight">
+                    Vivek Gupta
+                  </p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--gold-300)] mt-0.5">
+                    Founder · Interior Designer
+                  </p>
+                </div>
+                <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-[10px] font-semibold text-[var(--plum-100)]">
+                  20+ Yrs Exp
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-8 space-y-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--gold-500)]/40 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--gold-300)]">
               <Palette className="h-3.5 w-3.5" />
               Interior Designer · Space Dezain
@@ -153,7 +190,7 @@ export default function AboutUsPage() {
             <p className="text-base text-[var(--plum-100)] leading-relaxed max-w-3xl">
               Led by Interior Designer Vivek Gupta, our experienced design team combines spatial ergonomics with deep knowledge of thousands of interior materials—wall paneling, ceilings, flooring, lighting, and custom furniture.
             </p>
-            <div className="flex flex-wrap gap-2 pt-1">
+            <div className="flex flex-wrap gap-2">
               {DESIGN_DISCIPLINES.map((item) => (
                 <span
                   key={item}
@@ -164,20 +201,16 @@ export default function AboutUsPage() {
                 </span>
               ))}
             </div>
-          </div>
-
-          <div className="lg:col-span-4 rounded-2xl border border-white/15 bg-white/[0.06] p-6 space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-300)]">
-              Design Consultation
-            </p>
-            <p className="text-sm text-[var(--plum-100)] leading-relaxed">
-              Discuss your floor plan, material palette, and custom furniture dimensions directly with Vivek Gupta&apos;s design studio.
-            </p>
-            <ServiceQuoteButton
-              label="Consult Vivek Gupta & Team"
-              context="About Us: Design Team Spotlight"
-              variant="gold"
-            />
+            <div className="pt-2 flex flex-wrap items-center gap-4">
+              <ServiceQuoteButton
+                label="Consult Vivek Gupta & Team"
+                context="About Us: Design Team Spotlight"
+                variant="gold"
+              />
+              <p className="text-xs text-[var(--plum-100)] max-w-xs">
+                Direct studio review of your floor plan, material finishes &amp; custom furniture scope.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -257,6 +290,9 @@ export default function AboutUsPage() {
             </div>
           </div>
         </div>
+
+        {/* Corporate & Industrial Clients Showcase */}
+        <CorporateClientsStrip compact />
 
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 text-sm text-[var(--text-muted)]">
           <span className="flex items-center gap-3">
