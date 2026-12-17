@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useSyncExternalStore } from "react";
 import Image from "next/image";
@@ -100,10 +100,10 @@ export function ConversionSections() {
                 In-House Plant Precision
               </span>
               <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[var(--text)]">
-                Compare Finishes: PU-Painted Heritage vs. High-Gloss Acrylic
+                Compare Finishes: Sage Green &amp; Walnut vs. High-Gloss Slate Grey
               </h2>
               <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                Slide across to compare two modular kitchen finishes manufactured in our own plant—from rich PU shaker cabinetry to handleless high-gloss acrylic with glass-profile uppers and LED plinth lighting.
+                Slide across to compare two modular kitchen finishes manufactured in our own plant—from warm sage-green cabinetry with tinted walnut pantry units to handleless high-gloss grey with fluted glass uppers.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button variant="primary" onClick={() => openQuoteDrawer("Before/After: Kitchen Quote")}>
@@ -124,21 +124,21 @@ export function ConversionSections() {
                   className="h-full w-full"
                   itemOne={
                     <ReactCompareSliderImage
-                      src="/images/kitchens/kitchen-teal-brass.png"
-                      alt="PU-painted teal and brass modular kitchen manufactured by Space Dezain"
+                      src="/images/kitchens/sage-green-modular-kitchen-dining-pantry-cove-ceiling.jpeg"
+                      alt="Sage green modular kitchen with dining island and tinted glass walnut pantry manufactured by Space Dezain"
                     />
                   }
                   itemTwo={
                     <ReactCompareSliderImage
-                      src="/images/kitchens/kitchen-greige-led.png"
-                      alt="High-gloss acrylic greige modular kitchen with glass-profile uppers and LED lighting"
+                      src="/images/kitchens/grey-high-gloss-modular-kitchen-fluted-glass-cabinets.jpeg"
+                      alt="High-gloss slate grey modular kitchen with fluted glass-profile uppers manufactured by Space Dezain"
                     />
                   }
                 />
               ) : (
                 <Image
-                  src="/images/kitchens/kitchen-teal-brass.png"
-                  alt="PU-painted teal and brass modular kitchen manufactured by Space Dezain"
+                  src="/images/kitchens/sage-green-modular-kitchen-dining-pantry-cove-ceiling.jpeg"
+                  alt="Sage green modular kitchen with dining island and tinted glass walnut pantry manufactured by Space Dezain"
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover"

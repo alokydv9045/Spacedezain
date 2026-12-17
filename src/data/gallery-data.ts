@@ -54,15 +54,10 @@ export const GALLERY_VIDEO_CATEGORIES: readonly GalleryVideoCategory[] = [
 ] as const;
 
 export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
-  // Modular Kitchens (10)
+  // Modular Kitchens (9)
   {
     src: "/images/kitchens/kitchen-greige-led.png",
     title: "Gloss Greige Modular Kitchen with Plinth LED",
-    category: "Modular Kitchens",
-  },
-  {
-    src: "/images/kitchens/kitchen-teal-brass.png",
-    title: "PU-Painted Teal & Brushed Brass Kitchen",
     category: "Modular Kitchens",
   },
   {
@@ -380,7 +375,7 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     category: "Exteriors & Entrances",
   },
 
-  // Offices & Commercial (3)
+  // Offices & Commercial (2)
   {
     src: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
     title: "Executive Office Cabin with Glass Partition",
@@ -389,11 +384,6 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   {
     src: "/images/commercial-and-office/home-office-fluted-walnut-floating-desk.jpg",
     title: "Home Office Studio with Fluted Walnut Floating Desk",
-    category: "Offices & Commercial",
-  },
-  {
-    src: "/images/commercial-and-office/salon-brass-led.png",
-    title: "Luxury Salon Fit-Out with Brass Mirror & Terrazzo",
     category: "Offices & Commercial",
   },
 

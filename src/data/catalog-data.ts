@@ -215,7 +215,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Moisture-resistant kitchen carcasses dressed in zero-bubble acrylic, multi-coat PU paint, seamless membrane, matte laminates, or slim aluminium glass-profile shutters.",
     factoryHighlight: "Direct factory pressing & dust-free PU paint booth",
-    image: "/images/kitchens/kitchen-teal-brass.png",
+    image: "/images/kitchens/grey-high-gloss-modular-kitchen-fluted-glass-cabinets.jpeg",
     rooms: ["Kitchen"],
     materials: ["BWP Plywood", "HDHMR", "Aluminium", "Glass"],
     finishes: ["High-Gloss Acrylic", "PU", "Matte", "Fluted"],
@@ -449,7 +449,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Large-format vitrified slabs, mirror-polished Italian marble, heavy-duty granite, warm engineered wood, 100% waterproof SPC planks, and AC4/AC5 wooden laminates.",
     factoryHighlight: "Civil levelling, waterproofing & joint-free laying included",
-    image: "/images/commercial-and-office/salon-brass-led.png",
+    image: "/images/foyer-hall-and-panels/foyer-lobby-marble-flooring-brass-inlay-doors-elevator.jpeg",
     rooms: ["Living Room", "Master Bedroom", "Kids' Room", "Kitchen", "Bathroom", "Balcony", "Office"],
     materials: ["Solid Wood", "Quartz", "WPC"],
     finishes: ["Matte", "High-Gloss Acrylic", "Textured", "Natural Veneer"],
@@ -468,7 +468,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Non-porous engineered quartz, high-strength granite, heat-proof sintered stone worktops, and handcrafted subway or mosaic tile backsplashes.",
     factoryHighlight: "Precision edge-profiling & undermount sink cutouts",
-    image: "/images/kitchens/kitchen-teal-brass.png",
+    image: "/images/kitchens/sage-green-modular-kitchen-dining-pantry-cove-ceiling.jpeg",
     rooms: ["Kitchen", "Bathroom", "Dining", "Balcony"],
     materials: ["Quartz", "Glass"],
     finishes: ["Matte", "High-Gloss Acrylic", "Textured"],

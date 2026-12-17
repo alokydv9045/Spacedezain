@@ -287,7 +287,7 @@ export const SERVICES: ServiceItem[] = [
       "High-craft turnkey fit-outs for hair salons, beauty studios, wellness spas & aesthetic clinics.",
     overview:
       "Specialized commercial salon and spa interiors balancing serene ambiance with heavy daily wet-zone performance—custom styling stations with brass inlay backlit mirrors, shampoo plumbing prep, terrazzo/waterproof flooring, acoustic ceilings, and crisp CRI 90+ lighting.",
-    image: "/images/commercial-and-office/salon-brass-led.png",
+    image: "/images/foyer-hall-and-panels/hall-cove-ceiling-diamond-backlit-wall-panel.jpeg",
     priceRange: "Turnkey Commercial",
     timeline: "4 – 8 Weeks",
     subServices: [
@@ -452,7 +452,7 @@ export const PROJECTS: ProjectItem[] = [
     duration: "28 Days",
     budgetRange: "Factory Direct",
     image: "/images/kitchens/kitchen-greige-led.png",
-    beforeImage: "/images/kitchens/kitchen-teal-brass.png",
+    beforeImage: "/images/kitchens/grey-high-gloss-modular-kitchen-fluted-glass-cabinets.jpeg",
     summary:
       "Precision L-shaped modular kitchen manufactured in our plant with high-gloss acrylic shutters, black glass-profile uppers, quartz counters, and plinth LEDs.",
     challenge:
@@ -501,7 +501,7 @@ export const PROJECTS: ProjectItem[] = [
     bhkOrArea: "1,150 sq.ft Commercial",
     duration: "5 Weeks",
     budgetRange: "Turnkey Commercial",
-    image: "/images/commercial-and-office/salon-brass-led.png",
+    image: "/images/foyer-hall-and-panels/foyer-lobby-marble-flooring-brass-inlay-doors-elevator.jpeg",
     beforeImage: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
     summary:
       "Turnkey commercial interior featuring brushed brass inlay mirrors, seamless terrazzo flooring, custom styling consoles, and high-CRI lighting.",
@@ -519,17 +519,17 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "pu-shaker-heritage-kitchen",
-    title: "PU-Painted Teal & Brass Kitchen",
+    title: "Sage Green & Walnut Glass-Pantry Kitchen",
     category: "Modular Kitchen",
     style: "Classic",
     scopeLabel: "Modular Kitchen & Dining",
     bhkOrArea: "135 sq.ft Kitchen",
     duration: "30 Days",
     budgetRange: "Factory Direct",
-    image: "/images/kitchens/kitchen-teal-brass.png",
-    beforeImage: "/images/kitchens/kitchen-greige-led.png",
+    image: "/images/kitchens/sage-green-modular-kitchen-dining-pantry-cove-ceiling.jpeg",
+    beforeImage: "/images/kitchens/u-shaped-modular-kitchen-taupe-sage-acrylic-cabinets.jpeg",
     summary:
-      "Rich PU-painted teal lower cabinetry paired with glass-profile uppers, subway tile backsplash, brushed brass pulls, and patterned flooring.",
+      "Sage green upper and base cabinetry paired with a tinted walnut glass pantry, marble-veined backsplash, built-in appliance tower, and warm cove ceiling.",
     challenge:
       "Achieving uniform satin PU depth and durable moisture protection in an actively used family kitchen.",
     solution:
