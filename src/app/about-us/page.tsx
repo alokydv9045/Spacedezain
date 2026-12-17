@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Award, Building2, CheckCircle2, Compass, Factory, HardHat, Palette, ShieldCheck } from "lucide-react";
-import { ExperienceTimeline } from "@/components/about/experience-timeline";
 import { CorporateClientsStrip } from "@/components/home/corporate-clients-strip";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
@@ -213,9 +212,6 @@ export default function AboutUsPage() {
             </div>
           </div>
         </section>
-
-        {/* 20-Year Experience Timeline (2006 – 2026) */}
-        <ExperienceTimeline />
 
         {/* Engineering & Manufacturing Teams */}
         <div className="space-y-8">
