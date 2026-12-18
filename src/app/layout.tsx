@@ -143,6 +143,7 @@ const localBusinessSchema = {
       ],
       hasMap: SITE_CONFIG.googleMapsUrl,
       sameAs: [
+        SITE_CONFIG.social.googleProfile,
         SITE_CONFIG.social.instagram,
         SITE_CONFIG.social.indiamart,
         SITE_CONFIG.social.grexa,

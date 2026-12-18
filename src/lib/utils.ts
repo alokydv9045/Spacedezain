@@ -31,6 +31,7 @@ export const SITE_CONFIG = {
     instagram: "https://www.instagram.com/spacedezain/",
     indiamart: "https://www.indiamart.com/company/188303013/",
     grexa: "https://space-dezain-best.grexa.site/",
+    googleProfile: "https://share.google/Cl3nEEJNc7ffvudyD",
   },
   trustNote:
     "15 Years Experience · In-House Civil Engineers & Designers · Own Manufacturing Plant · Direct China Furniture & Designer Lighting Imports · Complete On-Site Installation",
