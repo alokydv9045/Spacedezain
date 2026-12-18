@@ -35,6 +35,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/about", destination: "/about-us", permanent: true },
       { source: "/catalog", destination: "/products", permanent: true },
+      { source: "/materials", destination: "/products", permanent: true },
       { source: "/faq", destination: "/faqs", permanent: true },
       { source: "/how-we-work", destination: "/our-process", permanent: true },
     ];
