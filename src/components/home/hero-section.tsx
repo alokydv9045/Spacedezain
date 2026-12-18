@@ -44,7 +44,7 @@ export function HeroSection() {
             priority
             fetchPriority="high"
             loading="eager"
-            quality={90}
+            quality={75}
             sizes="100vw"
             className="object-cover object-center"
           />

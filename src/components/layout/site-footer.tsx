@@ -197,7 +197,7 @@ export function SiteFooter() {
                 Explore
               </h3>
             </div>
-            <ul className="space-y-2 text-xs sm:text-sm text-[var(--plum-100)]">
+            <ul className="space-y-1 text-xs sm:text-sm text-[var(--plum-100)]">
               {[
                 { href: "/projects", label: "Projects" },
                 { href: "/services", label: "Services" },
@@ -213,7 +213,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="hover:text-[var(--gold-300)] transition-colors"
+                    className="inline-block py-1 hover:text-[var(--gold-300)] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -279,7 +279,7 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             {[
               {
                 label: "Instagram",
@@ -319,7 +319,7 @@ export function SiteFooter() {
                 rel={soc.external ? "noopener noreferrer" : undefined}
                 aria-label={soc.label}
                 title={soc.label}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.06] text-[var(--plum-100)] hover:text-white hover:border-[var(--gold-500)] hover:bg-white/12 transition-colors"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/[0.06] text-[var(--plum-100)] hover:text-white hover:border-[var(--gold-500)] hover:bg-white/12 transition-colors"
               >
                 {soc.icon}
               </a>

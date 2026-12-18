@@ -38,12 +38,16 @@ export function FactoryDirectSection() {
 
           <ul className="space-y-3 pt-1">
             {FACTORY_POINTS.map((point, idx) => (
-              <Reveal key={point} variant="up" delay={0.05 * (idx + 1)}>
-                <li className="flex items-start gap-3 text-sm text-[var(--plum-50)]">
+              <li key={point}>
+                <Reveal
+                  variant="up"
+                  delay={0.05 * (idx + 1)}
+                  className="flex items-start gap-3 text-sm text-[var(--plum-50)]"
+                >
                   <CheckCircle2 className="h-4 w-4 text-[var(--gold-500)] shrink-0 mt-1" />
                   <span>{point}</span>
-                </li>
-              </Reveal>
+                </Reveal>
+              </li>
             ))}
           </ul>
 
