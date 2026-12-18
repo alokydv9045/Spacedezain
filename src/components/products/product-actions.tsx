@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Heart, MessageCircle, Scale } from "lucide-react";
+import { Heart, Scale } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import type { ProductDetailItem } from "@/data/catalog-data";
 import { useApp } from "@/components/providers/app-providers";
 import { Button } from "@/components/ui/button";
@@ -35,7 +36,7 @@ export function ProductDetailActions({ product }: { product: ProductDetailItem }
           rel="noopener noreferrer"
           className="inline-flex h-12 items-center gap-2 rounded-xl bg-[var(--accent-whatsapp)] px-6 text-sm font-semibold text-white hover:brightness-95 transition-all shadow-sm"
         >
-          <MessageCircle className="h-4 w-4" />
+          <FaWhatsapp className="h-4 w-4" />
           WhatsApp Enquiry
         </a>
       </div>

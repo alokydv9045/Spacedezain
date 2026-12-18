@@ -10,9 +10,9 @@ import {
   CheckCircle2,
   FileUp,
   Loader2,
-  MessageCircle,
   X,
 } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { toast } from "sonner";
 import { useApp } from "@/components/providers/app-providers";
 import { quoteFormSchema, type QuoteFormValues } from "@/lib/schemas";
@@ -189,7 +189,7 @@ export function QuoteDrawer() {
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-whatsapp)] py-3 text-sm font-semibold text-white hover:brightness-95"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <FaWhatsapp className="h-4 w-4" />
                   Send Floor Plan on WhatsApp
                 </a>
               </motion.div>

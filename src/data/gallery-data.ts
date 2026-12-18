@@ -1,3 +1,5 @@
+import { IMPORT_SHOWCASE_ITEMS } from "@/data/imports-data";
+
 export type GalleryPhotoCategory =
   | "Modular Kitchens"
   | "Wardrobes & Closets"
@@ -8,7 +10,8 @@ export type GalleryPhotoCategory =
   | "Foyers & Wall Panels"
   | "Exteriors & Entrances"
   | "Offices & Commercial"
-  | "Manufacturing Plant";
+  | "Manufacturing Plant"
+  | "China Imports";
 
 export type GalleryVideoCategory =
   | "Full Home Walkthroughs"
@@ -42,6 +45,7 @@ export const GALLERY_PHOTO_CATEGORIES: readonly GalleryPhotoCategory[] = [
   "Exteriors & Entrances",
   "Offices & Commercial",
   "Manufacturing Plant",
+  "China Imports",
 ] as const;
 
 export const GALLERY_VIDEO_CATEGORIES: readonly GalleryVideoCategory[] = [
@@ -398,6 +402,13 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     title: "Bareilly In-House Production Floor & Joinery Bay",
     category: "Manufacturing Plant",
   },
+
+  // China Imports (All Curated Import Models)
+  ...IMPORT_SHOWCASE_ITEMS.map((item) => ({
+    src: item.src,
+    title: item.title,
+    category: "China Imports" as const,
+  })),
 ];
 
 export const GALLERY_VIDEOS: GalleryVideoItem[] = [

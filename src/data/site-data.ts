@@ -767,7 +767,7 @@ export const UI_COPY = {
   navProjects: "Projects",
   navServices: "Services",
   navProducts: "Products",
-  navImports: "Imports",
+  navImports: "Luxurious Import from China",
   navManufacturing: "Manufacturing",
   navAbout: "About Us",
   navContact: "Contact",

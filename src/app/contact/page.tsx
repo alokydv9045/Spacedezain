@@ -1,4 +1,5 @@
-import { Clock, Globe, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import { Clock, Globe, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { ContactFormClient } from "@/components/contact/contact-form-client";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -95,7 +96,7 @@ export default function ContactPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-whatsapp)] py-3.5 px-4 text-sm font-semibold text-white hover:brightness-95 shadow-sm"
               >
-                <MessageCircle className="h-4 w-4" />
+                <FaWhatsapp className="h-4 w-4" />
                 WhatsApp Floor Plan
               </a>
               <a

@@ -16,7 +16,6 @@ import {
   Loader2,
   LogOut,
   Mail,
-  MessageCircle,
   Phone,
   Plus,
   RefreshCw,
@@ -31,6 +30,7 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
+import { FaWhatsapp } from "react-icons/fa";
 import type { LeadStatus, StoredLead } from "@/lib/lead-store";
 import type { AdminRole, SafeAdminUser } from "@/lib/admin-users-store";
 import type { NewsletterSubscriber } from "@/lib/newsletter-store";
@@ -1277,7 +1277,7 @@ export function AdminConsole({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-whatsapp)] px-3.5 py-2 text-xs font-semibold text-white"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+                  <FaWhatsapp className="h-3.5 w-3.5" /> WhatsApp
                 </a>
               </div>
 

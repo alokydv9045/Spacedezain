@@ -8,13 +8,13 @@ import {
   ArrowRight,
   Filter,
   Heart,
-  MessageCircle,
   RotateCcw,
   Scale,
   Search,
   Trash2,
   X,
 } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { AnimatePresence, motion } from "motion/react";
 import {
   CATALOG_CATEGORIES,
@@ -505,7 +505,7 @@ export function CatalogExplorer({
                         <th key={p.slug} className="py-3 px-3 min-w-[190px]">
                           <div className="flex items-start justify-between gap-2">
                             <Link
-                              href={`/products/${p.categorySlug}/${p.slug}`}
+                              href={`/products/${p.categorySlug}?q=${encodeURIComponent(p.name)}`}
                               onClick={() => setCompareOpen(false)}
                               className="font-editorial text-base font-bold text-[var(--plum-700)] hover:underline"
                             >
@@ -647,7 +647,7 @@ export function CatalogExplorer({
                     <li key={p.slug} className="py-3 flex items-center justify-between gap-4">
                       <div className="min-w-0">
                         <Link
-                          href={`/products/${p.categorySlug}/${p.slug}`}
+                          href={`/products/${p.categorySlug}?q=${encodeURIComponent(p.name)}`}
                           onClick={() => setWishlistOpen(false)}
                           className="text-sm font-semibold text-[var(--text)] hover:text-[var(--plum-700)] truncate block"
                         >
@@ -691,7 +691,7 @@ export function CatalogExplorer({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-whatsapp)] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-95"
                   >
-                    <MessageCircle className="h-4 w-4" />
+                    <FaWhatsapp className="h-4 w-4" />
                     Send Shortlist on WhatsApp
                   </a>
                 </div>

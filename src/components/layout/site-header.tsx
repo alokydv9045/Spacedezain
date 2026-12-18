@@ -94,7 +94,7 @@ const PRODUCT_MEGA_GROUPS = [
         title: "Direct China Import",
         subtitle: "Imported Lighting & Furniture",
         href: "/imports",
-        image: "/images/home-theaters/home-theater-tier-recliners-brass-inlay-acoustic-paneling.jpeg",
+        image: "/images/imports/center-tables/center-table-001.jpg",
         featured: true,
       },
     ],
@@ -123,7 +123,7 @@ export function SiteHeader() {
 
   const navLinkClass = (active: boolean) =>
     cn(
-      "relative px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap",
+      "relative px-2 xl:px-2.5 py-2 text-xs xl:text-[13px] font-semibold rounded-lg transition-colors whitespace-nowrap",
       isOverHero
         ? active
           ? "text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]"
@@ -185,25 +185,6 @@ export function SiteHeader() {
             <span className="relative z-10">{t.navHome}</span>
           </Link>
 
-          <Link
-            href="/projects"
-            className={navLinkClass(pathname.startsWith("/projects"))}
-            onMouseEnter={() => {
-              setMegaOpen(false);
-              setProductsOpen(false);
-            }}
-          >
-            {pathname.startsWith("/projects") && (
-              <motion.span
-                layoutId="desktop-nav-active"
-                transition={ARCH_SPRING}
-                className={activePillClass}
-                aria-hidden="true"
-              />
-            )}
-            <span className="relative z-10">{t.navProjects}</span>
-          </Link>
-
           {/* Services Mega Menu Trigger */}
           <div
             className="relative"
@@ -247,13 +228,11 @@ export function SiteHeader() {
             <Link
               href="/products"
               className={cn(
-                navLinkClass(
-                  pathname.startsWith("/products") || pathname.startsWith("/imports") || productsOpen
-                ),
+                navLinkClass(pathname.startsWith("/products") || productsOpen),
                 "inline-flex items-center gap-1"
               )}
             >
-              {(pathname.startsWith("/products") || pathname.startsWith("/imports") || productsOpen) && (
+              {(pathname.startsWith("/products") || productsOpen) && (
                 <motion.span
                   layoutId="desktop-nav-active"
                   transition={ARCH_SPRING}
@@ -269,6 +248,25 @@ export function SiteHeader() {
               </span>
             </Link>
           </div>
+
+          <Link
+            href="/imports"
+            onMouseEnter={() => {
+              setMegaOpen(false);
+              setProductsOpen(false);
+            }}
+            className={navLinkClass(pathname.startsWith("/imports"))}
+          >
+            {pathname.startsWith("/imports") && (
+              <motion.span
+                layoutId="desktop-nav-active"
+                transition={ARCH_SPRING}
+                className={activePillClass}
+                aria-hidden="true"
+              />
+            )}
+            <span className="relative z-10">{t.navImports}</span>
+          </Link>
 
           <Link
             href="/manufacturing"
@@ -575,10 +573,9 @@ export function SiteHeader() {
             <div className="px-4 py-5 space-y-2">
               {[
                 { href: "/", label: t.navHome },
-                { href: "/projects", label: t.navProjects },
                 { href: "/services", label: t.navServices },
                 { href: "/products", label: "Product Catalogue" },
-                { href: "/imports", label: "Direct China Import", sub: true },
+                { href: "/imports", label: t.navImports },
                 { href: "/manufacturing", label: "Manufacturing Facility" },
                 { href: "/our-process", label: "Our Process" },
                 { href: "/testimonials", label: "Testimonials" },
@@ -591,13 +588,12 @@ export function SiteHeader() {
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     "block rounded-xl px-4 py-2.5 text-base font-semibold transition-colors",
-                    link.sub && "pl-8 text-sm text-[var(--gold-700)]",
                     pathname === link.href
                       ? "bg-[var(--plum-50)] text-[var(--plum-700)]"
                       : "text-[var(--text)] hover:bg-[var(--plum-50)]"
                   )}
                 >
-                  {link.sub ? `↳ ${link.label}` : link.label}
+                  {link.label}
                 </Link>
               ))}
               <div className="pt-3 flex flex-col gap-2">

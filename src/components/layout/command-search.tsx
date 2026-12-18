@@ -108,7 +108,7 @@ export function CommandSearch() {
                     <Command.Item
                       key={item.slug}
                       value={`${item.name} ${item.category} ${item.subGroup} ${item.materials.join(" ")} ${item.finishes.join(" ")}`}
-                      onSelect={() => go(`/products/${item.categorySlug}/${item.slug}`)}
+                      onSelect={() => go(`/products/${item.categorySlug}?q=${encodeURIComponent(item.name)}`)}
                       className="flex items-center justify-between rounded-xl px-3 py-2 text-sm text-[var(--text)] aria-selected:bg-[var(--plum-50)] cursor-pointer"
                     >
                       <span className="flex items-center gap-2.5 truncate">

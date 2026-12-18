@@ -1186,7 +1186,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     name: "Direct China-Imported Luxury Furniture Collection",
     groupId: "furn-living",
     sourcingOrigin: "Direct China Import",
-    image: "/images/home-theaters/home-theater-recliner-seating-front-loungers.jpeg",
+    image: "/images/imports/center-tables/center-table-001.jpg",
     highlights: [
       "Directly imported from vetted China partner factories without middlemen",
       "Curated curved sectionals, sculptural lounge chairs & console units",
@@ -1207,7 +1207,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     name: "Imported Designer Marble & Sintered Stone Dining Sets",
     groupId: "furn-dining",
     sourcingOrigin: "Direct China Import",
-    image: "/images/bedrooms/master-suite-marble.png",
+    image: "/images/imports/massa-home-carving/massa-home-carving-003.jpg",
     highlights: [
       "Imported sintered-stone & natural marble tops with sculptural metal bases",
       "Paired with ergonomic luxury dining chairs in leatherette or bouclé",

@@ -52,7 +52,7 @@ export default async function ProductCategoryPage({
     path: `/products/${meta.slug}`,
     items: items.map((p) => ({
       name: p.name,
-      path: `/products/${meta.slug}/${p.slug}`,
+      path: `/products/${meta.slug}?q=${encodeURIComponent(p.name)}`,
       image: p.image,
     })),
   });

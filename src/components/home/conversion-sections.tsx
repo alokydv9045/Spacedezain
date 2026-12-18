@@ -12,10 +12,10 @@ import {
   ChevronLeft,
   ChevronRight,
   FileUp,
-  MessageCircle,
   Quote,
   Star,
 } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { useApp } from "@/components/providers/app-providers";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/Reveal";
@@ -273,7 +273,7 @@ export function ConversionSections() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20 hover:-translate-y-0.5 transition-all"
                 >
-                  <MessageCircle className="h-4 w-4 text-[var(--gold-300)]" />
+                  <FaWhatsapp className="h-4 w-4 text-[#25D366]" />
                   WhatsApp Floor Plan
                 </a>
               </div>
