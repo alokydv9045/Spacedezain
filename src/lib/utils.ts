@@ -27,6 +27,11 @@ export const SITE_CONFIG = {
   googleMapsEmbedUrl:
     "https://maps.google.com/maps?q=Bhoorarani%20road%20opp%20Shyam%20Shyam%20phase%201&t=&z=14&ie=UTF8&iwloc=&output=embed",
   hours: "Mon – Sat: 10:00 AM – 7:30 PM",
+  social: {
+    instagram: "https://www.instagram.com/spacedezain/",
+    indiamart: "https://www.indiamart.com/company/188303013/",
+    grexa: "https://space-dezain-best.grexa.site/",
+  },
   trustNote:
     "15 Years Experience · In-House Civil Engineers & Designers · Own Manufacturing Plant · Direct China Furniture & Designer Lighting Imports · Complete On-Site Installation",
   whatsappIntroMessage:

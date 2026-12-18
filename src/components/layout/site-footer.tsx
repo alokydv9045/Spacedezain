@@ -6,12 +6,13 @@ import { motion } from "motion/react";
 import { ARCH_EASE } from "@/lib/motion";
 import {
   ArrowRight,
+  Building2,
   Globe,
   Mail,
   MapPin,
   Phone,
 } from "lucide-react";
-import { FaInstagram, FaWhatsapp, FaYoutube } from "react-icons/fa";
+import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { toast } from "sonner";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 import { HOMEPAGE_WHAT_WE_DO } from "@/data/site-data";
@@ -282,15 +283,15 @@ export function SiteFooter() {
             {[
               {
                 label: "Instagram",
-                href: "https://instagram.com",
+                href: SITE_CONFIG.social.instagram,
                 external: true,
                 icon: <FaInstagram className="h-4 w-4" />,
               },
               {
-                label: "YouTube",
-                href: "https://youtube.com",
+                label: "IndiaMART Profile",
+                href: SITE_CONFIG.social.indiamart,
                 external: true,
-                icon: <FaYoutube className="h-4 w-4" />,
+                icon: <Building2 className="h-4 w-4" />,
               },
               {
                 label: "WhatsApp",

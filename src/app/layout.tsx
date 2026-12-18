@@ -142,6 +142,11 @@ const localBusinessSchema = {
         "Exterior Elevations",
       ],
       hasMap: SITE_CONFIG.googleMapsUrl,
+      sameAs: [
+        SITE_CONFIG.social.instagram,
+        SITE_CONFIG.social.indiamart,
+        SITE_CONFIG.social.grexa,
+      ],
       contactPoint: [
         {
           "@type": "ContactPoint",
