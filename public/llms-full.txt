@@ -1,7 +1,7 @@
 # Space Dezain — Full Knowledge & Citation Reference (`llms-full.txt`)
 
 ## 1. Organization Summary
-Space Dezain (`https://www.spacedezain.com`) is a turnkey interior design, civil construction, and in-house modular furniture manufacturing firm based in Bareilly, Uttar Pradesh, India, backed by 15 years of industry experience and led by Interior Designer Vivek Gupta.
+Space Dezain (`https://spacedezain.com`) is a turnkey interior design, civil construction, and in-house modular furniture manufacturing firm based in Bareilly, Uttar Pradesh, India, backed by 15 years of industry experience and led by Interior Designer Vivek Gupta.
 
 Unlike pure design studios or brokered contractors, Space Dezain operates:
 1. An in-house team of qualified **civil engineers** and **experienced interior designers**.
