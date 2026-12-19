@@ -8,9 +8,9 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
 export const metadata = buildPageMetadata({
-  title: "In-House Manufacturing Facility — Modular Kitchens, Wardrobes & Custom Furniture Plant",
+  title: "Bareilly Modular Kitchen & Furniture Plant",
   description:
-    "Tour Space Dezain's own manufacturing plant for CNC-calibrated modular kitchens, wardrobes, and custom furniture. Skip middlemen and vendor commissions with single-window execution.",
+    "Tour Space Dezain's Bareilly manufacturing plant for CNC modular kitchens, wardrobes, and custom furniture—zero middlemen or broker commissions.",
   path: "/manufacturing",
   keywords: [
     "modular kitchen manufacturing plant",
@@ -50,7 +50,7 @@ export default function ManufacturingFacilityPage() {
             <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)] leading-tight">
               In-House Manufacturing Plant for Kitchens, Wardrobes &amp; Furniture
             </h1>
-            <p className="text-base text-[var(--text-muted)] leading-relaxed">
+            <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
               Because Space Dezain runs its own manufacturing facility alongside in-house civil engineers and interior designers, every modular kitchen, wardrobe, and bespoke furniture piece comes straight from our factory—removing middlemen and vendor commissions while keeping your budget predictable.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
@@ -201,6 +201,49 @@ export default function ManufacturingFacilityPage() {
                 Open in Google Maps
               </a>
             </div>
+          </div>
+        </section>
+
+        {/* AEO Semantic HTML Comparison Table */}
+        <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-10 space-y-6">
+          <div className="max-w-2xl space-y-2">
+            <span className="text-micro text-[var(--gold-700)]">Direct Factory vs. Traditional Model</span>
+            <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[var(--text)]">
+              Why Single-Window Manufacturing Beats Multi-Vendor Contracting
+            </h2>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr className="border-b border-[var(--border)] text-[var(--plum-900)]">
+                  <th className="py-3 pr-4 font-bold">Parameter</th>
+                  <th className="py-3 px-4 font-bold bg-[var(--plum-50)] rounded-tl-xl">Space Dezain (In-House Plant)</th>
+                  <th className="py-3 pl-4 font-bold text-[var(--text-muted)]">Traditional Contractor + Sub-Vendors</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border)]">
+                <tr>
+                  <th scope="row" className="py-3.5 pr-4 font-semibold text-[var(--text)]">Pricing &amp; Margins</th>
+                  <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">Factory-direct pricing with zero middleman or broker commissions</td>
+                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">Layered dealer, carpenter, and sub-vendor markups</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-3.5 pr-4 font-semibold text-[var(--text)]">Engineering &amp; Design</th>
+                  <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">Qualified in-house civil engineers and interior designers</td>
+                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">Disconnected designer and site-level labour coordination</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-3.5 pr-4 font-semibold text-[var(--text)]">Joinery &amp; Finish Precision</th>
+                  <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">CNC sizing, edge-banding, and PU/Acrylic finishing in Bareilly plant</td>
+                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">On-site hand cutting with dust, noise, and uneven edge finishes</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-3.5 pr-4 font-semibold text-[var(--text)]">Project Accountability</th>
+                  <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">Single-window ownership from civil layout to final installation</td>
+                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">Finger-pointing across separate kitchen, civil, and lighting vendors</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
       </div>

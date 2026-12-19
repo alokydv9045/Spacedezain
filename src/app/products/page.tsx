@@ -5,9 +5,9 @@ import { PRODUCT_CATEGORY_PAGES } from "@/data/catalog-data";
 import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Product Catalogue — 7 Categories of Factory-Built Furniture & Interior Materials",
+  title: "Product & Interior Material Catalogue",
   description:
-    "Explore Space Dezain's visual product catalogue across Furniture, Modular Kitchens & Wardrobes, Doors & Windows, Wall Paneling, Ceiling Designs, Flooring & Surfaces, and Lighting & Furnishings. Filter by Room, Material, and Finish.",
+    "Browse factory-built modular kitchens, wardrobes, furniture, WPC paneling, ceilings, flooring & lighting. Filter by room, material, and finish.",
   path: "/products",
   keywords: [
     "modular kitchen catalogue",
@@ -42,7 +42,7 @@ export default function ProductsHubPage() {
           <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
             Product &amp; Material Catalogue
           </h1>
-          <p className="text-base text-[var(--text-muted)] leading-relaxed">
+          <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
             Browse factory-built modular kitchens, wardrobes, custom furniture, WPC &amp; marble wall paneling, false ceilings, flooring, doors, windows, and lighting—filter by room, core material, and surface finish, compare side-by-side, or save to your enquiry wishlist.
           </p>
         </div>

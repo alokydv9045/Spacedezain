@@ -1,25 +1,40 @@
 import type { MetadataRoute } from "next";
 import { PRODUCT_CATEGORY_PAGES } from "@/data/catalog-data";
-import { PROJECTS, SERVICES } from "@/data/site-data";
+import { IMPORT_SHOWCASE_ITEMS } from "@/data/imports-data";
+import { HERO_BACKGROUND, PROJECTS, SERVICES } from "@/data/site-data";
 import { SITE_CONFIG } from "@/lib/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.url;
-  const updatedAt = new Date("2026-12-16");
+  const updatedAt = new Date("2026-12-19");
 
-  // 9 Core Main Pages (+ /photos visual archive)
+  // 12 Core Main Pages (+ /photos visual archive)
   const mainRoutes: MetadataRoute.Sitemap = [
-    { url: `${base}/`, lastModified: updatedAt, changeFrequency: "weekly", priority: 1.0 },
+    {
+      url: `${base}/`,
+      lastModified: updatedAt,
+      changeFrequency: "weekly",
+      priority: 1.0,
+      images: [`${base}${HERO_BACKGROUND.src}`, `${base}/images/brand/spacedezain-plaque-3d.jpg`],
+    },
     { url: `${base}/about-us`, lastModified: updatedAt, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/services`, lastModified: updatedAt, changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/projects`, lastModified: updatedAt, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/testimonials`, lastModified: updatedAt, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/manufacturing`, lastModified: updatedAt, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/imports`, lastModified: updatedAt, changeFrequency: "weekly", priority: 0.95 },
+    {
+      url: `${base}/imports`,
+      lastModified: updatedAt,
+      changeFrequency: "weekly",
+      priority: 0.95,
+      images: IMPORT_SHOWCASE_ITEMS.slice(0, 12).map((item) => `${base}${item.src}`),
+    },
     { url: `${base}/our-process`, lastModified: updatedAt, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/faqs`, lastModified: updatedAt, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/contact`, lastModified: updatedAt, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/photos`, lastModified: updatedAt, changeFrequency: "weekly", priority: 0.75 },
+    { url: `${base}/privacy-policy`, lastModified: updatedAt, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/terms`, lastModified: updatedAt, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   // 7 Core Service Landing Pages
@@ -28,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: updatedAt,
     changeFrequency: "monthly",
     priority: 0.9,
+    images: [`${base}${s.image}`],
   }));
 
   // 8 Core Product Hub & Category Pages
@@ -38,6 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.9,
+      images: [`${base}${c.heroImage}`],
     })),
   ];
 
@@ -47,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: updatedAt,
     changeFrequency: "monthly",
     priority: 0.85,
+    images: [`${base}${p.image}`],
   }));
 
   return [

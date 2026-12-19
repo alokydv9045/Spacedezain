@@ -9,9 +9,9 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
 export const metadata = buildPageMetadata({
-  title: "Photos & Video Gallery — Completed Residences, Kitchens, Wardrobes & Walkthroughs",
+  title: "Photos & Video Gallery — Interiors",
   description:
-    "Explore Space Dezain's categorized photo and video gallery spanning modular kitchens, wardrobes, bedrooms, home theaters, ceilings, foyers, villa exteriors, and commercial interiors.",
+    "Explore Space Dezain's photo & video gallery of modular kitchens, wardrobes, bedrooms, home theaters, China imports, and commercial interiors.",
   path: "/photos",
   keywords: [
     "Space Dezain photo gallery",

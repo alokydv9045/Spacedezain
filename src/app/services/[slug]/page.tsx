@@ -7,7 +7,7 @@ import { LEGACY_SERVICE_REDIRECTS, PROJECTS, SERVICES } from "@/data/site-data";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
 import { CorporateClientsStrip } from "@/components/home/corporate-clients-strip";
 import { JsonLd } from "@/components/seo/json-ld";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildServiceJsonLd } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -25,7 +25,7 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title: svc.seoTitle,
-    description: `${svc.seoDescription} Timeline: ${svc.timeline} · ${svc.priceRange}.`,
+    description: svc.seoDescription,
     path: `/services/${svc.slug}`,
     keywords: svc.keywords,
     image: svc.image,
@@ -48,25 +48,31 @@ export default async function ServiceDetailPage({
   if (!svc) notFound();
 
   const related = PROJECTS.slice(0, 3);
-  const serviceSchema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        "@id": `${SITE_CONFIG.url}/services/${svc.slug}#service`,
-        name: svc.title,
-        description: svc.overview,
-        provider: { "@id": `${SITE_CONFIG.url}/#business` },
-        serviceType: svc.group,
-        areaServed: "IN",
-      },
-      buildBreadcrumbJsonLd([
-        { name: "Home", path: "/" },
-        { name: "Services", path: "/services" },
-        { name: svc.title, path: `/services/${svc.slug}` },
-      ]),
-    ],
-  };
+  const serviceFaqs = [
+    {
+      q: `How does Space Dezain execute ${svc.title} without middlemen?`,
+      a: `Space Dezain handles design, civil engineering, and factory manufacturing in-house at our Bareilly plant, eliminating third-party vendor commissions and delivering single-window coordination (${svc.timeline}).`,
+    },
+    {
+      q: `What is the typical timeline and pricing for ${svc.title}?`,
+      a: `Typical execution takes ${svc.timeline} with transparent factory-direct scoping (${svc.priceRange}) finalized after reviewing your floor plan or plot size.`,
+    },
+    {
+      q: `Can I inspect materials or visit the factory before confirming ${svc.title}?`,
+      a: `Yes. You can book a free consultation at our studio (${SITE_CONFIG.address}) or tour our manufacturing facility (${SITE_CONFIG.plantAddress}) to inspect boards, hardware, and finishes firsthand.`,
+    },
+  ];
+
+  const serviceSchema = buildServiceJsonLd({
+    name: svc.title,
+    description: svc.overview,
+    path: `/services/${svc.slug}`,
+    serviceType: svc.group,
+    image: svc.image,
+    priceRange: `${svc.priceRange} · ${svc.timeline}`,
+    subServices: svc.subServices,
+    faqs: serviceFaqs,
+  });
 
   return (
     <div className="py-16 bg-[var(--bg)]">
@@ -88,9 +94,12 @@ export default async function ServiceDetailPage({
             <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
               {svc.title}
             </h1>
-            <p className="text-base text-[var(--text-muted)] leading-relaxed">
+            <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
               {svc.overview}
             </p>
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-xs text-[var(--text-muted)] leading-relaxed">
+              <strong className="text-[var(--plum-700)]">Quick Answer:</strong> Executed under Space Dezain&apos;s single-window model by in-house civil engineers and designers with direct factory manufacturing ({svc.timeline} · {svc.priceRange}) across Bareilly, Uttar Pradesh, Uttarakhand, and Delhi NCR.
+            </div>
             <div className="flex flex-wrap gap-4 pt-2">
               <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold">
                 <Factory className="h-4 w-4 text-[var(--gold-700)]" />
@@ -183,6 +192,39 @@ export default async function ServiceDetailPage({
         {svc.slug === "office-and-commercial-interiors" && (
           <CorporateClientsStrip compact />
         )}
+
+        {/* AEO Service FAQs & Regional Service Coverage */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
+          <div className="lg:col-span-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-5">
+            <h2 className="font-editorial text-2xl font-bold text-[var(--text)]">
+              Frequently Asked Questions — {svc.title}
+            </h2>
+            <dl className="space-y-4">
+              {serviceFaqs.map((faq) => (
+                <div key={faq.q} className="border-b border-[var(--border)] pb-4 last:border-b-0 last:pb-0">
+                  <dt className="text-sm font-bold text-[var(--text)]">{faq.q}</dt>
+                  <dd className="mt-1.5 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                    {faq.a}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="lg:col-span-4 rounded-2xl border border-[var(--border)] bg-[var(--plum-50)]/60 p-6 sm:p-8 space-y-3">
+            <p className="text-xs font-bold uppercase tracking-widest text-[var(--gold-700)]">
+              Regional Execution Coverage
+            </p>
+            <h2 className="font-editorial text-xl font-bold text-[var(--text)]">
+              Where We Deliver
+            </h2>
+            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+              Turnkey civil teams and factory-built installations dispatched from Bareilly across:
+            </p>
+            <p className="text-xs font-semibold text-[var(--plum-900)] leading-relaxed">
+              Bareilly · Haldwani · Rudrapur · Nainital · Moradabad · Rampur · Lucknow · Delhi NCR · Pan-India Commercial Fit-Outs
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );

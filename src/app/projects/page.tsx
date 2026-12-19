@@ -4,9 +4,9 @@ import { PROJECTS } from "@/data/site-data";
 import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Turnkey Interior & Modular Kitchen Projects Portfolio",
+  title: "Turnkey Interior & Kitchen Projects",
   description:
-    "Browse completed residential turnkey interiors, factory-built modular kitchens, executive office suites, and commercial salon/spa fit-outs by Space Dezain.",
+    "Browse completed residential turnkey interiors, factory-built modular kitchens, executive offices, and salon fit-outs by Space Dezain.",
   path: "/projects",
   keywords: [
     "turnkey interior design portfolio",

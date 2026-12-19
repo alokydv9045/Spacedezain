@@ -26,9 +26,9 @@ export function BrandLogo({
       <Image
         src={src}
         alt="Space Dezain — We shape what you imagine"
-        width={800}
-        height={462}
-        sizes={compact ? "(max-width: 640px) 110px, 140px" : "(max-width: 640px) 130px, 160px"}
+        width={compact ? 140 : 170}
+        height={compact ? 81 : 98}
+        sizes={compact ? "(max-width: 640px) 110px, 140px" : "(max-width: 640px) 130px, 170px"}
         priority
         className={cn(
           "w-auto object-contain",

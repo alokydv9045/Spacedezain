@@ -262,6 +262,14 @@ export function SiteFooter() {
             <Link href="/manufacturing" className="hover:text-white transition-colors">
               Book Factory Visit
             </Link>
+            <span>·</span>
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <span>·</span>
+            <Link href="/terms" className="hover:text-white transition-colors">
+              Terms
+            </Link>
           </div>
 
           <div className="text-center space-y-1.5">

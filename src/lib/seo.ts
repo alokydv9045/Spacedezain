@@ -7,6 +7,7 @@ interface MetadataInput {
   path: string;
   keywords?: string[];
   image?: string;
+  modifiedTime?: string;
 }
 
 /**
@@ -18,6 +19,7 @@ export function buildPageMetadata({
   path,
   keywords = [],
   image = "/opengraph-image",
+  modifiedTime = "2026-12-19T00:00:00.000Z",
 }: MetadataInput): Metadata {
   const canonicalUrl = path === "/" ? SITE_CONFIG.url : `${SITE_CONFIG.url}${path}`;
 
@@ -26,6 +28,7 @@ export function buildPageMetadata({
     description,
     keywords: [
       "Space Dezain",
+      "Space Dezain Bareilly",
       "turnkey interior design and construction",
       "in-house modular kitchen manufacturer",
       "custom furniture factory direct",
@@ -33,6 +36,9 @@ export function buildPageMetadata({
     ],
     alternates: {
       canonical: path,
+    },
+    other: {
+      "article:modified_time": modifiedTime,
     },
     openGraph: {
       title: `${title} | ${SITE_CONFIG.name}`,
@@ -171,5 +177,201 @@ export function buildProductJsonLd({
         { name, path },
       ]),
     ],
+  };
+}
+
+export function buildSpeakableSpec(selectors: string[] = ["h1", "[data-aeo-summary]"]) {
+  return {
+    "@type": "SpeakableSpecification",
+    cssSelector: selectors,
+  };
+}
+
+export function buildFaqNode(faqs: readonly { q: string; a: string }[]) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+}
+
+export function buildServiceJsonLd({
+  name,
+  description,
+  path,
+  serviceType,
+  image,
+  priceRange,
+  subServices,
+  faqs = [],
+}: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+  image: string;
+  priceRange?: string;
+  subServices?: string[];
+  faqs?: readonly { q: string; a: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_CONFIG.url}${path}#webpage`,
+        url: `${SITE_CONFIG.url}${path}`,
+        name,
+        description,
+        isPartOf: { "@id": `${SITE_CONFIG.url}/#website` },
+        speakable: buildSpeakableSpec(),
+      },
+      {
+        "@type": "Service",
+        "@id": `${SITE_CONFIG.url}${path}#service`,
+        name,
+        description,
+        serviceType,
+        url: `${SITE_CONFIG.url}${path}`,
+        image: `${SITE_CONFIG.url}${image}`,
+        provider: { "@id": `${SITE_CONFIG.url}/#business` },
+        areaServed: [
+          { "@type": "City", name: "Bareilly" },
+          { "@type": "State", name: "Uttar Pradesh" },
+          { "@type": "State", name: "Uttarakhand" },
+          { "@type": "City", name: "Delhi NCR" },
+          { "@type": "Country", name: "India" },
+        ],
+        ...(priceRange
+          ? {
+              offers: {
+                "@type": "Offer",
+                priceCurrency: "INR",
+                description: priceRange,
+              },
+            }
+          : {}),
+        ...(subServices && subServices.length > 0
+          ? {
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: `${name} Scope`,
+                itemListElement: subServices.map((s) => ({
+                  "@type": "Offer",
+                  itemOffered: { "@type": "Service", name: s },
+                })),
+              },
+            }
+          : {}),
+      },
+      ...(faqs.length > 0 ? [buildFaqNode(faqs)] : []),
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+        { name, path },
+      ]),
+    ],
+  };
+}
+
+export function buildCategoryProductsJsonLd({
+  categoryName,
+  description,
+  path,
+  items,
+  faqs = [],
+}: {
+  categoryName: string;
+  description: string;
+  path: string;
+  items: {
+    name: string;
+    image: string;
+    description: string;
+    material: string;
+    finishOptions?: string;
+    leadTime?: string;
+  }[];
+  faqs?: readonly { q: string; a: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_CONFIG.url}${path}#collection`,
+        name: `${categoryName} — Space Dezain`,
+        description,
+        url: `${SITE_CONFIG.url}${path}`,
+        isPartOf: { "@id": `${SITE_CONFIG.url}/#website` },
+        speakable: buildSpeakableSpec(),
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: items.length,
+          itemListElement: items.map((entry, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            item: {
+              "@type": "Product",
+              name: entry.name,
+              description: entry.description,
+              image: `${SITE_CONFIG.url}${entry.image}`,
+              category: categoryName,
+              material: entry.material,
+              brand: { "@type": "Brand", name: SITE_CONFIG.name },
+              manufacturer: { "@id": `${SITE_CONFIG.url}/#business` },
+              additionalProperty: [
+                { "@type": "PropertyValue", name: "Core Material", value: entry.material },
+                ...(entry.finishOptions
+                  ? [{ "@type": "PropertyValue", name: "Finish Options", value: entry.finishOptions }]
+                  : []),
+                ...(entry.leadTime
+                  ? [{ "@type": "PropertyValue", name: "Factory Lead Time", value: entry.leadTime }]
+                  : []),
+              ],
+            },
+          })),
+        },
+      },
+      ...(faqs.length > 0 ? [buildFaqNode(faqs)] : []),
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Products", path: "/products" },
+        { name: categoryName, path },
+      ]),
+    ],
+  };
+}
+
+export function buildVideoNode({
+  name,
+  description,
+  thumbnailUrl,
+  contentUrl,
+  duration = "PT30S",
+  uploadDate = "2026-12-17",
+}: {
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  contentUrl: string;
+  duration?: string;
+  uploadDate?: string;
+}) {
+  return {
+    "@type": "VideoObject",
+    name,
+    description,
+    thumbnailUrl: `${SITE_CONFIG.url}${thumbnailUrl}`,
+    contentUrl: `${SITE_CONFIG.url}${contentUrl}`,
+    duration,
+    uploadDate,
+    publisher: { "@id": `${SITE_CONFIG.url}/#business` },
   };
 }

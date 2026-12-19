@@ -6,9 +6,9 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/utils";
 
 export const metadata = buildPageMetadata({
-  title: "Contact Us — Book a Free Consultation or Manufacturing Plant Visit",
+  title: "Contact — Consultation & Plant Visit",
   description:
-    "Contact Space Dezain on +91 6397525154 / +91 9897891918 or visit Bhoorarani road, opp Shyam Shyam phase 1. Upload your floor plan or schedule a factory visit.",
+    "Call +91 6397525154 / +91 9897891918 or visit Bhoorarani road, Bareilly. Share your floor plan to book a free consultation or factory visit.",
   path: "/contact",
   keywords: [
     "Space Dezain contact",
@@ -48,7 +48,7 @@ export default function ContactPage() {
             <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
               Planning a Home or Commercial Project?
             </h1>
-            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+            <p data-aeo-summary className="text-sm text-[var(--text-muted)] leading-relaxed">
               Share your plot size or floor plan to schedule a free consultation with our in-house civil engineers and designers, or book a guided visit to our manufacturing plant.
             </p>
 

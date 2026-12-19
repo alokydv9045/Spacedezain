@@ -18,13 +18,13 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
 import { getImportedProducts } from "@/data/catalog-data";
 import { DIRECT_IMPORT_WORKFLOW, IMPORT_FAQS } from "@/data/site-data";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildPageMetadata, buildSpeakableSpec } from "@/lib/seo";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/utils";
 
 export const metadata = buildPageMetadata({
-  title: "Luxurious Import from China — Designer Furniture, Beds, Lighting & Decor with Installation",
+  title: "Direct China Imports — Furniture & Lighting",
   description:
-    "Explore Space Dezain's 922+ direct China-imported luxury beds, marble center tables, French carved living sets, designer chandeliers, and Castilian crystal decor—handled from supply to complete on-site installation.",
+    "45+ curated direct China-imported luxury beds, marble center tables, carved living sets, chandeliers & decor with full on-site installation.",
   path: "/imports",
   keywords: [
     "luxurious import from China",
@@ -77,6 +77,14 @@ const importsSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": `${SITE_CONFIG.url}/imports#webpage`,
+      url: `${SITE_CONFIG.url}/imports`,
+      name: "Luxurious Import from China — Space Dezain",
+      isPartOf: { "@id": `${SITE_CONFIG.url}/#website` },
+      speakable: buildSpeakableSpec(),
+    },
+    {
       "@type": "Service",
       "@id": `${SITE_CONFIG.url}/imports#service`,
       name: "Luxurious Import from China — Furniture, Lighting & Decor with On-Site Installation",
@@ -121,7 +129,7 @@ export default function DirectImportsPage() {
               Luxurious Import from China
             </h1>
 
-            <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
+            <p data-aeo-summary className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
               We directly import premium furniture, sculptural beds, Italian marble center tables, French carved living salons, designer chandeliers, and Castilian crystal decor from China—handling everything from factory sourcing and crate protection to complete on-site installation.
             </p>
 

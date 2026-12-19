@@ -11,7 +11,7 @@ import {
   getProductCategoryBySlug,
   getProductsByCategorySlug,
 } from "@/data/catalog-data";
-import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildCategoryProductsJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return PRODUCT_CATEGORY_PAGES.map((c) => ({ category: c.slug }));
@@ -46,15 +46,34 @@ export default async function ProductCategoryPage({
 
   const items = getProductsByCategorySlug(meta.slug);
 
-  const schema = buildCollectionJsonLd({
-    name: `${meta.title} — Space Dezain`,
+  const categoryFaqs = [
+    {
+      q: `Are ${meta.title} manufactured in-house or sourced directly?`,
+      a: `Space Dezain manufactures modular cabinetry, wardrobes, and custom woodwork in-house at our Bareilly plant while directly importing select designer furniture and architectural lighting from China—with complete on-site installation.`,
+    },
+    {
+      q: `Can sizes, materials, and finishes be customized for my floor plan?`,
+      a: `Yes. Every ${meta.title.toLowerCase()} piece is engineered to your site measurements using your choice of core materials (${meta.subcategories.slice(0, 3).join(", ")}) and finishes.`,
+    },
+    {
+      q: `How do I get factory-direct pricing for ${meta.title}?`,
+      a: `Click "Request Quote" on any item to share your plot size or floor plan, or book a plant visit in Bareilly to inspect material samples and lock in direct-manufacturer pricing.`,
+    },
+  ];
+
+  const schema = buildCategoryProductsJsonLd({
+    categoryName: meta.title,
     description: meta.seoDescription,
     path: `/products/${meta.slug}`,
     items: items.map((p) => ({
       name: p.name,
-      path: `/products/${meta.slug}?q=${encodeURIComponent(p.name)}`,
       image: p.image,
+      description: p.description,
+      material: p.specs.coreMaterial,
+      finishOptions: p.specs.finishOptions,
+      leadTime: p.specs.factoryLeadTime,
     })),
+    faqs: categoryFaqs,
   });
 
   return (
@@ -75,7 +94,7 @@ export default async function ProductCategoryPage({
             <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
               {meta.h1}
             </h1>
-            <p className="text-base text-[var(--text-muted)] leading-relaxed">{meta.intro}</p>
+            <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">{meta.intro}</p>
             <div className="flex flex-wrap gap-2 pt-1">
               {meta.subcategories.map((sub) => (
                 <span

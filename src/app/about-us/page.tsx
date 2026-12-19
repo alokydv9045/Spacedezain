@@ -8,9 +8,9 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
 export const metadata = buildPageMetadata({
-  title: "About Space Dezain — 15 Years of Turnkey Design, Civil Engineering & Manufacturing",
+  title: "About Us — 15 Years Turnkey Design & Plant",
   description:
-    "Space Dezain is a turnkey interior design and construction firm backed by 15 years of industry experience, qualified civil engineers, experienced designers, and our own manufacturing plant.",
+    "15 years of turnkey interior design & civil engineering in Bareilly, led by Vivek Gupta, with our own modular kitchen and furniture plant.",
   path: "/about-us",
   keywords: [
     "about Space Dezain",
@@ -83,7 +83,7 @@ export default function AboutUsPage() {
             <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
               We shape what you imagine
             </h1>
-            <p className="text-base text-[var(--text-muted)] leading-relaxed">
+            <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
               Space Dezain is a turnkey interior design and construction firm backed by 15 years of industry experience and a dedicated in-house team of qualified civil engineers and experienced designers. From structural layouts and exterior elevations to wall paneling, false ceilings, flooring, and custom joinery, every stage runs smoothly under one roof.
             </p>
             <p className="text-base text-[var(--text-muted)] leading-relaxed">

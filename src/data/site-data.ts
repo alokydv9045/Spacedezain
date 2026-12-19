@@ -137,9 +137,9 @@ export const SERVICES: ServiceItem[] = [
       "Coordinated Milestone Schedule from Bare Shell to Handover",
       "Single-Point Accountability Across Civil & Interiors",
     ],
-    seoTitle: "Turnkey Interior Design & Construction Firm — Single-Window Execution",
+    seoTitle: "Turnkey Interior Design & Construction",
     seoDescription:
-      "Complete turnkey interior design & construction backed by 15 years experience, in-house civil engineers & designers, and direct factory manufacturing.",
+      "Turnkey interior design & civil construction backed by 15 years experience, in-house engineers, and direct Bareilly factory manufacturing.",
     keywords: [
       "turnkey interior design and construction",
       "home construction and interior company",
@@ -170,9 +170,9 @@ export const SERVICES: ServiceItem[] = [
       "Clean On-Site False Ceiling, Electrical & Painting Execution",
       "Zero Vendor Markups Across 7 Product Categories",
     ],
-    seoTitle: "Full House Interior Design — Factory-Built Furniture & Turnkey Finish",
+    seoTitle: "Full House Interior Design & Furniture",
     seoDescription:
-      "Design and furnish your entire 2BHK, 3BHK, or independent villa with Space Dezain's in-house designers and direct manufacturing plant.",
+      "Design and furnish your 2BHK, 3BHK, or villa with Space Dezain's in-house designers and Bareilly custom furniture manufacturing plant.",
     keywords: [
       "full house interior design",
       "complete home interior designer",
@@ -203,9 +203,9 @@ export const SERVICES: ServiceItem[] = [
       "Dressing Units, Bedside Tables & Study Corners",
       "Warm Cove Ceiling & Motorized Curtain Track Prep",
     ],
-    seoTitle: "Bedroom Interior Design — Hydraulic Beds, Wardrobes & Walk-In Closets",
+    seoTitle: "Bedroom Interior Design & Wardrobes",
     seoDescription:
-      "Bespoke master bedroom and kids' room interiors with plant-made hydraulic beds, sliding wardrobes, acoustic headboards, and cove lighting.",
+      "Bespoke master & kids' bedrooms with plant-made hydraulic beds, sliding wardrobes, acoustic headboards, and warm cove lighting.",
     keywords: [
       "bedroom interior design",
       "master bedroom wardrobe and bed",
@@ -236,9 +236,9 @@ export const SERVICES: ServiceItem[] = [
       "Direct Manufacturer Pricing — No Dealer Commission",
       "Professional Installation by Plant Technicians",
     ],
-    seoTitle: "Modular Kitchen Design & Factory Manufacturer — Zero Middlemen",
+    seoTitle: "Modular Kitchen Design & Factory Plant",
     seoDescription:
-      "Plant-manufactured L-shaped, U-shaped, parallel & island modular kitchens with acrylic, PU & glass-profile shutters at factory-direct pricing.",
+      "Plant-built L-shaped, U-shaped, parallel & island modular kitchens with acrylic, PU & glass shutters at factory-direct pricing.",
     keywords: [
       "modular kitchen design",
       "in-house modular kitchen factory",
@@ -269,9 +269,9 @@ export const SERVICES: ServiceItem[] = [
       "Single-Window Coordination Between Civil & Kitchen Fitters",
       "Clean Snag-Free Handover Ready for Daily Indian Cooking",
     ],
-    seoTitle: "Complete Kitchen Design Services — Civil, Plumbing, Countertops & Appliances",
+    seoTitle: "Kitchen Design, Civil & MEP Services",
     seoDescription:
-      "Full-scope kitchen design and renovation covering civil modifications, MEP plumbing/electrical, sintered stone counters, backsplashes & built-in appliances.",
+      "Complete kitchen design & renovation covering civil alterations, MEP plumbing/electrical, quartz counters, backsplashes & appliances.",
     keywords: [
       "kitchen design services",
       "kitchen renovation turnkey contractor",
@@ -302,9 +302,9 @@ export const SERVICES: ServiceItem[] = [
       "Exterior Storefront Glazing, Signage Wall & Lighting",
       "Predictable Budget Directly from Our Plant",
     ],
-    seoTitle: "Salon & Spa Interior Design — Commercial Turnkey Fit-Outs",
+    seoTitle: "Salon & Spa Turnkey Interior Design",
     seoDescription:
-      "Luxury turnkey hair salon, beauty studio, and spa interior design with custom brass styling stations, waterproof flooring, MEP plumbing, and lighting.",
+      "Turnkey hair salon, beauty studio, and spa interiors with brass styling stations, waterproof flooring, MEP plumbing, and CRI 90+ lighting.",
     keywords: [
       "salon interior design",
       "spa and aesthetic clinic turnkey fit out",
@@ -335,7 +335,7 @@ export const SERVICES: ServiceItem[] = [
       "Single-Point Civil & Interior Engineering Supervision",
       "Minimal Lease Downtime & Clear Milestone Handover",
     ],
-    seoTitle: "Office & Commercial Interior Design — Executive Workspaces & Showrooms",
+    seoTitle: "Office & Commercial Turnkey Interiors",
     seoDescription:
       "Turnkey office, showroom, and commercial interiors with factory-built executive desks, glass partitions, acoustic panels, and civil execution.",
     keywords: [

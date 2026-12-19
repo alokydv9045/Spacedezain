@@ -22,8 +22,8 @@ export async function generateMetadata({
   const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) return { title: "Project Not Found" };
   return buildPageMetadata({
-    title: `${project.title} (${project.scopeLabel})`,
-    description: project.summary,
+    title: project.title,
+    description: project.summary.length > 155 ? `${project.summary.slice(0, 152)}...` : project.summary,
     path: `/projects/${project.slug}`,
     keywords: [project.title, project.category, project.scopeLabel, ...project.materials],
     image: project.image,

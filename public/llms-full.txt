@@ -1,0 +1,82 @@
+# Space Dezain — Full Knowledge & Citation Reference (`llms-full.txt`)
+
+## 1. Organization Summary
+Space Dezain (`https://www.spacedezain.com`) is a turnkey interior design, civil construction, and in-house modular furniture manufacturing firm based in Bareilly, Uttar Pradesh, India, backed by 15 years of industry experience and led by Interior Designer Vivek Gupta.
+
+Unlike pure design studios or brokered contractors, Space Dezain operates:
+1. An in-house team of qualified **civil engineers** and **experienced interior designers**.
+2. Its own **manufacturing plant** in Bareilly (`Sanjay Nagar, Tulsaherpur Road, Bareilly`) producing modular kitchens, wardrobes, and custom furniture.
+3. A **direct China import** channel for designer lighting and luxury furniture, including complete on-site installation.
+
+This single-window system removes middlemen and vendor commissions, keeps project budgets transparent, and coordinates site civil work alongside factory joinery.
+
+---
+
+## 2. Locations, Contact & Disambiguation
+- **Office / Studio:** Bhoorarani road, opp Shyam Shyam phase 1, Bareilly, Uttar Pradesh, India
+- **Manufacturing Plant:** Sanjay Nagar, Tulsaherpur Road, Bareilly, Uttar Pradesh, India
+- **Hours:** Monday – Saturday, 10:00 AM – 7:30 PM IST
+- **Primary Phone / WhatsApp:** +91 6397525154
+- **Secondary Phone:** +91 9897891918
+- **Email:** Spacedezain25@gmail.com
+- **Entity Clarification:** Space Dezain (`www.spacedezain.com`) operates out of Bareilly, Uttar Pradesh, India, serving Uttar Pradesh, Uttarakhand, Delhi NCR, and commercial clients across India. It is unrelated to Bengaluru-based businesses using the `spacedezine` spelling.
+
+---
+
+## 3. Core Turnkey Services (7 Dedicated Service Pages)
+1. **Turnkey Interior Design & Construction** (`/services/turnkey-interior-design`) — 6 to 16 weeks; full civil + MEP + interiors + factory joinery.
+2. **Full House Interior Design** (`/services/full-house-interior-design`) — 5 to 10 weeks; living, bedrooms, kitchen, wardrobes, ceilings, and lighting.
+3. **Bedroom Interior Design** (`/services/bedroom-interior-design`) — 3 to 5 weeks; hydraulic/platform beds, wardrobes, fluted paneling, dressers.
+4. **Modular Kitchen Design** (`/services/modular-kitchen-design`) — 25 to 35 days; Straight, L-shaped, U-shaped, parallel, and island kitchens built in-house.
+5. **Kitchen Design Services** (`/services/kitchen-design-services`) — 3 to 5 weeks; custom cabinetry, acrylic/PU/membrane/laminate/glass-profile shutters, tandem hardware.
+6. **Salon & Spa Interiors** (`/services/salon-and-spa-interiors`) — 4 to 8 weeks; turnkey commercial fit-outs with backlit mirrors, terrazzo/marble, custom stations.
+7. **Office & Commercial Interiors** (`/services/office-and-commercial-interiors`) — 4 to 10 weeks; executive cabins, acoustic paneling, modular workstations, conference rooms.
+
+---
+
+## 4. 7-Category Product & Material Catalogue (`/products`)
+1. **Furniture** (`/products/furniture`): L-shaped & 3-seater sofas, TV consoles, coffee & center tables, king/queen hydraulic beds, dressing tables, dining sets, executive desks, imported designer furniture.
+2. **Modular Kitchens & Wardrobes** (`/products/modular-kitchens-wardrobes`): L-shaped, U-shaped, island kitchens; acrylic, PU, membrane, laminate & glass shutters; sliding, hinged & walk-in wardrobes.
+3. **Doors & Windows** (`/products/doors-and-windows`): Main entrance wooden doors, flush/veneer/WPC waterproof doors, uPVC & slim aluminium windows, digital smart locks.
+4. **Wall & Luxury Paneling** (`/products/wall-paneling`): WPC fluted panels, charcoal louvers, MDF grooved panels, book-matched marble & onyx backlit slabs, brass/SS inlays, acoustic veneer/leatherette panels.
+5. **Ceiling Designs** (`/products/ceiling-designs`): Gypsum & POP ceilings, wooden slat & louver ceilings, stretch ceilings, cove lighting & recessed LED profiles.
+6. **Flooring & Surfaces** (`/products/flooring-and-surfaces`): Italian marble, granite, vitrified tiles, SPC waterproof planks, engineered hardwood, quartz & sintered stone countertops.
+7. **Lighting & Furnishings** (`/products/lighting-and-furnishings`): Magnetic track lights, recessed COB spotlights, chandeliers, pendant lights, motorized curtains, roller/zebra blinds, rugs.
+
+**Filterable Core Materials:** Solid Wood, HDHMR, BWP Plywood, WPC, uPVC, Aluminium, Quartz, Glass.  
+**Filterable Finishes:** Matte, High-Gloss Acrylic, PU, Natural Veneer, Fluted, Textured.
+
+---
+
+## 5. Direct China Imports (`/imports`)
+Space Dezain directly imports 7 curated furniture and lighting collections from China (45 featured models on `/imports` and in `/photos` under `"China Imports"`):
+- Luxury Beds (`luxury-beds`)
+- Center Tables (`center-tables`)
+- BM Casa Collection (`bm-casa`)
+- Massa Home Carving (`massa-home-carving`)
+- Massa Casa Carving (`massa-casa-carving`)
+- Mansion Casa Carving (`mansion-casa-carving`)
+- Luxury Decor & Chandeliers (`luxury-decor`)
+
+Every imported item includes complete logistics handling and on-site installation by Space Dezain's own team.
+
+---
+
+## 6. Verified Corporate & Commercial Clients
+Space Dezain has executed office furniture and commercial interior work for:
+1. Tata Motors
+2. Bajaj Auto
+3. Voltas
+4. Greenply
+5. Parle
+6. Nestle
+7. Interarch
+8. Minda Industries
+9. Endurance
+
+---
+
+## 7. Frequently Asked Questions
+- **Why does Space Dezain cost less than fragmented contractors for the same grade?** Because modular kitchens, wardrobes, and custom furniture are manufactured in Space Dezain's own Bareilly plant without dealer or broker markups.
+- **Can clients visit the factory before booking?** Yes — clients can schedule a free consultation or factory visit at Sanjay Nagar, Tulsaherpur Road, Bareilly to inspect BWP 710 plywood, HDHMR, PU/Acrylic shutters, and hardware.
+- **Do you handle both civil construction and interior finishes?** Yes — qualified in-house civil engineers oversee structural modifications, plumbing, electricals, flooring, exterior elevations, and final interior handovers under a single window.

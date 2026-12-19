@@ -7,8 +7,8 @@ import { CatalogPreview } from "@/components/home/catalog-preview";
 import { FeaturedProjects } from "@/components/home/featured-projects";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PRODUCT_CATEGORY_PAGES } from "@/data/catalog-data";
-import { FAQS } from "@/data/site-data";
-import { buildPageMetadata } from "@/lib/seo";
+import { FAQS, HERO_BACKGROUND } from "@/data/site-data";
+import { buildPageMetadata, buildSpeakableSpec, buildVideoNode } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
 const WhyUsAndProcess = dynamic(
@@ -26,9 +26,9 @@ const ConversionSections = dynamic(
 );
 
 export const metadata = buildPageMetadata({
-  title: "We Shape What You Imagine — Turnkey Interior Design, Construction & Manufacturing",
+  title: "Turnkey Interiors, Construction & Kitchen Plant",
   description:
-    "Space Dezain delivers turnkey residential and commercial interiors, plant-built modular kitchens, wardrobes & custom furniture, plus direct China imports of designer lighting and luxury furniture with complete on-site installation.",
+    "Space Dezain delivers turnkey interiors, civil construction, Bareilly plant-built modular kitchens & wardrobes, and direct China lighting imports.",
   path: "/",
   keywords: [
     "turnkey interior design firm",
@@ -44,6 +44,23 @@ export const metadata = buildPageMetadata({
 const homepageSchema = {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_CONFIG.url}/#webpage`,
+      url: SITE_CONFIG.url,
+      name: "Space Dezain | We Shape What You Imagine — Turnkey Interiors & Construction",
+      isPartOf: { "@id": `${SITE_CONFIG.url}/#website` },
+      about: { "@id": `${SITE_CONFIG.url}/#business` },
+      speakable: buildSpeakableSpec(["h1", "[data-aeo-summary]"]),
+    },
+    buildVideoNode({
+      name: "Space Dezain 30-Second Architectural & Factory Showcase",
+      description:
+        "30-second silent architectural walkthrough featuring Space Dezain's turnkey residential villas, in-house modular kitchens, wardrobes, fluted paneling, and direct China imported lighting.",
+      thumbnailUrl: HERO_BACKGROUND.src,
+      contentUrl: "/videos/space-dezain-welcome-30s.mp4",
+      duration: "PT30S",
+    }),
     {
       "@type": "OfferCatalog",
       name: "Space Dezain 7-Category Product & Material Catalogue",

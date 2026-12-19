@@ -560,9 +560,9 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
       "Study and office furniture",
       "TV units and display shelves",
     ],
-    seoTitle: "Custom Furniture Manufacturer — Sofas, Beds, Dining & Office Units",
+    seoTitle: "Custom Furniture — Sofas, Beds & Dining",
     seoDescription:
-      "Factory-direct custom sofas, hydraulic king/queen beds, TV consoles, dining tables, and office desks crafted in Space Dezain's own manufacturing plant.",
+      "Factory-direct custom sofas, hydraulic king/queen beds, TV consoles, dining tables, and office desks built in Space Dezain's plant.",
     keywords: [
       "custom furniture manufacturer",
       "L shaped sofa manufacturer",
@@ -587,9 +587,9 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
       "Hinged and sliding wardrobes",
       "Walk-in closets",
     ],
-    seoTitle: "Modular Kitchen & Wardrobe Manufacturer — Factory Direct Pricing",
+    seoTitle: "Modular Kitchens & Wardrobes Factory",
     seoDescription:
-      "Explore factory-built L-shaped, U-shaped, and island modular kitchens alongside hinged, sliding, and walk-in wardrobes on BWP 710 plywood & HDHMR.",
+      "Explore factory-built L-shaped, U-shaped & island modular kitchens plus hinged, sliding & walk-in wardrobes on BWP 710 & HDHMR.",
     keywords: [
       "modular kitchen manufacturer",
       "L shaped modular kitchen price",
@@ -614,9 +614,9 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
       "Aluminium windows",
       "Smart locks and hardware",
     ],
-    seoTitle: "Doors, uPVC & Aluminium Windows, WPC Doors & Smart Locks",
+    seoTitle: "Doors, uPVC Windows & Smart Locks",
     seoDescription:
-      "Architectural main wooden doors, 100% waterproof WPC doors, sound-insulated uPVC and slim aluminium windows with digital smart locks.",
+      "Architectural main wooden doors, waterproof WPC doors, acoustic uPVC and slim aluminium windows with biometric smart locks.",
     keywords: [
       "WPC waterproof door",
       "uPVC sliding window supplier",
@@ -641,9 +641,9 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
       "Marble and onyx panels",
       "Veneer and acoustic panels",
     ],
-    seoTitle: "WPC Fluted Wall Panels, Charcoal Louvers & Luxury Marble Paneling",
+    seoTitle: "WPC Fluted Panels & Marble Paneling",
     seoDescription:
-      "Shop and specify WPC fluted wall paneling, charcoal louvers, book-matched marble, backlit onyx panels, natural wood veneer, and acoustic walls.",
+      "Specify WPC fluted wall paneling, charcoal louvers, book-matched marble, backlit onyx, wood veneer, and acoustic wall panels.",
     keywords: [
       "WPC fluted wall panel",
       "charcoal louvers wall design",
@@ -668,9 +668,9 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
       "Cove lighting",
       "Decorative ceiling accents",
     ],
-    seoTitle: "False Ceiling Designs — Gypsum, POP, Wooden Slat & Cove Lighting",
+    seoTitle: "False Ceilings — Gypsum, POP & Cove LED",
     seoDescription:
-      "Explore modern false ceiling designs including gypsum cove ceilings, POP moulds, wooden slat ceilings, stretch ceilings, and recessed profile grooves.",
+      "Modern false ceiling designs including gypsum cove ceilings, POP moulds, wooden slat ceilings, stretch ceilings & LED profiles.",
     keywords: [
       "gypsum false ceiling design",
       "POP cove ceiling interior",
@@ -695,9 +695,9 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
       "Quartz countertops",
       "Sintered stone and backsplashes",
     ],
-    seoTitle: "Flooring & Surfaces — Italian Marble, SPC Flooring & Quartz Slabs",
+    seoTitle: "Flooring — Italian Marble, SPC & Quartz",
     seoDescription:
-      "Complete flooring and countertop solutions including Italian marble, vitrified tiles, waterproof SPC planks, hardwood, quartz, and sintered stone.",
+      "Complete flooring & countertop solutions: Italian marble, vitrified tiles, waterproof SPC planks, hardwood, quartz & sintered stone.",
     keywords: [
       "Italian marble flooring",
       "SPC waterproof vinyl flooring",
@@ -722,9 +722,9 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
       "Curtains and blinds",
       "Rugs and soft furnishings",
     ],
-    seoTitle: "Architectural Lighting, Chandeliers, Curtains & Motorized Blinds",
+    seoTitle: "Architectural Lights, Chandeliers & Blinds",
     seoDescription:
-      "Magnetic track lights, COB spotlights, LED strip profiles, dining chandeliers, customized roller/zebra blinds, and motorized curtain tracks.",
+      "Magnetic track lights, COB spotlights, LED profiles, dining chandeliers, roller/zebra blinds, and motorized curtain tracks.",
     keywords: [
       "magnetic track lighting interior",
       "recessed COB ceiling light",

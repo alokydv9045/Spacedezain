@@ -4,9 +4,9 @@ import { SERVICES } from "@/data/site-data";
 import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Interior Design, Turnkey Construction & Commercial Services",
+  title: "Turnkey Interior & Construction Services",
   description:
-    "Explore Space Dezain's 7 core services: Turnkey Interior Design & Construction, Full House Interiors, Bedroom Design, Modular Kitchen Design, Kitchen Design Services, Salon & Spa Interiors, and Office & Commercial Fit-Outs.",
+    "Explore 7 turnkey services: full house interiors, modular kitchens, bedrooms, salon/spa, and commercial office fit-outs built in-house.",
   path: "/services",
   keywords: [
     "turnkey interior design services",

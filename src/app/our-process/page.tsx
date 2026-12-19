@@ -7,9 +7,9 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
 export const metadata = buildPageMetadata({
-  title: "Our Process — 6-Step Single-Window Turnkey Design & Manufacturing",
+  title: "Our Process — 6-Step Turnkey Execution",
   description:
-    "See how Space Dezain's in-house civil engineers, designers, and manufacturing plant deliver turnkey residential and commercial interiors in 6 transparent steps without middlemen.",
+    "See how Space Dezain's civil engineers, designers, and Bareilly plant deliver turnkey residential and commercial interiors in 6 clear steps.",
   path: "/our-process",
   keywords: [
     "turnkey interior execution process",
@@ -53,7 +53,7 @@ export default function OurProcessPage() {
           <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
             In-House Plant + Civil Engineering in 6 Steps
           </h1>
-          <p className="text-base text-[var(--text-muted)]">
+          <p data-aeo-summary className="text-base text-[var(--text-muted)]">
             Because we are direct manufacturers offering a single-window system, everything is handled under one roof—removing middlemen, saving time, and keeping your budget easy to manage.
           </p>
         </div>

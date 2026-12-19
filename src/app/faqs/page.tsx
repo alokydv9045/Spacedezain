@@ -5,9 +5,9 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
 export const metadata = buildPageMetadata({
-  title: "Frequently Asked Questions — Turnkey Interiors, Plant Visits & Direct Pricing",
+  title: "FAQs — Turnkey Interiors & Factory Visits",
   description:
-    "Answers about Space Dezain's 15 years of turnkey design and civil construction experience, in-house manufacturing plant, factory visits, materials, and transparent pricing.",
+    "Answers about Space Dezain's 15 years of turnkey design, civil engineering, Bareilly manufacturing plant, materials, and factory-direct pricing.",
   path: "/faqs",
   keywords: [
     "Space Dezain FAQ",

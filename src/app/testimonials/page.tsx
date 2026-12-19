@@ -8,9 +8,9 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
 export const metadata = buildPageMetadata({
-  title: "Client Testimonials & Turnkey Project Reviews",
+  title: "Client Testimonials & Project Reviews",
   description:
-    "Read residential, modular kitchen, and commercial interior client reviews backed by 15 years of turnkey civil & factory-direct delivery at Space Dezain.",
+    "Read residential, modular kitchen, and commercial interior client reviews backed by 15 years of turnkey civil & factory-direct delivery.",
   path: "/testimonials",
   keywords: [
     "Space Dezain reviews",
@@ -37,6 +37,17 @@ const reviewsSchema = {
       url: `${SITE_CONFIG.url}/testimonials`,
       mainEntity: { "@id": `${SITE_CONFIG.url}/#business` },
     },
+    ...REVIEWS.map((rev) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: rev.author },
+      reviewBody: rev.quote,
+      itemReviewed: { "@id": `${SITE_CONFIG.url}/#business` },
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: "5",
+        bestRating: "5",
+      },
+    })),
     buildBreadcrumbJsonLd([
       { name: "Home", path: "/" },
       { name: "Testimonials", path: "/testimonials" },

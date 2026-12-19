@@ -107,10 +107,13 @@ const localBusinessSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["HomeAndConstructionBusiness", "GeneralContractor", "FurnitureStore", "Organization"],
+      "@type": ["HomeAndConstructionBusiness", "GeneralContractor", "InteriorDesigner", "FurnitureStore", "Organization"],
       "@id": `${SITE_CONFIG.url}/#business`,
       name: SITE_CONFIG.name,
       alternateName: ["SpaceDezain", "spacedezain.com", "Space Dezain Bareilly", "Space Dezain Turnkey Interiors"],
+      disambiguatingDescription:
+        "Space Dezain (www.spacedezain.com) is an independent turnkey interior design, civil construction, and in-house modular furniture manufacturing firm headquartered in Bareilly, Uttar Pradesh, India, led by Interior Designer Vivek Gupta — distinct from similarly named studios in Bengaluru.",
+      foundingDate: "2011",
       url: SITE_CONFIG.url,
       founder: {
         "@type": "Person",
@@ -128,9 +131,17 @@ const localBusinessSchema = {
       telephone: [SITE_CONFIG.phone, SITE_CONFIG.phoneSecondary],
       email: SITE_CONFIG.email,
       priceRange: "₹₹ - ₹₹₹",
-      areaServed: {
-        "@type": "Country",
-        name: "India",
+      areaServed: [
+        { "@type": "City", name: "Bareilly" },
+        { "@type": "State", name: "Uttar Pradesh" },
+        { "@type": "State", name: "Uttarakhand" },
+        { "@type": "City", name: "Delhi NCR" },
+        { "@type": "Country", name: "India" },
+      ],
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 28.367,
+        longitude: 79.4304,
       },
       knowsAbout: [
         "Turnkey Interior Design & Civil Construction",
