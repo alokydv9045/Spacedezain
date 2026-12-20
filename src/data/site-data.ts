@@ -68,7 +68,7 @@ export const HOMEPAGE_WHAT_WE_DO = [
     href: "/products/modular-kitchens-wardrobes",
     title: "Modular kitchens",
     description: "Built in our own plant.",
-    image: "/images/kitchens/kitchen-greige-led.png",
+    image: "/images/kitchens/02-l-kitchen-sink-window-view.jpeg",
     catalogFilter: "Modular Kitchens & Wardrobes",
   },
   {
@@ -76,7 +76,7 @@ export const HOMEPAGE_WHAT_WE_DO = [
     href: "/products/modular-kitchens-wardrobes",
     title: "Wardrobes",
     description: "Made to fit your room.",
-    image: "/images/wardrobes/walk-in-wardrobe-fluted-glass-profile-shutters.jpeg",
+    image: "/images/wardrobes/02-wardrobe-12ft-hanging-only.jpeg",
     catalogFilter: "Modular Kitchens & Wardrobes",
   },
   {
@@ -84,7 +84,7 @@ export const HOMEPAGE_WHAT_WE_DO = [
     href: "/products/furniture",
     title: "Custom furniture",
     description: "Full custom pieces, factory direct.",
-    image: "/images/living-and-dining/modern-white-marble-tv-unit-fluted-wood-display-shelves.jpeg",
+    image: "/images/bedrooms/study-desk-fluted-wall-wooden-shelves.jpeg",
     catalogFilter: "Furniture",
   },
   {
@@ -92,7 +92,7 @@ export const HOMEPAGE_WHAT_WE_DO = [
     href: "/products/wall-paneling",
     title: "Wall paneling and ceilings",
     description: "A wide choice of materials.",
-    image: "/images/ceilings-and-lighting/spiral-sculptural-false-ceiling-backlit-led-corridor.jpeg",
+    image: "/images/bedrooms/bedroom-geometric-wooden-shelf-wall-linear-lights.jpeg",
     catalogFilter: "Wall Paneling & Luxury Paneling",
   },
   {
@@ -100,7 +100,7 @@ export const HOMEPAGE_WHAT_WE_DO = [
     href: "/products/flooring-and-surfaces",
     title: "Flooring",
     description: "Options for every space.",
-    image: "/images/foyer-hall-and-panels/foyer-lobby-marble-flooring-brass-inlay-doors-elevator.jpeg",
+    image: "/images/foyer-hall-and-panels/elevator-granite-cladding-brass-inlay-wooden-door.jpeg",
     catalogFilter: "Flooring & Surfaces",
   },
   {
@@ -108,7 +108,7 @@ export const HOMEPAGE_WHAT_WE_DO = [
     href: "/services/turnkey-interior-design",
     title: "Exterior elevations",
     description: "A finished look from outside.",
-    image: "/images/exteriors-and-entrances/modern-villa-exterior-facade-glass-balcony-dusk.jpeg",
+    image: "/images/exteriors-and-entrances/shyama-shyam-garden-phase-2-entrance-gate-front-render.jpeg",
     catalogFilter: "Doors & Windows",
   },
 ] as const;
@@ -122,7 +122,7 @@ export const SERVICES: ServiceItem[] = [
       "End-to-end plot-to-key execution led by in-house civil engineers, designers, and our own plant.",
     overview:
       "Complete turnkey interior design and civil construction under a single window—from structural layout, masonry, MEP, and exterior elevations to flooring, ceilings, doors/windows, and factory-built kitchens, wardrobes, and custom furniture.",
-    image: "/images/exteriors-and-entrances/luxury-villa-exterior-landscaped-lawn-garden-view.jpeg",
+    image: "/images/exteriors-and-entrances/shyama-shyam-garden-phase-2-entrance-gate-perspective-render.jpeg",
     priceRange: "Single-Window Turnkey",
     timeline: "6 – 16 Weeks",
     subServices: [
@@ -155,7 +155,7 @@ export const SERVICES: ServiceItem[] = [
       "Complete residence interiors spanning living room, dining, bedrooms, ceilings, walls & furnishings.",
     overview:
       "Cohesive full-home design and execution across apartments, villas, and independent floors—combining bespoke sofas, beds, dining tables, wardrobes, WPC/marble wall paneling, gypsum cove ceilings, SPC/marble flooring, lighting, and custom drapes.",
-    image: "/images/living-and-dining/living-tv-unit-marble-cladding-fluted-wall-shelves.jpeg",
+    image: "/images/home-theaters/home-theater-projector-screen-wide-angle-loungers.jpeg",
     priceRange: "Factory Direct",
     timeline: "5 – 10 Weeks",
     subServices: [
@@ -221,7 +221,7 @@ export const SERVICES: ServiceItem[] = [
       "Straight, L-shaped, U-shaped, parallel & island kitchens fabricated in our own plant.",
     overview:
       "Automated factory fabrication on calibrated BWP 710 marine plywood and HDHMR cores—featuring high-gloss acrylic, multi-coat dust-free PU paint, membrane, laminate, and aluminium glass-profile shutters built directly in our manufacturing plant.",
-    image: "/images/kitchens/kitchen-greige-led.png",
+    image: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
     priceRange: "Factory Direct",
     timeline: "25 – 35 Days",
     subServices: [
@@ -427,7 +427,7 @@ export const PROJECTS: ProjectItem[] = [
     duration: "10 Weeks",
     budgetRange: "Factory-Direct Turnkey",
     image: "/images/living-and-dining/living-tv-unit-fluted-panel-brass-inlay-door.jpeg",
-    beforeImage: "/images/bedrooms/master-suite-marble.png",
+    beforeImage: "/images/home-theaters/home-theater-recliner-seating-front-loungers.jpeg",
     summary:
       "End-to-end residential execution featuring book-matched marble walls, custom living room seating, recessed ceiling profiles, and factory-built wardrobes.",
     challenge:
@@ -502,7 +502,7 @@ export const PROJECTS: ProjectItem[] = [
     duration: "5 Weeks",
     budgetRange: "Turnkey Commercial",
     image: "/images/foyer-hall-and-panels/foyer-lobby-marble-flooring-brass-inlay-doors-elevator.jpeg",
-    beforeImage: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
+    beforeImage: "/images/foyer-hall-and-panels/hall-wall-molding-installation-foyer-water-feature.jpeg",
     summary:
       "Turnkey commercial interior featuring brushed brass inlay mirrors, seamless terrazzo flooring, custom styling consoles, and high-CRI lighting.",
     challenge:

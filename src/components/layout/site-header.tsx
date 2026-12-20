@@ -94,7 +94,7 @@ const PRODUCT_MEGA_GROUPS = [
         title: "Direct China Import",
         subtitle: "Imported Lighting & Furniture",
         href: "/imports",
-        image: "/images/imports/center-tables/center-table-001.jpg",
+        image: "/images/imports/bm-casa/bm-casa-004.jpg",
         featured: true,
       },
     ],

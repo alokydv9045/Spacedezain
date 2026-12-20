@@ -391,17 +391,128 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     category: "Offices & Commercial",
   },
 
-  // Manufacturing Plant (2)
   {
-    src: "/images/factory/factory2.jpg",
-    title: "Space Dezain Manufacturing Facility & Design Mezzanine",
+    src: "/images/catalog/furniture/dressing-table-vanity.jpg",
+    title: "Backlit Arched Vanity Dressing Table & Bouclé Stool",
+    category: "Bedrooms & Suites",
+  },
+  {
+    src: "/images/catalog/furniture/three-seater-sofa-01.jpg",
+    title: "Tailored 3-Seater Oatmeal Linen Lounge Sofa",
+    category: "Living & Dining",
+  },
+  {
+    src: "/images/catalog/furniture/three-seater-sofa-02.jpg",
+    title: "Bespoke Tufted Velvet 3-Seater Sofa with Brass Ferrules",
+    category: "Living & Dining",
+  },
+  {
+    src: "/images/catalog/furniture/coffee-table-02.jpg",
+    title: "Nested Travertine & Smoked-Glass Center Tables",
+    category: "Living & Dining",
+  },
+  {
+    src: "/images/catalog/kitchens-wardrobes/kitchen-shutters-hardware.jpg",
+    title: "Fluted Glass-Profile Shutters & Soft-Close Tandem Cutlery Drawer",
+    category: "Modular Kitchens",
+  },
+  {
+    src: "/images/catalog/wall-paneling/wpc-fluted-panel.jpg",
+    title: "Walnut WPC Fluted Wall Paneling with Brushed Brass Inlays",
+    category: "Foyers & Wall Panels",
+  },
+  {
+    src: "/images/catalog/wall-paneling/marble-wall-panel.jpg",
+    title: "Book-Matched Backlit Honey Onyx & Marble Feature Wall",
+    category: "Foyers & Wall Panels",
+  },
+  {
+    src: "/images/catalog/doors-windows/aluminium-slim-window.jpg",
+    title: "Ultra-Slim Black Aluminium Floor-to-Ceiling Sliding Windows",
+    category: "Exteriors & Entrances",
+  },
+  {
+    src: "/images/catalog/wall-paneling/acoustic-veneer-panel.jpg",
+    title: "Acoustic Slatted Walnut Veneer Wall Paneling with LED Grazing",
+    category: "Foyers & Wall Panels",
+  },
+  {
+    src: "/images/catalog/ceilings/wooden-slat-ceiling.jpg",
+    title: "Teak Wooden Slat False Ceiling with Recessed Linear LEDs",
+    category: "Ceilings & Lighting",
+  },
+  {
+    src: "/images/catalog/ceilings/stretch-magnetic-ceiling.jpg",
+    title: "Seamless Backlit Stretch Ceiling & 48V Magnetic Track System",
+    category: "Ceilings & Lighting",
+  },
+  {
+    src: "/images/catalog/flooring/italian-marble-floor.jpg",
+    title: "Book-Matched Italian Statuario Marble Flooring with Brass Inlay",
+    category: "Foyers & Wall Panels",
+  },
+  {
+    src: "/images/catalog/flooring/quartz-countertop.jpg",
+    title: "Veined Gold & White Quartz Waterfall Island Countertop",
+    category: "Modular Kitchens",
+  },
+  {
+    src: "/images/catalog/imports/imported-chandelier.jpg",
+    title: "Direct China-Imported Cascading Crystal & Brass Chandelier",
+    category: "China Imports",
+  },
+  {
+    src: "/images/catalog/imports/imported-arch-lighting.jpg",
+    title: "Imported Recessed Anti-Glare Spots, Linear Profiles & Brass Sconces",
+    category: "China Imports",
+  },
+  {
+    src: "/images/catalog/lighting/motorized-curtains-blinds.jpg",
+    title: "Motorized Double-Layer Sheer & Blackout Drapery on Concealed Pelmet",
+    category: "Ceilings & Lighting",
+  },
+  {
+    src: "/images/factory/factory-cnc-router.jpg",
+    title: "Automated CNC Panel Router Bay — Bareilly Manufacturing Plant",
     category: "Manufacturing Plant",
   },
   {
-    src: "/images/factory/factory.jpg",
-    title: "Bareilly In-House Production Floor & Joinery Bay",
+    src: "/images/factory/factory-edge-banding.jpg",
+    title: "Zero-Bubble Edge-Banding & Finished Acrylic/PU Shutter Racks",
     category: "Manufacturing Plant",
   },
+  {
+    src: "/images/factory/factory-quality-dispatch.jpg",
+    title: "Pre-Dispatch Modular Wardrobe & Hardware QC Inspection Bay",
+    category: "Manufacturing Plant",
+  },
+
+  // Product Catalogue Highlights (25 Unique Studio & Interior Shots)
+  ...[1, 2, 3, 4, 5].map((n) => ({
+    src: `/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Sofas/sofa_0${n}.jpg`,
+    title: `Tailored Living Room Sofa Collection — Design 0${n}`,
+    category: "Living & Dining" as const,
+  })),
+  ...[1, 2, 3, 4, 5].map((n) => ({
+    src: `/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Beds/bed_0${n}.jpg`,
+    title: `Custom Upholstered Bedroom Suite — Design 0${n}`,
+    category: "Bedrooms & Suites" as const,
+  })),
+  ...[1, 2, 3, 4, 5].map((n) => ({
+    src: `/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Dining_Tables/dining_table_0${n}.jpg`,
+    title: `Modern Marble & Wood Dining Table Set — Design 0${n}`,
+    category: "Living & Dining" as const,
+  })),
+  ...[1, 2, 3, 4, 5].map((n) => ({
+    src: `/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_0${n}.jpg`,
+    title: `Executive Office & Study Workstation — Design 0${n}`,
+    category: "Offices & Commercial" as const,
+  })),
+  ...[1, 2, 3, 4, 5].map((n) => ({
+    src: `/Interior_Product_Images/02_Shell_and_Wall_Paneling/01_Doors_and_Windows/Wooden_Doors/wooden_door_0${n}.jpg`,
+    title: `Main Entrance Solid Wood Door — Design 0${n}`,
+    category: "Exteriors & Entrances" as const,
+  })),
 
   // China Imports (All Curated Import Models)
   ...IMPORT_SHOWCASE_ITEMS.map((item) => ({

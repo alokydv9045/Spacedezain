@@ -34,7 +34,7 @@ export const metadata = buildPageMetadata({
     "luxury sculptural beds and marble center tables",
     "Space Dezain direct imports",
   ],
-  image: "/images/imports/center-tables/center-table-001.jpg",
+  image: "/images/imports/center-tables/center-table-004.jpg",
 });
 
 const IMPORT_STATS = [

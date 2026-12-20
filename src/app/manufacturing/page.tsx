@@ -67,8 +67,8 @@ export default function ManufacturingFacilityPage() {
 
           <div className="lg:col-span-6 relative h-80 sm:h-[440px] overflow-hidden rounded-3xl border border-[var(--border)] shadow-xl bg-[var(--plum-900)]">
             <Image
-              src="/images/factory/factory2.jpg"
-              alt="Space Dezain in-house manufacturing plant and architectural engineering mezzanine in Bareilly"
+              src="/images/factory/factory-cnc-router.jpg"
+              alt="Automated CNC panel cutting and precision joinery inside Space Dezain Bareilly manufacturing plant"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -99,21 +99,21 @@ export default function ManufacturingFacilityPage() {
             <p className="text-xs font-semibold text-[var(--plum-700)]">{SITE_CONFIG.plantAddress}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-            <div className="md:col-span-7 relative h-72 sm:h-96 overflow-hidden rounded-3xl border border-[var(--border)] shadow-sm">
+            <div className="md:col-span-6 relative h-72 sm:h-96 overflow-hidden rounded-3xl border border-[var(--border)] shadow-sm">
               <Image
-                src="/images/factory/factory2.jpg"
-                alt="Space Dezain Bareilly plant mezzanine, glass planning cabins and fabrication bay"
+                src="/images/factory/factory-edge-banding.jpg"
+                alt="Automated zero-bubble edge-banding and finished acrylic and PU shutters on racks"
                 fill
-                sizes="(max-width: 768px) 100vw, 58vw"
+                sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
-            <div className="md:col-span-5 relative h-72 sm:h-96 overflow-hidden rounded-3xl border border-[var(--border)] shadow-sm">
+            <div className="md:col-span-6 relative h-72 sm:h-96 overflow-hidden rounded-3xl border border-[var(--border)] shadow-sm">
               <Image
-                src="/images/factory/factory.jpg"
-                alt="Daylit production floor and custom joinery worktables inside Space Dezain plant"
+                src="/images/factory/factory-quality-dispatch.jpg"
+                alt="Pre-dispatch modular wardrobe and kitchen cabinet quality inspection bay"
                 fill
-                sizes="(max-width: 768px) 100vw, 42vw"
+                sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>

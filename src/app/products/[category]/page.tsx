@@ -35,7 +35,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function ProductCategoryPage({
+async function ProductCategoryContent({
   params,
 }: {
   params: Promise<{ category: string }>;
@@ -90,7 +90,12 @@ export default async function ProductCategoryPage({
 
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-4">
-            <span className="text-micro text-[var(--gold-700)]">{meta.eyebrow}</span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="text-micro text-[var(--gold-700)]">{meta.eyebrow}</span>
+              <span className="rounded-full bg-[var(--plum-50)] border border-[var(--plum-100)] px-3 py-0.5 text-[11px] font-semibold text-[var(--plum-700)]">
+                {items.length} Products
+              </span>
+            </div>
             <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
               {meta.h1}
             </h1>
@@ -109,19 +114,33 @@ export default async function ProductCategoryPage({
           </div>
 
           <ServiceQuoteButton
-            label={`Get ${meta.title} Quote`}
+            label={`Enquire ${meta.title}`}
             context={`Category Page: ${meta.title}`}
           />
         </div>
 
-        <Suspense
-          fallback={
-            <div className="h-96 rounded-3xl border border-[var(--border)] bg-[var(--surface)] animate-pulse" />
-          }
-        >
-          <CatalogExplorer lockedCategory={meta.category} />
-        </Suspense>
+        <CatalogExplorer lockedCategory={meta.category} />
       </div>
     </div>
+  );
+}
+
+export default function ProductCategoryPage({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="py-16 bg-[var(--bg)]">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="h-96 rounded-3xl border border-[var(--border)] bg-[var(--surface)] animate-pulse" />
+          </div>
+        </div>
+      }
+    >
+      <ProductCategoryContent params={params} />
+    </Suspense>
   );
 }

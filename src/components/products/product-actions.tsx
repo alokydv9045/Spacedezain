@@ -8,15 +8,22 @@ import { useApp } from "@/components/providers/app-providers";
 import { Button } from "@/components/ui/button";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
 
-export function ProductDetailActions({ product }: { product: ProductDetailItem }) {
+export function ProductDetailActions({
+  product,
+  selectedVariant,
+}: {
+  product: ProductDetailItem;
+  selectedVariant?: string;
+}) {
   const { wishlistSlugs, toggleWishlist, compareSlugs, toggleCompare, openQuoteDrawer } =
     useApp();
 
   const isSaved = wishlistSlugs.includes(product.slug);
   const isCompared = compareSlugs.includes(product.slug);
+  const variantLabel = selectedVariant ? ` (${selectedVariant})` : "";
 
   const waUrl = buildWhatsAppUrl(
-    `Hi Space Dezain, I'm enquiring about factory pricing & custom sizing for:\nProduct: ${product.name}\nCategory: ${product.category}\nCore Spec: ${product.specs.coreMaterial}`
+    `Hi Space Dezain, I'd like details & availability for:\nModel: ${product.sku}\nProduct: ${product.name}${variantLabel}\nCategory: ${product.category}\nCore Material: ${product.specs.coreMaterial}`
   );
 
   return (
@@ -25,9 +32,11 @@ export function ProductDetailActions({ product }: { product: ProductDetailItem }
         <Button
           variant="primary"
           size="lg"
-          onClick={() => openQuoteDrawer(`Product Enquiry: ${product.name}`)}
+          onClick={() =>
+            openQuoteDrawer(`${product.sku} — ${product.name}${variantLabel}`)
+          }
         >
-          Request Factory Quotation
+          Enquire This Product
         </Button>
 
         <a
@@ -53,7 +62,7 @@ export function ProductDetailActions({ product }: { product: ProductDetailItem }
           )}
         >
           <Heart className={cn("h-3.5 w-3.5", isSaved && "fill-current text-[var(--plum-700)]")} />
-          {isSaved ? "Saved in Wishlist" : "Save to Wishlist"}
+          {isSaved ? "Saved in Shortlist" : "Save to Shortlist"}
         </button>
 
         <button

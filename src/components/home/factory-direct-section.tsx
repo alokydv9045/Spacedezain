@@ -84,8 +84,8 @@ export function FactoryDirectSection() {
             <div className="grid grid-cols-12 gap-1.5 p-1.5 bg-[#1b0310]">
               <div className="col-span-7 relative h-64 sm:h-[340px] overflow-hidden rounded-2xl">
                 <Image
-                  src="/images/factory/factory2.jpg"
-                  alt="Space Dezain in-house manufacturing plant and design mezzanine"
+                  src="/images/factory/factory-edge-banding.jpg"
+                  alt="Automated edge-banding and finished modular shutters inside Space Dezain plant"
                   fill
                   sizes="(max-width: 1024px) 60vw, 30vw"
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
@@ -93,8 +93,8 @@ export function FactoryDirectSection() {
               </div>
               <div className="col-span-5 relative h-64 sm:h-[340px] overflow-hidden rounded-2xl">
                 <Image
-                  src="/images/factory/factory.jpg"
-                  alt="Space Dezain Bareilly manufacturing bay and precision timber workstations"
+                  src="/images/factory/factory-cnc-router.jpg"
+                  alt="Automated CNC panel router inside Space Dezain Bareilly manufacturing plant"
                   fill
                   sizes="(max-width: 1024px) 40vw, 20vw"
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-105"

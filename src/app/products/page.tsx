@@ -1,7 +1,9 @@
 import { Suspense } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { CatalogExplorer } from "@/components/catalog/catalog-explorer";
 import { JsonLd } from "@/components/seo/json-ld";
-import { PRODUCT_CATEGORY_PAGES } from "@/data/catalog-data";
+import { PRODUCT_CATEGORY_PAGES, getProductsByCategorySlug } from "@/data/catalog-data";
 import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -32,19 +34,51 @@ const productsSchema = buildCollectionJsonLd({
 
 export default function ProductsHubPage() {
   return (
-    <div className="py-16 bg-[var(--bg)]">
+    <div className="py-14 bg-[var(--bg)]">
       <JsonLd data={productsSchema} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="max-w-3xl space-y-4">
-          <span className="text-micro text-[var(--gold-700)]">
-            Direct Manufacturing &amp; Material Library
-          </span>
-          <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
-            Product &amp; Material Catalogue
-          </h1>
-          <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
-            Browse factory-built modular kitchens, wardrobes, custom furniture, WPC &amp; marble wall paneling, false ceilings, flooring, doors, windows, and lighting—filter by room, core material, and surface finish, compare side-by-side, or save to your enquiry wishlist.
-          </p>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-3xl space-y-3">
+            <span className="text-micro text-[var(--gold-700)]">
+              36 Architectural &amp; Furniture Products · 7 Categories
+            </span>
+            <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
+              Product Showroom &amp; Material Catalogue
+            </h1>
+            <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
+              Explore physical furniture pieces, modular kitchens, wardrobes, waterproof doors, uPVC windows, fluted wall panels, false ceilings, flooring, and architectural lighting—with SKU specs, size options, finishes, and side-by-side comparison.
+            </p>
+          </div>
+        </div>
+
+        {/* 7-Category Visual Quick-Jump Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          {PRODUCT_CATEGORY_PAGES.map((cat) => {
+            const count = getProductsByCategorySlug(cat.slug).length;
+            return (
+              <Link
+                key={cat.slug}
+                href={`/products/${cat.slug}`}
+                className="group rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2.5 hover:border-[var(--plum-300)] hover:shadow-md transition-all"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[var(--plum-900)] mb-2">
+                  <Image
+                    src={cat.heroImage}
+                    alt={cat.title}
+                    fill
+                    sizes="(max-width: 768px) 45vw, 180px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <p className="text-xs font-bold text-[var(--text)] group-hover:text-[var(--plum-700)] leading-snug line-clamp-2">
+                  {cat.title}
+                </p>
+                <p className="text-[10px] font-semibold text-[var(--gold-700)] mt-0.5">
+                  {count} Products
+                </p>
+              </Link>
+            );
+          })}
         </div>
 
         <Suspense

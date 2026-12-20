@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, CheckCircle2, Eye, Factory, Heart, Scale, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Eye, Heart, Images, Layers, Scale, X } from "lucide-react";
 import type { ProductDetailItem } from "@/data/catalog-data";
 import { useApp } from "@/components/providers/app-providers";
 import { ProductDetailActions } from "@/components/products/product-actions";
@@ -13,8 +13,13 @@ import { cn } from "@/lib/utils";
 
 export function ProductCard({ product }: { product: ProductDetailItem }) {
   const [detailOpen, setDetailOpen] = useState(false);
+  const [activeImage, setActiveImage] = useState(product.image);
+  const [selectedVariant, setSelectedVariant] = useState(product.variants[0] ?? "");
   const { wishlistSlugs, toggleWishlist, compareSlugs, toggleCompare, openQuoteDrawer } =
     useApp();
+
+  const galleryImages =
+    product.gallery && product.gallery.length > 0 ? product.gallery : [product.image];
 
   const categoryHref = `/products/${product.categorySlug}`;
   const isSaved = wishlistSlugs.includes(product.slug);
@@ -29,7 +34,7 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
               type="button"
               onClick={() => setDetailOpen(true)}
               aria-label={`View details for ${product.name}`}
-              className="block h-full w-full cursor-pointer text-left"
+              className="relative block h-full w-full cursor-pointer text-left"
             >
               <Image
                 src={product.image}
@@ -42,6 +47,12 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
             <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-[var(--plum-900)]/90 px-3 py-1 text-[11px] font-semibold text-[var(--gold-300)]">
               {product.subGroup}
             </span>
+            {galleryImages.length > 1 && (
+              <span className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
+                <Images className="h-3 w-3 text-[var(--gold-300)]" />
+                {galleryImages.length} Designs
+              </span>
+            )}
 
             {/* Quick Wishlist & Compare Pills */}
             <div className="absolute top-3 right-3 flex items-center gap-1.5">
@@ -78,23 +89,20 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
 
           <div className="p-5 sm:p-6 space-y-3">
             <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
-              <Link
-                href={categoryHref}
-                className="uppercase tracking-wider text-[var(--gold-700)] hover:underline truncate"
-              >
-                {product.category}
-              </Link>
+              <span className="font-mono uppercase tracking-wider text-[var(--plum-700)]">
+                {product.sku}
+              </span>
               <span
                 className={cn(
-                  "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold",
-                  product.sourcingOrigin === "Direct China Import"
+                  "shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold",
+                  product.availability === "Direct Import"
                     ? "bg-[var(--gold-100)] text-[var(--gold-900)]"
-                    : "text-[var(--text-muted)]"
+                    : product.availability === "Ready Stock"
+                      ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                      : "bg-[var(--plum-50)] text-[var(--plum-700)]"
                 )}
               >
-                {product.sourcingOrigin === "Direct China Import"
-                  ? "China Direct Import"
-                  : product.specs.factoryLeadTime}
+                {product.availability}
               </span>
             </div>
 
@@ -134,9 +142,12 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
         </div>
 
         <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-[var(--border)] space-y-3">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--plum-700)]">
-            <Factory className="h-3.5 w-3.5 text-[var(--gold-700)] shrink-0" />
-            <span className="truncate">{product.specs.coreMaterial}</span>
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
+            <Layers className="h-3.5 w-3.5 text-[var(--gold-700)] shrink-0" />
+            <span className="truncate">
+              <strong className="text-[var(--text)]">Options:</strong>{" "}
+              {product.variants.slice(0, 3).join(" · ")}
+            </span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -144,32 +155,41 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
               size="sm"
               variant="primary"
               className="flex-1"
-              onClick={() => openQuoteDrawer(`Product: ${product.name}`)}
+              onClick={() => setDetailOpen(true)}
             >
-              Request Quote
+              <Eye className="h-3.5 w-3.5" />
+              View Specs
             </Button>
             <Button
               size="sm"
               variant="outline"
-              onClick={() => setDetailOpen(true)}
+              onClick={() => openQuoteDrawer(`${product.sku} — ${product.name}`)}
             >
-              <Eye className="h-3.5 w-3.5" />
-              Details
+              Enquire
             </Button>
           </div>
         </div>
       </article>
 
-      {/* Product Quick-View Modal */}
+      {/* Product Spec-Sheet Modal */}
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
         <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[94vw] max-w-4xl max-h-[90vh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl focus:outline-none">
           <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[var(--border)] bg-[var(--surface)]/95 px-6 py-4 backdrop-blur-md">
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--gold-700)]">
-                {product.category} · {product.subGroup}
-              </p>
-              <Dialog.Title className="font-editorial text-xl sm:text-2xl font-bold text-[var(--text)] truncate">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                <span className="font-mono uppercase tracking-wider text-[var(--plum-700)]">
+                  {product.sku}
+                </span>
+                <span className="text-[var(--border)]">·</span>
+                <span className="uppercase tracking-widest text-[var(--gold-700)]">
+                  {product.category}
+                </span>
+                <span className="rounded-full bg-[var(--plum-50)] px-2 py-0.5 text-[10px] text-[var(--plum-700)]">
+                  {product.availability}
+                </span>
+              </div>
+              <Dialog.Title className="font-editorial text-xl sm:text-2xl font-bold text-[var(--text)] truncate mt-0.5">
                 {product.name}
               </Dialog.Title>
             </div>
@@ -185,7 +205,7 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
             <div className="lg:col-span-5 space-y-4">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--plum-900)]">
                 <Image
-                  src={product.image}
+                  src={activeImage}
                   alt={product.name}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -197,6 +217,36 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
                     : "In-House Plant"}
                 </span>
               </div>
+
+              {galleryImages.length > 1 && (
+                <div className="grid grid-cols-5 gap-2">
+                  {galleryImages.map((imgSrc, idx) => {
+                    const selected = activeImage === imgSrc;
+                    return (
+                      <button
+                        key={imgSrc}
+                        type="button"
+                        onClick={() => setActiveImage(imgSrc)}
+                        aria-label={`View ${product.name} variation ${idx + 1}`}
+                        className={cn(
+                          "relative aspect-square overflow-hidden rounded-xl border-2 transition-all cursor-pointer",
+                          selected
+                            ? "border-[var(--plum-700)] ring-2 ring-[var(--gold-500)]/60"
+                            : "border-[var(--border)] opacity-75 hover:opacity-100"
+                        )}
+                      >
+                        <Image
+                          src={imgSrc}
+                          alt={`${product.name} design ${idx + 1}`}
+                          fill
+                          sizes="80px"
+                          className="object-cover"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               <div className="flex flex-wrap gap-1.5">
                 {product.rooms.map((room) => (
@@ -231,6 +281,34 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
                 {product.description}
               </Dialog.Description>
 
+              {product.variants.length > 0 && (
+                <div className="space-y-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                    Select Size / Configuration
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {product.variants.map((variant) => {
+                      const active = selectedVariant === variant;
+                      return (
+                        <button
+                          key={variant}
+                          type="button"
+                          onClick={() => setSelectedVariant(variant)}
+                          className={cn(
+                            "rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+                            active
+                              ? "border-[var(--plum-700)] bg-[var(--plum-700)] text-white"
+                              : "border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--plum-300)]"
+                          )}
+                        >
+                          {variant}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 text-xs">
                 <div>
                   <span className="block text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
@@ -240,30 +318,28 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
                 </div>
                 <div>
                   <span className="block text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                    Custom Sizing
+                    Dimensions &amp; Sizing
                   </span>
                   <span className="font-semibold text-[var(--text)]">{product.specs.customSizing}</span>
                 </div>
                 <div>
                   <span className="block text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                    Hardware & Fit
+                    Hardware &amp; Build
                   </span>
                   <span className="font-semibold text-[var(--text)]">{product.specs.hardwareAndFit}</span>
                 </div>
                 <div>
                   <span className="block text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                    Lead Time & Scope
+                    Finish Options
                   </span>
-                  <span className="font-semibold text-[var(--text)]">
-                    {product.specs.factoryLeadTime} · {product.specs.supplyAndInstall}
-                  </span>
+                  <span className="font-semibold text-[var(--text)]">{product.specs.finishOptions}</span>
                 </div>
               </div>
 
               {product.highlights.length > 0 && (
                 <div className="space-y-2">
                   <p className="text-xs font-bold uppercase tracking-wider text-[var(--plum-700)]">
-                    Key Factory Highlights
+                    Product Specifications
                   </p>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[var(--text)]">
                     {product.highlights.map((feat) => (
@@ -276,7 +352,7 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
                 </div>
               )}
 
-              <ProductDetailActions product={product} />
+              <ProductDetailActions product={product} selectedVariant={selectedVariant} />
 
               <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs">
                 <Link
