@@ -6,6 +6,15 @@ import {
   verifyAdminCredentials,
 } from "@/lib/admin-auth";
 import { isEnvAdminConfigured } from "@/lib/admin-users-store";
+import {
+  checkRateLimit,
+  clearRateLimit,
+  getClientIp,
+  recordRateLimitHit,
+} from "@/lib/rate-limit";
+
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const MAX_LOGIN_FAILURES = 5;
 
 const loginSchema = z.object({
   username: z.string().trim().min(1, "Admin ID is required"),
@@ -14,6 +23,24 @@ const loginSchema = z.object({
 
 export async function POST(req: Request) {
   try {
+    const clientIp = getClientIp(req);
+    const limitKey = `admin-login:${clientIp}`;
+    const limit = checkRateLimit(limitKey, MAX_LOGIN_FAILURES);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: `Too many failed login attempts. Try again in ${Math.ceil(limit.retryAfterSec / 60)} minute(s).`,
+          data: null,
+          meta: null,
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(limit.retryAfterSec) },
+        }
+      );
+    }
+
     const body = await req.json();
     const parsed = loginSchema.safeParse(body);
 
@@ -31,6 +58,7 @@ export async function POST(req: Request) {
 
     const { username, password } = parsed.data;
     if (!verifyAdminCredentials(username, password)) {
+      recordRateLimitHit(limitKey, LOGIN_WINDOW_MS);
       const missingProdEnv =
         process.env.NODE_ENV === "production" && !isEnvAdminConfigured();
       return NextResponse.json(
@@ -46,6 +74,7 @@ export async function POST(req: Request) {
       );
     }
 
+    clearRateLimit(limitKey);
     const token = createAdminSessionToken(username);
     const res = NextResponse.json({
       success: true,

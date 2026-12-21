@@ -6,6 +6,10 @@ import {
   listNewsletterSubscribers,
 } from "@/lib/newsletter-store";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { checkRateLimit, getClientIp, recordRateLimitHit } from "@/lib/rate-limit";
+
+const NEWSLETTER_WINDOW_MS = 10 * 60 * 1000;
+const MAX_SUBSCRIBES_PER_WINDOW = 15;
 
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
@@ -25,6 +29,22 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    const ip = getClientIp(req);
+    const limitKey = `newsletter:${ip}`;
+    const limit = checkRateLimit(limitKey, MAX_SUBSCRIBES_PER_WINDOW);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Too many requests. Please try again shortly.",
+          data: null,
+          meta: null,
+        },
+        { status: 429, headers: { "Retry-After": String(limit.retryAfterSec) } }
+      );
+    }
+    recordRateLimitHit(limitKey, NEWSLETTER_WINDOW_MS);
+
     const body = await req.json();
     const parsed = newsletterSchema.safeParse(body);
 

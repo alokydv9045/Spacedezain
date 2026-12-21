@@ -4,6 +4,7 @@ import { getAdminSessionUser, isAdminAuthenticated } from "@/lib/admin-auth";
 import {
   createAdminUser,
   deleteAdminUser,
+  getAdminUserByUsername,
   listAdminUsers,
   updateAdminUser,
 } from "@/lib/admin-users-store";
@@ -47,10 +48,18 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  if (!(await isAdminAuthenticated())) {
+  const currentUser = await getAdminSessionUser();
+  if (!currentUser) {
     return NextResponse.json(
       { success: false, message: "Unauthorized", data: null, meta: null },
       { status: 401 }
+    );
+  }
+  const caller = getAdminUserByUsername(currentUser);
+  if (!caller || caller.role !== "SUPER_ADMIN") {
+    return NextResponse.json(
+      { success: false, message: "Forbidden: Super Admin role required", data: null, meta: null },
+      { status: 403 }
     );
   }
 
@@ -102,6 +111,13 @@ export async function PATCH(req: Request) {
       { status: 401 }
     );
   }
+  const caller = getAdminUserByUsername(currentUser);
+  if (!caller || caller.role !== "SUPER_ADMIN") {
+    return NextResponse.json(
+      { success: false, message: "Forbidden: Super Admin role required", data: null, meta: null },
+      { status: 403 }
+    );
+  }
 
   try {
     const body = await req.json();
@@ -115,6 +131,27 @@ export async function PATCH(req: Request) {
           meta: null,
         },
         { status: 400 }
+      );
+    }
+
+    const caller = getAdminUserByUsername(currentUser);
+    if (!caller) {
+      return NextResponse.json(
+        { success: false, message: "Unauthorized", data: null, meta: null },
+        { status: 401 }
+      );
+    }
+    const isSuperAdmin = caller.role === "SUPER_ADMIN";
+    const isSelfPasswordOnly =
+      caller.id === parsed.data.id &&
+      parsed.data.role === undefined &&
+      parsed.data.active === undefined &&
+      Boolean(parsed.data.password);
+
+    if (!isSuperAdmin && !isSelfPasswordOnly) {
+      return NextResponse.json(
+        { success: false, message: "Forbidden: Super Admin role required", data: null, meta: null },
+        { status: 403 }
       );
     }
 
@@ -151,6 +188,13 @@ export async function DELETE(req: Request) {
     return NextResponse.json(
       { success: false, message: "Unauthorized", data: null, meta: null },
       { status: 401 }
+    );
+  }
+  const caller = getAdminUserByUsername(currentUser);
+  if (!caller || caller.role !== "SUPER_ADMIN") {
+    return NextResponse.json(
+      { success: false, message: "Forbidden: Super Admin role required", data: null, meta: null },
+      { status: 403 }
     );
   }
 

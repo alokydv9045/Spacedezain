@@ -100,6 +100,25 @@ export function listAdminUsers(): SafeAdminUser[] {
   return getStore().map(toSafeUser);
 }
 
+export function getAdminUserByUsername(username: string): SafeAdminUser | null {
+  const clean = username.trim().toLowerCase();
+  const envUser = (process.env.ADMIN_USERNAME?.trim() || "admin").toLowerCase();
+  const stored = getStore().find((u) => u.username.toLowerCase() === clean && u.active);
+  if (stored) return toSafeUser(stored);
+  if (clean === envUser && process.env.ADMIN_PASSWORD?.trim()) {
+    return {
+      id: "USR-ENV",
+      username: process.env.ADMIN_USERNAME?.trim() || "admin",
+      fullName: "Space Dezain Primary Admin",
+      email: "spacedezain123@gmail.com",
+      role: "SUPER_ADMIN",
+      active: true,
+      createdAt: "2026-12-16T07:00:00Z",
+    };
+  }
+  return null;
+}
+
 function safeStringEqual(a: string, b: string): boolean {
   const hashA = crypto.createHash("sha256").update(a).digest();
   const hashB = crypto.createHash("sha256").update(b).digest();

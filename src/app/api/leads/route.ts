@@ -11,6 +11,10 @@ import {
 import { saveAttachmentFile } from "@/lib/file-store";
 import { dispatchLeadNotifications } from "@/lib/notifications";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { checkRateLimit, getClientIp, recordRateLimitHit } from "@/lib/rate-limit";
+
+const LEAD_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const MAX_LEADS_PER_WINDOW = 15;
 
 const ALLOWED_UPLOAD_TYPES = new Set([
   "application/pdf",
@@ -45,6 +49,22 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    const ip = getClientIp(req);
+    const limitKey = `lead-submit:${ip}`;
+    const limit = checkRateLimit(limitKey, MAX_LEADS_PER_WINDOW);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Too many requests. Please wait a few minutes before submitting again.",
+          data: null,
+          meta: null,
+        },
+        { status: 429, headers: { "Retry-After": String(limit.retryAfterSec) } }
+      );
+    }
+    recordRateLimitHit(limitKey, LEAD_LIMIT_WINDOW_MS);
+
     const contentType = req.headers.get("content-type") ?? "";
     let rawPayload: Record<string, unknown> = {};
     let attachmentMeta: LeadAttachmentMeta | undefined;

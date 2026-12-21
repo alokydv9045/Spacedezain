@@ -41,6 +41,7 @@ export async function GET(req: Request) {
     headers: {
       "Content-Type": lead.floorPlanAttachment.mimeType,
       "Content-Disposition": `inline; filename="${lead.floorPlanAttachment.originalName}"`,
+      "X-Content-Type-Options": "nosniff",
       "Cache-Control": "private, no-store",
     },
   });
