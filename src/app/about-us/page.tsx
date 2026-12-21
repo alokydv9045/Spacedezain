@@ -84,10 +84,10 @@ export default function AboutUsPage() {
               We shape what you imagine
             </h1>
             <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
-              Space Dezain is a turnkey interior design and construction firm backed by 15 years of industry experience and a dedicated in-house team of qualified civil engineers and experienced designers. From structural layouts and exterior elevations to wall paneling, false ceilings, flooring, and custom joinery, every stage runs smoothly under one roof.
+              Space Dezain is a turnkey interior design and construction firm backed by 15 years of industry experience and a dedicated in-house team of qualified civil engineers and experienced designers—operating across Rudrapur (70 km radius) and Bareilly. From structural layouts and exterior elevations to wall paneling, false ceilings, flooring, and custom joinery, every stage runs smoothly under one roof.
             </p>
             <p className="text-base text-[var(--text-muted)] leading-relaxed">
-              Alongside deep knowledge of thousands of interior materials, we operate our own manufacturing plant for modular kitchens, wardrobes, and full custom furniture—and we also directly import premium furniture and designer lighting from China, handling everything from supply to complete on-site installation without middleman commissions.
+              Alongside deep knowledge of thousands of interior materials, we operate our own Bareilly manufacturing plant for all kinds of custom manufacturing—modular kitchens, wardrobes, sofas, beds, doors, and commercial fixtures—and we also directly import premium furniture and designer lighting from China, handling everything from supply to complete on-site installation across Rudrapur, Haldwani, Kashipur, Pantnagar, Kichha, Sitarganj, Rampur, and Bareilly.
             </p>
 
             <div className="grid grid-cols-3 gap-3 pt-2">
@@ -142,6 +142,9 @@ export default function AboutUsPage() {
                 </p>
                 <p className="text-xs text-[var(--plum-100)]">
                   <strong className="text-white">Plant:</strong> {SITE_CONFIG.plantAddress}
+                </p>
+                <p className="text-xs text-[var(--plum-100)]">
+                  <strong className="text-white">Service Area:</strong> {SITE_CONFIG.serviceRadius} ({SITE_CONFIG.serviceCities})
                 </p>
               </div>
             </div>

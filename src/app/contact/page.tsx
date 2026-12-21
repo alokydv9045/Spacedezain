@@ -8,7 +8,7 @@ import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/utils";
 export const metadata = buildPageMetadata({
   title: "Contact — Consultation & Plant Visit",
   description:
-    "Call +91 6397525154 / +91 9897891918 or visit Bhoorarani road, Bareilly. Share your floor plan to book a free consultation or factory visit.",
+    "Call +91 6397525154 / +91 9897891918 or email spacedezain123@gmail.com. Serving Rudrapur & a 70 km radius (Haldwani, Kashipur, Pantnagar, Kichha, Sitarganj, Rampur & Bareilly).",
   path: "/contact",
   keywords: [
     "Space Dezain contact",
@@ -82,6 +82,13 @@ export default function ContactPage() {
                 <a href={SITE_CONFIG.url} className="hover:text-[var(--plum-700)]">
                   {SITE_CONFIG.domain}
                 </a>
+              </p>
+              <p className="flex items-start gap-3">
+                <MapPin className="h-5 w-5 text-[var(--plum-700)] shrink-0 mt-0.5" />
+                <span>
+                  <strong className="text-[var(--text)]">Service Area ({SITE_CONFIG.serviceRadius}):</strong>{" "}
+                  {SITE_CONFIG.serviceCities}
+                </span>
               </p>
               <p className="flex items-center gap-3">
                 <Clock className="h-5 w-5 text-[var(--gold-700)] shrink-0" />

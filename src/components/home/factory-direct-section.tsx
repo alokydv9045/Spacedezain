@@ -9,10 +9,10 @@ import { Reveal } from "@/components/motion/Reveal";
 import { useApp } from "@/components/providers/app-providers";
 
 const FACTORY_POINTS = [
-  "Direct manufacturing plant for modular kitchens, wardrobes, and full custom furniture",
+  "All kinds of custom manufacturing: modular kitchens, wardrobes, sofas, beds, dining sets, doors, wall paneling & commercial fixtures",
   "Direct China import of designer lighting & premium furniture—supply to complete on-site installation",
   "Zero middlemen and zero vendor commissions — keeping your budget easy to manage",
-  "In-house civil engineers and experienced designers coordinating every stage",
+  "Active operations across Rudrapur & a 70 km radius (Haldwani, Pantnagar, Kashipur, Kichha, Sitarganj, Bazpur, Rampur & Bareilly)",
   "Deep knowledge of thousands of interior materials across paneling, ceilings, flooring & elevations",
 ];
 
@@ -33,7 +33,7 @@ export function FactoryDirectSection() {
           </h2>
 
           <p className="text-base text-[var(--plum-100)] leading-relaxed">
-            We are the manufacturer, so there are no middlemen or vendor commissions. Your budget stays easy to manage, you save time, and every stage is coordinated from start to finish.
+            We handle all kinds of custom interior and furniture manufacturing in our own plant, so there are no middlemen or vendor commissions. Your budget stays predictable, and every stage is delivered across Rudrapur (70 km radius) and Bareilly from start to finish.
           </p>
 
           <ul className="space-y-3 pt-1">

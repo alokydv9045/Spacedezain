@@ -242,11 +242,15 @@ export function buildServiceJsonLd({
         image: `${SITE_CONFIG.url}${image}`,
         provider: { "@id": `${SITE_CONFIG.url}/#business` },
         areaServed: [
+          { "@type": "City", name: "Rudrapur" },
+          { "@type": "City", name: "Haldwani" },
+          { "@type": "City", name: "Kashipur" },
+          { "@type": "City", name: "Pantnagar" },
+          { "@type": "City", name: "Kichha" },
+          { "@type": "City", name: "Sitarganj" },
           { "@type": "City", name: "Bareilly" },
-          { "@type": "State", name: "Uttar Pradesh" },
           { "@type": "State", name: "Uttarakhand" },
-          { "@type": "City", name: "Delhi NCR" },
-          { "@type": "Country", name: "India" },
+          { "@type": "State", name: "Uttar Pradesh" },
         ],
         ...(priceRange
           ? {

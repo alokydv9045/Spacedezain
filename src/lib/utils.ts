@@ -18,10 +18,13 @@ export const SITE_CONFIG = {
   phoneRaw: "916397525154",
   phoneSecondaryRaw: "919897891918",
   whatsappNumber: "916397525154",
-  email: "Spacedezain25@gmail.com",
+  email: "spacedezain123@gmail.com",
   // Note: Exact client-provided address string (confirm "Shyam Shyam" spelling with client if needed)
-  address: "Bhoorarani road, opp Shyam Shyam phase 1",
+  address: "Bhoorarani road, opp Shyam Shyam phase 1, Rudrapur",
   plantAddress: "Sanjay Nagar, Tulsaherpur Road, Bareilly",
+  serviceRadius: "Rudrapur & 70 km Radius",
+  serviceCities:
+    "Rudrapur, Haldwani, Pantnagar, Kashipur, Kichha, Sitarganj, Bazpur, Gadarpur, Bilaspur, Rampur & Bareilly",
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Bhoorarani+road+opp+Shyam+Shyam+phase+1",
   googleMapsEmbedUrl:

@@ -375,10 +375,10 @@ export const MANUFACTURING_CAPABILITIES = [
   },
   {
     code: "03",
-    title: "Custom Furniture & Upholstery Line",
+    title: "All-Kinds Custom Furniture, Doors & Upholstery Line",
     description:
-      "Kiln-dried solid timber joinery, 40-density seating upholstery, hydraulic king/queen beds, dining tables, and bespoke commercial stations.",
-    spec: "Made to your floor-plan dimensions",
+      "Complete custom manufacturing for sofas, hydraulic king/queen beds, dining tables, TV consoles, solid wood & WPC doors, fluted wall paneling, office workstations, and commercial salon/retail fixtures.",
+    spec: "All-kinds custom manufacturing · Made to your dimensions",
   },
   {
     code: "04",
@@ -736,8 +736,12 @@ export const FAQS = [
     a: "We are a complete turnkey interior design and construction firm with 15 years of industry experience, our own in-house civil engineers and designers, and our own manufacturing plant for modular kitchens, wardrobes, and custom furniture. Everything runs through a single-window system directly from our factory—eliminating middlemen and vendor commissions.",
   },
   {
-    q: "Can we visit your manufacturing plant before finalizing our project?",
-    a: "Yes! We encourage homeowners, commercial clients, and architects to share their plot size or floor plan and book a free consultation or factory visit at Bhoorarani road, opp Shyam Shyam phase 1.",
+    q: "Which cities and areas does Space Dezain serve?",
+    a: "Our operations run across Rudrapur and a 70 km service radius around Rudrapur—covering Haldwani, Pantnagar, Kashipur, Kichha, Sitarganj, Bazpur, Gadarpur, Bilaspur, Rampur, and Bareilly (where our in-house manufacturing plant is located). We also supply and install curated Direct China Import packages pan-India.",
+  },
+  {
+    q: "Can we visit your manufacturing plant or office before finalizing our project?",
+    a: "Yes! We encourage homeowners, commercial clients, and architects to share their plot size or floor plan and book a free consultation at Bhoorarani road, opp Shyam Shyam phase 1 (Rudrapur) or tour our manufacturing plant at Sanjay Nagar, Tulsaherpur Road, Bareilly.",
   },
   {
     q: "Do you handle both civil construction / exterior elevations and interiors?",
@@ -778,7 +782,7 @@ export const UI_COPY = {
   heroBadge: "15 Years Experience · In-House Plant · Single-Window Turnkey",
   heroTitle: "We shape what you imagine",
   heroSubtitle:
-    "Turnkey interior design and construction for homes and commercial spaces, with 15 years of experience and our own civil engineers and designers.",
+    "Turnkey interior design, civil construction, and all-kinds custom manufacturing across Rudrapur (70 km radius) and Bareilly—backed by 15 years of experience and in-house engineers.",
 } as const;
 
 export interface CorporateClient {

@@ -25,12 +25,14 @@ const ConversionSections = dynamic(
   }
 );
 
-export const metadata = buildPageMetadata({
-  title: "Turnkey Interiors, Construction & Kitchen Plant",
+const homeBaseMeta = buildPageMetadata({
+  title: "Space Dezain — Turnkey Interiors, Plant & China Imports",
   description:
-    "Space Dezain delivers turnkey interiors, civil construction, Bareilly plant-built modular kitchens & wardrobes, and direct China lighting imports.",
+    "Space Dezain delivers turnkey interiors, civil construction, all-kinds modular kitchen and furniture manufacturing, and direct China imports across Rudrapur and Bareilly.",
   path: "/",
   keywords: [
+    "Space Dezain Rudrapur",
+    "Space Dezain Bareilly",
     "turnkey interior design firm",
     "in-house modular kitchen factory",
     "custom furniture manufacturer",
@@ -40,6 +42,13 @@ export const metadata = buildPageMetadata({
     "commercial office and salon interiors",
   ],
 });
+
+export const metadata = {
+  ...homeBaseMeta,
+  title: {
+    absolute: "Space Dezain — Turnkey Interiors, Plant & China Imports",
+  },
+};
 
 const homepageSchema = {
   "@context": "https://schema.org",

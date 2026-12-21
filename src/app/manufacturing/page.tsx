@@ -8,9 +8,9 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
 export const metadata = buildPageMetadata({
-  title: "Bareilly Modular Kitchen & Furniture Plant",
+  title: "All-Kinds Interior & Furniture Manufacturing Plant",
   description:
-    "Tour Space Dezain's Bareilly manufacturing plant for CNC modular kitchens, wardrobes, and custom furniture—zero middlemen or broker commissions.",
+    "Tour Space Dezain's in-house plant handling all kinds of custom manufacturing—modular kitchens, wardrobes, sofas, beds, doors, paneling & commercial fixtures across Rudrapur (70 km radius) and Bareilly.",
   path: "/manufacturing",
   keywords: [
     "modular kitchen manufacturing plant",
@@ -48,10 +48,10 @@ export default function ManufacturingFacilityPage() {
               Direct Manufacturer · Single-Window System
             </span>
             <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)] leading-tight">
-              In-House Manufacturing Plant for Kitchens, Wardrobes &amp; Furniture
+              In-House Plant for All Kinds of Custom Interior &amp; Furniture Manufacturing
             </h1>
             <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
-              Because Space Dezain runs its own manufacturing facility alongside in-house civil engineers and interior designers, every modular kitchen, wardrobe, and bespoke furniture piece comes straight from our factory—removing middlemen and vendor commissions while keeping your budget predictable.
+              Space Dezain runs its own manufacturing facility alongside in-house civil engineers and interior designers—handling all kinds of custom manufacturing under one roof: modular kitchens, wardrobes, sofas, hydraulic beds, dining sets, office workstations, wooden &amp; WPC doors, fluted wall paneling, and bespoke commercial fixtures. We deliver and install across {SITE_CONFIG.serviceRadius} ({SITE_CONFIG.serviceCities}) straight from our factory with zero middlemen.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <ServiceQuoteButton label="Book a Factory Visit" context="Manufacturing Page: Plant Visit" />
@@ -184,7 +184,12 @@ export default function ManufacturingFacilityPage() {
           <div className="lg:col-span-5 rounded-2xl border border-white/15 bg-white/[0.06] p-6 space-y-4">
             <p className="flex items-start gap-2.5 text-sm text-[var(--plum-50)]">
               <MapPin className="h-5 w-5 text-[var(--gold-300)] shrink-0 mt-0.5" />
-              <span>{SITE_CONFIG.plantAddress}</span>
+              <span>
+                <strong className="text-white block">Plant: {SITE_CONFIG.plantAddress}</strong>
+                <span className="text-xs text-[var(--plum-100)]">
+                  Serving {SITE_CONFIG.serviceRadius}: {SITE_CONFIG.serviceCities}
+                </span>
+              </span>
             </p>
             <div className="flex flex-wrap gap-3">
               <ServiceQuoteButton

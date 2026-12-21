@@ -39,8 +39,16 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
+  applicationName: SITE_CONFIG.name,
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   title: {
-    default: "Space Dezain | We Shape What You Imagine — Turnkey Interiors & Construction",
+    default: "Space Dezain — Turnkey Interiors, Plant & China Imports",
     template: "%s | Space Dezain",
   },
   description:
@@ -126,17 +134,34 @@ const localBusinessSchema = {
         url: `${SITE_CONFIG.url}/icon.png`,
       },
       description:
-        "Turnkey interior design and construction firm with 15 years of industry experience, in-house civil engineers and designers, and an in-house manufacturing plant for modular kitchens, wardrobes, and custom furniture.",
+        "Turnkey interior design and construction firm with 15 years of industry experience, operating across Rudrapur and a 70 km radius (Haldwani, Pantnagar, Kashipur, Kichha, Sitarganj, Bazpur, Rampur & Bareilly) with in-house civil engineers, designers, and an all-kinds custom manufacturing plant.",
       slogan: SITE_CONFIG.tagline,
       telephone: [SITE_CONFIG.phone, SITE_CONFIG.phoneSecondary],
       email: SITE_CONFIG.email,
       priceRange: "₹₹ - ₹₹₹",
       areaServed: [
+        {
+          "@type": "GeoCircle",
+          geoMidpoint: {
+            "@type": "GeoCoordinates",
+            latitude: 28.9875,
+            longitude: 79.4141,
+          },
+          geoRadius: "70000",
+        },
+        { "@type": "City", name: "Rudrapur" },
+        { "@type": "City", name: "Haldwani" },
+        { "@type": "City", name: "Pantnagar" },
+        { "@type": "City", name: "Kashipur" },
+        { "@type": "City", name: "Kichha" },
+        { "@type": "City", name: "Sitarganj" },
+        { "@type": "City", name: "Bazpur" },
+        { "@type": "City", name: "Gadarpur" },
+        { "@type": "City", name: "Bilaspur" },
+        { "@type": "City", name: "Rampur" },
         { "@type": "City", name: "Bareilly" },
-        { "@type": "State", name: "Uttar Pradesh" },
         { "@type": "State", name: "Uttarakhand" },
-        { "@type": "City", name: "Delhi NCR" },
-        { "@type": "Country", name: "India" },
+        { "@type": "State", name: "Uttar Pradesh" },
       ],
       geo: {
         "@type": "GeoCoordinates",
@@ -226,6 +251,19 @@ const localBusinessSchema = {
         },
         "query-input": "required name=search_term_string",
       },
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${SITE_CONFIG.url}/#navigation`,
+      name: "Primary Navigation",
+      itemListElement: [
+        { "@type": "SiteNavigationElement", position: 1, name: "Services", url: `${SITE_CONFIG.url}/services` },
+        { "@type": "SiteNavigationElement", position: 2, name: "Products", url: `${SITE_CONFIG.url}/products` },
+        { "@type": "SiteNavigationElement", position: 3, name: "Luxurious Import from China", url: `${SITE_CONFIG.url}/imports` },
+        { "@type": "SiteNavigationElement", position: 4, name: "Manufacturing Plant", url: `${SITE_CONFIG.url}/manufacturing` },
+        { "@type": "SiteNavigationElement", position: 5, name: "About Us", url: `${SITE_CONFIG.url}/about-us` },
+        { "@type": "SiteNavigationElement", position: 6, name: "Contact", url: `${SITE_CONFIG.url}/contact` },
+      ],
     },
   ],
 };

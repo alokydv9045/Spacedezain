@@ -113,6 +113,13 @@ export function SiteFooter() {
                   <strong className="text-white">Plant Address:</strong> {SITE_CONFIG.plantAddress}
                 </span>
               </p>
+              <p className="flex items-start gap-2.5">
+                <MapPin className="h-4 w-4 text-[var(--gold-500)] shrink-0 mt-0.5" />
+                <span>
+                  <strong className="text-white">Service Area ({SITE_CONFIG.serviceRadius}):</strong>{" "}
+                  {SITE_CONFIG.serviceCities}
+                </span>
+              </p>
               <p className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 text-[var(--gold-500)] shrink-0" />
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1">

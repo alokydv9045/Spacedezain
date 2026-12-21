@@ -139,7 +139,7 @@ async function sendResendEmail(
   lead: LeadNotificationPayload
 ): Promise<NotificationChannelResult> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const toEmail = process.env.LEAD_NOTIFY_EMAIL?.trim() || "Spacedezain25@gmail.com";
+  const toEmail = process.env.LEAD_NOTIFY_EMAIL?.trim() || "spacedezain123@gmail.com";
   const fromEmail =
     process.env.RESEND_FROM_EMAIL?.trim() || "Space Dezain Leads <onboarding@resend.dev>";
 

@@ -46,7 +46,7 @@ export default function ProductsHubPage() {
               Product Showroom &amp; Material Catalogue
             </h1>
             <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
-              Explore physical furniture pieces, modular kitchens, wardrobes, waterproof doors, uPVC windows, fluted wall panels, false ceilings, flooring, and architectural lighting—with SKU specs, size options, finishes, and side-by-side comparison.
+              Explore physical furniture pieces, modular kitchens, wardrobes, waterproof doors, uPVC windows, fluted wall panels, false ceilings, flooring, and architectural lighting—manufactured in-house at our Bareilly plant and delivered across Rudrapur (70 km radius) and Bareilly with SKU specs, size options, finishes, and side-by-side comparison.
             </p>
           </div>
         </div>
