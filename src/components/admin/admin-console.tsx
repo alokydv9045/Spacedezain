@@ -646,6 +646,25 @@ export function AdminConsole({
             <Button
               variant="outline"
               size="sm"
+              onClick={() => {
+                const current =
+                  adminUsers.find(
+                    (u) => u.username.toLowerCase() === operator.toLowerCase()
+                  ) ?? adminUsers[0];
+                if (!current) {
+                  toast.error("Admin account list is still loading. Try again.");
+                  return;
+                }
+                setResetTarget(current);
+                setResetPasswordVal("");
+              }}
+              className="border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+            >
+              <KeyRound className="h-3.5 w-3.5" /> Change Password
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
               onClick={handleSignOut}
               className="border-[var(--gold-500)]/50 bg-transparent text-[var(--gold-300)] hover:bg-[var(--plum-700)] hover:text-white"
             >
@@ -1664,6 +1683,11 @@ export function AdminConsole({
               placeholder="New password (min 8 characters)"
               className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm"
             />
+            {health.customAdminPassword && (
+              <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                Tip: Because <code className="font-mono text-[var(--plum-700)]">ADMIN_PASSWORD</code> is set in your environment variables, update it in <code className="font-mono">.env.local</code> / Vercel too so the old password is disabled.
+              </p>
+            )}
             <Button
               variant="primary"
               className="w-full"

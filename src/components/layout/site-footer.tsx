@@ -11,6 +11,7 @@ import {
   Mail,
   MapPin,
   Phone,
+  ShieldCheck,
 } from "lucide-react";
 import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { toast } from "sonner";
@@ -339,6 +340,14 @@ export function SiteFooter() {
                 {soc.icon}
               </a>
             ))}
+            <Link
+              href="/admin"
+              aria-label="Admin Portal"
+              title="Admin Portal"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/[0.06] text-[var(--plum-100)] hover:text-[var(--gold-300)] hover:border-[var(--gold-500)] hover:bg-white/12 transition-colors"
+            >
+              <ShieldCheck className="h-4 w-4" />
+            </Link>
           </div>
         </div>
 
