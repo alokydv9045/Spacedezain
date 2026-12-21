@@ -472,18 +472,18 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     category: "Ceilings & Lighting",
   },
   {
-    src: "/images/factory/factory-cnc-router.jpg",
-    title: "Automated CNC Panel Router Bay — Bareilly Manufacturing Plant",
+    src: "/images/factory/factory-machinery-laminate-press-floor.jpeg",
+    title: "Bareilly Plant Machinery Floor — Cold Press, CNC & Panel Stacks",
     category: "Manufacturing Plant",
   },
   {
-    src: "/images/factory/factory-edge-banding.jpg",
-    title: "Zero-Bubble Edge-Banding & Finished Acrylic/PU Shutter Racks",
+    src: "/images/factory/factory-panel-saw-cutting-bay.jpeg",
+    title: "Precision Altendorf Panel Saw Cutting Bay — Bareilly Plant",
     category: "Manufacturing Plant",
   },
   {
-    src: "/images/factory/factory-quality-dispatch.jpg",
-    title: "Pre-Dispatch Modular Wardrobe & Hardware QC Inspection Bay",
+    src: "/images/factory/factory-upholstery-sofa-workshop.jpeg",
+    title: "In-House Custom Sofa & Upholstery Workshop Bay",
     category: "Manufacturing Plant",
   },
 

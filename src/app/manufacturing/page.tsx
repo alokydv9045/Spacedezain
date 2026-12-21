@@ -67,8 +67,8 @@ export default function ManufacturingFacilityPage() {
 
           <div className="lg:col-span-6 relative h-80 sm:h-[440px] overflow-hidden rounded-3xl border border-[var(--border)] shadow-xl bg-[var(--plum-900)]">
             <Image
-              src="/images/factory/factory-cnc-router.jpg"
-              alt="Automated CNC panel cutting and precision joinery inside Space Dezain Bareilly manufacturing plant"
+              src="/images/factory/factory-machinery-laminate-press-floor.jpeg"
+              alt="Space Dezain Bareilly manufacturing plant floor with cold press, CNC machines and stacked calibrated plywood"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -101,8 +101,8 @@ export default function ManufacturingFacilityPage() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             <div className="md:col-span-6 relative h-72 sm:h-96 overflow-hidden rounded-3xl border border-[var(--border)] shadow-sm">
               <Image
-                src="/images/factory/factory-edge-banding.jpg"
-                alt="Automated zero-bubble edge-banding and finished acrylic and PU shutters on racks"
+                src="/images/factory/factory-panel-saw-cutting-bay.jpeg"
+                alt="Technicians operating Altendorf sliding table panel saw inside Space Dezain Bareilly plant"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
@@ -110,8 +110,8 @@ export default function ManufacturingFacilityPage() {
             </div>
             <div className="md:col-span-6 relative h-72 sm:h-96 overflow-hidden rounded-3xl border border-[var(--border)] shadow-sm">
               <Image
-                src="/images/factory/factory-quality-dispatch.jpg"
-                alt="Pre-dispatch modular wardrobe and kitchen cabinet quality inspection bay"
+                src="/images/factory/factory-upholstery-sofa-workshop.jpeg"
+                alt="In-house sofa and custom upholstery workshop bay with timber frames and finished L-shaped sectional"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
