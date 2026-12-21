@@ -70,12 +70,26 @@ function usePersistentSlugList(key: string): string[] {
   );
 }
 
+export interface ProductEnquiryTarget {
+  sku: string;
+  name: string;
+  category: string;
+  image: string;
+  variants: string[];
+  selectedVariant?: string;
+}
+
 interface AppContextValue {
   quoteOpen: boolean;
   quoteMounted: boolean;
   setQuoteOpen: (open: boolean) => void;
   quoteContext: string;
   openQuoteDrawer: (contextLabel?: string) => void;
+  productEnquiryOpen: boolean;
+  productEnquiryMounted: boolean;
+  productEnquiryTarget: ProductEnquiryTarget | null;
+  setProductEnquiryOpen: (open: boolean) => void;
+  openProductEnquiry: (target: ProductEnquiryTarget) => void;
   commandOpen: boolean;
   commandMounted: boolean;
   setCommandOpen: (open: boolean) => void;
@@ -99,6 +113,9 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   const [quoteOpen, setQuoteOpenState] = useState(false);
   const [quoteMounted, setQuoteMounted] = useState(false);
   const [quoteContext, setQuoteContext] = useState("Free Consultation");
+  const [productEnquiryOpen, setProductEnquiryOpenState] = useState(false);
+  const [productEnquiryMounted, setProductEnquiryMounted] = useState(false);
+  const [productEnquiryTarget, setProductEnquiryTarget] = useState<ProductEnquiryTarget | null>(null);
   const [commandOpen, setCommandOpenState] = useState(false);
   const [commandMounted, setCommandMounted] = useState(false);
 
@@ -131,6 +148,17 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     setQuoteContext(contextLabel ?? "Free Consultation");
     setQuoteMounted(true);
     setQuoteOpenState(true);
+  }, []);
+
+  const setProductEnquiryOpen = useCallback((open: boolean) => {
+    if (open) setProductEnquiryMounted(true);
+    setProductEnquiryOpenState(open);
+  }, []);
+
+  const openProductEnquiry = useCallback((target: ProductEnquiryTarget) => {
+    setProductEnquiryTarget(target);
+    setProductEnquiryMounted(true);
+    setProductEnquiryOpenState(true);
   }, []);
 
   const toggleWishlist = useCallback((slug: string, label?: string) => {
@@ -180,6 +208,11 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
         setQuoteOpen,
         quoteContext,
         openQuoteDrawer,
+        productEnquiryOpen,
+        productEnquiryMounted,
+        productEnquiryTarget,
+        setProductEnquiryOpen,
+        openProductEnquiry,
         commandOpen,
         commandMounted,
         setCommandOpen,
@@ -192,7 +225,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       }}
     >
       <MotionConfig reducedMotion="user">
-        <SmoothScroll paused={quoteOpen || commandOpen} />
+        <SmoothScroll paused={quoteOpen || productEnquiryOpen || commandOpen} />
         {children}
         <Toaster position="top-right" richColors closeButton />
       </MotionConfig>

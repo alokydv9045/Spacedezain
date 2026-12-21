@@ -28,6 +28,12 @@ export interface StoredLead {
   status: LeadStatus;
   createdAt: string;
   notes?: string;
+  enquiryType?: "general" | "product";
+  productSku?: string;
+  productName?: string;
+  productCategory?: string;
+  productVariant?: string;
+  productQuantityOrSize?: string;
 }
 
 const STORE_FILE = "leads.json";

@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
   const [detailOpen, setDetailOpen] = useState(false);
   const [activeImage, setActiveImage] = useState(product.image);
   const [selectedVariant, setSelectedVariant] = useState(product.variants[0] ?? "");
-  const { wishlistSlugs, toggleWishlist, compareSlugs, toggleCompare, openQuoteDrawer } =
+  const { wishlistSlugs, toggleWishlist, compareSlugs, toggleCompare, openProductEnquiry } =
     useApp();
 
   const galleryImages =
@@ -163,7 +163,16 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
             <Button
               size="sm"
               variant="outline"
-              onClick={() => openQuoteDrawer(`${product.sku} — ${product.name}`)}
+              onClick={() =>
+                openProductEnquiry({
+                  sku: product.sku,
+                  name: product.name,
+                  category: product.category,
+                  image: product.image,
+                  variants: product.variants,
+                  selectedVariant,
+                })
+              }
             >
               Enquire
             </Button>

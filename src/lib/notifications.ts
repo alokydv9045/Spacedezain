@@ -12,6 +12,12 @@ export interface LeadNotificationPayload {
   notes?: string;
   preferredDate?: string;
   preferredSlot?: string;
+  enquiryType?: "general" | "product";
+  productSku?: string;
+  productName?: string;
+  productCategory?: string;
+  productVariant?: string;
+  productQuantityOrSize?: string;
 }
 
 export interface NotificationChannelResult {
@@ -39,6 +45,9 @@ function formatPlainLeadMessage(lead: LeadNotificationPayload): string {
     `Location: ${lead.city}`,
     `Visit Type: ${lead.visitType || "Free Consultation"}`,
     `Scope: ${lead.propertyType}`,
+    lead.productName
+      ? `Product Enquiry: [${lead.productSku ?? "SKU"}] ${lead.productName}${lead.productVariant ? ` (${lead.productVariant})` : ""}${lead.productQuantityOrSize ? ` · ${lead.productQuantityOrSize}` : ""}`
+      : null,
     lead.plotSize ? `Plot Size / Area: ${lead.plotSize}` : null,
     lead.floorPlanName ? `Floor Plan File: ${lead.floorPlanName}` : null,
     `Budget: ${lead.budget}`,
@@ -86,6 +95,7 @@ function formatLeadEmailHtml(lead: LeadNotificationPayload): string {
           <tr><td style="padding:6px 0;color:#6B5F66;">Location</td><td style="padding:6px 0;">${safeCity}</td></tr>
           <tr><td style="padding:6px 0;color:#6B5F66;">Visit Type</td><td style="padding:6px 0;font-weight:600;color:#5E0E3F;">${safeVisit}</td></tr>
           <tr><td style="padding:6px 0;color:#6B5F66;">Project Scope</td><td style="padding:6px 0;">${safeScope}</td></tr>
+          ${lead.productName ? `<tr><td style="padding:6px 0;color:#6B5F66;">Enquired Product</td><td style="padding:6px 0;font-weight:700;color:#5E0E3F;">[${escapeHtml(lead.productSku ?? "SKU")}] ${escapeHtml(lead.productName)}${lead.productVariant ? ` (${escapeHtml(lead.productVariant)})` : ""}${lead.productQuantityOrSize ? ` · ${escapeHtml(lead.productQuantityOrSize)}` : ""}</td></tr>` : ""}
           <tr><td style="padding:6px 0;color:#6B5F66;">Plot Size / Area</td><td style="padding:6px 0;">${safePlot}</td></tr>
           <tr><td style="padding:6px 0;color:#6B5F66;">Floor Plan File</td><td style="padding:6px 0;">${safePlan}</td></tr>
           <tr><td style="padding:6px 0;color:#6B5F66;">Budget</td><td style="padding:6px 0;font-weight:600;color:#8F5E12;">${safeBudget}</td></tr>

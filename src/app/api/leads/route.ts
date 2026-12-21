@@ -75,6 +75,12 @@ export async function POST(req: Request) {
         preferredDate: form.get("preferredDate") || undefined,
         preferredSlot: form.get("preferredSlot") || undefined,
         utmSource: form.get("utmSource") || undefined,
+        enquiryType: form.get("enquiryType") || undefined,
+        productSku: form.get("productSku") || undefined,
+        productName: form.get("productName") || undefined,
+        productCategory: form.get("productCategory") || undefined,
+        productVariant: form.get("productVariant") || undefined,
+        productQuantityOrSize: form.get("productQuantityOrSize") || undefined,
         wishlistItems,
       };
 
@@ -154,6 +160,12 @@ export async function POST(req: Request) {
       budget: v.budget,
       source: v.utmSource || "Website Form",
       notes: combinedNotes || undefined,
+      enquiryType: v.enquiryType ?? (v.productName || v.productSku ? "product" : "general"),
+      productSku: v.productSku || undefined,
+      productName: v.productName || undefined,
+      productCategory: v.productCategory || undefined,
+      productVariant: v.productVariant || undefined,
+      productQuantityOrSize: v.productQuantityOrSize || undefined,
     });
 
     const notifications = await dispatchLeadNotifications({

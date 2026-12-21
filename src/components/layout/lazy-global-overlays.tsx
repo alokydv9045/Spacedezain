@@ -13,13 +13,19 @@ const QuoteDrawer = dynamic(
   { ssr: false }
 );
 
+const ProductEnquiryModal = dynamic(
+  () => import("@/components/products/product-enquiry-modal").then((m) => m.ProductEnquiryModal),
+  { ssr: false }
+);
+
 export function LazyGlobalOverlays() {
-  const { commandMounted, quoteMounted } = useApp();
+  const { commandMounted, quoteMounted, productEnquiryMounted } = useApp();
 
   return (
     <>
       {commandMounted && <CommandSearch />}
       {quoteMounted && <QuoteDrawer />}
+      {productEnquiryMounted && <ProductEnquiryModal />}
     </>
   );
 }

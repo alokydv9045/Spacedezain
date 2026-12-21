@@ -16,6 +16,7 @@ import {
   Loader2,
   LogOut,
   Mail,
+  PackageCheck,
   Phone,
   Plus,
   RefreshCw,
@@ -64,6 +65,7 @@ const STATUS_TOKENS: Record<LeadStatus, string> = {
 
 type AdminTab =
   | "overview"
+  | "product-enquiries"
   | "consultations"
   | "factory-visits"
   | "leads"
@@ -445,6 +447,11 @@ export function AdminConsole({
   const exportCsv = () => {
     const headers = [
       "ID",
+      "EnquiryType",
+      "ProductSKU",
+      "ProductName",
+      "ProductCategory",
+      "ProductVariant",
       "Name",
       "Phone",
       "City",
@@ -463,6 +470,11 @@ export function AdminConsole({
     const rows = leads.map((l) =>
       [
         l.id,
+        l.enquiryType ?? (l.productName ? "product" : "general"),
+        l.productSku ?? "",
+        l.productName ?? "",
+        l.productCategory ?? "",
+        l.productVariant ?? "",
         l.name,
         l.phone,
         l.city,
@@ -493,6 +505,9 @@ export function AdminConsole({
 
   const stats = useMemo(() => {
     const total = leads.length;
+    const productEnquiries = leads.filter(
+      (l) => l.enquiryType === "product" || Boolean(l.productName)
+    ).length;
     const factoryVisits = leads.filter((l) => l.visitType === "Factory Visit").length;
     const consultations = leads.filter(
       (l) => !l.visitType || l.visitType === "Free Consultation" || l.visitType === "Site Visit"
@@ -500,12 +515,15 @@ export function AdminConsole({
     const floorPlans = leads.filter((l) => Boolean(l.floorPlanName || l.plotSize)).length;
     const wonCount = leads.filter((l) => l.status === "Won").length;
     const rate = total > 0 ? Math.round((wonCount / total) * 100) : 0;
-    return { total, factoryVisits, consultations, floorPlans, wonCount, rate };
+    return { total, productEnquiries, factoryVisits, consultations, floorPlans, wonCount, rate };
   }, [leads]);
 
   const visibleLeads = useMemo(() => {
     const q = search.trim().toLowerCase();
     return leads.filter((l) => {
+      if (tab === "product-enquiries" && l.enquiryType !== "product" && !l.productName) {
+        return false;
+      }
       if (tab === "factory-visits" && l.visitType !== "Factory Visit") return false;
       if (
         tab === "consultations" &&
@@ -525,6 +543,10 @@ export function AdminConsole({
         l.name.toLowerCase().includes(q) ||
         l.phone.includes(q) ||
         l.city.toLowerCase().includes(q) ||
+        (l.productName ?? "").toLowerCase().includes(q) ||
+        (l.productSku ?? "").toLowerCase().includes(q) ||
+        (l.productCategory ?? "").toLowerCase().includes(q) ||
+        (l.productVariant ?? "").toLowerCase().includes(q) ||
         (l.plotSize ?? "").toLowerCase().includes(q) ||
         (l.floorPlanName ?? "").toLowerCase().includes(q) ||
         l.id.toLowerCase().includes(q);
@@ -534,6 +556,12 @@ export function AdminConsole({
 
   const navItems: { id: AdminTab; label: string; badge?: number; icon: React.ReactNode }[] = [
     { id: "overview", label: "Overview", icon: <LayoutDashboard className="h-4 w-4" /> },
+    {
+      id: "product-enquiries",
+      label: "Product Enquiries",
+      badge: stats.productEnquiries,
+      icon: <PackageCheck className="h-4 w-4" />,
+    },
     {
       id: "factory-visits",
       label: "Factory Visits",
@@ -565,6 +593,7 @@ export function AdminConsole({
 
   const isBookingTab =
     tab === "overview" ||
+    tab === "product-enquiries" ||
     tab === "factory-visits" ||
     tab === "consultations" ||
     tab === "leads";
@@ -798,12 +827,16 @@ export function AdminConsole({
                         <td className="px-4 py-3">
                           <span
                             className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                              lead.visitType === "Factory Visit"
-                                ? "bg-[var(--plum-700)] text-white"
-                                : "bg-[var(--gold-50)] text-[var(--gold-700)] border border-[var(--gold-100)]"
+                              lead.enquiryType === "product" || lead.productName
+                                ? "bg-emerald-700 text-white"
+                                : lead.visitType === "Factory Visit"
+                                  ? "bg-[var(--plum-700)] text-white"
+                                  : "bg-[var(--gold-50)] text-[var(--gold-700)] border border-[var(--gold-100)]"
                             }`}
                           >
-                            {lead.visitType || "Free Consultation"}
+                            {lead.enquiryType === "product" || lead.productName
+                              ? "Product Enquiry"
+                              : lead.visitType || "Free Consultation"}
                           </span>
                           <p className="text-xs text-[var(--text-muted)] mt-1 flex items-center gap-1">
                             <Calendar className="h-3 w-3 text-[var(--plum-700)]" />
@@ -812,11 +845,30 @@ export function AdminConsole({
                           </p>
                         </td>
                         <td className="px-4 py-3">
-                          <p className="font-semibold text-[var(--text)]">{lead.propertyType}</p>
-                          <p className="text-xs text-[var(--gold-700)]">
-                            {lead.budget}
-                            {lead.plotSize ? ` · ${lead.plotSize}` : ""}
-                          </p>
+                          {lead.productName ? (
+                            <div className="space-y-0.5">
+                              <p className="font-semibold text-[var(--plum-700)] flex items-center gap-1.5">
+                                <PackageCheck className="h-3.5 w-3.5 shrink-0 text-[var(--gold-700)]" />
+                                <span>
+                                  {lead.productSku ? `[${lead.productSku}] ` : ""}
+                                  {lead.productName}
+                                </span>
+                              </p>
+                              <p className="text-xs text-[var(--text-muted)]">
+                                {lead.productCategory || lead.propertyType}
+                                {lead.productVariant ? ` · ${lead.productVariant}` : ""}
+                                {lead.productQuantityOrSize ? ` · ${lead.productQuantityOrSize}` : ""}
+                              </p>
+                            </div>
+                          ) : (
+                            <>
+                              <p className="font-semibold text-[var(--text)]">{lead.propertyType}</p>
+                              <p className="text-xs text-[var(--gold-700)]">
+                                {lead.budget}
+                                {lead.plotSize ? ` · ${lead.plotSize}` : ""}
+                              </p>
+                            </>
+                          )}
                           {lead.floorPlanName && (
                             <p className="text-[11px] text-[var(--plum-700)] font-semibold mt-0.5 flex items-center gap-1">
                               <FileText className="h-3 w-3" />
@@ -1169,6 +1221,32 @@ export function AdminConsole({
               </button>
             </div>
 
+            {selectedLead.productName && (
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/80 p-4 space-y-1.5 text-xs">
+                <div className="flex items-center gap-2 font-bold text-emerald-900">
+                  <PackageCheck className="h-4 w-4 text-emerald-700" />
+                  <span>Enquired Product Details</span>
+                </div>
+                <p className="font-semibold text-[var(--text)]">
+                  {selectedLead.productSku ? `[${selectedLead.productSku}] ` : ""}
+                  {selectedLead.productName}
+                </p>
+                <p className="text-[var(--text-muted)]">
+                  Category: <strong className="text-[var(--text)]">{selectedLead.productCategory || "—"}</strong>
+                  {selectedLead.productVariant && (
+                    <>
+                      {" · "}Option: <strong className="text-[var(--text)]">{selectedLead.productVariant}</strong>
+                    </>
+                  )}
+                  {selectedLead.productQuantityOrSize && (
+                    <>
+                      {" · "}Size/Qty: <strong className="text-[var(--text)]">{selectedLead.productQuantityOrSize}</strong>
+                    </>
+                  )}
+                </p>
+              </div>
+            )}
+
             <div className="grid grid-cols-2 gap-3 rounded-xl bg-[var(--plum-50)] border border-[var(--plum-100)] p-4 text-xs">
               <div>
                 <span className="text-[var(--text-muted)]">Budget</span>
@@ -1271,7 +1349,9 @@ export function AdminConsole({
                 </a>
                 <a
                   href={buildWhatsAppUrl(
-                    `Hi ${selectedLead.name}, this is Space Dezain confirming your ${editVisitType}${editDate ? ` on ${editDate} at ${editSlot}` : ""} for ${selectedLead.propertyType}.`
+                    selectedLead.productName
+                      ? `Hi ${selectedLead.name}, thank you for enquiring about ${selectedLead.productSku ? `[${selectedLead.productSku}] ` : ""}${selectedLead.productName}${selectedLead.productVariant ? ` (${selectedLead.productVariant})` : ""} with Space Dezain!`
+                      : `Hi ${selectedLead.name}, this is Space Dezain confirming your ${editVisitType}${editDate ? ` on ${editDate} at ${editSlot}` : ""} for ${selectedLead.propertyType}.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

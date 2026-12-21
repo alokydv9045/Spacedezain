@@ -33,9 +33,29 @@ export const quoteFormSchema = z.object({
   preferredDate: z.string().optional(),
   preferredSlot: z.string().optional(),
   utmSource: z.string().optional(),
+  enquiryType: z.enum(["general", "product"]).optional(),
+  productSku: z.string().trim().max(40).optional(),
+  productName: z.string().trim().max(140).optional(),
+  productCategory: z.string().trim().max(80).optional(),
+  productVariant: z.string().trim().max(100).optional(),
+  productQuantityOrSize: z.string().trim().max(80).optional(),
 });
 
 export type QuoteFormValues = z.infer<typeof quoteFormSchema>;
+
+export const productEnquiryFormSchema = z.object({
+  name: z.string().trim().min(2, "Please enter your full name").max(80),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit Indian mobile number"),
+  city: z.string().trim().min(2, "Enter your city or location").max(80),
+  productVariant: z.string().trim().max(100).optional(),
+  productQuantityOrSize: z.string().trim().max(80).optional(),
+  message: z.string().trim().max(500).optional(),
+});
+
+export type ProductEnquiryFormValues = z.infer<typeof productEnquiryFormSchema>;
 
 export const newsletterSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address").max(160),

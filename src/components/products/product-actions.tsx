@@ -15,7 +15,7 @@ export function ProductDetailActions({
   product: ProductDetailItem;
   selectedVariant?: string;
 }) {
-  const { wishlistSlugs, toggleWishlist, compareSlugs, toggleCompare, openQuoteDrawer } =
+  const { wishlistSlugs, toggleWishlist, compareSlugs, toggleCompare, openProductEnquiry } =
     useApp();
 
   const isSaved = wishlistSlugs.includes(product.slug);
@@ -33,7 +33,14 @@ export function ProductDetailActions({
           variant="primary"
           size="lg"
           onClick={() =>
-            openQuoteDrawer(`${product.sku} — ${product.name}${variantLabel}`)
+            openProductEnquiry({
+              sku: product.sku,
+              name: product.name,
+              category: product.category,
+              image: product.image,
+              variants: product.variants,
+              selectedVariant,
+            })
           }
         >
           Enquire This Product
