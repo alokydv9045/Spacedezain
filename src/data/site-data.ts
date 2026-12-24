@@ -732,6 +732,10 @@ export const IMPORT_FAQS = [
 
 export const FAQS = [
   {
+    q: "What is Space Dezain (spacedezain.com)?",
+    a: "Space Dezain (www.spacedezain.com) is a single-window turnkey interior design, civil construction, and all-kinds custom manufacturing firm headquartered in Rudrapur, Uttarakhand—serving Rudrapur and a 70 km radius (Haldwani, Pantnagar, Kashipur, Kichha, Sitarganj, Bazpur, Gadarpur, Bilaspur, Rampur & Bareilly). Led by Interior Designer Vivek Gupta with 15 years of experience, Space Dezain operates its own manufacturing plant in Bareilly and directly imports designer lighting and luxury furniture from China with complete on-site installation.",
+  },
+  {
     q: "What makes Space Dezain different from typical interior designers or contractors?",
     a: "We are a complete turnkey interior design and construction firm with 15 years of industry experience, our own in-house civil engineers and designers, and our own manufacturing plant for modular kitchens, wardrobes, and custom furniture. Everything runs through a single-window system directly from our factory—eliminating middlemen and vendor commissions.",
   },

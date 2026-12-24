@@ -57,7 +57,9 @@ const homepageSchema = {
       "@type": "WebPage",
       "@id": `${SITE_CONFIG.url}/#webpage`,
       url: SITE_CONFIG.url,
-      name: "Space Dezain | We Shape What You Imagine — Turnkey Interiors & Construction",
+      name: "Space Dezain — Turnkey Interiors, Plant & China Imports",
+      description:
+        "Space Dezain (spacedezain.com) is a turnkey interior design, civil construction, all-kinds custom furniture & modular kitchen manufacturing firm in Rudrapur, Uttarakhand (serving a 70 km radius) and Bareilly, led by Vivek Gupta.",
       isPartOf: { "@id": `${SITE_CONFIG.url}/#website` },
       about: { "@id": `${SITE_CONFIG.url}/#business` },
       speakable: buildSpeakableSpec(["h1", "[data-aeo-summary]"]),

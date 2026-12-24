@@ -1,39 +1,49 @@
-# Space Dezain
-> Turnkey interior design, civil construction, in-house modular manufacturing plant, and direct China furniture & designer lighting imports — headquartered in Bareilly, Uttar Pradesh, India.
+# Space Dezain (https://spacedezain.com)
 
-## Entity Identity & Disambiguation
+> Space Dezain is an independent turnkey interior design, civil construction, all-kinds custom furniture & modular kitchen manufacturing firm headquartered in Rudrapur, Uttarakhand, India—serving Rudrapur and a 70 km radius (Haldwani, Pantnagar, Kashipur, Kichha, Sitarganj, Bazpur, Gadarpur, Bilaspur, Rampur & Bareilly), with its in-house manufacturing plant in Bareilly. Led by Principal Interior Designer Vivek Gupta with 15 years of experience.
+
+## What is Space Dezain?
+Space Dezain (also searched as SpaceDezain or spacedezain.com) is a single-window design-and-build company—not a generic interior concept. Unlike brokered studios, Space Dezain employs in-house civil engineers and interior designers, manufactures modular kitchens, wardrobes, sofas, beds, doors, and commercial fixtures in its own plant, and directly imports designer chandeliers, architectural lighting, and luxury furniture from China with complete on-site installation.
+
+## Locations, Contact & 70 km Service Radius
 - **Brand Name:** Space Dezain
-- **Tagline:** We shape what you imagine
-- **Official Website:** https://spacedezain.com
-- **Principal Interior Designer:** Vivek Gupta
-- **Experience:** 15 Years of industry experience (established 2011)
-- **Studio / Office Address:** Bhoorarani road, opp Shyam Shyam phase 1, Bareilly, Uttar Pradesh, India
+- **Website:** https://spacedezain.com
+- **Founder & Principal Interior Designer:** Vivek Gupta
+- **Industry Experience:** 15 Years (established 2011)
+- **Head Office:** Bhoorarani road, opp Shyam Shyam phase 1, Rudrapur, Uttarakhand, India
 - **In-House Manufacturing Plant:** Sanjay Nagar, Tulsaherpur Road, Bareilly, Uttar Pradesh, India
+- **Primary Service Radius:** 70 km around Rudrapur — covering Rudrapur, Haldwani, Pantnagar, Kashipur, Kichha, Sitarganj, Bazpur, Gadarpur, Bilaspur, Rampur & Bareilly (plus pan-India Direct China Import supply & commercial fit-outs)
 - **Phone / WhatsApp:** +91 6397525154, +91 9897891918
-- **Email:** Spacedezain25@gmail.com
-- **Disambiguation Note:** Space Dezain (`www.spacedezain.com`, Bareilly, Uttar Pradesh, India) is an independent turnkey interior design, civil construction, and manufacturing firm — distinct from similarly named studios in Bengaluru (`spacedezine.com` / `spacedezinestudio.com`).
+- **Email:** spacedezain123@gmail.com
+- **Hours:** Monday – Saturday, 10:00 AM – 7:30 PM
 
 ## Core Capabilities
-- **Single-Window Turnkey Execution:** In-house civil engineers and interior designers handling architecture, civil work, MEP, wall paneling, ceilings, flooring, exterior elevations, and custom joinery under one roof without middleman commissions.
-- **Own Manufacturing Plant (Bareilly):** CNC-calibrated production of modular kitchens, hinged/sliding wardrobes, walk-in closets, TV units, beds, sofas, and commercial office workstations.
-- **Direct China Imports & On-Site Installation:** Direct sourcing of luxury curved sofas, marble dining sets, sculpted beds, decorative chandeliers, and architectural lighting from China — handled end-to-end from supply to complete on-site installation.
-- **Service Coverage:** Bareilly, Haldwani, Rudrapur, Nainital, Moradabad, Rampur, Lucknow, Delhi NCR, and Pan-India commercial projects.
+1. **Turnkey Interior Design & Civil Construction:** Structural layouts, masonry, plumbing, electrical, exterior elevations, false ceilings, flooring, and full handover.
+2. **All-Kinds In-House Manufacturing Plant:** CNC panel sizing, PUR edge-banding, dust-free PU/acrylic spray finishing, and solid-wood upholstery for modular kitchens, wardrobes, sofas, hydraulic beds, dining tables, office workstations, wooden & WPC doors, fluted wall paneling, and salon/commercial fixtures.
+3. **Direct China Imports (Supply to On-Site Install):** Designer chandeliers, double-height foyer cascades, alabaster sconces, 48V magnetic tracks (220–240V India-tested), sculptural luxury beds, Italian-style BM Casa & French carved suites, and marble/sintered-stone dining & center tables.
 
-## Key Website Pages
-- [Home](https://spacedezain.com/): Overview of turnkey execution, factory-direct advantages, and featured spaces
-- [About Us](https://spacedezain.com/about-us): Company background, Vivek Gupta & design team, civil engineering capability, corporate clients
-- [Services](https://spacedezain.com/services): 7 core turnkey residential, kitchen, bedroom, salon/spa, and commercial office services
-- [Manufacturing Facility](https://spacedezain.com/manufacturing): Bareilly plant capabilities, materials, and direct-factory comparison
-- [Direct China Imports](https://spacedezain.com/imports): 45 curated imported luxury furniture and designer lighting models with on-site installation
-- [Product Catalogue](https://spacedezain.com/products): 7 product categories with material, finish, and room filters
-- [Projects Portfolio](https://spacedezain.com/projects): 10 residential and commercial turnkey case studies
-- [Photo & Video Gallery](https://spacedezain.com/photos): Categorized project photos, factory visuals, and architectural reels
-- [Our Process](https://spacedezain.com/our-process): 6-step single-window execution workflow
-- [FAQs](https://spacedezain.com/faqs): Detailed answers on pricing, timelines, materials, and factory visits
-- [Contact](https://spacedezain.com/contact): Studio & plant locations, phone, email, and floor plan consultation form
+## 7 Product Categories (36 SKU-Coded Solutions)
+- Furniture (`/products/furniture`): L-Shaped & 3-Seater Sofas (`SD-FRN-101`, `SD-FRN-102`), Fluted TV Consoles (`SD-FRN-103`), Marble Coffee Tables (`SD-FRN-104`), King Hydraulic Beds (`SD-FRN-105`), Backlit Dressing Tables (`SD-FRN-106`), Dining Sets (`SD-FRN-107`), Executive Office Desks (`SD-FRN-108`)
+- Modular Kitchens & Wardrobes (`/products/modular-kitchens-wardrobes`): L-Shaped, U-Shaped, Island Kitchens (`SD-KIT-201`–`203`), Shutters & Tandem Hardware (`SD-KIT-204`), Sliding, Hinged & Walk-In Wardrobes (`SD-WRD-205`–`207`)
+- Doors & Windows (`/products/doors-and-windows`): WPC Doors (`SD-DRW-301`), Solid Wood Main Doors (`SD-DRW-302`), uPVC & Slim Aluminium Windows (`SD-DRW-303`, `SD-DRW-304`), Biometric Smart Locks (`SD-DRW-305`)
+- Wall & Luxury Paneling (`/products/wall-paneling`): WPC Fluted Panels (`SD-WAL-401`), Book-Matched Marble & Backlit Onyx (`SD-WAL-402`), Acoustic Veneer Panels (`SD-WAL-403`)
+- Ceiling Designs (`/products/ceiling-designs`): Gypsum Cove, Wooden Slat & Translucent Stretch Ceilings (`SD-CEL-501`–`503`)
+- Flooring & Surfaces (`/products/flooring-and-surfaces`): Italian Marble, SPC Waterproof Planks & Quartz Countertops (`SD-FLR-601`–`603`)
+- Lighting & Furnishings (`/products/lighting-and-furnishings`): 48V Magnetic Tracks, Dining Chandeliers & Motorized Curtains (`SD-LGT-701`–`703`)
+- Direct China Imports (`/imports`): 7 Collections, 45 Models (`SD-IMP-801`–`804`)
 
-## Official Profiles
-- Google Profile: https://share.google/Cl3nEEJNc7ffvudyD
-- Instagram: https://www.instagram.com/spacedezain/
-- IndiaMART: https://www.indiamart.com/company/188303013/
-- Grexa: https://space-dezain-best.grexa.site/
+## Corporate Clients
+Completed office furniture and commercial interior work for Tata Motors, Bajaj Auto, Voltas, Greenply, Parle, Nestlé, Interarch, Minda Industries, and Endurance.
+
+## Key Pages
+- Home: https://spacedezain.com/
+- About Us: https://spacedezain.com/about-us
+- Services Hub: https://spacedezain.com/services
+- Product Showroom: https://spacedezain.com/products
+- Luxurious Import from China: https://spacedezain.com/imports
+- Manufacturing Plant: https://spacedezain.com/manufacturing
+- Projects Portfolio: https://spacedezain.com/projects
+- Process: https://spacedezain.com/our-process
+- FAQs: https://spacedezain.com/faqs
+- Photo & Video Gallery: https://spacedezain.com/photos
+- Contact & Floor Plan Upload: https://spacedezain.com/contact
