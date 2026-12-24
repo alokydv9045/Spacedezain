@@ -58,6 +58,9 @@ export const metadata: Metadata = {
     "SpaceDezain",
     "spacedezain",
     "spacedezain.com",
+    "Space Dezain Rudrapur",
+    "interior designer in Rudrapur",
+    "turnkey interior design Rudrapur 70 km radius",
     "Space Dezain Bareilly",
     "interior designer in Bareilly",
     "modular kitchen manufacturer Bareilly",
@@ -118,9 +121,15 @@ const localBusinessSchema = {
       "@type": ["HomeAndConstructionBusiness", "GeneralContractor", "InteriorDesigner", "FurnitureStore", "Organization"],
       "@id": `${SITE_CONFIG.url}/#business`,
       name: SITE_CONFIG.name,
-      alternateName: ["SpaceDezain", "spacedezain.com", "Space Dezain Bareilly", "Space Dezain Turnkey Interiors"],
+      alternateName: [
+        "SpaceDezain",
+        "spacedezain.com",
+        "Space Dezain Rudrapur",
+        "Space Dezain Bareilly",
+        "Space Dezain Turnkey Interiors",
+      ],
       disambiguatingDescription:
-        "Space Dezain (www.spacedezain.com) is an independent turnkey interior design, civil construction, and in-house modular furniture manufacturing firm headquartered in Bareilly, Uttar Pradesh, India, led by Interior Designer Vivek Gupta — distinct from similarly named studios in Bengaluru.",
+        "Space Dezain (www.spacedezain.com) is an independent turnkey interior design, civil construction, and all-kinds custom furniture manufacturing firm headquartered in Rudrapur, Uttarakhand, India—serving Rudrapur and a 70 km radius (Haldwani, Pantnagar, Kashipur, Kichha, Sitarganj, Bazpur, Gadarpur, Bilaspur, Rampur & Bareilly, where its in-house manufacturing plant is located), led by Interior Designer Vivek Gupta.",
       foundingDate: "2011",
       url: SITE_CONFIG.url,
       founder: {
@@ -165,8 +174,8 @@ const localBusinessSchema = {
       ],
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 28.367,
-        longitude: 79.4304,
+        latitude: 28.9875,
+        longitude: 79.4141,
       },
       knowsAbout: [
         "Turnkey Interior Design & Civil Construction",
@@ -203,8 +212,8 @@ const localBusinessSchema = {
       address: {
         "@type": "PostalAddress",
         streetAddress: SITE_CONFIG.address,
-        addressLocality: "Bareilly",
-        addressRegion: "Uttar Pradesh",
+        addressLocality: "Rudrapur",
+        addressRegion: "Uttarakhand",
         addressCountry: "IN",
       },
       department: {

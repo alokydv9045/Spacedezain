@@ -139,7 +139,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     seoTitle: "Turnkey Interior Design & Construction",
     seoDescription:
-      "Turnkey interior design & civil construction backed by 15 years experience, in-house engineers, and direct Bareilly factory manufacturing.",
+      "Turnkey interior design & civil construction across Rudrapur (70 km radius) and Bareilly, backed by 15 years experience, in-house engineers, and direct factory manufacturing.",
     keywords: [
       "turnkey interior design and construction",
       "home construction and interior company",
@@ -172,7 +172,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     seoTitle: "Full House Interior Design & Furniture",
     seoDescription:
-      "Design and furnish your 2BHK, 3BHK, or villa with Space Dezain's in-house designers and Bareilly custom furniture manufacturing plant.",
+      "Design and furnish your 2BHK, 3BHK, or villa across Rudrapur (70 km radius) and Bareilly with Space Dezain's in-house designers and custom furniture manufacturing plant.",
     keywords: [
       "full house interior design",
       "complete home interior designer",

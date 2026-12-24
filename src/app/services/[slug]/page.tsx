@@ -99,7 +99,7 @@ async function ServiceDetailContent({
               {svc.overview}
             </p>
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-xs text-[var(--text-muted)] leading-relaxed">
-              <strong className="text-[var(--plum-700)]">Quick Answer:</strong> Executed under Space Dezain&apos;s single-window model by in-house civil engineers and designers with direct factory manufacturing ({svc.timeline} · {svc.priceRange}) across Bareilly, Uttar Pradesh, Uttarakhand, and Delhi NCR.
+              <strong className="text-[var(--plum-700)]">Quick Answer:</strong> Executed under Space Dezain&apos;s single-window model by in-house civil engineers and designers with direct all-kinds factory manufacturing ({svc.timeline} · {svc.priceRange}) across Rudrapur (70 km radius — Haldwani, Pantnagar, Kashipur, Kichha, Sitarganj, Bazpur, Rampur) and Bareilly.
             </div>
             <div className="flex flex-wrap gap-4 pt-2">
               <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold">
@@ -219,10 +219,10 @@ async function ServiceDetailContent({
               Where We Deliver
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              Turnkey civil teams and factory-built installations dispatched from Bareilly across:
+              Turnkey civil teams and factory-built installations serving Rudrapur &amp; a 70 km radius:
             </p>
             <p className="text-xs font-semibold text-[var(--plum-900)] leading-relaxed">
-              Bareilly · Haldwani · Rudrapur · Nainital · Moradabad · Rampur · Lucknow · Delhi NCR · Pan-India Commercial Fit-Outs
+              Rudrapur · Haldwani · Pantnagar · Kashipur · Kichha · Sitarganj · Bazpur · Gadarpur · Bilaspur · Rampur · Bareilly
             </p>
           </div>
         </div>

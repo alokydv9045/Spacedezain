@@ -10,7 +10,7 @@ import { SITE_CONFIG } from "@/lib/utils";
 export const metadata = buildPageMetadata({
   title: "About Us — 15 Years Turnkey Design & Plant",
   description:
-    "15 years of turnkey interior design & civil engineering in Bareilly, led by Vivek Gupta, with our own modular kitchen and furniture plant.",
+    "15 years of turnkey interior design & civil engineering across Rudrapur (70 km radius) and Bareilly, led by Vivek Gupta, with our own all-kinds manufacturing plant.",
   path: "/about-us",
   keywords: [
     "about Space Dezain",

@@ -9,7 +9,7 @@ import { SITE_CONFIG } from "@/lib/utils";
 export const metadata = buildPageMetadata({
   title: "Our Process — 6-Step Turnkey Execution",
   description:
-    "See how Space Dezain's civil engineers, designers, and Bareilly plant deliver turnkey residential and commercial interiors in 6 clear steps.",
+    "See how Space Dezain's civil engineers, designers, and Bareilly plant deliver turnkey residential and commercial interiors across Rudrapur (70 km radius) and Bareilly in 6 clear steps.",
   path: "/our-process",
   keywords: [
     "turnkey interior execution process",

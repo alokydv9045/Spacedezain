@@ -28,6 +28,8 @@ export function buildPageMetadata({
     description,
     keywords: [
       "Space Dezain",
+      "Space Dezain Rudrapur",
+      "interior designer in Rudrapur",
       "Space Dezain Bareilly",
       "turnkey interior design and construction",
       "in-house modular kitchen manufacturer",
