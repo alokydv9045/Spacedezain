@@ -1249,6 +1249,39 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     factoryLeadTime: "12 – 18 Days",
     customSizing: "Full wall headboard & conference paneling grids",
   },
+  {
+    slug: "uv-marble-pvc-wall-panel",
+    sku: "SD-WAL-404",
+    name: "UV Marble Sheet & Gloss Acrylic Wall Panels",
+    groupId: "wall-everyday",
+    availability: "Ready Stock",
+    variants: ["4×8 ft High-Gloss", "9.5 ft Seamless", "Brass T-Profile Grid"],
+    productSummary:
+      "Waterproof high-gloss UV marble sheets finished with slim brushed-brass T-profile trims for seamless book-matched TV feature walls and lobbies.",
+    image: "/images/catalog/wall-paneling/uv-marble-panel.jpg",
+    highlights: ["Waterproof & termite-proof rigid PVC/SPC sheet", "Book-matched high-gloss marble veins", "Slim brushed-brass T-profile joinery"],
+    coreMaterial: "High-Density PVC / SPC UV-Coated Sheet",
+    finishOptions: "High-Gloss Marble, Warm Gold Vein, Matte Stone",
+    hardwareAndFit: "High-grab neutral adhesive + anodized brass T-trims",
+    factoryLeadTime: "4 – 7 Days (Installed)",
+    customSizing: "4×8 ft standard & custom cut TV/foyer panels",
+  },
+  {
+    slug: "classic-wall-molding-boiserie",
+    sku: "SD-WAL-405",
+    name: "Classic PU Wall Molding & Boiserie Panelling",
+    groupId: "wall-finishes",
+    variants: ["Symmetric Frame Grid", "With Brass Sconces", "Full-Height Wainscot"],
+    productSummary:
+      "Precision architectural PU wall moulding and boiserie frame panels sprayed in smooth matte acrylic or PU emulsion for refined drawing rooms and bedrooms.",
+    image: "/images/catalog/wall-paneling/pu-wall-molding.jpg",
+    highlights: ["Moisture-safe high-density PU moulding profiles", "Laser-aligned symmetric geometric wall frames", "Seamless spray-painted matte wall integration"],
+    coreMaterial: "High-Density Polyurethane (PU) Moulding + HDHMR",
+    finishOptions: "Matte Ivory, Warm Greige, Satin PU Paint",
+    hardwareAndFit: "Mitre-jointed adhesive & micro-pin fixing with seamless putty finish",
+    factoryLeadTime: "7 – 12 Days",
+    customSizing: "Custom grid proportions for drawing rooms & foyers",
+  },
 
   // Ceiling Designs
   {
@@ -1312,6 +1345,38 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     factoryLeadTime: "12 – 18 Days",
     customSizing: "Custom geometric grids for lobbies, salons & kitchens",
   },
+  {
+    slug: "coffered-wooden-beam-ceiling",
+    sku: "SD-CEL-504",
+    name: "Architectural Coffered & Wooden Beam Ceiling",
+    groupId: "ceil-false",
+    variants: ["Symmetrical Coffers", "Walnut Beam Grid", "Integrated Cove LED"],
+    productSummary:
+      "Symmetrical recessed coffered false ceiling combining matte gypsum trays, warm walnut wooden beams, concealed linear LED coves, and matte downlights.",
+    image: "/images/catalog/ceilings/coffered-beam-ceiling.jpg",
+    highlights: ["Deep architectural coffer shadow geometry", "Warm walnut veneer or WPC beam accents", "Concealed perimeter LED coves & downlight cutouts"],
+    coreMaterial: "Moisture-Resistant Gypsum + Solid/WPC Walnut Beams",
+    finishOptions: "Matte Off-White, Natural Walnut Veneer, Satin PU",
+    hardwareAndFit: "Heavy-duty GI ceiling suspension with acoustic isolation",
+    factoryLeadTime: "14 – 22 Days",
+    customSizing: "Living halls, formal dining bays & double-height lounges",
+  },
+  {
+    slug: "acoustic-baffle-ceiling",
+    sku: "SD-CEL-505",
+    name: "Acoustic Suspended Baffle & Grid Ceiling",
+    groupId: "ceil-accents",
+    variants: ["Matte Oak Baffles", "Dark Plenum Grid", "Linear LED Infill"],
+    productSummary:
+      "Parallel vertical acoustic PET/timber baffles suspended cleanly from a dark plenum with slender linear LED pendants for echo-free offices and studios.",
+    image: "/images/catalog/ceilings/acoustic-baffle-ceiling.jpg",
+    highlights: ["High NRC sound absorption for commercial clarity", "Sleek parallel vertical matte oak baffles", "Integrated slender linear pendant lighting slots"],
+    coreMaterial: "Acoustic PET Felt / Timber Baffle + Powder-Coated Rail",
+    finishOptions: "Matte Oak, Warm Walnut, Charcoal Acoustic Felt",
+    hardwareAndFit: "Height-adjustable stainless steel wire suspension system",
+    factoryLeadTime: "12 – 18 Days",
+    customSizing: "Executive offices, boardrooms, salons & studio receptions",
+  },
 
   // Flooring & Surfaces
   {
@@ -1371,6 +1436,38 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     hardwareAndFit: "Undermount sink support brackets & silicone sealing",
     factoryLeadTime: "7 – 12 Days",
     customSizing: "Kitchen worktops, vanity counters & island waterfalls",
+  },
+  {
+    slug: "terrazzo-seamless-flooring",
+    sku: "SD-FLR-604",
+    name: "Seamless Terrazzo & Micro-Topping Epoxy Flooring",
+    groupId: "floor-main",
+    variants: ["Warm Beige Terrazzo", "Terracotta Chip Mix", "Brass Divider Inlay"],
+    productSummary:
+      "Joint-free poured terrazzo flooring blended with warm beige, terracotta, and cream marble aggregate chips, finished with fine brushed brass divider strips.",
+    image: "/images/catalog/flooring/terrazzo-seamless-floor.jpg",
+    highlights: ["Monolithic seamless finish with zero grout lines", "Custom marble chip & warm earth-tone aggregate mix", "Fine brushed brass expansion divider inlays"],
+    coreMaterial: "Resin-Bound Terrazzo / Cementitious Marble Aggregate",
+    finishOptions: "Satin Matte Honed, Low-Sheen Sealed, High-Gloss",
+    hardwareAndFit: "Screed levelling, brass strip layout & diamond grinding",
+    factoryLeadTime: "12 – 20 Days",
+    customSizing: "Luxury foyers, boutique salons, cafés & open residences",
+  },
+  {
+    slug: "herringbone-engineered-wood-flooring",
+    sku: "SD-FLR-605",
+    name: "Herringbone Engineered Oak Hardwood Flooring",
+    groupId: "floor-main",
+    variants: ["Classic Herringbone", "Chevron European Oak", "Natural Oil Matte"],
+    productSummary:
+      "Genuine European oak top-layer engineered hardwood milled in crisp herringbone planks with multi-ply birch stability core and natural matte oil finish.",
+    image: "/images/catalog/flooring/herringbone-oak-floor.jpg",
+    highlights: ["Real European oak veneer wear layer", "Multi-ply stable engineered core for Indian climates", "Timeless herringbone & chevron architectural pattern"],
+    coreMaterial: "Engineered Multi-Ply Birch + European Oak Top Layer",
+    finishOptions: "Natural Oiled Matte, Smoked Oak, Brushed Warm Honey",
+    hardwareAndFit: "Precision tongue-and-groove glue-down over levelled sub-floor",
+    factoryLeadTime: "7 – 14 Days",
+    customSizing: "Master suites, dressing lounges & executive cabins",
   },
 
   // Lighting & Furnishings

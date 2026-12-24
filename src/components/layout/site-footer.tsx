@@ -114,13 +114,6 @@ export function SiteFooter() {
                   <strong className="text-white">Plant Address:</strong> {SITE_CONFIG.plantAddress}
                 </span>
               </p>
-              <p className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-[var(--gold-500)] shrink-0 mt-0.5" />
-                <span>
-                  <strong className="text-white">Service Area ({SITE_CONFIG.serviceRadius}):</strong>{" "}
-                  {SITE_CONFIG.serviceCities}
-                </span>
-              </p>
               <p className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 text-[var(--gold-500)] shrink-0" />
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -148,11 +141,11 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Col 2: Consultation & Factory Visit */}
+          {/* Col 2: Consultation & Site Visit */}
           <div className="lg:col-span-3 space-y-4">
             <div>
               <h3 className="text-sm font-semibold text-white pb-1.5 border-b-2 border-[var(--gold-500)] inline-block font-sans">
-                Consultation &amp; Plant Visit
+                Consultation &amp; Site Visit
               </h3>
             </div>
 
@@ -268,7 +261,7 @@ export function SiteFooter() {
             </Link>
             <span>·</span>
             <Link href="/manufacturing" className="hover:text-white transition-colors">
-              Book Factory Visit
+              Manufacturing Plant
             </Link>
             <span>·</span>
             <Link href="/privacy-policy" className="hover:text-white transition-colors">

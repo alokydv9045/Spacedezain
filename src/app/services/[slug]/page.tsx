@@ -4,12 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Clock, Factory } from "lucide-react";
-import { LEGACY_SERVICE_REDIRECTS, PROJECTS, SERVICES } from "@/data/site-data";
+import { LEGACY_SERVICE_REDIRECTS, SERVICES } from "@/data/site-data";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
+import { ServiceGalleryGrid } from "@/components/services/service-gallery-grid";
 import { CorporateClientsStrip } from "@/components/home/corporate-clients-strip";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildPageMetadata, buildServiceJsonLd } from "@/lib/seo";
-import { SITE_CONFIG } from "@/lib/utils";
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -48,22 +48,6 @@ async function ServiceDetailContent({
   const svc = SERVICES.find((s) => s.slug === slug);
   if (!svc) notFound();
 
-  const related = PROJECTS.slice(0, 3);
-  const serviceFaqs = [
-    {
-      q: `How does Space Dezain execute ${svc.title} without middlemen?`,
-      a: `Space Dezain handles design, civil engineering, and factory manufacturing in-house at our Bareilly plant, eliminating third-party vendor commissions and delivering single-window coordination (${svc.timeline}).`,
-    },
-    {
-      q: `What is the typical timeline and pricing for ${svc.title}?`,
-      a: `Typical execution takes ${svc.timeline} with transparent factory-direct scoping (${svc.priceRange}) finalized after reviewing your floor plan or plot size.`,
-    },
-    {
-      q: `Can I inspect materials or visit the factory before confirming ${svc.title}?`,
-      a: `Yes. You can book a free consultation at our studio (${SITE_CONFIG.address}) or tour our manufacturing facility (${SITE_CONFIG.plantAddress}) to inspect boards, hardware, and finishes firsthand.`,
-    },
-  ];
-
   const serviceSchema = buildServiceJsonLd({
     name: svc.title,
     description: svc.overview,
@@ -72,7 +56,7 @@ async function ServiceDetailContent({
     image: svc.image,
     priceRange: `${svc.priceRange} · ${svc.timeline}`,
     subServices: svc.subServices,
-    faqs: serviceFaqs,
+    faqs: svc.faqs,
   });
 
   return (
@@ -99,7 +83,7 @@ async function ServiceDetailContent({
               {svc.overview}
             </p>
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-xs text-[var(--text-muted)] leading-relaxed">
-              <strong className="text-[var(--plum-700)]">Quick Answer:</strong> Executed under Space Dezain&apos;s single-window model by in-house civil engineers and designers with direct all-kinds factory manufacturing ({svc.timeline} · {svc.priceRange}) across Rudrapur (70 km radius — Haldwani, Pantnagar, Kashipur, Kichha, Sitarganj, Bazpur, Rampur) and Bareilly.
+              <strong className="text-[var(--plum-700)]">Quick Answer:</strong> {svc.quickAnswer}
             </div>
             <div className="flex flex-wrap gap-4 pt-2">
               <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold">
@@ -158,50 +142,25 @@ async function ServiceDetailContent({
           </div>
         </div>
 
-        {/* Related Projects */}
-        <div className="space-y-6">
-          <h2 className="font-editorial text-3xl font-bold text-[var(--text)]">
-            Selected Turnkey Executions
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {related.map((p) => (
-              <Link
-                key={p.slug}
-                href={`/projects/${p.slug}`}
-                className="group rounded-2xl border border-[var(--border)] overflow-hidden bg-[var(--surface)] hover:border-[var(--plum-300)] hover:shadow-md transition-all"
-              >
-                <div className="relative h-52 w-full">
-                  <Image
-                    src={p.image}
-                    alt={p.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-5">
-                  <p className="text-xs text-[var(--gold-700)] font-semibold">{p.scopeLabel}</p>
-                  <h3 className="font-editorial text-xl font-bold text-[var(--text)] mt-1">
-                    {p.title}
-                  </h3>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
+        {/* Strictly Relevant Multi-Image Gallery */}
+        <ServiceGalleryGrid
+          title={svc.galleryTitle}
+          subtitle={`Curated ${svc.title.toLowerCase()} finishes, layouts, and execution highlights by Space Dezain.`}
+          images={svc.galleryImages}
+        />
 
         {svc.slug === "office-and-commercial-interiors" && (
           <CorporateClientsStrip compact />
         )}
 
-        {/* AEO Service FAQs & Regional Service Coverage */}
+        {/* Service-Specific FAQs & Regional Coverage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
           <div className="lg:col-span-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-5">
             <h2 className="font-editorial text-2xl font-bold text-[var(--text)]">
               Frequently Asked Questions — {svc.title}
             </h2>
             <dl className="space-y-4">
-              {serviceFaqs.map((faq) => (
+              {svc.faqs.map((faq) => (
                 <div key={faq.q} className="border-b border-[var(--border)] pb-4 last:border-b-0 last:pb-0">
                   <dt className="text-sm font-bold text-[var(--text)]">{faq.q}</dt>
                   <dd className="mt-1.5 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
@@ -213,17 +172,17 @@ async function ServiceDetailContent({
           </div>
           <div className="lg:col-span-4 rounded-2xl border border-[var(--border)] bg-[var(--plum-50)]/60 p-6 sm:p-8 space-y-3">
             <p className="text-xs font-bold uppercase tracking-widest text-[var(--gold-700)]">
-              Regional Execution Coverage
+              Single-Window Delivery
             </p>
             <h2 className="font-editorial text-xl font-bold text-[var(--text)]">
-              Where We Deliver
+              {svc.title}
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              Turnkey civil teams and factory-built installations serving Rudrapur &amp; a 70 km radius:
+              Dedicated 2D/3D planning, factory-direct manufacturing, and on-time installation across entire Uttar Pradesh &amp; Uttarakhand.
             </p>
-            <p className="text-xs font-semibold text-[var(--plum-900)] leading-relaxed">
-              Rudrapur · Haldwani · Pantnagar · Kashipur · Kichha · Sitarganj · Bazpur · Gadarpur · Bilaspur · Rampur · Bareilly
-            </p>
+            <div className="pt-2">
+              <ServiceQuoteButton label="Get Free Quote" context={`Service Sidebar: ${svc.title}`} />
+            </div>
           </div>
         </div>
       </div>

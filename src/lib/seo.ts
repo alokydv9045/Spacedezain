@@ -19,9 +19,12 @@ export function buildPageMetadata({
   path,
   keywords = [],
   image = "/opengraph-image",
-  modifiedTime = "2026-12-19T00:00:00.000Z",
+  modifiedTime = "2026-12-25T00:00:00.000Z",
 }: MetadataInput): Metadata {
   const canonicalUrl = path === "/" ? SITE_CONFIG.url : `${SITE_CONFIG.url}${path}`;
+  const socialTitle = title.includes(SITE_CONFIG.name)
+    ? title
+    : `${title} | ${SITE_CONFIG.name}`;
 
   return {
     title,
@@ -43,7 +46,7 @@ export function buildPageMetadata({
       "article:modified_time": modifiedTime,
     },
     openGraph: {
-      title: `${title} | ${SITE_CONFIG.name}`,
+      title: socialTitle,
       description,
       url: canonicalUrl,
       siteName: SITE_CONFIG.name,
@@ -58,7 +61,7 @@ export function buildPageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | ${SITE_CONFIG.name}`,
+      title: socialTitle,
       description,
       images: [image],
     },
@@ -244,15 +247,16 @@ export function buildServiceJsonLd({
         image: `${SITE_CONFIG.url}${image}`,
         provider: { "@id": `${SITE_CONFIG.url}/#business` },
         areaServed: [
-          { "@type": "City", name: "Rudrapur" },
-          { "@type": "City", name: "Haldwani" },
-          { "@type": "City", name: "Kashipur" },
-          { "@type": "City", name: "Pantnagar" },
-          { "@type": "City", name: "Kichha" },
-          { "@type": "City", name: "Sitarganj" },
-          { "@type": "City", name: "Bareilly" },
-          { "@type": "State", name: "Uttarakhand" },
           { "@type": "State", name: "Uttar Pradesh" },
+          { "@type": "State", name: "Uttarakhand" },
+          { "@type": "City", name: "Rudrapur" },
+          { "@type": "City", name: "Bareilly" },
+          { "@type": "City", name: "Haldwani" },
+          { "@type": "City", name: "Dehradun" },
+          { "@type": "City", name: "Kashipur" },
+          { "@type": "City", name: "Lucknow" },
+          { "@type": "City", name: "Moradabad" },
+          { "@type": "City", name: "Rampur" },
         ],
         ...(priceRange
           ? {
@@ -298,6 +302,8 @@ export function buildCategoryProductsJsonLd({
   path: string;
   items: {
     name: string;
+    sku?: string;
+    url?: string;
     image: string;
     description: string;
     material: string;
@@ -326,6 +332,8 @@ export function buildCategoryProductsJsonLd({
             item: {
               "@type": "Product",
               name: entry.name,
+              ...(entry.sku ? { sku: entry.sku } : {}),
+              ...(entry.url ? { url: entry.url } : {}),
               description: entry.description,
               image: `${SITE_CONFIG.url}${entry.image}`,
               category: categoryName,

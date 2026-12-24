@@ -211,6 +211,16 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     category: "Living & Dining",
   },
   {
+    src: "/images/living-and-dining/residence-dining-marble.jpg",
+    title: "Calacatta Marble 6-Seater Dining Room & Brass Pendant",
+    category: "Living & Dining",
+  },
+  {
+    src: "/images/living-and-dining/residence-living-lounge.jpg",
+    title: "Contemporary Marble & Fluted Walnut Living Lounge",
+    category: "Living & Dining",
+  },
+  {
     src: "/images/living-and-dining/01-dining-staircase-window-wide-view.jpeg",
     title: "Dining & Staircase Bay — Wide Architectural View",
     category: "Living & Dining",
@@ -300,7 +310,12 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     category: "Ceilings & Lighting",
   },
 
-  // Foyers & Wall Panels (8)
+  // Foyers & Wall Panels (9)
+  {
+    src: "/images/foyer-hall-and-panels/residence-foyer-entry.jpg",
+    title: "Fluted Walnut Double-Door Foyer & Alabaster Sconces",
+    category: "Foyers & Wall Panels",
+  },
   {
     src: "/images/foyer-hall-and-panels/double-height-foyer-crystal-chandelier-3d-wall.jpeg",
     title: "Double-Height Crystal Chandelier & 3D Backlit Wall",
@@ -342,7 +357,17 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     category: "Foyers & Wall Panels",
   },
 
-  // Exteriors & Entrances (7)
+  // Exteriors & Entrances (9)
+  {
+    src: "/images/exteriors-and-entrances/villa-elevation-daylight.jpg",
+    title: "Contemporary Villa Daylight Elevation & Teakwood Fins",
+    category: "Exteriors & Entrances",
+  },
+  {
+    src: "/images/exteriors-and-entrances/villa-terrace-pergola.jpg",
+    title: "Villa Rooftop Terrace Pergola & Firepit Lounge",
+    category: "Exteriors & Entrances",
+  },
   {
     src: "/images/exteriors-and-entrances/modern-villa-exterior-facade-glass-balcony-dusk.jpeg",
     title: "Contemporary Villa Facade & Glass Balcony at Dusk",
@@ -437,6 +462,16 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     category: "Foyers & Wall Panels",
   },
   {
+    src: "/images/catalog/wall-paneling/uv-marble-panel.jpg",
+    title: "High-Gloss UV Marble Wall Sheet with Brass T-Profile Trims",
+    category: "Foyers & Wall Panels",
+  },
+  {
+    src: "/images/catalog/wall-paneling/pu-wall-molding.jpg",
+    title: "Classic Warm-Ivory PU Wall Molding & Boiserie Drawing Room",
+    category: "Foyers & Wall Panels",
+  },
+  {
     src: "/images/catalog/ceilings/wooden-slat-ceiling.jpg",
     title: "Teak Wooden Slat False Ceiling with Recessed Linear LEDs",
     category: "Ceilings & Lighting",
@@ -447,9 +482,29 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     category: "Ceilings & Lighting",
   },
   {
+    src: "/images/catalog/ceilings/coffered-beam-ceiling.jpg",
+    title: "Architectural Coffered Ceiling with Walnut Wooden Beams",
+    category: "Ceilings & Lighting",
+  },
+  {
+    src: "/images/catalog/ceilings/acoustic-baffle-ceiling.jpg",
+    title: "Acoustic Matte Oak Suspended Baffle Ceiling & Linear LEDs",
+    category: "Ceilings & Lighting",
+  },
+  {
     src: "/images/catalog/flooring/italian-marble-floor.jpg",
     title: "Book-Matched Italian Statuario Marble Flooring with Brass Inlay",
     category: "Foyers & Wall Panels",
+  },
+  {
+    src: "/images/catalog/flooring/terrazzo-seamless-floor.jpg",
+    title: "Seamless Warm Terrazzo Flooring with Brass Divider Strips",
+    category: "Foyers & Wall Panels",
+  },
+  {
+    src: "/images/catalog/flooring/herringbone-oak-floor.jpg",
+    title: "Herringbone Engineered European Oak Hardwood Flooring",
+    category: "Bedrooms & Suites",
   },
   {
     src: "/images/catalog/flooring/quartz-countertop.jpg",
@@ -485,6 +540,31 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     src: "/images/factory/factory-upholstery-sofa-workshop.jpeg",
     title: "In-House Custom Sofa & Upholstery Workshop Bay",
     category: "Manufacturing Plant",
+  },
+  {
+    src: "/images/salon-and-spa/salon-styling-stations.jpg",
+    title: "Luxury Hair Salon Arched Backlit Mirrors & Styling Consoles",
+    category: "Offices & Commercial",
+  },
+  {
+    src: "/images/salon-and-spa/salon-reception-lounge.jpg",
+    title: "Curved Marble Salon & Spa Reception Desk & Waiting Lounge",
+    category: "Offices & Commercial",
+  },
+  {
+    src: "/images/salon-and-spa/spa-treatment-room.jpg",
+    title: "Wellness Spa & Aesthetic Treatment Room with Timber Slats",
+    category: "Offices & Commercial",
+  },
+  {
+    src: "/images/salon-and-spa/salon-wash-station.jpg",
+    title: "Modern Salon Hair Wash & Shampoo Wet Zone",
+    category: "Offices & Commercial",
+  },
+  {
+    src: "/images/salon-and-spa/salon-pedicure-studio.jpg",
+    title: "Boutique Bridal Vanity & Velvet Pedicure Studio",
+    category: "Offices & Commercial",
   },
 
   // Product Catalogue Highlights (25 Unique Studio & Interior Shots)

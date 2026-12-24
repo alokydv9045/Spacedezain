@@ -38,6 +38,11 @@ const nextConfig: NextConfig = {
       { source: "/materials", destination: "/products", permanent: true },
       { source: "/faq", destination: "/faqs", permanent: true },
       { source: "/how-we-work", destination: "/our-process", permanent: true },
+      {
+        source: "/services/kitchen-design-services",
+        destination: "/services/modular-kitchen-design",
+        permanent: true,
+      },
     ];
   },
   turbopack: {

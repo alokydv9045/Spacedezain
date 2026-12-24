@@ -28,7 +28,7 @@ const ConversionSections = dynamic(
 const homeBaseMeta = buildPageMetadata({
   title: "Space Dezain — Turnkey Interiors, Plant & China Imports",
   description:
-    "Space Dezain delivers turnkey interiors, civil construction, all-kinds modular kitchen and furniture manufacturing, and direct China imports across Rudrapur and Bareilly.",
+    "Space Dezain delivers turnkey interiors, civil construction, all-kinds modular kitchen and furniture manufacturing, and direct China imports across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand.",
   path: "/",
   keywords: [
     "Space Dezain Rudrapur",
@@ -59,7 +59,7 @@ const homepageSchema = {
       url: SITE_CONFIG.url,
       name: "Space Dezain — Turnkey Interiors, Plant & China Imports",
       description:
-        "Space Dezain (spacedezain.com) is a turnkey interior design, civil construction, all-kinds custom furniture & modular kitchen manufacturing firm in Rudrapur, Uttarakhand (serving a 70 km radius) and Bareilly, led by Vivek Gupta.",
+        "Space Dezain (spacedezain.com) is a turnkey interior design, civil construction, all-kinds custom furniture & modular kitchen manufacturing firm headquartered in Rudrapur, Uttarakhand, serving entire Uttar Pradesh and Uttarakhand, led by Vivek Gupta.",
       isPartOf: { "@id": `${SITE_CONFIG.url}/#website` },
       about: { "@id": `${SITE_CONFIG.url}/#business` },
       speakable: buildSpeakableSpec(["h1", "[data-aeo-summary]"]),

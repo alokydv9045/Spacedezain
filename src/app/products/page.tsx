@@ -3,7 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { CatalogExplorer } from "@/components/catalog/catalog-explorer";
 import { JsonLd } from "@/components/seo/json-ld";
-import { PRODUCT_CATEGORY_PAGES, getProductsByCategorySlug } from "@/data/catalog-data";
+import {
+  PRODUCT_CATEGORY_PAGES,
+  PRODUCT_ITEMS,
+  getProductsByCategorySlug,
+} from "@/data/catalog-data";
 import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -40,13 +44,13 @@ export default function ProductsHubPage() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-3">
             <span className="text-micro text-[var(--gold-700)]">
-              36 Architectural &amp; Furniture Products · 7 Categories
+              {PRODUCT_ITEMS.length} Architectural &amp; Furniture Products · {PRODUCT_CATEGORY_PAGES.length} Categories
             </span>
             <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
               Product Showroom &amp; Material Catalogue
             </h1>
             <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
-              Explore physical furniture pieces, modular kitchens, wardrobes, waterproof doors, uPVC windows, fluted wall panels, false ceilings, flooring, and architectural lighting—manufactured in-house at our Bareilly plant and delivered across Rudrapur (70 km radius) and Bareilly with SKU specs, size options, finishes, and side-by-side comparison.
+              Explore physical furniture pieces, modular kitchens, wardrobes, waterproof doors, uPVC windows, fluted wall panels, false ceilings, flooring, and architectural lighting—manufactured in-house at our Bareilly plant and delivered across entire Uttar Pradesh and Uttarakhand with SKU specs, size options, finishes, and side-by-side comparison.
             </p>
           </div>
         </div>

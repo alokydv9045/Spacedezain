@@ -221,7 +221,7 @@ const patchSchema = z.object({
   status: z.enum(["New", "Contacted", "Quoted", "Won", "Lost"]).optional(),
   notes: z.string().max(1000).optional(),
   visitType: z
-    .enum(["Free Consultation", "Factory Visit", "Site Visit"])
+    .enum(["Free Consultation", "Site Visit"])
     .optional(),
   preferredDate: z.string().max(30).optional(),
   preferredSlot: z.string().max(30).optional(),

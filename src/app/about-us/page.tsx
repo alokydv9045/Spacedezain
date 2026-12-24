@@ -10,7 +10,7 @@ import { SITE_CONFIG } from "@/lib/utils";
 export const metadata = buildPageMetadata({
   title: "About Us — 15 Years Turnkey Design & Plant",
   description:
-    "15 years of turnkey interior design & civil engineering across Rudrapur (70 km radius) and Bareilly, led by Vivek Gupta, with our own all-kinds manufacturing plant.",
+    "15 years of turnkey interior design & civil engineering across entire Uttar Pradesh and Uttarakhand, led by Vivek Gupta, with our own all-kinds manufacturing plant.",
   path: "/about-us",
   keywords: [
     "about Space Dezain",
@@ -31,17 +31,20 @@ const ENGINEERING_AND_PLANT = [
     icon: Factory,
     role: "Direct Manufacturing",
     title: "In-House Manufacturing Plant",
-    bio: "We manufacture modular kitchens, wardrobes, and full custom furniture under our own roof—removing middlemen and vendor commissions so your budget stays easy to manage.",
+    bio: "We manufacture modular kitchens, wardrobes, and all kinds of furniture under our own roof—removing middlemen and vendor commissions so every project is properly completed on time.",
   },
 ];
 
 const DESIGN_DISCIPLINES = [
+  "2D & 3D Designing",
+  "Turnkey Projects",
   "Spatial Ergonomics",
   "Wall Paneling",
   "False Ceilings",
   "Flooring & Surfaces",
   "Architectural Lighting",
-  "Custom Furniture",
+  "Windows & Elevations",
+  "All Kinds of Furniture",
 ];
 
 const aboutSchema = {
@@ -84,10 +87,10 @@ export default function AboutUsPage() {
               We shape what you imagine
             </h1>
             <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
-              Space Dezain is a turnkey interior design and construction firm backed by 15 years of industry experience and a dedicated in-house team of qualified civil engineers and experienced designers—operating across Rudrapur (70 km radius) and Bareilly. From structural layouts and exterior elevations to wall paneling, false ceilings, flooring, and custom joinery, every stage runs smoothly under one roof.
+              Space Dezain is a turnkey interior design and construction firm backed by 15 years of industry experience and a dedicated in-house team of qualified civil engineers and experienced designers—serving entire Uttar Pradesh and Uttarakhand. From structural layouts and exterior elevations to wall paneling, false ceilings, flooring, and custom joinery, every stage runs smoothly under one roof.
             </p>
             <p className="text-base text-[var(--text-muted)] leading-relaxed">
-              Alongside deep knowledge of thousands of interior materials, we operate our own Bareilly manufacturing plant for all kinds of custom manufacturing—modular kitchens, wardrobes, sofas, beds, doors, and commercial fixtures—and we also directly import premium furniture and designer lighting from China, handling everything from supply to complete on-site installation across Rudrapur, Haldwani, Kashipur, Pantnagar, Kichha, Sitarganj, Rampur, and Bareilly.
+              Alongside deep knowledge of thousands of interior materials, we operate our own Bareilly manufacturing plant for all kinds of custom manufacturing—modular kitchens, wardrobes, sofas, beds, doors, and commercial fixtures—and we also directly import premium furniture and designer lighting from China, handling everything from supply to complete on-site installation across all of Uttar Pradesh and Uttarakhand.
             </p>
 
             <div className="grid grid-cols-3 gap-3 pt-2">
@@ -112,7 +115,7 @@ export default function AboutUsPage() {
             </div>
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <ServiceQuoteButton label="Book Consultation or Factory Visit" context="About Us Page" />
+              <ServiceQuoteButton label="Book Free Consultation" context="About Us Page" />
               <Link
                 href="/products"
                 className="inline-flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--text)] hover:bg-[var(--plum-50)] transition-colors"
@@ -142,9 +145,6 @@ export default function AboutUsPage() {
                 </p>
                 <p className="text-xs text-[var(--plum-100)]">
                   <strong className="text-white">Plant:</strong> {SITE_CONFIG.plantAddress}
-                </p>
-                <p className="text-xs text-[var(--plum-100)]">
-                  <strong className="text-white">Service Area:</strong> {SITE_CONFIG.serviceRadius} ({SITE_CONFIG.serviceCities})
                 </p>
               </div>
             </div>
@@ -190,7 +190,7 @@ export default function AboutUsPage() {
               Vivek Gupta &amp; Design Team
             </h2>
             <p className="text-base text-[var(--plum-100)] leading-relaxed max-w-3xl">
-              Led by Interior Designer Vivek Gupta, our experienced design team combines spatial ergonomics with deep knowledge of thousands of interior materials—wall paneling, ceilings, flooring, lighting, and custom furniture.
+              Led by Interior Designer Vivek Gupta, our experienced design team combines spatial ergonomics with deep knowledge of thousands of interior materials—with expertise in 2D &amp; 3D designing and turnkey projects.
             </p>
             <div className="flex flex-wrap gap-2">
               {DESIGN_DISCIPLINES.map((item) => (
@@ -210,7 +210,7 @@ export default function AboutUsPage() {
                 variant="gold"
               />
               <p className="text-xs text-[var(--plum-100)] max-w-xs">
-                Direct studio review of your floor plan, material finishes &amp; custom furniture scope.
+                Direct studio review of your 2D/3D floor plan, material finishes, windows &amp; elevations, and all kinds of furniture scope.
               </p>
             </div>
           </div>
@@ -277,10 +277,10 @@ export default function AboutUsPage() {
           <div className="space-y-2">
             <Award className="h-6 w-6 text-[var(--gold-700)]" />
             <h3 className="font-editorial text-xl font-bold text-[var(--text)]">
-              Residential, Commercial &amp; Product Buyers
+              Residential &amp; Commercial Projects
             </h3>
             <div className="text-sm text-[var(--text-muted)] flex flex-wrap gap-x-3 gap-y-1.5">
-              {["Complete Home Interiors", "Salons, Spas & Offices", "Modular Kitchens", "Custom Furniture", "Exterior Elevations"].map((m) => (
+              {["Complete Home Interiors", "Salons, Spas & Offices", "Modular Kitchens", "All Kinds of Furniture", "Windows & Exterior Elevations"].map((m) => (
                 <span key={m} className="inline-flex items-center gap-1">
                   <CheckCircle2 className="h-3.5 w-3.5 text-[var(--success)]" />
                   {m}

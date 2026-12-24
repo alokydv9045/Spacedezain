@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock, Factory, Layers } from "lucide-react";
 import { PROJECTS } from "@/data/site-data";
+import { ServiceGalleryGrid } from "@/components/services/service-gallery-grid";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -161,6 +162,15 @@ async function ProjectDetailContent({
             ))}
           </div>
         </div>
+
+        {/* 5-Image Project Gallery with Lightbox */}
+        {project.galleryImages && project.galleryImages.length > 0 && (
+          <ServiceGalleryGrid
+            title={`${project.title} — Photo Gallery`}
+            subtitle="Click any image to view full resolution."
+            images={project.galleryImages}
+          />
+        )}
 
         {project.testimonial && (
           <blockquote className="rounded-3xl bg-[var(--plum-900)] text-white p-8 sm:p-10 space-y-3 border border-[var(--gold-500)]/40">

@@ -20,7 +20,7 @@ export function FaqClient() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search factory visits, turnkey scope, materials, floor plans..."
+          placeholder="Search turnkey scope, materials, China imports, floor plans..."
           className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] pl-11 pr-4 py-3 text-sm focus:border-[var(--plum-700)] focus:outline-none"
         />
       </div>

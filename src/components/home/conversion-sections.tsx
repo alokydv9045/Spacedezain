@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useSyncExternalStore } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -33,12 +33,27 @@ const emptySubscribe = () => () => {};
 
 export function ConversionSections() {
   const { openQuoteDrawer } = useApp();
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start", dragFree: false });
+  const [reviewsPaused, setReviewsPaused] = useState(false);
   const isClient = useSyncExternalStore(
     emptySubscribe,
     () => true,
     () => false
   );
+
+  useEffect(() => {
+    if (!emblaApi || reviewsPaused) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      emblaApi.scrollNext();
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, [emblaApi, reviewsPaused]);
 
   return (
     <>
@@ -191,7 +206,14 @@ export function ConversionSections() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="overflow-hidden py-2 -my-2" ref={emblaRef}>
+            <div
+              className="overflow-hidden py-2 -my-2"
+              ref={emblaRef}
+              onMouseEnter={() => setReviewsPaused(true)}
+              onMouseLeave={() => setReviewsPaused(false)}
+              onFocus={() => setReviewsPaused(true)}
+              onBlur={() => setReviewsPaused(false)}
+            >
               <div className="flex -ml-5 md:-ml-6">
                 {TESTIMONIALS.map((item) => (
                   <div
@@ -248,13 +270,13 @@ export function ConversionSections() {
             <div className="rounded-3xl bg-[var(--plum-700)] border border-[var(--gold-500)]/40 p-8 sm:p-12 lg:p-14 text-white shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 lg:gap-10">
               <div className="space-y-3 max-w-2xl">
                 <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-300)]">
-                  Free Consultation or Factory Visit
+                  Free Consultation or Site Visit
                 </span>
                 <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-white">
                   Planning a home or commercial project?
                 </h2>
                 <p className="text-base text-[var(--plum-100)] leading-relaxed">
-                  Share your plot size or floor plan to book a free consultation or factory visit.
+                  Share your plot size or floor plan to book a free consultation or site visit.
                 </p>
               </div>
 

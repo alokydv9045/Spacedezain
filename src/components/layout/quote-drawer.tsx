@@ -145,7 +145,7 @@ export function QuoteDrawer() {
           <div className="flex items-start justify-between gap-4 mb-6">
             <div>
               <span className="text-xs font-semibold uppercase tracking-widest text-[var(--gold-700)]">
-                Single-Window Consultation &amp; Plant Visit
+                Single-Window Consultation &amp; Site Visit
               </span>
               <Dialog.Title className="font-editorial text-2xl font-bold text-[var(--text)] mt-1">
                 Book Consultation or Share Floor Plan
@@ -212,7 +212,6 @@ export function QuoteDrawer() {
                   className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm focus:border-[var(--plum-700)] focus:outline-none"
                 >
                   <option value="Free Consultation">Free Design Consultation</option>
-                  <option value="Factory Visit">In-House Manufacturing Plant Visit</option>
                   <option value="Site Visit">Civil &amp; Interior Site Visit</option>
                 </select>
               </div>

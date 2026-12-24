@@ -9,7 +9,7 @@ import { SITE_CONFIG } from "@/lib/utils";
 export const metadata = buildPageMetadata({
   title: "Our Process — 6-Step Turnkey Execution",
   description:
-    "See how Space Dezain's civil engineers, designers, and Bareilly plant deliver turnkey residential and commercial interiors across Rudrapur (70 km radius) and Bareilly in 6 clear steps.",
+    "See how Space Dezain's civil engineers, designers, and Bareilly plant deliver turnkey residential and commercial interiors across entire Uttar Pradesh and Uttarakhand in 6 clear steps.",
   path: "/our-process",
   keywords: [
     "turnkey interior execution process",
@@ -65,16 +65,16 @@ export default function OurProcessPage() {
             <Factory className="h-9 w-9 text-[var(--gold-500)] shrink-0 mt-1" />
             <div>
               <h2 className="font-editorial text-2xl font-bold">
-                Visit Our Manufacturing Plant Before Booking
+                All-Kinds In-House Manufacturing Under One Roof
               </h2>
               <p className="text-sm text-[var(--plum-100)] mt-1">
-                Inspect modular kitchen shutters, wardrobes, custom furniture joinery, and thousands of interior materials firsthand.
+                Modular kitchen shutters, wardrobes, custom furniture joinery, and thousands of interior materials—delivered straight from our factory across Uttar Pradesh &amp; Uttarakhand.
               </p>
             </div>
           </div>
           <ServiceQuoteButton
-            label="Schedule Factory Visit"
-            context="Our Process: Factory Visit"
+            label="Book Free Consultation"
+            context="Our Process: Free Consultation"
             variant="gold"
           />
         </div>

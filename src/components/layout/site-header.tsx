@@ -447,10 +447,10 @@ export function SiteHeader() {
                     variant="gold"
                     onClick={() => {
                       setMegaOpen(false);
-                      openQuoteDrawer("Mega Menu: Factory Visit / Consultation");
+                      openQuoteDrawer("Mega Menu: Free Consultation");
                     }}
                   >
-                    Book Factory Visit
+                    Book Consultation
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Button>
                 </div>

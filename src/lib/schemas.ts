@@ -18,7 +18,7 @@ export const quoteFormSchema = z.object({
     "Commercial / Office / Salon",
     "Exterior Elevation",
   ]),
-  visitType: z.enum(["Free Consultation", "Factory Visit", "Site Visit"]),
+  visitType: z.enum(["Free Consultation", "Site Visit"]),
   plotSize: z.string().trim().max(60).optional(),
   floorPlanName: z.string().trim().max(180).optional(),
   wishlistItems: z.array(z.string().max(120)).max(25).optional(),

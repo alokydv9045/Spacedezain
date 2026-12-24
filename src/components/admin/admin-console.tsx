@@ -8,7 +8,6 @@ import {
   CalendarCheck,
   CheckCircle2,
   Download,
-  Factory,
   FileText,
   FolderKanban,
   KeyRound,
@@ -50,7 +49,6 @@ import { buildWhatsAppUrl } from "@/lib/utils";
 const STATUSES: LeadStatus[] = ["New", "Contacted", "Quoted", "Won", "Lost"];
 const VISIT_TYPES = [
   "Free Consultation",
-  "Factory Visit",
   "Site Visit",
 ] as const;
 const TIME_SLOTS = ["11:00 AM", "01:30 PM", "04:00 PM", "06:00 PM"] as const;
@@ -67,7 +65,6 @@ type AdminTab =
   | "overview"
   | "product-enquiries"
   | "consultations"
-  | "factory-visits"
   | "leads"
   | "subscribers"
   | "users"
@@ -120,7 +117,7 @@ export function AdminConsole({
     name: "",
     phone: "",
     city: "",
-    visitType: "Factory Visit" as "Free Consultation" | "Factory Visit" | "Site Visit",
+    visitType: "Free Consultation" as "Free Consultation" | "Site Visit",
     propertyType: "Turnkey Home (Design + Construction)",
     plotSize: "",
     budget: "₹12L – ₹25 Lakhs",
@@ -284,7 +281,7 @@ export function AdminConsole({
         name: "",
         phone: "",
         city: "",
-        visitType: "Factory Visit",
+        visitType: "Free Consultation",
         propertyType: "Turnkey Home (Design + Construction)",
         plotSize: "",
         budget: "₹12L – ₹25 Lakhs",
@@ -508,14 +505,13 @@ export function AdminConsole({
     const productEnquiries = leads.filter(
       (l) => l.enquiryType === "product" || Boolean(l.productName)
     ).length;
-    const factoryVisits = leads.filter((l) => l.visitType === "Factory Visit").length;
     const consultations = leads.filter(
       (l) => !l.visitType || l.visitType === "Free Consultation" || l.visitType === "Site Visit"
     ).length;
     const floorPlans = leads.filter((l) => Boolean(l.floorPlanName || l.plotSize)).length;
     const wonCount = leads.filter((l) => l.status === "Won").length;
     const rate = total > 0 ? Math.round((wonCount / total) * 100) : 0;
-    return { total, productEnquiries, factoryVisits, consultations, floorPlans, wonCount, rate };
+    return { total, productEnquiries, consultations, floorPlans, wonCount, rate };
   }, [leads]);
 
   const visibleLeads = useMemo(() => {
@@ -524,7 +520,6 @@ export function AdminConsole({
       if (tab === "product-enquiries" && l.enquiryType !== "product" && !l.productName) {
         return false;
       }
-      if (tab === "factory-visits" && l.visitType !== "Factory Visit") return false;
       if (
         tab === "consultations" &&
         l.visitType !== "Free Consultation" &&
@@ -563,14 +558,8 @@ export function AdminConsole({
       icon: <PackageCheck className="h-4 w-4" />,
     },
     {
-      id: "factory-visits",
-      label: "Factory Visits",
-      badge: stats.factoryVisits,
-      icon: <Factory className="h-4 w-4" />,
-    },
-    {
       id: "consultations",
-      label: "Consultations",
+      label: "Consultations & Visits",
       badge: stats.consultations,
       icon: <CalendarCheck className="h-4 w-4" />,
     },
@@ -594,7 +583,6 @@ export function AdminConsole({
   const isBookingTab =
     tab === "overview" ||
     tab === "product-enquiries" ||
-    tab === "factory-visits" ||
     tab === "consultations" ||
     tab === "leads";
 
@@ -610,7 +598,7 @@ export function AdminConsole({
                 Space Dezain Operations CRM
               </p>
               <p className="text-xs text-[var(--plum-100)] mt-0.5">
-                Signed in as <strong className="text-white">{operator}</strong> · Consultations, Factory Visits &amp; Floor Plans
+                Signed in as <strong className="text-white">{operator}</strong> · Product Enquiries, Consultations &amp; Floor Plans
               </p>
             </div>
           </div>
@@ -717,10 +705,10 @@ export function AdminConsole({
             </div>
             <div className="rounded-2xl border border-[var(--plum-700)] bg-[var(--plum-700)] text-white p-5">
               <p className="text-xs font-semibold text-[var(--gold-300)] flex items-center gap-1.5">
-                <Factory className="h-3.5 w-3.5" /> Factory Visits
+                <PackageCheck className="h-3.5 w-3.5" /> Product Enquiries
               </p>
               <p className="font-editorial text-3xl font-bold tabular-nums mt-1">
-                {stats.factoryVisits}
+                {stats.productEnquiries}
               </p>
             </div>
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
@@ -848,7 +836,7 @@ export function AdminConsole({
                             className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                               lead.enquiryType === "product" || lead.productName
                                 ? "bg-emerald-700 text-white"
-                                : lead.visitType === "Factory Visit"
+                                : lead.visitType === "Site Visit"
                                   ? "bg-[var(--plum-700)] text-white"
                                   : "bg-[var(--gold-50)] text-[var(--gold-700)] border border-[var(--gold-100)]"
                             }`}
@@ -1353,7 +1341,7 @@ export function AdminConsole({
                 rows={3}
                 value={notesDraft}
                 onChange={(e) => setNotesDraft(e.target.value)}
-                placeholder="Add factory visit feedback, civil engineer notes, or quote details..."
+                placeholder="Add site visit feedback, civil engineer notes, or quote details..."
                 className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-sm focus:border-[var(--plum-700)] focus:outline-none"
               />
             </div>
@@ -1388,7 +1376,7 @@ export function AdminConsole({
         </div>
       )}
 
-      {/* Manual Consultation / Factory Visit Booking Modal */}
+      {/* Manual Consultation / Site Visit Booking Modal */}
       {addBookingOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--plum-900)]/60 backdrop-blur-xs p-4"
@@ -1402,7 +1390,7 @@ export function AdminConsole({
               <div className="flex items-center gap-2">
                 <CalendarCheck className="h-5 w-5 text-[var(--plum-700)]" />
                 <h2 className="font-editorial text-2xl font-bold">
-                  New Consultation / Factory Visit
+                  New Consultation / Site Visit
                 </h2>
               </div>
               <button
@@ -1459,13 +1447,11 @@ export function AdminConsole({
                         ...bookingForm,
                         visitType: e.target.value as
                           | "Free Consultation"
-                          | "Factory Visit"
                           | "Site Visit",
                       })
                     }
                     className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm"
                   >
-                    <option value="Factory Visit">Factory Visit</option>
                     <option value="Free Consultation">Free Consultation</option>
                     <option value="Site Visit">Site Visit</option>
                   </select>
@@ -1552,7 +1538,7 @@ export function AdminConsole({
               </div>
 
               <Button type="submit" variant="primary" className="w-full" disabled={creatingBooking}>
-                {creatingBooking ? "Saving Booking..." : "Log Consultation / Factory Visit"}
+                {creatingBooking ? "Saving Booking..." : "Log Consultation / Site Visit"}
               </Button>
             </form>
           </div>

@@ -10,13 +10,13 @@ import { SITE_CONFIG } from "@/lib/utils";
 export const metadata = buildPageMetadata({
   title: "All-Kinds Interior & Furniture Manufacturing Plant",
   description:
-    "Tour Space Dezain's in-house plant handling all kinds of custom manufacturing—modular kitchens, wardrobes, sofas, beds, doors, paneling & commercial fixtures across Rudrapur (70 km radius) and Bareilly.",
+    "Explore Space Dezain's in-house plant handling all kinds of custom manufacturing—modular kitchens, wardrobes, sofas, beds, doors, paneling & commercial fixtures across entire Uttar Pradesh and Uttarakhand.",
   path: "/manufacturing",
   keywords: [
     "modular kitchen manufacturing plant",
     "in house furniture factory",
     "CNC edge banding wardrobe manufacturer",
-    "factory visit interior design",
+    "custom furniture manufacturing UP Uttarakhand",
   ],
 });
 
@@ -51,10 +51,10 @@ export default function ManufacturingFacilityPage() {
               In-House Plant for All Kinds of Custom Interior &amp; Furniture Manufacturing
             </h1>
             <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
-              Space Dezain runs its own manufacturing facility alongside in-house civil engineers and interior designers—handling all kinds of custom manufacturing under one roof: modular kitchens, wardrobes, sofas, hydraulic beds, dining sets, office workstations, wooden &amp; WPC doors, fluted wall paneling, and bespoke commercial fixtures. We deliver and install across {SITE_CONFIG.serviceRadius} ({SITE_CONFIG.serviceCities}) straight from our factory with zero middlemen.
+              Space Dezain runs its own manufacturing facility alongside in-house civil engineers and interior designers—handling all kinds of custom manufacturing under one roof: modular kitchens, wardrobes, sofas, hydraulic beds, dining sets, office workstations, wooden &amp; WPC doors, fluted wall paneling, and bespoke commercial fixtures. We deliver and install across {SITE_CONFIG.serviceRadius} straight from our factory with zero middlemen.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
-              <ServiceQuoteButton label="Book a Factory Visit" context="Manufacturing Page: Plant Visit" />
+              <ServiceQuoteButton label="Get Factory-Direct Quote" context="Manufacturing Page: Factory Quote" />
               <Link
                 href="/products"
                 className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--text)] hover:bg-[var(--plum-50)] transition-colors"
@@ -78,7 +78,7 @@ export default function ManufacturingFacilityPage() {
             <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/15 bg-[#33071F]/90 backdrop-blur-md p-4 text-white flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-300)]">
-                  Visit &amp; Inspect Firsthand
+                  In-House Bareilly Plant
                 </p>
                 <p className="text-sm font-semibold mt-0.5">{SITE_CONFIG.plantAddress}</p>
               </div>
@@ -186,15 +186,12 @@ export default function ManufacturingFacilityPage() {
               <MapPin className="h-5 w-5 text-[var(--gold-300)] shrink-0 mt-0.5" />
               <span>
                 <strong className="text-white block">Plant: {SITE_CONFIG.plantAddress}</strong>
-                <span className="text-xs text-[var(--plum-100)]">
-                  Serving {SITE_CONFIG.serviceRadius}: {SITE_CONFIG.serviceCities}
-                </span>
               </span>
             </p>
             <div className="flex flex-wrap gap-3">
               <ServiceQuoteButton
-                label="Schedule Plant Visit"
-                context="Manufacturing CTA: Plant Visit"
+                label="Book Free Consultation"
+                context="Manufacturing CTA: Free Consultation"
                 variant="gold"
               />
               <a

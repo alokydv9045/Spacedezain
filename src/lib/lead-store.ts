@@ -1,7 +1,7 @@
 import { readJsonStore, writeJsonStore } from "@/lib/file-store";
 
 export type LeadStatus = "New" | "Contacted" | "Quoted" | "Won" | "Lost";
-export type VisitType = "Free Consultation" | "Factory Visit" | "Site Visit";
+export type VisitType = "Free Consultation" | "Site Visit";
 
 export interface LeadAttachmentMeta {
   originalName: string;
@@ -41,20 +41,20 @@ const STORE_FILE = "leads.json";
 const INITIAL_LEADS: StoredLead[] = [
   {
     id: "SD-1001",
-    name: "Sample Factory Visit",
+    name: "Sample Site Visit",
     phone: "9897891918",
-    city: "Local Site",
+    city: "Rudrapur",
     propertyType: "Turnkey Home (Design + Construction)",
-    visitType: "Factory Visit",
+    visitType: "Site Visit",
     plotSize: "30x50 ft (1,500 sq.ft)",
     floorPlanName: "ground-floor-layout.pdf",
     preferredDate: "2026-12-20",
     preferredSlot: "11:00 AM",
     budget: "₹12L – ₹25 Lakhs",
-    source: "Mega Menu: Factory Visit / Consultation",
+    source: "Mega Menu: Free Consultation",
     status: "New",
     createdAt: "2026-12-16T07:00:00Z",
-    notes: "Client wants to inspect modular kitchen shutters, WPC fluted panels & wardrobes at plant.",
+    notes: "Client wants turnkey residential consultation, modular kitchen & wardrobe scope.",
   },
   {
     id: "SD-1002",

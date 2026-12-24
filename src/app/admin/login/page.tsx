@@ -56,7 +56,7 @@ export default function AdminLoginPage() {
             Control Panel Sign In
           </h1>
           <p className="text-xs text-[var(--text-muted)]">
-            Enter your authorized Admin ID and password to manage Space Dezain leads &amp; factory visit requests.
+            Enter your authorized Admin ID and password to manage Space Dezain leads &amp; consultation requests.
           </p>
         </div>
 

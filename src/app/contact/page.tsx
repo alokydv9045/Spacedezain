@@ -6,14 +6,14 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/utils";
 
 export const metadata = buildPageMetadata({
-  title: "Contact — Consultation & Plant Visit",
+  title: "Contact — Consultation & Site Visit",
   description:
-    "Call +91 6397525154 / +91 9897891918 or email spacedezain123@gmail.com. Serving Rudrapur & a 70 km radius (Haldwani, Kashipur, Pantnagar, Kichha, Sitarganj, Rampur & Bareilly).",
+    "Call +91 6397525154 / +91 9897891918 or email spacedezain123@gmail.com. Serving entire Uttar Pradesh & Uttarakhand (Rudrapur, Haldwani, Dehradun, Bareilly, Lucknow & more).",
   path: "/contact",
   keywords: [
     "Space Dezain contact",
     "book interior consultation",
-    "factory visit modular kitchen",
+    "site visit interior design",
     "share floor plan interior quote",
   ],
 });
@@ -43,13 +43,13 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 space-y-6">
             <span className="text-micro text-[var(--gold-700)]">
-              Free Consultation or Factory Visit
+              Free Consultation or Site Visit
             </span>
             <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
               Planning a Home or Commercial Project?
             </h1>
             <p data-aeo-summary className="text-sm text-[var(--text-muted)] leading-relaxed">
-              Share your plot size or floor plan to schedule a free consultation with our in-house civil engineers and designers, or book a guided visit to our manufacturing plant.
+              Share your plot size or floor plan to schedule a free consultation or site visit with our in-house civil engineers and designers across Uttar Pradesh &amp; Uttarakhand.
             </p>
 
             <div className="space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-sm shadow-xs">
@@ -82,13 +82,6 @@ export default function ContactPage() {
                 <a href={SITE_CONFIG.url} className="hover:text-[var(--plum-700)]">
                   {SITE_CONFIG.domain}
                 </a>
-              </p>
-              <p className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-[var(--plum-700)] shrink-0 mt-0.5" />
-                <span>
-                  <strong className="text-[var(--text)]">Service Area ({SITE_CONFIG.serviceRadius}):</strong>{" "}
-                  {SITE_CONFIG.serviceCities}
-                </span>
               </p>
               <p className="flex items-center gap-3">
                 <Clock className="h-5 w-5 text-[var(--gold-700)] shrink-0" />

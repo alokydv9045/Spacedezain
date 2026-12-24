@@ -22,9 +22,7 @@ export const SITE_CONFIG = {
   // Note: Exact client-provided address string (confirm "Shyam Shyam" spelling with client if needed)
   address: "Bhoorarani road, opp Shyam Shyam phase 1, Rudrapur",
   plantAddress: "Sanjay Nagar, Tulsaherpur Road, Bareilly",
-  serviceRadius: "Rudrapur & 70 km Radius",
-  serviceCities:
-    "Rudrapur, Haldwani, Pantnagar, Kashipur, Kichha, Sitarganj, Bazpur, Gadarpur, Bilaspur, Rampur & Bareilly",
+  serviceRadius: "Entire Uttar Pradesh & Uttarakhand",
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Bhoorarani+road+opp+Shyam+Shyam+phase+1",
   googleMapsEmbedUrl:
@@ -39,7 +37,7 @@ export const SITE_CONFIG = {
   trustNote:
     "15 Years Experience · In-House Civil Engineers & Designers · Own Manufacturing Plant · Direct China Furniture & Designer Lighting Imports · Complete On-Site Installation",
   whatsappIntroMessage:
-    "We're Space Dezain, a turnkey interior design and construction firm with 15 years of experience and our own civil engineers and design team. With our in-house plant for modular kitchens, wardrobes and custom furniture, plus wall paneling, ceilings, flooring and exterior elevations, everything runs through a single window straight from our factory.\n\nWe also import designer lighting and furniture directly from China, handling everything from supply to complete on-site installation.\n\nPlanning a home or commercial project? I'd like to share my plot size / floor plan and schedule a free consultation or factory visit.",
+    "We're Space Dezain, a turnkey interior design and construction firm with 15 years of experience and our own civil engineers and design team. With our in-house plant for modular kitchens, wardrobes and custom furniture, plus wall paneling, ceilings, flooring and exterior elevations, everything runs through a single window straight from our factory.\n\nWe also import designer lighting and furniture directly from China, handling everything from supply to complete on-site installation.\n\nPlanning a home or commercial project? I'd like to share my plot size / floor plan and schedule a free consultation or site visit.",
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {

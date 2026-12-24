@@ -5,9 +5,9 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
 export const metadata = buildPageMetadata({
-  title: "FAQs — Turnkey Interiors & Factory Visits",
+  title: "FAQs — Turnkey Interiors & Manufacturing",
   description:
-    "Answers about Space Dezain's 15 years of turnkey design across Rudrapur (70 km radius) and Bareilly, all-kinds manufacturing plant, materials, and China imports.",
+    "Answers about Space Dezain's 15 years of turnkey design across entire Uttar Pradesh and Uttarakhand, all-kinds manufacturing plant, materials, and China imports.",
   path: "/faqs",
   keywords: [
     "Space Dezain FAQ",

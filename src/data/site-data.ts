@@ -4,13 +4,23 @@ export type ServiceGroup =
   | "Commercial & Civil"
   | "Surfaces & Exterior";
 
+export interface ServiceGalleryItem {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface ServiceItem {
   slug: string;
   title: string;
   group: ServiceGroup;
   shortDesc: string;
   overview: string;
+  quickAnswer: string;
   image: string;
+  galleryTitle: string;
+  galleryImages: ServiceGalleryItem[];
+  faqs: { q: string; a: string }[];
   priceRange: string;
   timeline: string;
   subServices: string[];
@@ -30,6 +40,7 @@ export interface ProjectItem {
   duration: string;
   budgetRange: string;
   image: string;
+  galleryImages?: ServiceGalleryItem[];
   beforeImage?: string;
   summary: string;
   challenge: string;
@@ -121,8 +132,57 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "End-to-end plot-to-key execution led by in-house civil engineers, designers, and our own plant.",
     overview:
-      "Complete turnkey interior design and civil construction under a single window—from structural layout, masonry, MEP, and exterior elevations to flooring, ceilings, doors/windows, and factory-built kitchens, wardrobes, and custom furniture.",
+      "Complete turnkey interior design and civil construction under a single window—from structural layout, masonry, MEP, and exterior elevations to flooring, ceilings, doors/windows, and factory-built kitchens, wardrobes, and all kinds of furniture.",
+    quickAnswer:
+      "Single-window plot-to-key execution combining qualified civil engineers, 2D/3D designers, windows & exterior elevations, and parallel in-house manufacturing (6 – 16 Weeks) across entire Uttar Pradesh & Uttarakhand.",
     image: "/images/exteriors-and-entrances/shyama-shyam-garden-phase-2-entrance-gate-perspective-render.jpeg",
+    galleryTitle: "Turnkey Villa, Elevation & Execution Gallery",
+    galleryImages: [
+      {
+        src: "/images/exteriors-and-entrances/modern-villa-exterior-facade-glass-balcony-dusk.jpeg",
+        alt: "Modern villa exterior facade with glass balcony railings at dusk",
+        caption: "Contemporary Villa Facade & Glass Balcony",
+      },
+      {
+        src: "/images/exteriors-and-entrances/luxury-villa-exterior-landscaped-lawn-garden-view.jpeg",
+        alt: "Luxury villa exterior with landscaped garden lawn",
+        caption: "Turnkey Villa Architecture & Landscape",
+      },
+      {
+        src: "/images/exteriors-and-entrances/main-entrance-double-wooden-door-fluted-ceiling-lanterns.jpeg",
+        alt: "Double wooden main entrance door with fluted ceiling and lanterns",
+        caption: "Main Entrance Wooden Door & Fluted Soffit",
+      },
+      {
+        src: "/images/foyer-hall-and-panels/double-height-foyer-crystal-chandelier-3d-wall.jpeg",
+        alt: "Double-height foyer atrium with crystal chandelier and 3D backlit wall",
+        caption: "Double-Height Chandelier & 3D Foyer Atrium",
+      },
+      {
+        src: "/images/catalog/doors-windows/aluminium-slim-window.jpg",
+        alt: "Ultra-slim matte black aluminium floor-to-ceiling sliding glass windows",
+        caption: "Slim Aluminium Acoustic Sliding Windows",
+      },
+      {
+        src: "/images/catalog/flooring/italian-marble-floor.jpg",
+        alt: "Book-matched Italian Statuario marble flooring with brass inlay strips",
+        caption: "Book-Matched Italian Marble & Brass Inlay Floor",
+      },
+    ],
+    faqs: [
+      {
+        q: "What does turnkey interior design and construction include?",
+        a: "Everything from bare shell to handover: civil structure, masonry, plumbing, electrical load planning, windows & exterior elevations, flooring, false ceilings, wall paneling, modular kitchens, wardrobes, and all kinds of furniture.",
+      },
+      {
+        q: "How do you keep turnkey projects completed on time?",
+        a: "Our on-site civil engineering work runs in parallel with modular kitchen, wardrobe, and furniture production at our in-house plant, eliminating typical contractor handoff delays.",
+      },
+      {
+        q: "Do I need separate contractors for civil work, elevations, or furniture?",
+        a: "No. One single-window team handles 2D/3D drawings, civil execution, elevations, windows, lighting, and custom manufacturing under unified accountability.",
+      },
+    ],
     priceRange: "Single-Window Turnkey",
     timeline: "6 – 16 Weeks",
     subServices: [
@@ -139,7 +199,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     seoTitle: "Turnkey Interior Design & Construction",
     seoDescription:
-      "Turnkey interior design & civil construction across Rudrapur (70 km radius) and Bareilly, backed by 15 years experience, in-house engineers, and direct factory manufacturing.",
+      "Turnkey interior design & civil construction across entire Uttar Pradesh and Uttarakhand, backed by 15 years experience, in-house engineers, and direct factory manufacturing.",
     keywords: [
       "turnkey interior design and construction",
       "home construction and interior company",
@@ -155,7 +215,56 @@ export const SERVICES: ServiceItem[] = [
       "Complete residence interiors spanning living room, dining, bedrooms, ceilings, walls & furnishings.",
     overview:
       "Cohesive full-home design and execution across apartments, villas, and independent floors—combining bespoke sofas, beds, dining tables, wardrobes, WPC/marble wall paneling, gypsum cove ceilings, SPC/marble flooring, lighting, and custom drapes.",
-    image: "/images/home-theaters/home-theater-projector-screen-wide-angle-loungers.jpeg",
+    quickAnswer:
+      "Cohesive whole-home 2D/3D interior design uniting living, dining, foyer, bedrooms, wall paneling, ceilings, and all kinds of factory-built furniture (5 – 10 Weeks) across entire Uttar Pradesh & Uttarakhand.",
+    image: "/images/living-and-dining/living-tv-unit-marble-cladding-fluted-wall-shelves.jpeg",
+    galleryTitle: "Full House Interior Gallery",
+    galleryImages: [
+      {
+        src: "/images/living-and-dining/living-tv-unit-marble-cladding-fluted-wall-shelves.jpeg",
+        alt: "Living room TV unit with marble cladding and fluted wall shelves",
+        caption: "Living Room Marble TV Unit & Display Shelves",
+      },
+      {
+        src: "/images/living-and-dining/modern-white-marble-tv-unit-fluted-wood-display-shelves.jpeg",
+        alt: "Modern white marble TV unit with fluted wood paneling",
+        caption: "Fluted Wood & White Marble Media Lounge",
+      },
+      {
+        src: "/images/living-and-dining/01-dining-staircase-window-wide-view.jpeg",
+        alt: "Dining area with staircase view and full-height windows",
+        caption: "Open Dining Space & Staircase Integration",
+      },
+      {
+        src: "/images/wardrobes/walk-in-wardrobe-fluted-glass-profile-shutters.jpeg",
+        alt: "Walk-in wardrobe with fluted glass aluminium-profile shutters",
+        caption: "Floor-to-Ceiling Glass-Profile Wardrobe",
+      },
+      {
+        src: "/images/catalog/wall-paneling/wpc-fluted-panel.jpg",
+        alt: "Walnut WPC fluted wall paneling with brushed brass vertical inlays",
+        caption: "WPC Fluted Feature Wall with Brass Inlays",
+      },
+      {
+        src: "/images/catalog/ceilings/wooden-slat-ceiling.jpg",
+        alt: "Solid teak wooden slat false ceiling with recessed linear LED lights",
+        caption: "Wooden Slat Ceiling with Linear LED Profiles",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can Space Dezain design and furnish an entire 2BHK, 3BHK, or villa together?",
+        a: "Yes. We plan a unified theme across living rooms, dining halls, bedrooms, kitchens, foyers, ceilings, wall paneling, lighting, and soft furnishings.",
+      },
+      {
+        q: "Do we receive 2D layouts and 3D views before production starts?",
+        a: "Yes. Complete 2D working drawings and photorealistic 3D interior renders are finalized with material boards before factory fabrication begins.",
+      },
+      {
+        q: "Can Direct China Import lights or statement furniture be included?",
+        a: "Yes. You can pair in-house manufacturing with China-imported chandeliers, pendants, and luxury center tables or beds—supplied and installed on-site by our team.",
+      },
+    ],
     priceRange: "Factory Direct",
     timeline: "5 – 10 Weeks",
     subServices: [
@@ -172,7 +281,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     seoTitle: "Full House Interior Design & Furniture",
     seoDescription:
-      "Design and furnish your 2BHK, 3BHK, or villa across Rudrapur (70 km radius) and Bareilly with Space Dezain's in-house designers and custom furniture manufacturing plant.",
+      "Design and furnish your 2BHK, 3BHK, or villa across entire Uttar Pradesh and Uttarakhand with Space Dezain's in-house designers and custom furniture manufacturing plant.",
     keywords: [
       "full house interior design",
       "complete home interior designer",
@@ -188,7 +297,56 @@ export const SERVICES: ServiceItem[] = [
       "Master & kids' bedrooms with hydraulic beds, custom wardrobes, acoustic paneling & cove lighting.",
     overview:
       "Peaceful, storage-rich bedrooms crafted under one roof: custom hydraulic king/queen beds, cushioned or backlit onyx headboards, floor-to-ceiling hinged or sliding wardrobes, walk-in closets, dressing consoles, wooden flooring, and warm 3000K lighting.",
+    quickAnswer:
+      "Ergonomic master and kids' bedroom suites featuring factory-built hydraulic beds, sliding/walk-in wardrobes, backlit dressing vanities, and warm cove lighting (3 – 5 Weeks) with zero middleman markups.",
     image: "/images/bedrooms/master-bedroom-diamond-upholstered-headboard-mosaic-mirror.jpeg",
+    galleryTitle: "Bedroom Interior Design Gallery",
+    galleryImages: [
+      {
+        src: "/images/bedrooms/master-bedroom-diamond-upholstered-headboard-mosaic-mirror.jpeg",
+        alt: "Master bedroom with diamond upholstered headboard and mosaic mirror accents",
+        caption: "Diamond-Tufted Master Suite & Mirror Wall",
+      },
+      {
+        src: "/images/bedrooms/bedroom-tufted-chandelier.png",
+        alt: "Luxury tufted bedroom suite with statement chandelier",
+        caption: "Upholstered Bed & Ambient Chandelier Suite",
+      },
+      {
+        src: "/images/bedrooms/bedroom-upholstered-headboard-bird-pendants.jpeg",
+        alt: "Contemporary bedroom with upholstered headboard and bird pendant lights",
+        caption: "Soft Suede Headboard & Bedside Pendants",
+      },
+      {
+        src: "/images/bedrooms/bedroom-upholstered-suede-brass-inlay-feature-wall.jpeg",
+        alt: "Bedroom suede feature wall with brushed brass inlays",
+        caption: "Suede Paneling & Brushed Brass Inlay Backdrop",
+      },
+      {
+        src: "/images/bedrooms/bedroom-botanical-wallpaper-linear-ceiling-light.jpeg",
+        alt: "Modern bedroom with botanical wallpaper and linear ceiling LED",
+        caption: "Botanical Feature Wall & Linear Ceiling Light",
+      },
+      {
+        src: "/images/catalog/furniture/dressing-table-vanity.jpg",
+        alt: "Modern bedroom dressing vanity table with backlit arched mirror and boucle stool",
+        caption: "Backlit Arched Vanity & Fluted Drawer Console",
+      },
+    ],
+    faqs: [
+      {
+        q: "What is included in a complete bedroom interior design package?",
+        a: "Hydraulic king/queen beds, floor-to-ceiling wardrobes or walk-in closets, backlit dressing vanities, bedside tables, headboard wall paneling, false ceiling, and warm 3000K lighting.",
+      },
+      {
+        q: "Which materials are best for bedroom wardrobes and beds?",
+        a: "We use calibrated BWP 710 marine plywood and HDHMR cores paired with matte PU, high-gloss acrylic, or slim aluminium tinted-glass shutters and soft-close hardware.",
+      },
+      {
+        q: "Can you customize compact or oddly shaped bedrooms?",
+        a: "Yes. Every bed, wardrobe, loft, and study corner is factory-sized to your exact room millimeters so circulation stays open and storage is maximized.",
+      },
+    ],
     priceRange: "Factory Direct",
     timeline: "3 – 5 Weeks",
     subServices: [
@@ -215,67 +373,105 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "modular-kitchen-design",
-    title: "Modular Kitchen Design",
+    title: "Modular Kitchen & Design Services",
     group: "Modular & Furniture",
     shortDesc:
-      "Straight, L-shaped, U-shaped, parallel & island kitchens fabricated in our own plant.",
+      "Plant-built L/U/island modular kitchens plus civil, plumbing, electrical, countertops & appliance integration.",
     overview:
-      "Automated factory fabrication on calibrated BWP 710 marine plywood and HDHMR cores—featuring high-gloss acrylic, multi-coat dust-free PU paint, membrane, laminate, and aluminium glass-profile shutters built directly in our manufacturing plant.",
+      "Complete modular kitchen design and manufacturing under one roof: automated factory fabrication on calibrated BWP 710 marine plywood and HDHMR cores with acrylic, PU, membrane, laminate & glass-profile shutters—paired with civil alterations, concealed plumbing, chimney ducting, quartz/sintered-stone countertops, and built-in appliance integration.",
+    quickAnswer:
+      "Complete single-window modular kitchen manufacturing plus civil/MEP prep, chimney ducting, quartz countertops, and soft-close tandem hardware (25 – 35 Days) across entire Uttar Pradesh & Uttarakhand.",
     image: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
+    galleryTitle: "Modular Kitchen, Countertop & Island Gallery",
+    galleryImages: [
+      {
+        src: "/images/kitchens/01-l-kitchen-wide-view.jpeg",
+        alt: "Wide view of plant-built L-shaped modular kitchen",
+        caption: "L-Shaped Modular Kitchen — Wide Layout",
+      },
+      {
+        src: "/images/kitchens/02-l-kitchen-sink-window-view.jpeg",
+        alt: "L-shaped modular kitchen sink and window counter view",
+        caption: "Wet-Zone Sink Module & Natural Daylight Counter",
+      },
+      {
+        src: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
+        alt: "Modular kitchen hob, chimney, and refrigerator bay",
+        caption: "Integrated Hob, Chimney & Tall Appliance Zone",
+      },
+      {
+        src: "/images/kitchens/u-shaped-modular-kitchen-taupe-sage-acrylic-cabinets.jpeg",
+        alt: "U-shaped modular kitchen with taupe and sage acrylic cabinets",
+        caption: "U-Shaped Taupe & Sage Acrylic Cabinetry",
+      },
+      {
+        src: "/images/kitchens/grey-high-gloss-modular-kitchen-fluted-glass-cabinets.jpeg",
+        alt: "High-gloss grey modular kitchen with fluted glass uppers",
+        caption: "High-Gloss Slate Grey & Fluted Glass Uppers",
+      },
+      {
+        src: "/images/catalog/kitchens-wardrobes/kitchen-shutters-hardware.jpg",
+        alt: "Fluted glass aluminium-profile shutters and open soft-close tandem cutlery drawer",
+        caption: "Glass-Profile Shutters & Soft-Close Tandem Drawer",
+      },
+      {
+        src: "/images/kitchens/sage-green-modular-kitchen-dining-pantry-cove-ceiling.jpeg",
+        alt: "Sage green modular kitchen with dining island and tinted glass pantry",
+        caption: "Complete Kitchen Renovation & Dining Pantry",
+      },
+      {
+        src: "/images/kitchens/modular-kitchen-island-glass-pantry-globe-pendant.jpeg",
+        alt: "Island modular kitchen with glass pantry and globe pendant lighting",
+        caption: "Open-Plan Kitchen Island & Pendant Lighting",
+      },
+      {
+        src: "/images/catalog/flooring/quartz-countertop.jpg",
+        alt: "Veined white and gold quartz waterfall kitchen island countertop",
+        caption: "Stain-Proof Quartz Waterfall Countertop Detail",
+      },
+    ],
+    faqs: [
+      {
+        q: "Which core material is best for modular kitchens in Indian homes?",
+        a: "We use waterproof BWP 710 marine plywood for wet sink and base carcasses, paired with high-density HDHMR boards for crisp, warp-free acrylic or PU shutters.",
+      },
+      {
+        q: "What shutter finishes do you manufacture in-house?",
+        a: "High-gloss zero-bubble acrylic, dust-free multi-coat satin/gloss PU paint, membrane, matte laminate, and slim aluminium fluted/tinted glass-profile uppers.",
+      },
+      {
+        q: "Do you handle civil work, plumbing, chimney ducting, and stone countertops too?",
+        a: "Yes. Beyond factory-built cabinets, our civil engineers manage wall alterations, concealed plumbing, electrical load planning, chimney ducting, dado backsplashes, and quartz/sintered-stone waterfall counters.",
+      },
+      {
+        q: "Are tandem drawers, tall pantries, and built-in appliances integrated?",
+        a: "Yes. Every cutlery tandem box, corner S-carousel, tall pantry, built-in hob, oven, chimney, and dishwasher cutout is mapped into 2D/3D drawings before CNC cutting starts.",
+      },
+    ],
     priceRange: "Factory Direct",
     timeline: "25 – 35 Days",
     subServices: [
       "Straight, L-Shaped, U-Shaped, Parallel & Island Layouts",
       "Acrylic, PU-Painted, Membrane, Laminate & Glass Shutters",
       "Tandem Drawers, Tall Pull-Out Pantries & Corner Carousels",
-      "Quartz, Granite & Sintered Stone Countertop Fabrication",
+      "Civil Prep, Concealed Plumbing, Chimney Ducting & Appliance Load",
+      "Quartz, Granite & Sintered Stone Countertops + Backsplashes",
     ],
     deliverables: [
+      "Verified 2D/3D Kitchen, Civil & MEP Execution Drawings",
       "Zero-Bubble CNC Edge-Banding & Precision Drilling",
-      "Factory Inspection Before Dispatch",
       "Direct Manufacturer Pricing — No Dealer Commission",
-      "Professional Installation by Plant Technicians",
+      "Professional Installation Ready for Daily Indian Cooking",
     ],
-    seoTitle: "Modular Kitchen Design & Factory Plant",
+    seoTitle: "Modular Kitchen & Design Services",
     seoDescription:
-      "Plant-built L-shaped, U-shaped, parallel & island modular kitchens with acrylic, PU & glass shutters at factory-direct pricing.",
+      "Complete plant-built modular kitchens plus civil, plumbing, electrical, quartz countertops & appliance integration at factory-direct pricing.",
     keywords: [
       "modular kitchen design",
-      "in-house modular kitchen factory",
-      "L shaped and island modular kitchen",
-      "BWP plywood HDHMR kitchen cabinets",
-    ],
-  },
-  {
-    slug: "kitchen-design-services",
-    title: "Kitchen Design Services",
-    group: "Surfaces & Exterior",
-    shortDesc:
-      "End-to-end kitchen civil, plumbing, electrical, countertops, backsplash & built-in appliance integration.",
-    overview:
-      "Beyond cabinets: our civil engineers and kitchen specialists handle complete kitchen renovation and civil prep—plumbing lines, concealed electrical load distribution for chimneys/hobs/ovens, utility sinks, dado tiling, flooring, and lighting.",
-    image: "/images/kitchens/sage-green-modular-kitchen-dining-pantry-cove-ceiling.jpeg",
-    priceRange: "Custom Scope",
-    timeline: "3 – 5 Weeks",
-    subServices: [
-      "Work-Triangle Ergonomic Layout & Civil Wall Alterations",
-      "Concealed Plumbing, Chimney Ducting & Electrical Load Prep",
-      "Built-In Hob, Chimney, Dishwasher & Tall Appliance Units",
-      "Subway/Mosaic Backsplash, Utility Area & Task LED Lighting",
-    ],
-    deliverables: [
-      "Verified Civil & MEP Kitchen Execution Drawings",
-      "Seamless Countertop & Undermount Sink Integration",
-      "Single-Window Coordination Between Civil & Kitchen Fitters",
-      "Clean Snag-Free Handover Ready for Daily Indian Cooking",
-    ],
-    seoTitle: "Kitchen Design, Civil & MEP Services",
-    seoDescription:
-      "Complete kitchen design & renovation covering civil alterations, MEP plumbing/electrical, quartz counters, backsplashes & appliances.",
-    keywords: [
       "kitchen design services",
       "kitchen renovation turnkey contractor",
-      "built in hob chimney appliance kitchen",
+      "in-house modular kitchen factory",
+      "L shaped and island modular kitchen",
       "quartz and sintered stone kitchen counters",
     ],
   },
@@ -287,7 +483,56 @@ export const SERVICES: ServiceItem[] = [
       "High-craft turnkey fit-outs for hair salons, beauty studios, wellness spas & aesthetic clinics.",
     overview:
       "Specialized commercial salon and spa interiors balancing serene ambiance with heavy daily wet-zone performance—custom styling stations with brass inlay backlit mirrors, shampoo plumbing prep, terrazzo/waterproof flooring, acoustic ceilings, and crisp CRI 90+ lighting.",
-    image: "/images/foyer-hall-and-panels/hall-cove-ceiling-diamond-backlit-wall-panel.jpeg",
+    quickAnswer:
+      "High-craft commercial salon, beauty studio, and spa fit-outs featuring backlit brass styling stations, wet-zone shampoo plumbing, marble/terrazzo floors, and CRI 90+ true-color lighting (4 – 8 Weeks).",
+    image: "/images/salon-and-spa/salon-styling-stations.jpg",
+    galleryTitle: "Luxury Salon & Spa Interiors Gallery",
+    galleryImages: [
+      {
+        src: "/images/salon-and-spa/salon-styling-stations.jpg",
+        alt: "Luxury hair salon with arched backlit LED styling mirrors and walnut consoles",
+        caption: "Brushed Brass Arched Mirrors & Styling Stations",
+      },
+      {
+        src: "/images/salon-and-spa/salon-reception-lounge.jpg",
+        alt: "Upscale salon and spa reception desk with curved fluted marble and waiting sofa",
+        caption: "Curved Marble Reception Desk & Waiting Lounge",
+      },
+      {
+        src: "/images/salon-and-spa/spa-treatment-room.jpg",
+        alt: "Serene luxury spa and aesthetic treatment room with warm timber slats",
+        caption: "Wellness Spa & Aesthetic Treatment Room",
+      },
+      {
+        src: "/images/salon-and-spa/salon-wash-station.jpg",
+        alt: "Modern salon hair wash and shampoo station zone with reclining leather chairs",
+        caption: "Ergonomic Hair Wash & Shampoo Wet Zone",
+      },
+      {
+        src: "/images/salon-and-spa/salon-pedicure-studio.jpg",
+        alt: "Boutique bridal makeup and velvet manicure pedicure studio corner",
+        caption: "Manicure, Pedicure & Bridal Vanity Studio",
+      },
+      {
+        src: "/images/catalog/imports/imported-arch-lighting.jpg",
+        alt: "CRI 90+ recessed spotlights, linear LED channels and brass wall sconces",
+        caption: "CRI 90+ Vanity Spots & Brass Wall Sconces",
+      },
+    ],
+    faqs: [
+      {
+        q: "Why is CRI 90+ lighting essential for salons and aesthetic clinics?",
+        a: "High-CRI architectural lighting renders hair tones, makeup, and skin shades accurately without harsh shadows or glare, elevating client results and interior ambiance.",
+      },
+      {
+        q: "How do you handle shampoo stations and wet-zone waterproofing?",
+        a: "Our civil engineers prepare dedicated concealed plumbing slopes, waterproofing membranes, moisture-safe cabinetry, and slip-resistant flooring built for daily commercial use.",
+      },
+      {
+        q: "Can custom reception counters and styling stations be built in-house?",
+        a: "Yes. Reception desks, product display shelving, pedicure platforms, and brass-framed styling mirrors are pre-fabricated in our plant for a fast commercial opening.",
+      },
+    ],
     priceRange: "Turnkey Commercial",
     timeline: "4 – 8 Weeks",
     subServices: [
@@ -317,23 +562,72 @@ export const SERVICES: ServiceItem[] = [
     title: "Office & Commercial Interiors",
     group: "Commercial & Civil",
     shortDesc:
-      "Corporate offices, executive cabins, showrooms, retail stores & exterior commercial facades.",
+      "Corporate offices, custom office furniture, executive cabins, showrooms, retail stores & facades.",
     overview:
-      "Fast-track commercial interior design and turnkey construction backed by 15 years of industry experience—featuring executive tables, workstations, acoustic glass-partition cabins, magnetic track lighting, commercial flooring, and exterior elevations.",
+      "Fast-track commercial interior design, custom office furniture manufacturing, and turnkey construction backed by 15 years of industry experience—featuring director desks, modular team workstations, conference tables, lockable pedestals, reception counters, acoustic glass-partition cabins, commercial flooring, and exterior elevations.",
+    quickAnswer:
+      "Fast-track turnkey corporate offices and complete in-house office furniture manufacturing—executive desks, modular workstations, conference tables, storage credenzas, and acoustic cabins (4 – 10 Weeks).",
     image: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
+    galleryTitle: "Office Interiors & Custom Office Furniture Gallery",
+    galleryImages: [
+      {
+        src: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
+        alt: "Executive office cabin with tinted glass partition and custom desk",
+        caption: "Executive Cabin & Acoustic Glass Partition",
+      },
+      {
+        src: "/images/commercial-and-office/home-office-fluted-walnut-floating-desk.jpg",
+        alt: "Modern office study with fluted walnut wall and floating desk",
+        caption: "Fluted Walnut Wall & Floating Executive Desk",
+      },
+      {
+        src: "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_01.jpg",
+        alt: "Custom executive office desk and workstation setup",
+        caption: "Director Desk & Storage Credenza Suite",
+      },
+      {
+        src: "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_02.jpg",
+        alt: "Ergonomic modular office workstation design",
+        caption: "Modular Team Workstations & Cable Raceways",
+      },
+      {
+        src: "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_03.jpg",
+        alt: "Modern conference and meeting room interior furniture",
+        caption: "Conference Room Table & Acoustic Backlighting",
+      },
+      {
+        src: "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_04.jpg",
+        alt: "Custom commercial office reception desk and filing storage furniture",
+        caption: "Custom Reception Counter & Office Storage Units",
+      },
+    ],
+    faqs: [
+      {
+        q: "Do you manufacture executive desks and modular office workstations in-house?",
+        a: "Yes. Director desks, modular team workstations, lockable pedestals, conference tables, and reception counters are built to exact floor-plan dimensions in our plant.",
+      },
+      {
+        q: "How do you ensure acoustic privacy in cabins and boardrooms?",
+        a: "We combine fluted acoustic slatted wood panels, insulated gypsum ceilings, and slim aluminium double-glazed glass partitions to minimize cross-room noise.",
+      },
+      {
+        q: "Which corporate clients has Space Dezain delivered office work for?",
+        a: "We have completed office furniture and interior work for Tata Motors, Bajaj Auto, Voltas, Greenply, Parle, Nestlé, Interarch, Minda Industries, and Endurance.",
+      },
+    ],
     priceRange: "Turnkey Commercial",
     timeline: "4 – 10 Weeks",
     subServices: [
-      "Executive Cabins, Ergonomic Workstations & Boardrooms",
+      "Director Desks, Modular Workstations & Conference Tables",
+      "Lockable File Pedestals, Credenzas & Reception Counters",
       "Fluted Glass Partitions, Acoustic Panels & Grid Ceilings",
-      "Retail Showrooms, Café Fit-Outs & Exterior Facades",
-      "Structured IT/Power Cabling, Magnetic Tracks & HVAC Prep",
+      "Structured IT/Power Cabling, Lighting & Commercial Facades",
     ],
     deliverables: [
+      "All-Kinds Custom Office Furniture Manufactured In-House",
       "Parallel Civil Execution + Factory Workstation Production",
       "Heavy-Duty Commercial Laminates, Veneer & Aluminium Frames",
-      "Single-Point Civil & Interior Engineering Supervision",
-      "Minimal Lease Downtime & Clear Milestone Handover",
+      "Minimal Lease Downtime & On-Time Milestone Handover",
     ],
     seoTitle: "Office & Commercial Turnkey Interiors",
     seoDescription:
@@ -349,6 +643,7 @@ export const SERVICES: ServiceItem[] = [
 
 export const LEGACY_SERVICE_REDIRECTS: Record<string, string> = {
   "modular-kitchens": "/services/modular-kitchen-design",
+  "kitchen-design-services": "/services/modular-kitchen-design",
   "wardrobes-and-closets": "/services/bedroom-interior-design",
   "custom-furniture": "/products/furniture",
   "wall-paneling-and-ceilings": "/products/wall-paneling",
@@ -385,7 +680,7 @@ export const MANUFACTURING_CAPABILITIES = [
     title: "Pre-Dispatch Dry Fit & Hardware Check",
     description:
       "Tandem boxes, soft-close sliding channels, concealed hinges, and tall larder units are checked before dispatch—so site installation stays fast and clean.",
-    spec: "Zero middleman markups · Factory visit open",
+    spec: "Zero middleman markups · Direct plant supply",
   },
 ] as const;
 
@@ -428,6 +723,33 @@ export const PROJECTS: ProjectItem[] = [
     budgetRange: "Factory-Direct Turnkey",
     image: "/images/living-and-dining/living-tv-unit-fluted-panel-brass-inlay-door.jpeg",
     beforeImage: "/images/home-theaters/home-theater-recliner-seating-front-loungers.jpeg",
+    galleryImages: [
+      {
+        src: "/images/living-and-dining/living-tv-unit-fluted-panel-brass-inlay-door.jpeg",
+        alt: "Living lounge TV console with WPC fluted panel and brass inlay door",
+        caption: "Custom TV unit pairing fluted louvers with a brushed brass inlay main door.",
+      },
+      {
+        src: "/images/living-and-dining/residence-dining-marble.jpg",
+        alt: "Six-seater Calacatta marble dining room with bouclé chairs and brass pendant chandelier",
+        caption: "Calacatta marble dining zone with warm cove lighting and fluted walnut console.",
+      },
+      {
+        src: "/images/living-and-dining/modern-white-marble-tv-unit-fluted-wood-display-shelves.jpeg",
+        alt: "White marble TV cladding with illuminated fluted wood display shelves",
+        caption: "Book-matched marble wall cladding with recessed LED display joinery.",
+      },
+      {
+        src: "/images/living-and-dining/residence-living-lounge.jpg",
+        alt: "Warm contemporary luxury living lounge with book-matched marble wall, fluted WPC panels, and curved bouclé sofa",
+        caption: "Open living lounge pairing book-matched marble, walnut fluted WPC, and 3000K cove lighting.",
+      },
+      {
+        src: "/images/foyer-hall-and-panels/residence-foyer-entry.jpg",
+        alt: "Luxury residential entrance foyer with fluted walnut double door, brass inlays, and alabaster sconces",
+        caption: "Grand entry foyer with fluted walnut double doors, backlit alabaster sconces, and marble console.",
+      },
+    ],
     summary:
       "End-to-end residential execution featuring book-matched marble walls, custom living room seating, recessed ceiling profiles, and factory-built wardrobes.",
     challenge:
@@ -453,6 +775,33 @@ export const PROJECTS: ProjectItem[] = [
     budgetRange: "Factory Direct",
     image: "/images/kitchens/kitchen-greige-led.png",
     beforeImage: "/images/kitchens/grey-high-gloss-modular-kitchen-fluted-glass-cabinets.jpeg",
+    galleryImages: [
+      {
+        src: "/images/kitchens/kitchen-greige-led.png",
+        alt: "Factory-built high-gloss greige L-shaped modular kitchen with plinth LED lighting",
+        caption: "Finished greige acrylic L-shaped kitchen with warm plinth and under-cabinet LEDs.",
+      },
+      {
+        src: "/images/kitchens/01-l-kitchen-wide-view.jpeg",
+        alt: "Wide view of factory-built L-shaped modular kitchen",
+        caption: "Wide ergonomic triangle layout balancing prep, sink, and cooking zones.",
+      },
+      {
+        src: "/images/kitchens/02-l-kitchen-sink-window-view.jpeg",
+        alt: "L-shaped modular kitchen sink and daylight window bay",
+        caption: "BWP waterproof sink carcass aligned cleanly beneath the daylight window bay.",
+      },
+      {
+        src: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
+        alt: "L-shaped modular kitchen hob and built-in appliance tower",
+        caption: "Integrated hob chimney zone paired with a calibrated appliance tower.",
+      },
+      {
+        src: "/images/catalog/kitchens-wardrobes/kitchen-shutters-hardware.jpg",
+        alt: "Modular kitchen shutter finishes and soft-close tandem hardware",
+        caption: "Calibrated BWP carcasses fitted with soft-close tandem drawers and pull-outs.",
+      },
+    ],
     summary:
       "Precision L-shaped modular kitchen manufactured in our plant with high-gloss acrylic shutters, black glass-profile uppers, quartz counters, and plinth LEDs.",
     challenge:
@@ -478,6 +827,33 @@ export const PROJECTS: ProjectItem[] = [
     budgetRange: "Factory Direct",
     image: "/images/bedrooms/bedroom-tufted-chandelier.png",
     beforeImage: "/images/bedrooms/master-suite-marble.png",
+    galleryImages: [
+      {
+        src: "/images/bedrooms/bedroom-tufted-chandelier.png",
+        alt: "Master bedroom suite with backlit marble feature wall and tufted bed",
+        caption: "Backlit onyx/marble feature wall anchoring a custom tufted hydraulic king bed.",
+      },
+      {
+        src: "/images/bedrooms/master-suite-marble.png",
+        alt: "Marble feature wall master bedroom interior",
+        caption: "Warm 3000K cove ceiling paired with seamless marble wall cladding.",
+      },
+      {
+        src: "/images/bedrooms/master-bedroom-diamond-upholstered-headboard-mosaic-mirror.jpeg",
+        alt: "Diamond upholstered headboard with bronze mosaic mirror paneling",
+        caption: "Custom diamond-tufted headboard flanked by beveled mosaic mirror panels.",
+      },
+      {
+        src: "/images/bedrooms/bedroom-upholstered-suede-brass-inlay-feature-wall.jpeg",
+        alt: "Suede upholstered bedroom feature wall with brass inlay trims",
+        caption: "Soft suede wall paneling accented with precision brushed brass inlays.",
+      },
+      {
+        src: "/images/catalog/furniture/dressing-table-vanity.jpg",
+        alt: "Custom master suite dressing vanity mirror and storage console",
+        caption: "Wall-mounted dressing console with warm backlit mirror and organized drawers.",
+      },
+    ],
     summary:
       "Serene master bedroom integrating a backlit onyx/marble feature wall, custom hydraulic double bed, bedside units, and walk-in wardrobe.",
     challenge:
@@ -501,8 +877,35 @@ export const PROJECTS: ProjectItem[] = [
     bhkOrArea: "1,150 sq.ft Commercial",
     duration: "5 Weeks",
     budgetRange: "Turnkey Commercial",
-    image: "/images/foyer-hall-and-panels/foyer-lobby-marble-flooring-brass-inlay-doors-elevator.jpeg",
-    beforeImage: "/images/foyer-hall-and-panels/hall-wall-molding-installation-foyer-water-feature.jpeg",
+    image: "/images/salon-and-spa/salon-styling-stations.jpg",
+    beforeImage: "/images/salon-and-spa/salon-reception-lounge.jpg",
+    galleryImages: [
+      {
+        src: "/images/salon-and-spa/salon-styling-stations.jpg",
+        alt: "Luxury commercial hair salon styling stations with arched backlit mirrors",
+        caption: "Main styling floor with CRI 90+ backlit arched mirrors and PU consoles.",
+      },
+      {
+        src: "/images/salon-and-spa/salon-reception-lounge.jpg",
+        alt: "Commercial salon reception desk and client waiting lounge",
+        caption: "Fluted reception counter and plush client waiting lounge.",
+      },
+      {
+        src: "/images/salon-and-spa/spa-treatment-room.jpg",
+        alt: "Serene commercial spa treatment suite with warm ambient lighting",
+        caption: "Acoustic private spa therapy suite with dimmable warm lighting.",
+      },
+      {
+        src: "/images/salon-and-spa/salon-wash-station.jpg",
+        alt: "Commercial salon hair wash zone with concealed plumbing",
+        caption: "Dedicated wet-zone wash bay engineered with concealed MEP plumbing.",
+      },
+      {
+        src: "/images/salon-and-spa/salon-pedicure-studio.jpg",
+        alt: "Bridal manicure and pedicure studio seating with brass accents",
+        caption: "Custom upholstered mani-pedi studio with terrazzo flooring and brass trims.",
+      },
+    ],
     summary:
       "Turnkey commercial interior featuring brushed brass inlay mirrors, seamless terrazzo flooring, custom styling consoles, and high-CRI lighting.",
     challenge:
@@ -528,6 +931,33 @@ export const PROJECTS: ProjectItem[] = [
     budgetRange: "Factory Direct",
     image: "/images/kitchens/sage-green-modular-kitchen-dining-pantry-cove-ceiling.jpeg",
     beforeImage: "/images/kitchens/u-shaped-modular-kitchen-taupe-sage-acrylic-cabinets.jpeg",
+    galleryImages: [
+      {
+        src: "/images/kitchens/sage-green-modular-kitchen-dining-pantry-cove-ceiling.jpeg",
+        alt: "Sage green PU modular kitchen with walnut tinted glass pantry and dining zone",
+        caption: "Sage green PU cabinetry paired with a tinted walnut glass tall pantry.",
+      },
+      {
+        src: "/images/kitchens/u-shaped-modular-kitchen-taupe-sage-acrylic-cabinets.jpeg",
+        alt: "U-shaped taupe and sage green modular kitchen cabinets",
+        caption: "Balanced U-shaped storage wrapping around the central family dining bay.",
+      },
+      {
+        src: "/images/kitchens/modular-kitchen-island-glass-pantry-globe-pendant.jpeg",
+        alt: "Modular kitchen island with glass pantry and globe pendant lighting",
+        caption: "Display glass pantry cabinets illuminated beneath sculptural globe pendants.",
+      },
+      {
+        src: "/images/kitchens/straight-kitchen-fluted-wood-elevation.jpeg",
+        alt: "Straight modular kitchen counter with fluted wood accent elevation",
+        caption: "Warm fluted wood elevation detailing matching the heritage dining millwork.",
+      },
+      {
+        src: "/images/catalog/flooring/quartz-countertop.jpg",
+        alt: "Stain-resistant veined quartz kitchen countertop slab",
+        caption: "Non-porous veined quartz worktops cut cleanly for daily Indian cooking.",
+      },
+    ],
     summary:
       "Sage green upper and base cabinetry paired with a tinted walnut glass pantry, marble-veined backsplash, built-in appliance tower, and warm cove ceiling.",
     challenge:
@@ -535,6 +965,12 @@ export const PROJECTS: ProjectItem[] = [
     solution:
       "Sprayed HDHMR shutters in our controlled factory finish bay over waterproof BWP base units and quartz countertops.",
     materials: ["PU-Painted HDHMR", "BWP Plywood", "Quartz Slab", "Subway Tiles"],
+    testimonial: {
+      quote:
+        "The sage green PU finish and tinted glass pantry look straight out of an architectural magazine, and our kitchen was handed over right on schedule.",
+      author: "Homeowner",
+      role: "Rudrapur Kitchen Client",
+    },
   },
   {
     slug: "fluted-walnut-executive-office",
@@ -547,6 +983,33 @@ export const PROJECTS: ProjectItem[] = [
     budgetRange: "Factory Direct",
     image: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
     beforeImage: "/images/commercial-and-office/home-office-fluted-walnut-floating-desk.jpg",
+    galleryImages: [
+      {
+        src: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
+        alt: "Executive office cabin with fluted walnut wall, custom desk, and glass partition",
+        caption: "Director's suite featuring acoustic glass partitions and custom veneer desk.",
+      },
+      {
+        src: "/images/commercial-and-office/home-office-fluted-walnut-floating-desk.jpg",
+        alt: "Fluted walnut floating executive desk with warm architectural lighting",
+        caption: "Cable-managed floating credenza paired with vertical WPC fluted louvers.",
+      },
+      {
+        src: "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_01.jpg",
+        alt: "Custom executive office workstation desk and ergonomic seating",
+        caption: "Factory-built executive workstation engineered with concealed IT trays.",
+      },
+      {
+        src: "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_02.jpg",
+        alt: "Modern commercial office furniture storage and desk setup",
+        caption: "Coordinated side storage credenza and sleek matte laminate joinery.",
+      },
+      {
+        src: "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_03.jpg",
+        alt: "Contemporary office lounge and collaborative workstation furniture",
+        caption: "Client-facing executive lounge seating and collaborative meeting layout.",
+      },
+    ],
     summary:
       "Executive workspace pairing WPC fluted louvers, custom natural-veneer executive tables, ergonomic seating, and linear architectural lighting.",
     challenge:
@@ -554,6 +1017,12 @@ export const PROJECTS: ProjectItem[] = [
     solution:
       "Combined WPC fluted acoustic wall panels with factory-built cable-managed desks and magnetic track/linear pendant lights.",
     materials: ["WPC Fluted Panels", "Natural Veneer", "Tinted Glass", "Linear LED Profiles"],
+    testimonial: {
+      quote:
+        "From 2D/3D planning to acoustic fluted paneling and custom executive desks, Space Dezain completed our entire office cabin on time without any contractor hassle.",
+      author: "Director",
+      role: "Commercial Office Client",
+    },
   },
   {
     slug: "walk-in-glass-wardrobe-master-suite",
@@ -566,6 +1035,33 @@ export const PROJECTS: ProjectItem[] = [
     budgetRange: "Factory Direct",
     image: "/images/wardrobes/walk-in-wardrobe-glass-shutters-arched-vanity-mirror.jpeg",
     beforeImage: "/images/wardrobes/walk-in-wardrobe-fluted-glass-profile-shutters.jpeg",
+    galleryImages: [
+      {
+        src: "/images/wardrobes/walk-in-wardrobe-glass-shutters-arched-vanity-mirror.jpeg",
+        alt: "Walk-in wardrobe with slim tinted glass shutters and arched vanity mirror",
+        caption: "L-shaped walk-in dressing room anchored by a backlit arched vanity console.",
+      },
+      {
+        src: "/images/wardrobes/walk-in-wardrobe-fluted-glass-profile-shutters.jpeg",
+        alt: "Walk-in closet with fluted glass aluminium profile shutters",
+        caption: "Slim aluminium fluted glass doors adding depth while concealing clutter.",
+      },
+      {
+        src: "/images/wardrobes/tall-glass-profile-wardrobe-warm-led-strip-lighting.jpeg",
+        alt: "Tall glass-profile wardrobe with integrated warm 3000K LED strip lighting",
+        caption: "Floor-to-ceiling tinted glass bays lit with recessed sensor LED profiles.",
+      },
+      {
+        src: "/images/wardrobes/tinted-glass-profile-wardrobe-bedroom-reflection.jpeg",
+        alt: "Tinted glass-profile wardrobe elevation inside master bedroom",
+        caption: "Reflective smoked glass shutters balancing brightness across the bedroom.",
+      },
+      {
+        src: "/images/wardrobes/factory-built-four-door-modular-wardrobe-open-shelving.jpeg",
+        alt: "Factory-built four-door modular wardrobe with internal shelving organizers",
+        caption: "Precision plant-built HDHMR carcass interiors with custom organizer trays.",
+      },
+    ],
     summary:
       "L-shaped walk-in dressing room fabricated in our plant with slim aluminium tinted glass shutters, warm 3000K internal LED profiles, and a custom arched vanity mirror console.",
     challenge:
@@ -573,6 +1069,12 @@ export const PROJECTS: ProjectItem[] = [
     solution:
       "Combined smoked glass-profile shutters, high-gloss overhead lofts, and warm internal strip lighting aligned with a bespoke arched dressing counter.",
     materials: ["Tinted Glass Shutters", "HDHMR", "Warm 3000K LED", "High-Gloss Loft Laminate"],
+    testimonial: {
+      quote:
+        "The walk-in wardrobe with sensor LED strips and arched vanity mirror utilized every inch of our dressing room cleanly.",
+      author: "Villa Owner",
+      role: "Master Suite Client",
+    },
   },
   {
     slug: "private-acoustic-home-theater",
@@ -585,6 +1087,33 @@ export const PROJECTS: ProjectItem[] = [
     budgetRange: "Turnkey + Direct Import",
     image: "/images/home-theaters/home-theater-tier-recliners-brass-inlay-acoustic-paneling.jpeg",
     beforeImage: "/images/home-theaters/home-theater-screen-acoustic-teal-velvet-loungers.jpeg",
+    galleryImages: [
+      {
+        src: "/images/home-theaters/home-theater-tier-recliners-brass-inlay-acoustic-paneling.jpeg",
+        alt: "Private home theater with tiered recliners and teal velvet acoustic wall panels",
+        caption: "Geometric teal velvet acoustic walls with brushed brass inlays and tiered decks.",
+      },
+      {
+        src: "/images/home-theaters/home-theater-screen-acoustic-teal-velvet-loungers.jpeg",
+        alt: "4K private cinema projection screen with acoustic velvet wall",
+        caption: "Acoustic front wall framing the 4K projection screen with concealed speakers.",
+      },
+      {
+        src: "/images/home-theaters/home-theater-recliners-floor-loungers-teal-acoustic-wall.jpeg",
+        alt: "Home theater motorized recliners and front floor loungers",
+        caption: "Imported motorized cinema recliners paired with plush front-row loungers.",
+      },
+      {
+        src: "/images/home-theaters/home-theater-recliner-seating-front-loungers.jpeg",
+        alt: "Stepped seating layout inside private residential home theater",
+        caption: "Stepped acoustic platform ensuring unobstructed sightlines for every seat.",
+      },
+      {
+        src: "/images/home-theaters/home-theater-projector-screen-wide-angle-loungers.jpeg",
+        alt: "Wide-angle private home cinema view showing projection screen and tiered loungers",
+        caption: "Wide-angle cinema elevation aligning projection throw with front loungers.",
+      },
+    ],
     summary:
       "Sound-isolated private home theater featuring geometric teal velvet acoustic wall paneling with brass inlays, tiered motorized recliners, floor loungers, and 4K projection.",
     challenge:
@@ -592,6 +1121,12 @@ export const PROJECTS: ProjectItem[] = [
     solution:
       "Built stepped acoustic platforms with plush carpet, custom quilted wall panels, and installed imported motorized recliners and floor loungers.",
     materials: ["Acoustic Velvet Panels", "Brushed Brass Inlay", "Motorized Recliners", "Acoustic Carpet"],
+    testimonial: {
+      quote:
+        "They handled acoustic wall paneling, stepped seating, and imported motorized recliners under one single window—the sound and finish feel like a real private cinema.",
+      author: "Residence Owner",
+      role: "Home Theater Client",
+    },
   },
   {
     slug: "double-height-chandelier-foyer-villa",
@@ -604,6 +1139,33 @@ export const PROJECTS: ProjectItem[] = [
     budgetRange: "Turnkey + Direct Import",
     image: "/images/foyer-hall-and-panels/double-height-foyer-crystal-chandelier-3d-wall.jpeg",
     beforeImage: "/images/foyer-hall-and-panels/double-height-backlit-geometric-wall-chandelier.jpeg",
+    galleryImages: [
+      {
+        src: "/images/foyer-hall-and-panels/double-height-foyer-crystal-chandelier-3d-wall.jpeg",
+        alt: "Double-height villa foyer with crystal cascade chandelier and 3D backlit wall",
+        caption: "22 ft double-height villa atrium featuring a suspended crystal cascade chandelier.",
+      },
+      {
+        src: "/images/foyer-hall-and-panels/double-height-backlit-geometric-wall-chandelier.jpeg",
+        alt: "Backlit geometric 3D wall paneling in double-height foyer",
+        caption: "Staggered geometric 3D wall panels wired with concealed warm LED backlighting.",
+      },
+      {
+        src: "/images/catalog/imports/imported-chandelier.jpg",
+        alt: "Direct China-imported multi-tier crystal chandelier detail",
+        caption: "Direct-imported architectural chandelier engineered for Indian 220–240V supply.",
+      },
+      {
+        src: "/images/catalog/wall-paneling/marble-wall-panel.jpg",
+        alt: "Large-format veined marble feature wall cladding",
+        caption: "Seamless marble-veined wall cladding anchoring the ground foyer elevation.",
+      },
+      {
+        src: "/images/catalog/flooring/italian-marble-floor.jpg",
+        alt: "Polished Italian marble foyer flooring",
+        caption: "Mirror-finish Italian marble flooring reflecting the atrium chandelier glow.",
+      },
+    ],
     summary:
       "Dramatic double-height villa foyer pairing staggered backlit 3D wall panels, structural spider-glazed curtain wall, and a suspended China-imported crystal cascade chandelier.",
     challenge:
@@ -611,6 +1173,12 @@ export const PROJECTS: ProjectItem[] = [
     solution:
       "Engineered ceiling anchor plates during civil execution and installed the imported crystal chandelier and warm LED wall panels cleanly.",
     materials: ["3D Backlit Wall Panels", "Crystal Cascade Chandelier", "Toughened Curtain Glass", "Textured Plaster"],
+    testimonial: {
+      quote:
+        "Space Dezain sourced our double-height chandelier directly from China and handled the full ceiling reinforcement and installation seamlessly.",
+      author: "Bungalow Client",
+      role: "Direct China Import + Turnkey",
+    },
   },
   {
     slug: "modern-villa-exterior-and-landscape",
@@ -623,6 +1191,33 @@ export const PROJECTS: ProjectItem[] = [
     budgetRange: "Turnkey Construction",
     image: "/images/exteriors-and-entrances/modern-villa-exterior-facade-glass-balcony-dusk.jpeg",
     beforeImage: "/images/exteriors-and-entrances/luxury-villa-exterior-landscaped-lawn-garden-view.jpeg",
+    galleryImages: [
+      {
+        src: "/images/exteriors-and-entrances/modern-villa-exterior-facade-glass-balcony-dusk.jpeg",
+        alt: "Modern villa exterior facade with cantilevered glass balconies at dusk",
+        caption: "Dusk elevation showcasing cantilevered terraces, stone cladding, and warm LEDs.",
+      },
+      {
+        src: "/images/exteriors-and-entrances/luxury-villa-exterior-landscaped-lawn-garden-view.jpeg",
+        alt: "Luxury villa exterior with landscaped lawn and garden sit-out",
+        caption: "Landscaped perimeter lawn, pathway lighting, and stone facade detailing.",
+      },
+      {
+        src: "/images/exteriors-and-entrances/main-entrance-double-wooden-door-fluted-ceiling-lanterns.jpeg",
+        alt: "Villa main entrance double wooden door with fluted ceiling and lanterns",
+        caption: "Grand double-door wooden entry framed by a fluted soffit and warm lanterns.",
+      },
+      {
+        src: "/images/exteriors-and-entrances/villa-elevation-daylight.jpg",
+        alt: "Contemporary North Indian luxury villa daylight elevation with cantilevered slabs and teakwood facade fins",
+        caption: "Morning daylight elevation highlighting cantilevered concrete slabs, teakwood fins, and lawn pavers.",
+      },
+      {
+        src: "/images/exteriors-and-entrances/villa-terrace-pergola.jpg",
+        alt: "Luxury villa rooftop terrace with charcoal steel pergola, wood-slat soffit, and outdoor firepit lounge",
+        caption: "Golden-hour rooftop terrace pergola with wood-slat soffit, LED strips, and outdoor lounge.",
+      },
+    ],
     summary:
       "Complete exterior elevation featuring cantilevered terraces, toughened glass balcony railings, stone-clad columns, vertical facade fins, and landscaped lawn sit-outs.",
     challenge:
@@ -630,6 +1225,12 @@ export const PROJECTS: ProjectItem[] = [
     solution:
       "Executed structural projections, exterior stone and textured cladding, frameless glass railings, and landscaped perimeter lighting under one window.",
     materials: ["Toughened Glass Railing", "Exterior Stone Cladding", "Vertical Facade Fins", "Weatherproof Texture"],
+    testimonial: {
+      quote:
+        "Having Vivek Gupta's team handle both our exterior elevation, windows, and complete interior furniture meant zero coordination stress and on-time completion.",
+      author: "Villa Homeowner",
+      role: "Turnkey Elevation + Interiors",
+    },
   },
 ];
 
@@ -638,9 +1239,9 @@ export const PROCESS_STEPS = [
     step: "01",
     title: "Consultation, Plot Size & Floor Plan Review",
     duration: "Day 1–3",
-    milestone: "Free Consultation / Factory Visit",
+    milestone: "Free Consultation / Site Visit",
     description:
-      "Share your plot size or floor plan and meet our in-house designers and civil engineers—or visit our manufacturing plant to inspect materials firsthand.",
+      "Share your plot size or floor plan and meet our in-house designers and civil engineers for material selection and space planning.",
   },
   {
     step: "02",
@@ -733,7 +1334,7 @@ export const IMPORT_FAQS = [
 export const FAQS = [
   {
     q: "What is Space Dezain (spacedezain.com)?",
-    a: "Space Dezain (www.spacedezain.com) is a single-window turnkey interior design, civil construction, and all-kinds custom manufacturing firm headquartered in Rudrapur, Uttarakhand—serving Rudrapur and a 70 km radius (Haldwani, Pantnagar, Kashipur, Kichha, Sitarganj, Bazpur, Gadarpur, Bilaspur, Rampur & Bareilly). Led by Interior Designer Vivek Gupta with 15 years of experience, Space Dezain operates its own manufacturing plant in Bareilly and directly imports designer lighting and luxury furniture from China with complete on-site installation.",
+    a: "Space Dezain (www.spacedezain.com) is a single-window turnkey interior design, civil construction, and all-kinds custom manufacturing firm headquartered in Rudrapur, Uttarakhand—serving entire Uttar Pradesh and Uttarakhand. Led by Interior Designer Vivek Gupta with 15 years of experience, Space Dezain operates its own manufacturing plant in Bareilly and directly imports designer lighting and luxury furniture from China with complete on-site installation.",
   },
   {
     q: "What makes Space Dezain different from typical interior designers or contractors?",
@@ -741,11 +1342,11 @@ export const FAQS = [
   },
   {
     q: "Which cities and areas does Space Dezain serve?",
-    a: "Our operations run across Rudrapur and a 70 km service radius around Rudrapur—covering Haldwani, Pantnagar, Kashipur, Kichha, Sitarganj, Bazpur, Gadarpur, Bilaspur, Rampur, and Bareilly (where our in-house manufacturing plant is located). We also supply and install curated Direct China Import packages pan-India.",
+    a: "We serve the entire states of Uttar Pradesh and Uttarakhand—including Rudrapur, Haldwani, Nainital, Kashipur, Pantnagar, Dehradun, Haridwar, Bareilly, Moradabad, Rampur, Lucknow, and Noida. We also supply and install curated Direct China Import packages pan-India.",
   },
   {
-    q: "Can we visit your manufacturing plant or office before finalizing our project?",
-    a: "Yes! We encourage homeowners, commercial clients, and architects to share their plot size or floor plan and book a free consultation at Bhoorarani road, opp Shyam Shyam phase 1 (Rudrapur) or tour our manufacturing plant at Sanjay Nagar, Tulsaherpur Road, Bareilly.",
+    q: "How can we inspect materials or finalize our project scope?",
+    a: "Share your plot size or floor plan and book a free consultation or site visit with our team at Bhoorarani road, opp Shyam Shyam phase 1, Rudrapur—we bring calibrated BWP plywood, HDHMR, WPC, acrylic/PU, and hardware sample kits directly to your consultation.",
   },
   {
     q: "Do you handle both civil construction / exterior elevations and interiors?",
@@ -786,7 +1387,7 @@ export const UI_COPY = {
   heroBadge: "15 Years Experience · In-House Plant · Single-Window Turnkey",
   heroTitle: "We shape what you imagine",
   heroSubtitle:
-    "Turnkey interior design, civil construction, and all-kinds custom manufacturing across Rudrapur (70 km radius) and Bareilly—backed by 15 years of experience and in-house engineers.",
+    "Turnkey interior design, civil construction, and all-kinds custom manufacturing across entire Uttar Pradesh & Uttarakhand—backed by 15 years of experience and in-house engineers.",
 } as const;
 
 export interface CorporateClient {

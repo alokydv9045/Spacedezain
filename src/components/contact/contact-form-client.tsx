@@ -79,7 +79,7 @@ export function ContactFormClient() {
         <CheckCircle2 className="h-12 w-12 text-[var(--success)] mx-auto" />
         <h2 className="font-editorial text-3xl font-bold text-[var(--text)]">Thank You!</h2>
         <p className="text-sm text-[var(--text-muted)]">
-          Your consultation / factory visit request and floor plan attachment have been logged. Our engineering and design team will reach out shortly.
+          Your consultation / site visit request and floor plan attachment have been logged. Our engineering and design team will reach out shortly.
         </p>
         <Button variant="outline" onClick={() => setSent(false)}>
           Submit Another Request
@@ -146,7 +146,6 @@ export function ContactFormClient() {
             className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm focus:border-[var(--plum-700)] focus:outline-none"
           >
             <option value="Free Consultation">Free Consultation</option>
-            <option value="Factory Visit">Factory Visit</option>
             <option value="Site Visit">Site Visit</option>
           </select>
         </div>
@@ -259,7 +258,7 @@ export function ContactFormClient() {
             <Loader2 className="h-4 w-4 animate-spin" /> Submitting...
           </>
         ) : (
-          "Schedule Free Consultation / Factory Visit"
+          "Schedule Free Consultation / Site Visit"
         )}
       </Button>
     </form>

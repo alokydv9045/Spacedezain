@@ -12,6 +12,7 @@ import {
   getProductsByCategorySlug,
 } from "@/data/catalog-data";
 import { buildCategoryProductsJsonLd, buildPageMetadata } from "@/lib/seo";
+import { SITE_CONFIG } from "@/lib/utils";
 
 export function generateStaticParams() {
   return PRODUCT_CATEGORY_PAGES.map((c) => ({ category: c.slug }));
@@ -56,8 +57,8 @@ async function ProductCategoryContent({
       a: `Yes. Every ${meta.title.toLowerCase()} piece is engineered to your site measurements using your choice of core materials (${meta.subcategories.slice(0, 3).join(", ")}) and finishes.`,
     },
     {
-      q: `How do I get factory-direct pricing for ${meta.title}?`,
-      a: `Click "Request Quote" on any item to share your plot size or floor plan, or book a plant visit in Bareilly to inspect material samples and lock in direct-manufacturer pricing.`,
+      q: `How do I request specs or a custom quote for ${meta.title}?`,
+      a: `Click "Enquire" on any item to share your size, variant, or floor plan and book a free consultation with our team for tailored specifications and execution scope.`,
     },
   ];
 
@@ -67,6 +68,8 @@ async function ProductCategoryContent({
     path: `/products/${meta.slug}`,
     items: items.map((p) => ({
       name: p.name,
+      sku: p.sku,
+      url: `${SITE_CONFIG.url}/products/${meta.slug}#${p.slug}`,
       image: p.image,
       description: p.description,
       material: p.specs.coreMaterial,

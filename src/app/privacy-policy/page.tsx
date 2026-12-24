@@ -37,7 +37,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p data-aeo-summary className="text-sm text-[var(--text-muted)]">
-            Effective December 2026 · Space Dezain (`{SITE_CONFIG.domain}`) respects your privacy and uses submitted project details strictly to prepare consultations, factory visits, and interior estimates.
+            Effective December 2026 · Space Dezain (`{SITE_CONFIG.domain}`) respects your privacy and uses submitted project details strictly to prepare consultations, site visits, and interior estimates.
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
             1. Information You Share With Us
           </h2>
           <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-            When you request a free consultation, book a factory visit, or submit a contact inquiry, we collect your name, mobile number, city/locality, project scope, optional budget range, and any floor plan or architectural sketch files you choose to upload.
+            When you request a free consultation, book a site visit, or submit a contact inquiry, we collect your name, mobile number, city/locality, project scope, optional budget range, and any floor plan or architectural sketch files you choose to upload.
           </p>
         </section>
 
