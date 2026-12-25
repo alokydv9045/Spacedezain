@@ -122,7 +122,9 @@ const localBusinessSchema = {
       "@type": ["HomeAndConstructionBusiness", "GeneralContractor", "InteriorDesigner", "FurnitureStore", "Organization"],
       "@id": `${SITE_CONFIG.url}/#business`,
       name: SITE_CONFIG.name,
+      legalName: SITE_CONFIG.name,
       alternateName: [
+        "spacedezain",
         "SpaceDezain",
         "spacedezain.com",
         "Space Dezain Rudrapur",
@@ -238,7 +240,7 @@ const localBusinessSchema = {
       "@id": `${SITE_CONFIG.url}/#website`,
       url: SITE_CONFIG.url,
       name: SITE_CONFIG.name,
-      alternateName: ["SpaceDezain", "spacedezain.com"],
+      alternateName: ["spacedezain", "SpaceDezain", "spacedezain.com"],
       publisher: { "@id": `${SITE_CONFIG.url}/#business` },
       inLanguage: "en-IN",
       potentialAction: {

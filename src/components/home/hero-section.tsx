@@ -73,6 +73,9 @@ export function HeroSection() {
               transition={{ duration: 0.6, delay: 0.06, ease: ARCH_EASE }}
               className="font-editorial text-4xl sm:text-5xl lg:text-6xl xl:text-[4rem] font-bold tracking-tight text-white leading-[1.08]"
             >
+              <span className="block text-xs sm:text-sm font-sans font-semibold uppercase tracking-[0.24em] text-[var(--gold-300)]/95 mb-2.5">
+                Space Dezain
+              </span>
               We shape what you{" "}
               <span className="relative inline-block text-[var(--gold-300)]">
                 imagine
