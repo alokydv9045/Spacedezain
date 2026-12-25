@@ -24,6 +24,30 @@ const ALLOWED_UPLOAD_TYPES = new Set([
 ]);
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
+function matchesAllowedMagicBytes(buffer: Buffer, mimeType: string): boolean {
+  if (buffer.length < 12) return false;
+  switch (mimeType) {
+    case "application/pdf":
+      return buffer.subarray(0, 4).toString("ascii") === "%PDF";
+    case "image/png":
+      return (
+        buffer[0] === 0x89 &&
+        buffer[1] === 0x50 &&
+        buffer[2] === 0x4e &&
+        buffer[3] === 0x47
+      );
+    case "image/jpeg":
+      return buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+    case "image/webp":
+      return (
+        buffer.subarray(0, 4).toString("ascii") === "RIFF" &&
+        buffer.subarray(8, 12).toString("ascii") === "WEBP"
+      );
+    default:
+      return false;
+  }
+}
+
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json(
@@ -129,6 +153,17 @@ export async function POST(req: Request) {
           );
         }
         const buffer = Buffer.from(await uploaded.arrayBuffer());
+        if (!matchesAllowedMagicBytes(buffer, uploaded.type)) {
+          return NextResponse.json(
+            {
+              success: false,
+              message: "Uploaded file content does not match a valid PDF, PNG, JPG, or WEBP file.",
+              data: null,
+              meta: null,
+            },
+            { status: 400 }
+          );
+        }
         const saved = saveAttachmentFile(buffer, uploaded.name, uploaded.type);
         if (saved) {
           attachmentMeta = {

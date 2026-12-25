@@ -280,7 +280,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessSchema).replace(/</g, "\\u003c"),
+          }}
         />
         <AppProviders>
           <ScrollProgress />

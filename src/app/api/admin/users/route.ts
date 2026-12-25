@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { getAdminSessionUser, isAdminAuthenticated } from "@/lib/admin-auth";
+import { getAdminSessionUser } from "@/lib/admin-auth";
 import {
   createAdminUser,
   deleteAdminUser,
@@ -32,13 +32,16 @@ const patchUserSchema = z.object({
 });
 
 export async function GET() {
-  if (!(await isAdminAuthenticated())) {
+  const currentUser = await getAdminSessionUser();
+  if (!currentUser) {
     return NextResponse.json(
       { success: false, message: "Unauthorized", data: null, meta: null },
       { status: 401 }
     );
   }
-  const users = listAdminUsers();
+  const caller = getAdminUserByUsername(currentUser);
+  const users =
+    caller?.role === "SUPER_ADMIN" ? listAdminUsers() : caller ? [caller] : [];
   return NextResponse.json({
     success: true,
     message: "Admin users fetched",
@@ -109,13 +112,6 @@ export async function PATCH(req: Request) {
     return NextResponse.json(
       { success: false, message: "Unauthorized", data: null, meta: null },
       { status: 401 }
-    );
-  }
-  const caller = getAdminUserByUsername(currentUser);
-  if (!caller || caller.role !== "SUPER_ADMIN") {
-    return NextResponse.json(
-      { success: false, message: "Forbidden: Super Admin role required", data: null, meta: null },
-      { status: 403 }
     );
   }
 

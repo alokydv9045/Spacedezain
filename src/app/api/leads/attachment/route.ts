@@ -36,11 +36,15 @@ export async function GET(req: Request) {
     );
   }
 
+  const safeFilename = lead.floorPlanAttachment.originalName
+    .replace(/[^a-zA-Z0-9._-]/g, "_")
+    .slice(0, 80);
+
   return new NextResponse(new Uint8Array(bytes), {
     status: 200,
     headers: {
       "Content-Type": lead.floorPlanAttachment.mimeType,
-      "Content-Disposition": `inline; filename="${lead.floorPlanAttachment.originalName}"`,
+      "Content-Disposition": `attachment; filename="${safeFilename || "floor-plan"}"`,
       "X-Content-Type-Options": "nosniff",
       "Cache-Control": "private, no-store",
     },
