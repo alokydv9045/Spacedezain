@@ -147,6 +147,9 @@ export function ContactFormClient() {
           >
             <option value="Free Consultation">Free Consultation</option>
             <option value="Site Visit">Site Visit</option>
+            <option value="Luxurious China Imported">Luxurious China Imported</option>
+            <option value="Furniture">Furniture</option>
+            <option value="2D & 3D Design">2D &amp; 3D Design</option>
           </select>
         </div>
         <div>

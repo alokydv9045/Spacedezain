@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  Calendar,
   CheckCircle2,
   FileUp,
   Loader2,
@@ -21,7 +20,6 @@ import { ARCH_EASE, ARCH_SPRING } from "@/lib/motion";
 import { Button } from "@/components/ui/button";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
-const SLOTS = ["11:00 AM", "01:30 PM", "04:00 PM", "06:00 PM"];
 const ALLOWED_TYPES = [
   "application/pdf",
   "image/png",
@@ -205,19 +203,6 @@ export function QuoteDrawer() {
               >
               <div>
                 <label className="block text-xs font-semibold text-[var(--text)] mb-1">
-                  Request Type
-                </label>
-                <select
-                  {...register("visitType")}
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm focus:border-[var(--plum-700)] focus:outline-none"
-                >
-                  <option value="Free Consultation">Free Design Consultation</option>
-                  <option value="Site Visit">Civil &amp; Interior Site Visit</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[var(--text)] mb-1">
                   Full Name *
                 </label>
                 <input
@@ -260,59 +245,42 @@ export function QuoteDrawer() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--text)] mb-1">
-                    Project Scope
-                  </label>
-                  <select
-                    {...register("propertyType")}
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm focus:border-[var(--plum-700)] focus:outline-none"
-                  >
-                    <option value="Turnkey Home (Design + Construction)">
-                      Turnkey Home (Design + Construction)
-                    </option>
-                    <option value="2 BHK / 3 BHK Interior">2 BHK / 3 BHK Interior</option>
-                    <option value="4+ BHK / Independent Villa">4+ BHK / Independent Villa</option>
-                    <option value="Modular Kitchen & Wardrobes">Modular Kitchen &amp; Wardrobes</option>
-                    <option value="Custom Furniture">Custom Furniture</option>
-                    <option value="Wall Paneling, Ceilings & Flooring">
-                      Wall Paneling, Ceilings &amp; Flooring
-                    </option>
-                    <option value="Imported Designer Lighting & Furniture">
-                      Imported Designer Lighting &amp; Furniture
-                    </option>
-                    <option value="Commercial / Office / Salon">Commercial / Office / Salon</option>
-                    <option value="Exterior Elevation">Exterior Elevation</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--text)] mb-1">
-                    Plot Size / Area
-                  </label>
-                  <input
-                    {...register("plotSize")}
-                    placeholder="e.g., 30x50 ft / 1,500 sq.ft"
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm focus:border-[var(--plum-700)] focus:outline-none"
-                  />
-                </div>
+              <div>
+                <label className="block text-xs font-semibold text-[var(--text)] mb-1">
+                  What do you need?
+                </label>
+                <select
+                  {...register("propertyType")}
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm focus:border-[var(--plum-700)] focus:outline-none"
+                >
+                  <option value="Turnkey Home (Design + Construction)">
+                    Turnkey Home (Design + Construction)
+                  </option>
+                  <option value="2D & 3D Design">2D &amp; 3D Design</option>
+                  <option value="Imported Designer Lighting & Furniture">
+                    Luxurious China Imported
+                  </option>
+                  <option value="Custom Furniture">Furniture</option>
+                  <option value="Modular Kitchen & Wardrobes">Modular Kitchen &amp; Wardrobes</option>
+                  <option value="2 BHK / 3 BHK Interior">2 BHK / 3 BHK Interior</option>
+                  <option value="4+ BHK / Independent Villa">4+ BHK / Independent Villa</option>
+                  <option value="Wall Paneling, Ceilings & Flooring">
+                    Wall Paneling, Ceilings &amp; Flooring
+                  </option>
+                  <option value="Commercial / Office / Salon">Commercial / Office / Salon</option>
+                  <option value="Exterior Elevation">Exterior Elevation</option>
+                </select>
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-[var(--text)] mb-1">
-                  Estimated Budget
+                  Plot Size / Area (Optional)
                 </label>
-                <select
-                  {...register("budget")}
+                <input
+                  {...register("plotSize")}
+                  placeholder="e.g., 30x50 ft / 1,500 sq.ft"
                   className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm focus:border-[var(--plum-700)] focus:outline-none"
-                >
-                  <option value="Under ₹5 Lakhs">Under ₹5 Lakhs</option>
-                  <option value="₹5L – ₹12 Lakhs">₹5L – ₹12 Lakhs</option>
-                  <option value="₹12L – ₹25 Lakhs">₹12L – ₹25 Lakhs</option>
-                  <option value="₹25L – ₹50 Lakhs">₹25L – ₹50 Lakhs</option>
-                  <option value="₹50 Lakhs+">₹50 Lakhs+</option>
-                </select>
+                />
               </div>
 
               <div>
@@ -334,35 +302,6 @@ export function QuoteDrawer() {
                   />
                 </label>
                 {fileError && <p className="text-xs text-[var(--error)] mt-1">{fileError}</p>}
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--text)] mb-1">
-                    <Calendar className="inline h-3.5 w-3.5 mr-1 text-[var(--gold-700)]" />
-                    Preferred Date
-                  </label>
-                  <input
-                    {...register("preferredDate")}
-                    type="date"
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm focus:border-[var(--plum-700)] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--text)] mb-1">
-                    Time Slot
-                  </label>
-                  <select
-                    {...register("preferredSlot")}
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm focus:border-[var(--plum-700)] focus:outline-none"
-                  >
-                    {SLOTS.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
-                </div>
               </div>
 
               <div>

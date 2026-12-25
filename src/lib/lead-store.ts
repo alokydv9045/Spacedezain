@@ -1,7 +1,12 @@
 import { readJsonStore, writeJsonStore } from "@/lib/file-store";
 
 export type LeadStatus = "New" | "Contacted" | "Quoted" | "Won" | "Lost";
-export type VisitType = "Free Consultation" | "Site Visit";
+export type VisitType =
+  | "Free Consultation"
+  | "Site Visit"
+  | "Luxurious China Imported"
+  | "Furniture"
+  | "2D & 3D Design";
 
 export interface LeadAttachmentMeta {
   originalName: string;
