@@ -309,6 +309,46 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     title: "Curved Wardrobe Joinery & Tray Ceiling Work",
     category: "Ceilings & Lighting",
   },
+  {
+    src: "/images/services/ceiling-and-flooring/gypsum-cove-living-ceiling.jpg",
+    title: "Double-Stepped Gypsum Cove Ceiling & 3000K Linear LEDs",
+    category: "Ceilings & Lighting",
+  },
+  {
+    src: "/images/services/ceiling-and-flooring/italian-marble-hall-flooring.jpg",
+    title: "Italian Statuario Marble Flooring & Brass Border Inlays",
+    category: "Foyers & Wall Panels",
+  },
+  {
+    src: "/images/services/ceiling-and-flooring/ceiling-flooring-coordination.jpg",
+    title: "Teak Wooden Slat Ceiling & Seamless Terrazzo Corridor",
+    category: "Ceilings & Lighting",
+  },
+  {
+    src: "/images/services/designing-2d-3d/2d-floor-plan-blueprint.jpg",
+    title: "2D CAD Floor Plan Blueprint & Material Swatches",
+    category: "Offices & Commercial",
+  },
+  {
+    src: "/images/services/designing-2d-3d/3d-living-render-studio.jpg",
+    title: "3D Interior Living Room Visualization Studio",
+    category: "Offices & Commercial",
+  },
+  {
+    src: "/images/services/designing-2d-3d/3d-kitchen-elevation-plan.jpg",
+    title: "3D Modular Kitchen Elevation & Waterfall Island Render",
+    category: "Modular Kitchens",
+  },
+  {
+    src: "/images/services/designing-2d-3d/3d-villa-exterior-render.jpg",
+    title: "3D Luxury Villa Exterior Dusk Elevation Render",
+    category: "Exteriors & Entrances",
+  },
+  {
+    src: "/images/services/colony-development/colony-stp-plant-utility.jpg",
+    title: "Residential Township Sewage Treatment Plant (STP) Facility",
+    category: "Exteriors & Entrances",
+  },
 
   // Foyers & Wall Panels (9)
   {

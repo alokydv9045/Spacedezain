@@ -1,11 +1,11 @@
 "use client";
 
 import React from "react";
-import { Compass, Factory, HardHat, IndianRupee } from "lucide-react";
+import { Compass, Factory, HardHat, IndianRupee, ShieldCheck } from "lucide-react";
 import { BentoGrid, BentoGridItem } from "@/components/aceternity/bento-grid";
 import { ArchitecturalTimeline } from "@/components/aceternity/timeline";
 import { Reveal } from "@/components/motion/Reveal";
-import { PROCESS_STEPS } from "@/data/site-data";
+import { PROCESS_STEPS, WARRANTY_GUARANTEES } from "@/data/site-data";
 
 const WHY_US = [
   {
@@ -78,6 +78,28 @@ export function WhyUsAndProcess() {
               </Reveal>
             ))}
           </BentoGrid>
+
+          {/* Guarantee & Warranty Trust Strip */}
+          <Reveal delay={0.12}>
+            <div className="mt-8 rounded-2xl border border-[var(--gold-200)] bg-[var(--surface)] p-6 sm:p-7">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[var(--gold-700)] mb-4">
+                <ShieldCheck className="h-4 w-4" />
+                Guarantee &amp; Warranty Assurance
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                {WARRANTY_GUARANTEES.map((item) => (
+                  <div key={item.title} className="space-y-1">
+                    <p className="text-xs font-bold text-[var(--text)] leading-snug">
+                      {item.title}
+                    </p>
+                    <p className="text-[11px] font-semibold text-[var(--plum-700)]">
+                      {item.badge}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 

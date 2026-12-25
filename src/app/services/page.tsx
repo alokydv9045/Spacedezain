@@ -6,7 +6,7 @@ import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Turnkey Interior & Construction Services",
   description:
-    "Explore 6 turnkey services: full house interiors, modular kitchens & design services, bedrooms, salon/spa, and commercial office fit-outs built in-house.",
+    "Explore 9 turnkey services: full house interiors, modular kitchens, 2D & 3D designing, false ceiling & flooring, colony development, salon/spa, and commercial office fit-outs.",
   path: "/services",
   keywords: [
     "turnkey interior design services",

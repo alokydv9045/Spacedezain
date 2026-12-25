@@ -373,49 +373,46 @@ export function SiteHeader() {
             className="hidden lg:block absolute left-0 right-0 top-full border-b-2 border-[var(--plum-700)] bg-[var(--plum-50)] shadow-2xl"
           >
             <div className="mx-auto max-w-7xl px-8 pt-7 pb-5 space-y-6">
-              <div className="grid grid-cols-4 gap-5">
-                {GROUPS.map((group) => {
-                  const items = SERVICES.filter((s) => s.group === group);
-                  return (
-                    <div key={group} className="space-y-3">
-                      <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--plum-100)]">
-                        <span className="h-2 w-2 rounded-full bg-[var(--gold-500)]" />
-                        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--plum-700)]">
-                          {group}
-                        </p>
+              <div className="grid grid-cols-3 gap-4">
+                {[
+                  "2d-3d-designing",
+                  "turnkey-interior-design",
+                  "full-house-interior-design",
+                  "modular-kitchen-design",
+                  "bedroom-interior-design",
+                  "false-ceiling-and-flooring",
+                  "salon-and-spa-interiors",
+                  "office-and-commercial-interiors",
+                  "construction-and-colony-development",
+                ]
+                  .map((slug) => SERVICES.find((s) => s.slug === slug))
+                  .filter((svc): svc is (typeof SERVICES)[number] => Boolean(svc))
+                  .map((svc) => (
+                    <Link
+                      key={svc.slug}
+                      href={`/services/${svc.slug}`}
+                      onClick={() => setMegaOpen(false)}
+                      className="group flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2.5 hover:border-[var(--plum-500)] hover:shadow-sm transition-all"
+                    >
+                      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[var(--plum-100)]">
+                        <Image
+                          src={svc.image}
+                          alt={svc.title}
+                          fill
+                          sizes="48px"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
                       </div>
-                      <ul className="space-y-2">
-                        {items.map((svc) => (
-                          <li key={svc.slug}>
-                            <Link
-                              href={`/services/${svc.slug}`}
-                              onClick={() => setMegaOpen(false)}
-                              className="group flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2.5 hover:border-[var(--plum-500)] hover:shadow-sm transition-all"
-                            >
-                              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[var(--plum-100)]">
-                                <Image
-                                  src={svc.image}
-                                  alt={svc.title}
-                                  fill
-                                  sizes="48px"
-                                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                                />
-                              </div>
-                              <div className="min-w-0">
-                                <span className="block text-sm font-semibold text-[var(--text)] group-hover:text-[var(--plum-700)] transition-colors truncate">
-                                  {svc.title}
-                                </span>
-                                <span className="block text-xs font-semibold text-[var(--gold-700)] mt-0.5">
-                                  {svc.timeline} · {svc.priceRange}
-                                </span>
-                              </div>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  );
-                })}
+                      <div className="min-w-0 flex-1">
+                        <span className="block text-sm font-semibold text-[var(--text)] group-hover:text-[var(--plum-700)] transition-colors leading-snug">
+                          {svc.title}
+                        </span>
+                        <span className="block text-xs font-semibold text-[var(--gold-700)] mt-0.5 truncate">
+                          {svc.timeline} · {svc.priceRange}
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
               </div>
 
               {/* Plum & Gold Mega Menu Footer Strip */}

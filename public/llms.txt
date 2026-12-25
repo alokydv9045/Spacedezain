@@ -21,6 +21,15 @@ Space Dezain (also searched as SpaceDezain or spacedezain.com) is a single-windo
 1. **Turnkey Interior Design & Civil Construction:** Structural layouts, masonry, plumbing, electrical, exterior elevations, false ceilings, flooring, and full handover.
 2. **All-Kinds In-House Manufacturing Plant:** CNC panel sizing, PUR edge-banding, dust-free PU/acrylic spray finishing, and solid-wood upholstery for modular kitchens, wardrobes, sofas, hydraulic beds, dining tables, office workstations, wooden & WPC doors, fluted wall paneling, and salon/commercial fixtures.
 3. **Direct China Imports (Supply to On-Site Install):** Designer chandeliers, double-height foyer cascades, alabaster sconces, 48V magnetic tracks (220–240V India-tested), sculptural luxury beds, Italian-style BM Casa & French carved suites, and marble/sintered-stone dining & center tables.
+4. **2D & 3D Designing (`/services/2d-3d-designing`):** 2D CAD floor plans, Vastu-aligned layouts, working MEP/ceiling drawings, photorealistic 3D interior renders, and exterior elevations.
+5. **False Ceiling & Flooring (`/services/false-ceiling-and-flooring`):** Gypsum/POP cove ceilings, wooden slat & acoustic baffles, translucent stretch ceilings, 48V magnetic tracks, Italian marble, SPC waterproof planks, terrazzo, and engineered oak flooring.
+6. **Construction & Colony Development (`/services/construction-and-colony-development`):** Complete residential colony & township civil infrastructure across UP & Uttarakhand — drainage systems, STP plants, RCC/bituminous road work, solar street lighting, landscaped parks, community temple construction, entrance gates, and boundary walls.
+
+## Guarantee & Warranty
+- **Factory Carcass & Joinery Warranty:** Covers BWP 710 marine plywood, HDHMR cores, modular kitchens, wardrobes, and custom furniture against manufacturing defects and abnormal warping.
+- **Branded Hardware Warranty:** Original manufacturer warranty on soft-close hinges, tandem drawer channels, lift-up stays, sliding tracks, and biometric smart locks.
+- **On-Site Workmanship Guarantee:** Post-handover service support covering carpentry alignment, electrical/plumbing joints, false ceiling cracks, and flooring installation quality.
+- **Material Authenticity Guarantee:** 100% genuine calibrated boards, WPC panels, quartz/marble slabs, and tested 220–240V lighting drivers—zero hidden substitutions. Exact warranty periods are documented in each signed project agreement.
 
 ## 7 Product Categories (42 SKU-Coded Solutions)
 - Furniture (`/products/furniture`): L-Shaped & 3-Seater Sofas (`SD-FRN-101`, `SD-FRN-102`), Fluted TV Consoles (`SD-FRN-103`), Marble Coffee Tables (`SD-FRN-104`), King Hydraulic Beds (`SD-FRN-105`), Backlit Dressing Tables (`SD-FRN-106`), Dining Sets (`SD-FRN-107`), Executive Office Desks (`SD-FRN-108`)
@@ -39,6 +48,9 @@ Completed office furniture and commercial interior work for Tata Motors, Bajaj A
 - Home: https://spacedezain.com/
 - About Us: https://spacedezain.com/about-us
 - Services Hub: https://spacedezain.com/services
+- 2D & 3D Designing: https://spacedezain.com/services/2d-3d-designing
+- False Ceiling & Flooring: https://spacedezain.com/services/false-ceiling-and-flooring
+- Construction & Colony Development: https://spacedezain.com/services/construction-and-colony-development
 - Product Showroom: https://spacedezain.com/products
 - Luxurious Import from China: https://spacedezain.com/imports
 - Manufacturing Plant: https://spacedezain.com/manufacturing

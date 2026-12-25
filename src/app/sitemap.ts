@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/terms`, lastModified: updatedAt, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  // 6 Core Service Landing Pages
+  // 9 Core Service Landing Pages
   const serviceRoutes: MetadataRoute.Sitemap = SERVICES.map((s) => ({
     url: `${base}/services/${s.slug}`,
     lastModified: updatedAt,

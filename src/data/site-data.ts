@@ -639,7 +639,279 @@ export const SERVICES: ServiceItem[] = [
       "retail showroom interior execution",
     ],
   },
+  {
+    slug: "2d-3d-designing",
+    title: "2D & 3D Designing",
+    group: "Turnkey Residential",
+    shortDesc:
+      "2D CAD floor plans, Vastu-aligned layouts, photorealistic 3D interior renders & exterior elevations.",
+    overview:
+      "Complete architectural visualization before on-site execution begins. Led by Principal Interior Designer Vivek Gupta, our design studio produces detailed 2D CAD floor plans, working MEP/ceiling drawings, photorealistic 3D interior renders for every room, and modern 3D exterior elevations—ensuring zero guesswork on layout, materials, lighting, or budget across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand.",
+    quickAnswer:
+      "Space Dezain delivers 2D CAD floor plans, Vastu-aligned space planning, photorealistic 3D interior renders, exterior elevations, and full working drawings (electrical, plumbing, false ceiling & furniture) in 7 – 15 days across UP & Uttarakhand.",
+    image: "/images/services/designing-2d-3d/3d-living-render-studio.jpg",
+    galleryTitle: "2D CAD Plans & 3D Visualization Gallery",
+    galleryImages: [
+      {
+        src: "/images/services/designing-2d-3d/2d-floor-plan-blueprint.jpg",
+        alt: "2D CAD residential floor plan blueprint with architectural scale ruler and material swatches",
+        caption: "2D CAD Floor Plans, Zoning & Dimensioned Layouts",
+      },
+      {
+        src: "/images/services/designing-2d-3d/3d-living-render-studio.jpg",
+        alt: "Interior design studio workstation showing 3D living room visualization render",
+        caption: "Photorealistic 3D Interior Visualization Studio",
+      },
+      {
+        src: "/images/services/designing-2d-3d/3d-kitchen-elevation-plan.jpg",
+        alt: "Modern 3D modular kitchen render with sage-greige cabinets and quartz waterfall island",
+        caption: "3D Modular Kitchen Elevation & Lighting Study",
+      },
+      {
+        src: "/images/services/designing-2d-3d/3d-villa-exterior-render.jpg",
+        alt: "Contemporary 3-storey luxury North Indian residence 3D dusk exterior elevation render",
+        caption: "3D Exterior Facade & Dusk Lighting Elevation",
+      },
+      {
+        src: "/images/living-and-dining/tv-unit-3d-viewport-wip.jpeg",
+        alt: "Custom TV console working 3D elevation viewport model",
+        caption: "Detailed Millwork & TV Console 3D Working Model",
+      },
+    ],
+    faqs: [
+      {
+        q: "What drawings are included in your 2D & 3D Designing package?",
+        a: "You receive 2D CAD furniture & Vastu layouts, photorealistic 3D views for approved rooms or exterior facades, plus working drawings for civil walls, false ceilings, electrical points, plumbing, and factory joinery.",
+      },
+      {
+        q: "Can we request changes in the 3D design before construction or manufacturing starts?",
+        a: "Yes. Every material, color palette, lighting tone, and furniture dimension is refined during the 3D visualization phase so on-site execution matches your approved render.",
+      },
+      {
+        q: "Do you provide standalone 2D/3D design even if execution is handled separately?",
+        a: "Yes. Homeowners, builders, and commercial clients across UP and Uttarakhand can engage Space Dezain purely for 2D/3D interior design and exterior elevation drawings, or upgrade to full turnkey execution.",
+      },
+    ],
+    priceRange: "Concept to Working Drawings",
+    timeline: "7 – 15 Days",
+    subServices: [
+      "2D CAD Space Planning, Furniture Layouts & Vastu-Friendly Floor Plans",
+      "Photorealistic 3D Interior Renders (Living, Kitchen, Bedrooms, Offices, Salons)",
+      "3D Exterior Elevation & Facade Design Visualization",
+      "Complete Working Drawings (Civil, Electrical, Plumbing, Ceiling & Lighting)",
+      "Material Palette Pairing & Execution Scope Alignment",
+    ],
+    deliverables: [
+      "Dimensioned 2D CAD Plans Ready for Site Civil & MEP Teams",
+      "High-Resolution 3D Interior & Exterior Elevation Renders",
+      "Factory-Ready Joinery Drawings for Kitchens, Wardrobes & Furniture",
+      "Coordinated Material Finish Selection Before Production Begins",
+    ],
+    seoTitle: "2D & 3D Interior Design & Elevation Services",
+    seoDescription:
+      "2D CAD floor plans, Vastu layouts, photorealistic 3D interior renders & exterior elevations across Rudrapur, Bareilly, Uttar Pradesh & Uttarakhand.",
+    keywords: [
+      "2D and 3D interior design Rudrapur",
+      "3D architectural elevation design Bareilly",
+      "2D CAD floor plan services Uttar Pradesh Uttarakhand",
+      "photorealistic 3D interior rendering India",
+      "working drawings and Vastu layout planning",
+    ],
+  },
+  {
+    slug: "false-ceiling-and-flooring",
+    title: "False Ceiling & Flooring",
+    group: "Surfaces & Exterior",
+    shortDesc:
+      "Gypsum/POP cove ceilings, wooden slats, magnetic tracks, Italian marble, SPC & terrazzo flooring.",
+    overview:
+      "Integrated ceiling and flooring execution coordinated by our in-house civil engineers and lighting designers. We deliver crack-free moisture-resistant gypsum and POP cove ceilings, wooden slat baffles, translucent stretch ceilings, and plaster-in 48V magnetic tracks paired with mirror-polished Italian marble, waterproof SPC herringbone planks, seamless terrazzo, and engineered oak flooring across Uttar Pradesh and Uttarakhand.",
+    quickAnswer:
+      "Turnkey false ceiling and flooring services—moisture-resistant gypsum/POP cove ceilings, wooden slat baffles, stretch ceilings, 48V magnetic tracks, Italian marble, SPC waterproof planks, terrazzo, and engineered hardwood (10 – 25 Days).",
+    image: "/images/services/ceiling-and-flooring/gypsum-cove-living-ceiling.jpg",
+    galleryTitle: "False Ceiling & Flooring Execution Gallery",
+    galleryImages: [
+      {
+        src: "/images/services/ceiling-and-flooring/gypsum-cove-living-ceiling.jpg",
+        alt: "Warm contemporary Indian living room with double-stepped gypsum cove false ceiling and linear LEDs",
+        caption: "Double-Stepped Gypsum Cove Ceiling & 3000K Linear LEDs",
+      },
+      {
+        src: "/images/services/ceiling-and-flooring/italian-marble-hall-flooring.jpg",
+        alt: "Mirror-polished Italian Statuario marble hall flooring with brushed brass geometric inlays",
+        caption: "Italian Statuario Marble Flooring with Brass Border Inlays",
+      },
+      {
+        src: "/images/services/ceiling-and-flooring/ceiling-flooring-coordination.jpg",
+        alt: "Modern residential corridor combining warm teak wooden slat ceiling and seamless terrazzo floor",
+        caption: "Teak Wooden Slat Ceiling Paired with Seamless Terrazzo Floor",
+      },
+      {
+        src: "/images/catalog/ceilings/stretch-magnetic-ceiling.jpg",
+        alt: "Seamless backlit translucent stretch ceiling and flush 48V magnetic track lighting grid",
+        caption: "Translucent Stretch Ceiling & 48V Magnetic Track Channels",
+      },
+      {
+        src: "/images/catalog/flooring/herringbone-oak-floor.jpg",
+        alt: "Herringbone engineered European oak hardwood flooring in luxury bedroom lounge",
+        caption: "Herringbone Oak Engineered & SPC Waterproof Flooring",
+      },
+    ],
+    faqs: [
+      {
+        q: "Which false ceiling option is best for Indian homes and commercial spaces?",
+        a: "Moisture-resistant gypsum boards over laser-levelled GI channels are ideal for living rooms and bedrooms, while wooden slat WPC baffles, acoustic PET ceilings, and translucent stretch ceilings work great for foyers, offices, and salons.",
+      },
+      {
+        q: "Is SPC waterproof flooring suitable for humid climates and bedrooms?",
+        a: "Yes. Stone-Plastic Composite (SPC) planks feature a 100% waterproof rigid core, integrated acoustic IXPE underlay, and scratch-resistant woodgrain surfaces suitable for both residential bedrooms and commercial interiors.",
+      },
+      {
+        q: "Do you handle floor levelling, electrical wiring, and LED cove profiles together?",
+        a: "Yes. Our single-window team coordinates sub-floor screeding, waterproofing, epoxy grouting, ceiling GI framing, AC slot pelmets, and 3000K/4000K cove LED lighting seamlessly.",
+      },
+    ],
+    priceRange: "Supply & Site Installation",
+    timeline: "10 – 25 Days",
+    subServices: [
+      "Moisture-Resistant Gypsum, POP Moulded & Multi-Stepped Cove Ceilings",
+      "Wooden Slat, Exterior WPC Louver & Acoustic Baffle Ceiling Systems",
+      "Translucent Stretch Ceilings & Flush 48V Magnetic Track Grooves",
+      "Italian Marble, Large-Format Vitrified Slabs & Diamond Mirror Polish",
+      "SPC Waterproof Planks, Seamless Terrazzo & Herringbone Engineered Oak",
+    ],
+    deliverables: [
+      "Reflected Ceiling Plans (RCP) & Floor Layout Alignment Drawings",
+      "Laser-Levelled GI Framing & Crack-Free Joint Taping",
+      "Epoxy-Grouted Marble / SPC Precision Click-Lock Installation",
+      "Post-Handover Workmanship & Surface Finish Warranty Support",
+    ],
+    seoTitle: "False Ceiling & Flooring Contractor — UP & Uttarakhand",
+    seoDescription:
+      "Gypsum/POP cove ceilings, wooden slats, magnetic tracks, Italian marble, SPC waterproof planks & terrazzo flooring by Space Dezain.",
+    keywords: [
+      "false ceiling contractor Rudrapur",
+      "gypsum POP cove ceiling Bareilly",
+      "Italian marble and SPC flooring Uttar Pradesh Uttarakhand",
+      "wooden slat ceiling design",
+      "turnkey ceiling and flooring installation India",
+    ],
+  },
+  {
+    slug: "construction-and-colony-development",
+    title: "Construction & Colony Development",
+    group: "Commercial & Civil",
+    shortDesc:
+      "Complete township & colony infrastructure: drainage, STP plant, road work, solar systems, parks & temple.",
+    overview:
+      "Full-scale residential colony, gated township, and civil infrastructure development led by Space Dezain's qualified in-house civil engineers across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand. We execute every layer of modern colony development under one accountable contract—from underground drainage systems, STP plants, and RCC/bituminous road work to solar street lighting, landscaped parks, community temples, entrance gates, and boundary walls.",
+    quickAnswer:
+      "Space Dezain provides end-to-end residential colony & township development across UP & Uttarakhand—covering underground drainage systems, STP plants, RCC road work, solar lighting systems, landscaped parks, temple construction, and complete civil infrastructure.",
+    image: "/images/services/colony-development/colony-stp-plant-utility.jpg",
+    galleryTitle: "Colony & Township Infrastructure Development Gallery",
+    galleryImages: [
+      {
+        src: "/images/services/colony-development/colony-stp-plant-utility.jpg",
+        alt: "Modern enclosed Sewage Treatment Plant (STP) civil facility built for a residential township",
+        caption: "STP Plant Civil Tanks, Piping Manifold & Utility Enclosure",
+      },
+      {
+        src: "/images/exteriors-and-entrances/shyama-shyam-garden-phase-2-entrance-gate-perspective-render.jpeg",
+        alt: "Architectural entrance gate and road infrastructure perspective for gated residential colony",
+        caption: "Gated Colony Entrance Gate, Guard Room & Road Layout",
+      },
+      {
+        src: "/images/exteriors-and-entrances/shyama-shyam-garden-phase-2-entrance-gate-wide-view.jpeg",
+        alt: "Wide view of residential colony entrance, RCC road approach, and boundary walls",
+        caption: "Colony Approach Road, Boundary Wall & Landscaping",
+      },
+      {
+        src: "/images/exteriors-and-entrances/luxury-villa-exterior-landscaped-lawn-garden-view.jpeg",
+        alt: "Manicured residential colony park lawn with pathway lighting and greenery",
+        caption: "Landscaped Parks, Green Lawns & Pathway Lighting",
+      },
+      {
+        src: "/images/exteriors-and-entrances/shyama-shyam-garden-phase-2-entrance-gate-front-render.jpeg",
+        alt: "Front elevation of gated township architectural entrance with lighting",
+        caption: "Township Main Gate Elevation & Civil Finishing",
+      },
+    ],
+    faqs: [
+      {
+        q: "What colony and township development works does Space Dezain execute?",
+        a: "We execute complete colony infrastructure including underground drainage & stormwater systems, Sewage Treatment Plants (STP), RCC/bituminous internal road work, interlocking pavers, solar street lighting systems, landscaped parks, community temple construction, entrance gates, guard rooms, and boundary walls.",
+      },
+      {
+        q: "Do you handle both civil construction and electromechanical work for STP plants and solar systems?",
+        a: "Yes. Our engineering team coordinates STP civil tank construction, piping manifolds, testing, and commissioning alongside solar street lamps, park lighting, and common-area solar power infrastructure.",
+      },
+      {
+        q: "Where do you undertake colony development and civil construction projects?",
+        a: "We serve developers, builders, housing societies, and landowners across Rudrapur, Bareilly, Haldwani, Kashipur, Pantnagar, Dehradun, Moradabad, Rampur, Lucknow, and entire Uttar Pradesh & Uttarakhand.",
+      },
+    ],
+    priceRange: "End-to-End Civil & Infrastructure",
+    timeline: "Project-Based Milestones",
+    subServices: [
+      "Drainage System: Underground stormwater drains, RCC box culverts, rainwater harvesting pits & slope-verified sewer lines",
+      "STP Plant: Civil construction, electromechanical installation & commissioning of Sewage Treatment Plants",
+      "Road Work: RCC & bituminous internal colony roads, interlocking paver walkways, kerb stones & sub-base compaction",
+      "Solar System: Solar street lights, park solar lamps & common-area solar power infrastructure",
+      "Parks & Landscaping: Landscaped colony parks, jogging tracks, gazebos, children's play areas & garden irrigation",
+      "Temple Construction: Architectural design & civil construction of colony/society temples with marble & stone finishes",
+      "All Types of Development Work: Entrance gates, guard rooms, boundary walls, overhead water tanks & electrical trenching",
+    ],
+    deliverables: [
+      "Site Survey, Master Layout Coordination & Civil Engineering Supervision",
+      "Quality-Tested RCC, Drainage, STP & Solar Infrastructure Execution",
+      "Milestone-Based Billing, Progress Tracking & Handover Documentation",
+      "Single-Window Contractor Accountability Across Entire UP & Uttarakhand",
+    ],
+    seoTitle: "Construction & Colony Development — UP & Uttarakhand",
+    seoDescription:
+      "End-to-end colony development across Rudrapur, Bareilly, UP & Uttarakhand: drainage, STP plant, RCC road work, solar lighting, parks & temple construction.",
+    keywords: [
+      "colony development contractor Uttarakhand",
+      "township civil construction Rudrapur Bareilly",
+      "STP plant and drainage system contractor UP",
+      "RCC road work and solar street light installation",
+      "colony park and temple construction Uttar Pradesh",
+    ],
+  },
 ];
+
+export const WARRANTY_GUARANTEES = [
+  {
+    title: "Factory Carcass & Joinery Warranty",
+    badge: "In-House Plant",
+    description:
+      "Covers BWP 710 marine plywood, HDHMR cores, modular kitchens, wardrobes, and custom furniture against manufacturing defects, delamination, and abnormal warping.",
+  },
+  {
+    title: "Branded Hardware Warranty",
+    badge: "Genuine Fitments",
+    description:
+      "Original manufacturer warranty coverage on soft-close hinges, tandem drawer channels, lift-up stays, sliding tracks, and biometric smart locks.",
+  },
+  {
+    title: "On-Site Workmanship Guarantee",
+    badge: "Civil & Interior",
+    description:
+      "Post-handover service support covering carpentry alignment, electrical and plumbing joints, false ceiling finish cracks, and flooring installation quality.",
+  },
+  {
+    title: "Material Authenticity Guarantee",
+    badge: "Zero Substitution",
+    description:
+      "100% genuine calibrated boards, WPC panels, quartz and marble slabs, plus tested 220–240V India-compatible lighting drivers—never hidden downgrades.",
+  },
+  {
+    title: "Timeline & Single-Window Commitment",
+    badge: "Accountable Delivery",
+    description:
+      "Clear milestone schedules and direct factory-to-site coordination across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand.",
+  },
+] as const;
 
 export const LEGACY_SERVICE_REDIRECTS: Record<string, string> = {
   "modular-kitchens": "/services/modular-kitchen-design",
@@ -1367,6 +1639,14 @@ export const FAQS = [
   {
     q: "How does your direct manufacturer pricing keep project budgets predictable?",
     a: "Because Space Dezain operates its own plant for modular kitchens, wardrobes, and custom furniture alongside direct sourcing across thousands of materials, you avoid multiple vendor commissions and middleman markups—with clear scope specifications locked before production begins.",
+  },
+  {
+    q: "What Guarantee and Warranty does Space Dezain provide on interiors and manufacturing?",
+    a: "Space Dezain provides Factory Carcass & Joinery Warranty on plant-built kitchens, wardrobes, and custom furniture, original Branded Hardware Warranty on soft-close hinges/channels/smart locks, On-Site Workmanship Guarantee on civil and installation work, and a 100% Material Authenticity Guarantee. Exact coverage durations are clearly documented in your signed project agreement.",
+  },
+  {
+    q: "Do you handle colony development works like drainage, STP plant, roads, solar, parks, and temples?",
+    a: "Yes. Our in-house civil engineering team executes complete residential colony and township development across entire Uttar Pradesh and Uttarakhand—including underground drainage systems, STP plants, RCC/bituminous road work, solar street lighting, landscaped parks, temple construction, entrance gates, and boundary walls.",
   },
   ...IMPORT_FAQS,
 ] as const;

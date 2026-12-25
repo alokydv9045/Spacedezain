@@ -90,7 +90,7 @@ export default function AboutUsPage() {
               Space Dezain is a turnkey interior design and construction firm backed by 15 years of industry experience and a dedicated in-house team of qualified civil engineers and experienced designers—serving entire Uttar Pradesh and Uttarakhand. From structural layouts and exterior elevations to wall paneling, false ceilings, flooring, and custom joinery, every stage runs smoothly under one roof.
             </p>
             <p className="text-base text-[var(--text-muted)] leading-relaxed">
-              Alongside deep knowledge of thousands of interior materials, we operate our own Bareilly manufacturing plant for all kinds of custom manufacturing—modular kitchens, wardrobes, sofas, beds, doors, and commercial fixtures—and we also directly import premium furniture and designer lighting from China, handling everything from supply to complete on-site installation across all of Uttar Pradesh and Uttarakhand.
+              Alongside deep knowledge of thousands of interior materials, we operate our own Bareilly manufacturing plant for all kinds of custom manufacturing—modular kitchens, wardrobes, sofas, beds, doors, and commercial fixtures—backed by written Guarantee &amp; Warranty coverage on factory carcasses, branded hardware, genuine materials, and on-site workmanship. We also directly import premium furniture and designer lighting from China, handling everything from supply to complete on-site installation across all of Uttar Pradesh and Uttarakhand.
             </p>
 
             <div className="grid grid-cols-3 gap-3 pt-2">
