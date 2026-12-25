@@ -1031,9 +1031,9 @@ export const PROJECTS: ProjectItem[] = [
     materials: ["Book-Matched Marble", "BWP 710 Plywood", "Natural Wood Veneer", "Magnetic Track Lights"],
     testimonial: {
       quote:
-        "Having civil engineers, designers, and the furniture factory under one single window saved us months of follow-up and kept our budget completely predictable.",
-      author: "Homeowner",
-      role: "Turnkey Residential Client",
+        "We were honestly worried about coordinating civil work, false ceiling, and furniture separately. Vivek ji's team handled everything under one roof—the marble TV wall and fluted paneling turned out cleaner than our 3D renders, and handover happened right on the promised date.",
+      author: "Rajesh Agarwal",
+      role: "4 BHK Turnkey Home · Rudrapur",
     },
   },
   {
@@ -1083,9 +1083,9 @@ export const PROJECTS: ProjectItem[] = [
     materials: ["BWP Plywood", "High-Gloss Acrylic", "Glass-Profile Shutters", "Quartz Countertop"],
     testimonial: {
       quote:
-        "Seeing the shutters and hardware in the Space Dezain plant before installation gave us total confidence—the final fit is millimeter-accurate.",
-      author: "Residence Owner",
-      role: "Modular Kitchen Client",
+        "Finalizing the BWP plywood, acrylic shutter shades, and tandem hardware samples before production gave us full clarity. Installation took just a few days with zero mess, and every drawer closes smoothly even after heavy daily cooking.",
+      author: "Neha & Amit Verma",
+      role: "Modular Kitchen · Bareilly",
     },
   },
   {
@@ -1135,9 +1135,9 @@ export const PROJECTS: ProjectItem[] = [
     materials: ["Backlit Onyx Panel", "Upholstered Headboard", "HDHMR", "PU Matte Finish"],
     testimonial: {
       quote:
-        "Every piece—from the bed storage to the wardrobe organizers and lighting—was coordinated cleanly by one team.",
-      author: "Villa Client",
-      role: "Residential Interior",
+        "We wanted a calm hotel-like master bedroom with proper hydraulic storage. From the backlit marble wall to the cushioned headboard and bedside lighting, every detail was matched well without making the room feel cramped.",
+      author: "Harpreet Singh Gill",
+      role: "Master Suite Interior · Haldwani",
     },
   },
   {
@@ -1187,9 +1187,9 @@ export const PROJECTS: ProjectItem[] = [
     materials: ["Brushed Brass Inlays", "Terrazzo Flooring", "CRI 90+ LED Profiles", "PU Consoles"],
     testimonial: {
       quote:
-        "Zero middlemen meant our commercial fit-out came in on budget and opened right on schedule.",
-      author: "Commercial Owner",
-      role: "Salon & Studio Fit-Out",
+        "Launching a salon means strict opening deadlines. Space Dezain handled concealed wash-station plumbing, mirror lighting, reception desk, and flooring together—our studio opened on time and clients genuinely compliment the ambience.",
+      author: "Ritu Saxena",
+      role: "Salon Studio Owner · Kashipur",
     },
   },
   {
@@ -1239,9 +1239,9 @@ export const PROJECTS: ProjectItem[] = [
     materials: ["PU-Painted HDHMR", "BWP Plywood", "Quartz Slab", "Subway Tiles"],
     testimonial: {
       quote:
-        "The sage green PU finish and tinted glass pantry look straight out of an architectural magazine, and our kitchen was handed over right on schedule.",
-      author: "Homeowner",
-      role: "Rudrapur Kitchen Client",
+        "The sage green PU shutters and tinted glass tall pantry completely transformed our kitchen. It looks refined yet feels super practical for an Indian family kitchen, and the team fixed even minor alignment tweaks promptly.",
+      author: "Priya & Ankit Mehra",
+      role: "PU Modular Kitchen · Rudrapur",
     },
   },
   {
@@ -1291,9 +1291,9 @@ export const PROJECTS: ProjectItem[] = [
     materials: ["WPC Fluted Panels", "Natural Veneer", "Tinted Glass", "Linear LED Profiles"],
     testimonial: {
       quote:
-        "From 2D/3D planning to acoustic fluted paneling and custom executive desks, Space Dezain completed our entire office cabin on time without any contractor hassle.",
-      author: "Director",
-      role: "Commercial Office Client",
+        "Our director cabin needed a sharp corporate look with proper cable management and sound privacy. Their acoustic fluted wall, glass partition, and custom executive desk were completed neatly on schedule with zero disruption.",
+      author: "Saurabh Joshi",
+      role: "Managing Director · Pantnagar",
     },
   },
   {
@@ -1343,9 +1343,9 @@ export const PROJECTS: ProjectItem[] = [
     materials: ["Tinted Glass Shutters", "HDHMR", "Warm 3000K LED", "High-Gloss Loft Laminate"],
     testimonial: {
       quote:
-        "The walk-in wardrobe with sensor LED strips and arched vanity mirror utilized every inch of our dressing room cleanly.",
-      author: "Villa Owner",
-      role: "Master Suite Client",
+        "The L-shaped walk-in wardrobe with warm sensor LEDs and arched vanity mirror used every corner of our dressing room smartly. The tinted glass shutters keep everything visible yet super tidy.",
+      author: "Sunita Arora",
+      role: "Walk-In Wardrobe Suite · Moradabad",
     },
   },
   {
@@ -1395,9 +1395,9 @@ export const PROJECTS: ProjectItem[] = [
     materials: ["Acoustic Velvet Panels", "Brushed Brass Inlay", "Motorized Recliners", "Acoustic Carpet"],
     testimonial: {
       quote:
-        "They handled acoustic wall paneling, stepped seating, and imported motorized recliners under one single window—the sound and finish feel like a real private cinema.",
-      author: "Residence Owner",
-      role: "Home Theater Client",
+        "We always wanted a proper family cinema room at home. Space Dezain managed the stepped platform, acoustic velvet paneling, sound isolation, and imported motorized recliners smoothly—movie nights genuinely feel like a private theatre.",
+      author: "Vikram Chauhan",
+      role: "Private Home Theater · Dehradun",
     },
   },
   {
@@ -1447,9 +1447,9 @@ export const PROJECTS: ProjectItem[] = [
     materials: ["3D Backlit Wall Panels", "Crystal Cascade Chandelier", "Toughened Curtain Glass", "Textured Plaster"],
     testimonial: {
       quote:
-        "Space Dezain sourced our double-height chandelier directly from China and handled the full ceiling reinforcement and installation seamlessly.",
-      author: "Bungalow Client",
-      role: "Direct China Import + Turnkey",
+        "Finding a reliable double-height chandelier locally was tough. Space Dezain imported it directly from China, reinforced the ceiling anchor properly during civil work, and installed everything cleanly with warm dimmable lighting.",
+      author: "Deepak Malhotra",
+      role: "Direct China Import & Foyer · Rampur",
     },
   },
   {
@@ -1499,9 +1499,9 @@ export const PROJECTS: ProjectItem[] = [
     materials: ["Toughened Glass Railing", "Exterior Stone Cladding", "Vertical Facade Fins", "Weatherproof Texture"],
     testimonial: {
       quote:
-        "Having Vivek Gupta's team handle both our exterior elevation, windows, and complete interior furniture meant zero coordination stress and on-time completion.",
-      author: "Villa Homeowner",
-      role: "Turnkey Elevation + Interiors",
+        "Giving both our villa exterior elevation and full interior furniture to one team was the best decision we made. The front facade, glass railings, windows, and interiors feel completely connected—and everything finished right on time.",
+      author: "Manish Rawat",
+      role: "Independent Villa · Nainital Road",
     },
   },
 ];
