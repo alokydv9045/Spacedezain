@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { PRODUCT_CATEGORY_PAGES } from "@/data/catalog-data";
+import { PRODUCT_CATEGORY_PAGES, getProductsByCategorySlug } from "@/data/catalog-data";
 import { IMPORT_SHOWCASE_ITEMS } from "@/data/imports-data";
 import { HERO_BACKGROUND, PROJECTS, SERVICES } from "@/data/site-data";
 import { SITE_CONFIG } from "@/lib/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.url;
-  const updatedAt = new Date("2026-12-27");
+  const updatedAt = new Date("2026-12-28");
 
   // 12 Core Main Pages (+ /photos visual archive)
   const mainRoutes: MetadataRoute.Sitemap = [
@@ -56,7 +56,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.9,
-      images: [`${base}${c.heroImage}`],
+      images: Array.from(
+        new Set([
+          `${base}${c.heroImage}`,
+          ...getProductsByCategorySlug(c.slug).map((p) => `${base}${p.image}`),
+        ])
+      ),
     })),
   ];
 

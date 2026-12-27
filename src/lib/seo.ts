@@ -19,7 +19,7 @@ export function buildPageMetadata({
   path,
   keywords = [],
   image = "/opengraph-image",
-  modifiedTime = "2026-12-25T00:00:00.000Z",
+  modifiedTime = "2026-12-28T00:00:00.000Z",
 }: MetadataInput): Metadata {
   const canonicalUrl = path === "/" ? SITE_CONFIG.url : `${SITE_CONFIG.url}${path}`;
   const socialTitle = title.includes(SITE_CONFIG.name)
