@@ -18,7 +18,7 @@ export async function GET() {
       { status: 401 }
     );
   }
-  const subscribers = listNewsletterSubscribers();
+  const subscribers = await listNewsletterSubscribers();
   return NextResponse.json({
     success: true,
     message: "Subscribers fetched",
@@ -60,7 +60,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const { subscriber, alreadySubscribed } = addNewsletterSubscriber(parsed.data.email);
+    const { subscriber, alreadySubscribed } = await addNewsletterSubscriber(parsed.data.email);
 
     return NextResponse.json(
       {
@@ -102,7 +102,7 @@ export async function DELETE(req: Request) {
         { status: 400 }
       );
     }
-    const removed = deleteNewsletterSubscriber(email);
+    const removed = await deleteNewsletterSubscriber(email);
     if (!removed) {
       return NextResponse.json(
         { success: false, message: "Subscriber not found", data: null, meta: null },

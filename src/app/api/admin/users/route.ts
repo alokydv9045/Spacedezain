@@ -39,9 +39,9 @@ export async function GET() {
       { status: 401 }
     );
   }
-  const caller = getAdminUserByUsername(currentUser);
+  const caller = await getAdminUserByUsername(currentUser);
   const users =
-    caller?.role === "SUPER_ADMIN" ? listAdminUsers() : caller ? [caller] : [];
+    caller?.role === "SUPER_ADMIN" ? await listAdminUsers() : caller ? [caller] : [];
   return NextResponse.json({
     success: true,
     message: "Admin users fetched",
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
       { status: 401 }
     );
   }
-  const caller = getAdminUserByUsername(currentUser);
+  const caller = await getAdminUserByUsername(currentUser);
   if (!caller || caller.role !== "SUPER_ADMIN") {
     return NextResponse.json(
       { success: false, message: "Forbidden: Super Admin role required", data: null, meta: null },
@@ -81,7 +81,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const result = createAdminUser(parsed.data);
+    const result = await createAdminUser(parsed.data);
     if (result.error || !result.user) {
       return NextResponse.json(
         { success: false, message: result.error ?? "Could not create user", data: null, meta: null },
@@ -130,7 +130,7 @@ export async function PATCH(req: Request) {
       );
     }
 
-    const caller = getAdminUserByUsername(currentUser);
+    const caller = await getAdminUserByUsername(currentUser);
     if (!caller) {
       return NextResponse.json(
         { success: false, message: "Unauthorized", data: null, meta: null },
@@ -151,7 +151,7 @@ export async function PATCH(req: Request) {
       );
     }
 
-    const updated = updateAdminUser(parsed.data.id, {
+    const updated = await updateAdminUser(parsed.data.id, {
       role: parsed.data.role,
       active: parsed.data.active,
       password: parsed.data.password,
@@ -186,7 +186,7 @@ export async function DELETE(req: Request) {
       { status: 401 }
     );
   }
-  const caller = getAdminUserByUsername(currentUser);
+  const caller = await getAdminUserByUsername(currentUser);
   if (!caller || caller.role !== "SUPER_ADMIN") {
     return NextResponse.json(
       { success: false, message: "Forbidden: Super Admin role required", data: null, meta: null },
@@ -204,7 +204,7 @@ export async function DELETE(req: Request) {
       );
     }
 
-    const result = deleteAdminUser(id, currentUser);
+    const result = await deleteAdminUser(id, currentUser);
     if (!result.ok) {
       return NextResponse.json(
         { success: false, message: result.error ?? "Cannot delete user", data: null, meta: null },

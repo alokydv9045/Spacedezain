@@ -24,12 +24,18 @@ function safeCompare(a: string, b: string): boolean {
   return crypto.timingSafeEqual(hashA, hashB);
 }
 
-export function authenticateAdmin(username: string, password: string): SafeAdminUser | null {
+export async function authenticateAdmin(
+  username: string,
+  password: string
+): Promise<SafeAdminUser | null> {
   return findAdminByCredentials(username, password);
 }
 
-export function verifyAdminCredentials(username: string, password: string): boolean {
-  return Boolean(findAdminByCredentials(username, password));
+export async function verifyAdminCredentials(
+  username: string,
+  password: string
+): Promise<boolean> {
+  return Boolean(await findAdminByCredentials(username, password));
 }
 
 export function createAdminSessionToken(username: string): string {

@@ -23,6 +23,8 @@
     "lucide-react": "^1.90.0",
     "motion": "^15.0.2",
     "next": "16.5.1",
+    "nodemailer": "^11.3.0",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-compare-slider": "^4.0.0",
     "react-dom": "19.3.1",
@@ -35,6 +37,8 @@
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",

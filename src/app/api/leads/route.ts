@@ -1,3 +1,5 @@
+import crypto from "node:crypto";
+import path from "node:path";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { quoteFormSchema } from "@/lib/schemas";
@@ -5,10 +7,10 @@ import {
   addLead,
   deleteLead,
   listLeads,
+  saveLeadAttachment,
   updateLeadDetails,
   type LeadAttachmentMeta,
 } from "@/lib/lead-store";
-import { saveAttachmentFile } from "@/lib/file-store";
 import { dispatchLeadNotifications } from "@/lib/notifications";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { checkRateLimit, getClientIp, recordRateLimitHit } from "@/lib/rate-limit";
@@ -55,7 +57,7 @@ export async function GET() {
       { status: 401 }
     );
   }
-  const leads = listLeads();
+  const leads = await listLeads();
   return NextResponse.json(
     {
       success: true,
@@ -92,6 +94,13 @@ export async function POST(req: Request) {
     const contentType = req.headers.get("content-type") ?? "";
     let rawPayload: Record<string, unknown> = {};
     let attachmentMeta: LeadAttachmentMeta | undefined;
+    let pendingAttachment: {
+      storedName: string;
+      originalName: string;
+      mimeType: string;
+      size: number;
+      content: Buffer;
+    } | undefined;
 
     if (contentType.includes("multipart/form-data")) {
       const form = await req.formData();
@@ -164,16 +173,24 @@ export async function POST(req: Request) {
             { status: 400 }
           );
         }
-        const saved = saveAttachmentFile(buffer, uploaded.name, uploaded.type);
-        if (saved) {
-          attachmentMeta = {
-            originalName: saved.originalName,
-            storedName: saved.storedName,
-            mimeType: uploaded.type,
-            size: uploaded.size,
-          };
-          rawPayload.floorPlanName = saved.originalName;
-        }
+        const safeOrig =
+          path.basename(uploaded.name || "floor-plan").replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80) ||
+          "floor-plan";
+        const storedName = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}-${safeOrig}`;
+        pendingAttachment = {
+          storedName,
+          originalName: safeOrig,
+          mimeType: uploaded.type,
+          size: uploaded.size,
+          content: buffer,
+        };
+        attachmentMeta = {
+          originalName: safeOrig,
+          storedName,
+          mimeType: uploaded.type,
+          size: uploaded.size,
+        };
+        rawPayload.floorPlanName = safeOrig;
       }
     } else {
       rawPayload = (await req.json()) as Record<string, unknown>;
@@ -200,7 +217,7 @@ export async function POST(req: Request) {
         : "";
     const combinedNotes = [v.message?.trim(), wishlistNote].filter(Boolean).join("\n");
 
-    const lead = addLead({
+    const lead = await addLead({
       name: v.name,
       phone: v.phone,
       city: v.city,
@@ -222,6 +239,17 @@ export async function POST(req: Request) {
       productVariant: v.productVariant || undefined,
       productQuantityOrSize: v.productQuantityOrSize || undefined,
     });
+
+    if (pendingAttachment) {
+      await saveLeadAttachment({
+        storedName: pendingAttachment.storedName,
+        leadId: lead.id,
+        originalName: pendingAttachment.originalName,
+        mimeType: pendingAttachment.mimeType,
+        size: pendingAttachment.size,
+        content: pendingAttachment.content,
+      });
+    }
 
     const notifications = await dispatchLeadNotifications({
       ...lead,
@@ -256,7 +284,13 @@ const patchSchema = z.object({
   status: z.enum(["New", "Contacted", "Quoted", "Won", "Lost"]).optional(),
   notes: z.string().max(1000).optional(),
   visitType: z
-    .enum(["Free Consultation", "Site Visit"])
+    .enum([
+      "Free Consultation",
+      "Site Visit",
+      "Luxurious China Imported",
+      "Furniture",
+      "2D & 3D Design",
+    ])
     .optional(),
   preferredDate: z.string().max(30).optional(),
   preferredSlot: z.string().max(30).optional(),
@@ -279,7 +313,7 @@ export async function PATCH(req: Request) {
         { status: 400 }
       );
     }
-    const updated = updateLeadDetails(parsed.data.id, {
+    const updated = await updateLeadDetails(parsed.data.id, {
       status: parsed.data.status,
       notes: parsed.data.notes,
       visitType: parsed.data.visitType,
@@ -323,7 +357,7 @@ export async function DELETE(req: Request) {
         { status: 400 }
       );
     }
-    const removed = deleteLead(id);
+    const removed = await deleteLead(id);
     if (!removed) {
       return NextResponse.json(
         { success: false, message: "Booking not found", data: null, meta: null },

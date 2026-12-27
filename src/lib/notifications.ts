@@ -1,3 +1,5 @@
+import nodemailer from "nodemailer";
+
 export interface LeadNotificationPayload {
   id: string;
   name: string;
@@ -21,7 +23,7 @@ export interface LeadNotificationPayload {
 }
 
 export interface NotificationChannelResult {
-  channel: "whatsapp_callmebot" | "email_resend" | "email_web3forms";
+  channel: "whatsapp_callmebot" | "email_gmail_smtp" | "email_resend" | "email_web3forms";
   status: "sent" | "skipped" | "failed";
   detail?: string;
 }
@@ -145,6 +147,48 @@ async function sendCallMeBotWhatsApp(
   }
 }
 
+async function sendGmailSmtpEmail(
+  lead: LeadNotificationPayload
+): Promise<NotificationChannelResult> {
+  const gmailUser =
+    process.env.GMAIL_USER?.trim() || process.env.LEAD_NOTIFY_EMAIL?.trim() || "spacedezain123@gmail.com";
+  const appPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "").trim();
+  const toEmail = process.env.LEAD_NOTIFY_EMAIL?.trim() || gmailUser;
+
+  if (!gmailUser || !appPassword || !toEmail) {
+    return { channel: "email_gmail_smtp", status: "skipped", detail: "Missing env config" };
+  }
+
+  try {
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: gmailUser,
+        pass: appPassword,
+      },
+      connectionTimeout: TIMEOUT_MS,
+      greetingTimeout: TIMEOUT_MS,
+      socketTimeout: TIMEOUT_MS,
+    });
+
+    await transporter.sendMail({
+      from: `"Space Dezain Website" <${gmailUser}>`,
+      to: toEmail,
+      subject: `New Space Dezain Lead (${lead.id}): ${lead.name} — ${lead.propertyType}`,
+      text: formatPlainLeadMessage(lead),
+      html: formatLeadEmailHtml(lead),
+    });
+
+    return { channel: "email_gmail_smtp", status: "sent" };
+  } catch {
+    return {
+      channel: "email_gmail_smtp",
+      status: "failed",
+      detail: "SMTP authentication or delivery failed",
+    };
+  }
+}
+
 async function sendResendEmail(
   lead: LeadNotificationPayload
 ): Promise<NotificationChannelResult> {
@@ -233,6 +277,7 @@ export async function dispatchLeadNotifications(
 ): Promise<NotificationChannelResult[]> {
   const settled = await Promise.allSettled([
     sendCallMeBotWhatsApp(lead),
+    sendGmailSmtpEmail(lead),
     sendResendEmail(lead),
     sendWeb3FormsEmail(lead),
   ]);
@@ -241,6 +286,7 @@ export async function dispatchLeadNotifications(
     if (item.status === "fulfilled") return item.value;
     const channels: NotificationChannelResult["channel"][] = [
       "whatsapp_callmebot",
+      "email_gmail_smtp",
       "email_resend",
       "email_web3forms",
     ];

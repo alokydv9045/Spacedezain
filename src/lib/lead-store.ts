@@ -1,4 +1,4 @@
-import { readJsonStore, writeJsonStore } from "@/lib/file-store";
+import { queryDb } from "@/lib/db";
 
 export type LeadStatus = "New" | "Contacted" | "Quoted" | "Won" | "Lost";
 export type VisitType =
@@ -41,83 +41,171 @@ export interface StoredLead {
   productQuantityOrSize?: string;
 }
 
-const STORE_FILE = "leads.json";
-
-const INITIAL_LEADS: StoredLead[] = [
-  {
-    id: "SD-1001",
-    name: "Sample Site Visit",
-    phone: "9897891918",
-    city: "Rudrapur",
-    propertyType: "Turnkey Home (Design + Construction)",
-    visitType: "Site Visit",
-    plotSize: "30x50 ft (1,500 sq.ft)",
-    floorPlanName: "ground-floor-layout.pdf",
-    preferredDate: "2026-12-20",
-    preferredSlot: "11:00 AM",
-    budget: "₹12L – ₹25 Lakhs",
-    source: "Mega Menu: Free Consultation",
-    status: "New",
-    createdAt: "2026-12-16T07:00:00Z",
-    notes: "Client wants turnkey residential consultation, modular kitchen & wardrobe scope.",
-  },
-  {
-    id: "SD-1002",
-    name: "Sample Consultation Booking",
-    phone: "6397525154",
-    city: "Commercial Complex",
-    propertyType: "Commercial / Office / Salon",
-    visitType: "Free Consultation",
-    plotSize: "2,200 sq.ft",
-    preferredDate: "2026-12-21",
-    preferredSlot: "04:00 PM",
-    budget: "₹25L – ₹50 Lakhs",
-    source: "Hero: Get a free consultation",
-    status: "Quoted",
-    createdAt: "2026-12-16T07:15:00Z",
-    notes: "Executive office desks, acoustic wall paneling, gypsum ceiling & exterior elevation.",
-  },
-];
-
-const globalForLeads = globalThis as unknown as { __spaceDezainLeads?: StoredLead[] };
-
-function getStore(): StoredLead[] {
-  const diskData = readJsonStore<StoredLead[]>(
-    STORE_FILE,
-    () => globalForLeads.__spaceDezainLeads ?? [...INITIAL_LEADS]
-  );
-  globalForLeads.__spaceDezainLeads = diskData;
-  return diskData;
+interface LeadRow {
+  id: string;
+  name: string;
+  phone: string;
+  city: string;
+  property_type: string;
+  visit_type: string | null;
+  plot_size: string | null;
+  floor_plan_name: string | null;
+  attachment_original_name: string | null;
+  attachment_stored_name: string | null;
+  attachment_mime_type: string | null;
+  attachment_size: number | null;
+  wishlist_items: string[] | null;
+  preferred_date: string | null;
+  preferred_slot: string | null;
+  budget: string;
+  source: string;
+  status: LeadStatus;
+  created_at: Date | string;
+  notes: string | null;
+  enquiry_type: "general" | "product" | null;
+  product_sku: string | null;
+  product_name: string | null;
+  product_category: string | null;
+  product_variant: string | null;
+  product_quantity_or_size: string | null;
 }
 
-function persist(store: StoredLead[]): void {
-  globalForLeads.__spaceDezainLeads = store;
-  writeJsonStore(STORE_FILE, store);
-}
+function rowToLead(r: LeadRow): StoredLead {
+  const attachment =
+    r.attachment_stored_name && r.attachment_original_name && r.attachment_mime_type
+      ? {
+          storedName: r.attachment_stored_name,
+          originalName: r.attachment_original_name,
+          mimeType: r.attachment_mime_type,
+          size: Number(r.attachment_size ?? 0),
+        }
+      : undefined;
 
-export function listLeads(): StoredLead[] {
-  return getStore();
-}
-
-export function addLead(input: Omit<StoredLead, "id" | "status" | "createdAt">): StoredLead {
-  const store = getStore();
-  const maxNum = store.reduce((max, item) => {
-    const parsed = Number(item.id.replace(/^SD-/, ""));
-    return Number.isFinite(parsed) && parsed > max ? parsed : max;
-  }, 1000);
-
-  const lead: StoredLead = {
-    ...input,
-    id: `SD-${maxNum + 1}`,
-    status: "New",
-    createdAt: new Date().toISOString(),
+  return {
+    id: r.id,
+    name: r.name,
+    phone: r.phone,
+    city: r.city,
+    propertyType: r.property_type,
+    visitType: r.visit_type ?? undefined,
+    plotSize: r.plot_size ?? undefined,
+    floorPlanName: r.floor_plan_name ?? undefined,
+    floorPlanAttachment: attachment,
+    wishlistItems: Array.isArray(r.wishlist_items) ? r.wishlist_items : undefined,
+    preferredDate: r.preferred_date ?? undefined,
+    preferredSlot: r.preferred_slot ?? undefined,
+    budget: r.budget,
+    source: r.source,
+    status: r.status,
+    createdAt: r.created_at instanceof Date ? r.created_at.toISOString() : String(r.created_at),
+    notes: r.notes ?? undefined,
+    enquiryType: r.enquiry_type ?? "general",
+    productSku: r.product_sku ?? undefined,
+    productName: r.product_name ?? undefined,
+    productCategory: r.product_category ?? undefined,
+    productVariant: r.product_variant ?? undefined,
+    productQuantityOrSize: r.product_quantity_or_size ?? undefined,
   };
-  store.unshift(lead);
-  persist(store);
-  return lead;
 }
 
-export function updateLeadDetails(
+export async function listLeads(): Promise<StoredLead[]> {
+  const { rows } = await queryDb<LeadRow>(
+    "SELECT * FROM leads ORDER BY created_at DESC"
+  );
+  return rows.map(rowToLead);
+}
+
+export async function getLeadById(id: string): Promise<StoredLead | null> {
+  const { rows } = await queryDb<LeadRow>(
+    "SELECT * FROM leads WHERE id = $1 LIMIT 1",
+    [id]
+  );
+  return rows[0] ? rowToLead(rows[0]) : null;
+}
+
+export async function addLead(
+  input: Omit<StoredLead, "id" | "status" | "createdAt">
+): Promise<StoredLead> {
+  const { rows: maxRows } = await queryDb<{ max_num: number | null }>(
+    `SELECT MAX(NULLIF(regexp_replace(id, '^SD-', ''), '')::int) AS max_num
+     FROM leads WHERE id ~ '^SD-[0-9]+$'`
+  );
+  const nextNum = Math.max(1000, Number(maxRows[0]?.max_num ?? 1000)) + 1;
+  const id = `SD-${nextNum}`;
+
+  const { rows } = await queryDb<LeadRow>(
+    `INSERT INTO leads (
+      id, name, phone, city, property_type, visit_type, plot_size,
+      floor_plan_name, attachment_original_name, attachment_stored_name,
+      attachment_mime_type, attachment_size, wishlist_items,
+      preferred_date, preferred_slot, budget, source, status, notes,
+      enquiry_type, product_sku, product_name, product_category,
+      product_variant, product_quantity_or_size
+    ) VALUES (
+      $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,'New',$18,$19,$20,$21,$22,$23,$24
+    ) RETURNING *`,
+    [
+      id,
+      input.name,
+      input.phone,
+      input.city,
+      input.propertyType,
+      input.visitType ?? null,
+      input.plotSize ?? null,
+      input.floorPlanName ?? null,
+      input.floorPlanAttachment?.originalName ?? null,
+      input.floorPlanAttachment?.storedName ?? null,
+      input.floorPlanAttachment?.mimeType ?? null,
+      input.floorPlanAttachment?.size ?? null,
+      input.wishlistItems ? JSON.stringify(input.wishlistItems) : null,
+      input.preferredDate ?? null,
+      input.preferredSlot ?? null,
+      input.budget,
+      input.source,
+      input.notes ?? null,
+      input.enquiryType ?? "general",
+      input.productSku ?? null,
+      input.productName ?? null,
+      input.productCategory ?? null,
+      input.productVariant ?? null,
+      input.productQuantityOrSize ?? null,
+    ]
+  );
+
+  return rowToLead(rows[0]!);
+}
+
+export async function saveLeadAttachment(params: {
+  storedName: string;
+  leadId: string;
+  originalName: string;
+  mimeType: string;
+  size: number;
+  content: Buffer;
+}): Promise<void> {
+  await queryDb(
+    `INSERT INTO lead_attachments (stored_name, lead_id, original_name, mime_type, size, content)
+     VALUES ($1, $2, $3, $4, $5, $6)`,
+    [
+      params.storedName,
+      params.leadId,
+      params.originalName,
+      params.mimeType,
+      params.size,
+      params.content,
+    ]
+  );
+}
+
+export async function readLeadAttachment(storedName: string): Promise<Buffer | null> {
+  const { rows } = await queryDb<{ content: Buffer }>(
+    "SELECT content FROM lead_attachments WHERE stored_name = $1 LIMIT 1",
+    [storedName]
+  );
+  return rows[0]?.content ?? null;
+}
+
+export async function updateLeadDetails(
   id: string,
   updates: {
     status?: LeadStatus;
@@ -127,25 +215,48 @@ export function updateLeadDetails(
     preferredSlot?: string;
     plotSize?: string;
   }
-): StoredLead | null {
-  const store = getStore();
-  const target = store.find((l) => l.id === id);
-  if (!target) return null;
-  if (updates.status !== undefined) target.status = updates.status;
-  if (updates.notes !== undefined) target.notes = updates.notes;
-  if (updates.visitType !== undefined) target.visitType = updates.visitType;
-  if (updates.preferredDate !== undefined) target.preferredDate = updates.preferredDate;
-  if (updates.preferredSlot !== undefined) target.preferredSlot = updates.preferredSlot;
-  if (updates.plotSize !== undefined) target.plotSize = updates.plotSize;
-  persist(store);
-  return target;
+): Promise<StoredLead | null> {
+  const sets: string[] = [];
+  const params: unknown[] = [];
+
+  if (updates.status !== undefined) {
+    params.push(updates.status);
+    sets.push(`status = $${params.length}`);
+  }
+  if (updates.notes !== undefined) {
+    params.push(updates.notes);
+    sets.push(`notes = $${params.length}`);
+  }
+  if (updates.visitType !== undefined) {
+    params.push(updates.visitType);
+    sets.push(`visit_type = $${params.length}`);
+  }
+  if (updates.preferredDate !== undefined) {
+    params.push(updates.preferredDate);
+    sets.push(`preferred_date = $${params.length}`);
+  }
+  if (updates.preferredSlot !== undefined) {
+    params.push(updates.preferredSlot);
+    sets.push(`preferred_slot = $${params.length}`);
+  }
+  if (updates.plotSize !== undefined) {
+    params.push(updates.plotSize);
+    sets.push(`plot_size = $${params.length}`);
+  }
+
+  if (sets.length === 0) {
+    return getLeadById(id);
+  }
+
+  params.push(id);
+  const { rows } = await queryDb<LeadRow>(
+    `UPDATE leads SET ${sets.join(", ")} WHERE id = $${params.length} RETURNING *`,
+    params
+  );
+  return rows[0] ? rowToLead(rows[0]) : null;
 }
 
-export function deleteLead(id: string): boolean {
-  const store = getStore();
-  const idx = store.findIndex((l) => l.id === id);
-  if (idx === -1) return false;
-  store.splice(idx, 1);
-  persist(store);
-  return true;
+export async function deleteLead(id: string): Promise<boolean> {
+  const { rowCount } = await queryDb("DELETE FROM leads WHERE id = $1", [id]);
+  return Boolean(rowCount && rowCount > 0);
 }

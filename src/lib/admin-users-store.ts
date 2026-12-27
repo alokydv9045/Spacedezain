@@ -1,22 +1,11 @@
 import crypto from "node:crypto";
-import { readJsonStore, writeJsonStore } from "@/lib/file-store";
+import { queryDb } from "@/lib/db";
 
 export type AdminRole =
   | "SUPER_ADMIN"
   | "OPERATION_HEAD"
   | "SALES_MANAGER"
   | "CONTENT_EDITOR";
-
-export interface AdminUserRecord {
-  id: string;
-  username: string;
-  fullName: string;
-  email: string;
-  role: AdminRole;
-  active: boolean;
-  passwordHash: string;
-  createdAt: string;
-}
 
 export interface SafeAdminUser {
   id: string;
@@ -28,7 +17,16 @@ export interface SafeAdminUser {
   createdAt: string;
 }
 
-const STORE_FILE = "admin-users.json";
+interface AdminUserRow {
+  id: string;
+  username: string;
+  full_name: string;
+  email: string;
+  role: AdminRole;
+  active: boolean;
+  password_hash: string;
+  created_at: Date | string;
+}
 
 export function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString("hex");
@@ -45,66 +43,44 @@ export function verifyPasswordHash(password: string, storedHash: string): boolea
   return crypto.timingSafeEqual(derived, storedBuf);
 }
 
-function toSafeUser(u: AdminUserRecord): SafeAdminUser {
+function toSafeUser(r: AdminUserRow): SafeAdminUser {
   return {
-    id: u.id,
-    username: u.username,
-    fullName: u.fullName,
-    email: u.email,
-    role: u.role,
-    active: u.active,
-    createdAt: u.createdAt,
+    id: r.id,
+    username: r.username,
+    fullName: r.full_name,
+    email: r.email,
+    role: r.role,
+    active: r.active,
+    createdAt: r.created_at instanceof Date ? r.created_at.toISOString() : String(r.created_at),
   };
 }
 
-const globalForAdminUsers = globalThis as unknown as {
-  __spaceDezainAdminUsers?: AdminUserRecord[];
-};
-
-function getInitialUsers(): AdminUserRecord[] {
-  const defaultUsername = process.env.ADMIN_USERNAME?.trim() || "admin";
-  const envPassword = process.env.ADMIN_PASSWORD?.trim();
-  const initialPassword =
-    envPassword ||
-    (process.env.NODE_ENV !== "production" ? "SpaceDezain@2026" : crypto.randomBytes(24).toString("hex"));
-
-  return [
-    {
-      id: "USR-101",
-      username: defaultUsername,
-      fullName: "Space Dezain Primary Admin",
-      email: "spacedezain123@gmail.com",
-      role: "SUPER_ADMIN",
-      active: true,
-      passwordHash: hashPassword(initialPassword),
-      createdAt: "2026-12-16T07:00:00Z",
-    },
-  ];
+function safeStringEqual(a: string, b: string): boolean {
+  const hashA = crypto.createHash("sha256").update(a).digest();
+  const hashB = crypto.createHash("sha256").update(b).digest();
+  return crypto.timingSafeEqual(hashA, hashB);
 }
 
-function getStore(): AdminUserRecord[] {
-  if (!globalForAdminUsers.__spaceDezainAdminUsers) {
-    globalForAdminUsers.__spaceDezainAdminUsers = readJsonStore<AdminUserRecord[]>(
-      STORE_FILE,
-      getInitialUsers
-    );
-  }
-  return globalForAdminUsers.__spaceDezainAdminUsers;
+export function isEnvAdminConfigured(): boolean {
+  return Boolean(process.env.ADMIN_PASSWORD?.trim());
 }
 
-function persist(store: AdminUserRecord[]): void {
-  writeJsonStore(STORE_FILE, store);
+export async function listAdminUsers(): Promise<SafeAdminUser[]> {
+  const { rows } = await queryDb<AdminUserRow>(
+    "SELECT * FROM admin_users ORDER BY created_at ASC"
+  );
+  return rows.map(toSafeUser);
 }
 
-export function listAdminUsers(): SafeAdminUser[] {
-  return getStore().map(toSafeUser);
-}
-
-export function getAdminUserByUsername(username: string): SafeAdminUser | null {
+export async function getAdminUserByUsername(username: string): Promise<SafeAdminUser | null> {
   const clean = username.trim().toLowerCase();
+  const { rows } = await queryDb<AdminUserRow>(
+    "SELECT * FROM admin_users WHERE LOWER(username) = $1 AND active = TRUE LIMIT 1",
+    [clean]
+  );
+  if (rows[0]) return toSafeUser(rows[0]);
+
   const envUser = (process.env.ADMIN_USERNAME?.trim() || "admin").toLowerCase();
-  const stored = getStore().find((u) => u.username.toLowerCase() === clean && u.active);
-  if (stored) return toSafeUser(stored);
   if (clean === envUser && process.env.ADMIN_PASSWORD?.trim()) {
     return {
       id: "USR-ENV",
@@ -119,24 +95,13 @@ export function getAdminUserByUsername(username: string): SafeAdminUser | null {
   return null;
 }
 
-function safeStringEqual(a: string, b: string): boolean {
-  const hashA = crypto.createHash("sha256").update(a).digest();
-  const hashB = crypto.createHash("sha256").update(b).digest();
-  return crypto.timingSafeEqual(hashA, hashB);
-}
-
-export function isEnvAdminConfigured(): boolean {
-  return Boolean(process.env.ADMIN_PASSWORD?.trim());
-}
-
-export function findAdminByCredentials(
+export async function findAdminByCredentials(
   username: string,
   password: string
-): SafeAdminUser | null {
+): Promise<SafeAdminUser | null> {
   const cleanUser = username.trim().toLowerCase();
 
-  // Always honor configured environment Super Admin first so env updates
-  // immediately apply even if .data/admin-users.json was previously seeded.
+  // Honor configured environment Super Admin immediately
   const envUser = (process.env.ADMIN_USERNAME?.trim() || "admin").toLowerCase();
   const envPass = process.env.ADMIN_PASSWORD?.trim();
   if (envPass && safeStringEqual(cleanUser, envUser) && safeStringEqual(password, envPass)) {
@@ -151,77 +116,115 @@ export function findAdminByCredentials(
     };
   }
 
-  const user = getStore().find(
-    (u) => u.username.toLowerCase() === cleanUser && u.active
+  const { rows } = await queryDb<AdminUserRow>(
+    "SELECT * FROM admin_users WHERE LOWER(username) = $1 AND active = TRUE LIMIT 1",
+    [cleanUser]
   );
+  const user = rows[0];
   if (!user) return null;
-  if (!verifyPasswordHash(password, user.passwordHash)) return null;
+  if (!verifyPasswordHash(password, user.password_hash)) return null;
   return toSafeUser(user);
 }
 
-export function createAdminUser(input: {
+export async function createAdminUser(input: {
   username: string;
   fullName: string;
   email: string;
   role: AdminRole;
   password: string;
-}): { user?: SafeAdminUser; error?: string } {
-  const store = getStore();
+}): Promise<{ user?: SafeAdminUser; error?: string }> {
   const cleanUsername = input.username.trim().toLowerCase();
-  if (store.some((u) => u.username.toLowerCase() === cleanUsername)) {
+  const existing = await queryDb(
+    "SELECT 1 FROM admin_users WHERE LOWER(username) = $1 LIMIT 1",
+    [cleanUsername]
+  );
+  if (existing.rowCount && existing.rowCount > 0) {
     return { error: "An admin with this ID already exists" };
   }
 
-  const maxId = store.reduce((max, u) => {
-    const num = Number(u.id.replace(/^USR-/, ""));
-    return Number.isFinite(num) && num > max ? num : max;
-  }, 100);
+  const { rows: maxRows } = await queryDb<{ max_num: number | null }>(
+    `SELECT MAX(NULLIF(regexp_replace(id, '^USR-', ''), '')::int) AS max_num
+     FROM admin_users WHERE id ~ '^USR-[0-9]+$'`
+  );
+  const nextId = `USR-${Math.max(100, Number(maxRows[0]?.max_num ?? 100)) + 1}`;
 
-  const record: AdminUserRecord = {
-    id: `USR-${maxId + 1}`,
-    username: cleanUsername,
-    fullName: input.fullName.trim(),
-    email: input.email.trim().toLowerCase(),
-    role: input.role,
-    active: true,
-    passwordHash: hashPassword(input.password),
-    createdAt: new Date().toISOString(),
-  };
-  store.push(record);
-  persist(store);
-  return { user: toSafeUser(record) };
+  const { rows } = await queryDb<AdminUserRow>(
+    `INSERT INTO admin_users (id, username, full_name, email, role, active, password_hash)
+     VALUES ($1, $2, $3, $4, $5, TRUE, $6)
+     RETURNING *`,
+    [
+      nextId,
+      cleanUsername,
+      input.fullName.trim(),
+      input.email.trim().toLowerCase(),
+      input.role,
+      hashPassword(input.password),
+    ]
+  );
+
+  return { user: toSafeUser(rows[0]!) };
 }
 
-export function updateAdminUser(
+export async function updateAdminUser(
   id: string,
   updates: { role?: AdminRole; active?: boolean; password?: string }
-): SafeAdminUser | null {
-  const store = getStore();
-  const target = store.find((u) => u.id === id);
-  if (!target) return null;
-  if (updates.role !== undefined) target.role = updates.role;
-  if (updates.active !== undefined) target.active = updates.active;
-  if (updates.password) target.passwordHash = hashPassword(updates.password);
-  persist(store);
-  return toSafeUser(target);
+): Promise<SafeAdminUser | null> {
+  const sets: string[] = [];
+  const params: unknown[] = [];
+
+  if (updates.role !== undefined) {
+    params.push(updates.role);
+    sets.push(`role = $${params.length}`);
+  }
+  if (updates.active !== undefined) {
+    params.push(updates.active);
+    sets.push(`active = $${params.length}`);
+  }
+  if (updates.password) {
+    params.push(hashPassword(updates.password));
+    sets.push(`password_hash = $${params.length}`);
+  }
+
+  if (sets.length === 0) {
+    const { rows } = await queryDb<AdminUserRow>(
+      "SELECT * FROM admin_users WHERE id = $1 LIMIT 1",
+      [id]
+    );
+    return rows[0] ? toSafeUser(rows[0]) : null;
+  }
+
+  params.push(id);
+  const { rows } = await queryDb<AdminUserRow>(
+    `UPDATE admin_users SET ${sets.join(", ")} WHERE id = $${params.length} RETURNING *`,
+    params
+  );
+  return rows[0] ? toSafeUser(rows[0]) : null;
 }
 
-export function deleteAdminUser(
+export async function deleteAdminUser(
   id: string,
   currentUsername: string
-): { ok: boolean; error?: string } {
-  const store = getStore();
-  const idx = store.findIndex((u) => u.id === id);
-  if (idx === -1) return { ok: false, error: "User not found" };
-  const target = store[idx]!;
+): Promise<{ ok: boolean; error?: string }> {
+  const { rows } = await queryDb<AdminUserRow>(
+    "SELECT * FROM admin_users WHERE id = $1 LIMIT 1",
+    [id]
+  );
+  const target = rows[0];
+  if (!target) return { ok: false, error: "User not found" };
+
   if (target.username.toLowerCase() === currentUsername.toLowerCase()) {
     return { ok: false, error: "You cannot delete your own active session account" };
   }
-  const activeSuperAdmins = store.filter((u) => u.role === "SUPER_ADMIN" && u.active);
-  if (target.role === "SUPER_ADMIN" && activeSuperAdmins.length <= 1) {
-    return { ok: false, error: "At least one active Super Admin is required" };
+
+  if (target.role === "SUPER_ADMIN") {
+    const { rows: countRows } = await queryDb<{ count: string }>(
+      "SELECT COUNT(*)::text AS count FROM admin_users WHERE role = 'SUPER_ADMIN' AND active = TRUE"
+    );
+    if (Number(countRows[0]?.count ?? 0) <= 1) {
+      return { ok: false, error: "At least one active Super Admin is required" };
+    }
   }
-  store.splice(idx, 1);
-  persist(store);
+
+  await queryDb("DELETE FROM admin_users WHERE id = $1", [id]);
   return { ok: true };
 }

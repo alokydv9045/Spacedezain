@@ -1,55 +1,57 @@
-import { readJsonStore, writeJsonStore } from "@/lib/file-store";
+import { queryDb } from "@/lib/db";
 
 export interface NewsletterSubscriber {
   email: string;
   subscribedAt: string;
 }
 
-const STORE_FILE = "newsletter.json";
-
-const globalForNewsletter = globalThis as unknown as {
-  __spaceDezainSubscribers?: NewsletterSubscriber[];
-};
-
-function getStore(): NewsletterSubscriber[] {
-  if (!globalForNewsletter.__spaceDezainSubscribers) {
-    globalForNewsletter.__spaceDezainSubscribers = readJsonStore<NewsletterSubscriber[]>(
-      STORE_FILE,
-      () => []
-    );
-  }
-  return globalForNewsletter.__spaceDezainSubscribers;
+interface SubscriberRow {
+  email: string;
+  subscribed_at: Date | string;
 }
 
-export function listNewsletterSubscribers(): NewsletterSubscriber[] {
-  return getStore();
+function toSubscriber(r: SubscriberRow): NewsletterSubscriber {
+  return {
+    email: r.email,
+    subscribedAt:
+      r.subscribed_at instanceof Date ? r.subscribed_at.toISOString() : String(r.subscribed_at),
+  };
 }
 
-export function addNewsletterSubscriber(email: string): {
+export async function listNewsletterSubscribers(): Promise<NewsletterSubscriber[]> {
+  const { rows } = await queryDb<SubscriberRow>(
+    "SELECT email, subscribed_at FROM newsletter_subscribers ORDER BY subscribed_at DESC"
+  );
+  return rows.map(toSubscriber);
+}
+
+export async function addNewsletterSubscriber(email: string): Promise<{
   subscriber: NewsletterSubscriber;
   alreadySubscribed: boolean;
-} {
+}> {
   const clean = email.trim().toLowerCase();
-  const store = getStore();
-  const existing = store.find((s) => s.email === clean);
-  if (existing) {
-    return { subscriber: existing, alreadySubscribed: true };
+  const existing = await queryDb<SubscriberRow>(
+    "SELECT email, subscribed_at FROM newsletter_subscribers WHERE email = $1 LIMIT 1",
+    [clean]
+  );
+  if (existing.rows[0]) {
+    return { subscriber: toSubscriber(existing.rows[0]), alreadySubscribed: true };
   }
-  const subscriber: NewsletterSubscriber = {
-    email: clean,
-    subscribedAt: new Date().toISOString(),
-  };
-  store.unshift(subscriber);
-  writeJsonStore(STORE_FILE, store);
-  return { subscriber, alreadySubscribed: false };
+
+  const { rows } = await queryDb<SubscriberRow>(
+    `INSERT INTO newsletter_subscribers (email) VALUES ($1)
+     ON CONFLICT (email) DO UPDATE SET email = EXCLUDED.email
+     RETURNING email, subscribed_at`,
+    [clean]
+  );
+  return { subscriber: toSubscriber(rows[0]!), alreadySubscribed: false };
 }
 
-export function deleteNewsletterSubscriber(email: string): boolean {
+export async function deleteNewsletterSubscriber(email: string): Promise<boolean> {
   const clean = email.trim().toLowerCase();
-  const store = getStore();
-  const idx = store.findIndex((s) => s.email === clean);
-  if (idx === -1) return false;
-  store.splice(idx, 1);
-  writeJsonStore(STORE_FILE, store);
-  return true;
+  const { rowCount } = await queryDb(
+    "DELETE FROM newsletter_subscribers WHERE email = $1",
+    [clean]
+  );
+  return Boolean(rowCount && rowCount > 0);
 }

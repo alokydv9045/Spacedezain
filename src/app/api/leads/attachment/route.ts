@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { listLeads } from "@/lib/lead-store";
-import { readAttachmentFile } from "@/lib/file-store";
+import { getLeadById, readLeadAttachment } from "@/lib/lead-store";
 
 export async function GET(req: Request) {
   if (!(await isAdminAuthenticated())) {
@@ -20,7 +19,7 @@ export async function GET(req: Request) {
     );
   }
 
-  const lead = listLeads().find((l) => l.id === id);
+  const lead = await getLeadById(id);
   if (!lead?.floorPlanAttachment) {
     return NextResponse.json(
       { success: false, message: "No uploaded attachment found for this lead", data: null, meta: null },
@@ -28,7 +27,7 @@ export async function GET(req: Request) {
     );
   }
 
-  const bytes = readAttachmentFile(lead.floorPlanAttachment.storedName);
+  const bytes = await readLeadAttachment(lead.floorPlanAttachment.storedName);
   if (!bytes) {
     return NextResponse.json(
       { success: false, message: "Attachment file is unavailable", data: null, meta: null },

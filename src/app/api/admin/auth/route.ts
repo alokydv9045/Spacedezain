@@ -57,7 +57,7 @@ export async function POST(req: Request) {
     }
 
     const { username, password } = parsed.data;
-    if (!verifyAdminCredentials(username, password)) {
+    if (!(await verifyAdminCredentials(username, password))) {
       recordRateLimitHit(limitKey, LOGIN_WINDOW_MS);
       const missingProdEnv =
         process.env.NODE_ENV === "production" && !isEnvAdminConfigured();
