@@ -70,7 +70,7 @@ export default function PhotosPage() {
               href="/products"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--gold-700)] hover:text-[var(--plum-900)]"
             >
-              7-Category Products <ArrowRight className="h-4 w-4" />
+              9-Category Products <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

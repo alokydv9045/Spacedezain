@@ -66,7 +66,7 @@ const homepageSchema = {
     },
     {
       "@type": "OfferCatalog",
-      name: "Space Dezain 7-Category Product & Material Catalogue",
+      name: "Space Dezain 9-Category Product & Material Catalogue",
       url: `${SITE_CONFIG.url}/products`,
       itemListElement: PRODUCT_CATEGORY_PAGES.map((c) => ({
         "@type": "OfferCatalog",

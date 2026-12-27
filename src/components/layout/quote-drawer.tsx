@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "motion/react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   CheckCircle2,
@@ -38,7 +38,7 @@ export function QuoteDrawer() {
     register,
     handleSubmit,
     reset,
-    watch,
+    control,
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<QuoteFormValues>({
@@ -53,10 +53,10 @@ export function QuoteDrawer() {
     },
   });
 
-  const watchedName = watch("name");
-  const watchedProperty = watch("propertyType");
-  const watchedVisitType = watch("visitType");
-  const watchedPlotSize = watch("plotSize");
+  const [watchedName, watchedProperty, watchedVisitType, watchedPlotSize] = useWatch({
+    control,
+    name: ["name", "propertyType", "visitType", "plotSize"],
+  });
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFileError("");

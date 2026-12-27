@@ -50,20 +50,53 @@ function matchesAllowedMagicBytes(buffer: Buffer, mimeType: string): boolean {
   }
 }
 
-export async function GET() {
+export async function GET(req: Request) {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json(
       { success: false, message: "Unauthorized", data: null, meta: null },
       { status: 401 }
     );
   }
-  const leads = await listLeads();
+  const url = new URL(req.url);
+  const statusFilter = url.searchParams.get("status")?.trim();
+  const searchFilter = url.searchParams.get("search")?.trim().toLowerCase();
+  const rawPage = url.searchParams.get("page");
+  const rawLimit = url.searchParams.get("limit");
+
+  let leads = await listLeads();
+  if (statusFilter && statusFilter !== "All") {
+    leads = leads.filter((l) => l.status === statusFilter);
+  }
+  if (searchFilter) {
+    leads = leads.filter(
+      (l) =>
+        l.name.toLowerCase().includes(searchFilter) ||
+        l.phone.toLowerCase().includes(searchFilter) ||
+        l.city.toLowerCase().includes(searchFilter) ||
+        (l.productName?.toLowerCase().includes(searchFilter) ?? false)
+    );
+  }
+
+  const total = leads.length;
+  const page = rawPage ? Math.max(1, Number.parseInt(rawPage, 10) || 1) : null;
+  const limit = rawLimit
+    ? Math.min(200, Math.max(1, Number.parseInt(rawLimit, 10) || 50))
+    : null;
+
+  const data =
+    page !== null && limit !== null
+      ? leads.slice((page - 1) * limit, page * limit)
+      : leads;
+
   return NextResponse.json(
     {
       success: true,
       message: "Leads fetched successfully",
-      data: leads,
-      meta: { total: leads.length },
+      data,
+      meta:
+        page !== null && limit !== null
+          ? { total, page, limit, totalPages: Math.max(1, Math.ceil(total / limit)) }
+          : { total },
     },
     {
       headers: {

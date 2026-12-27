@@ -456,7 +456,7 @@ export function SiteHeader() {
                     onClick={() => setMegaOpen(false)}
                     className="rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
                   >
-                    7-Category Products
+                    9-Category Products
                   </Link>
                   <Button
                     size="sm"

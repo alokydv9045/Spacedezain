@@ -130,7 +130,7 @@ export function HeroSection() {
                 asChild
                 className="border-white/35 bg-white/10 text-white hover:bg-white/20 hover:text-white hover:border-white/60 backdrop-blur-xs"
               >
-                <Link href="/products">Explore 7-Category Products</Link>
+                <Link href="/products">Explore 9-Category Products</Link>
               </Button>
             </motion.div>
           </div>

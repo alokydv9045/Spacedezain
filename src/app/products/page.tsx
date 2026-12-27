@@ -24,7 +24,7 @@ export const metadata = buildPageMetadata({
 const productsSchema = buildCollectionJsonLd({
   name: "Space Dezain Product & Manufacturing Catalogue",
   description:
-    "7-category visual product and interior material catalogue engineered and supplied directly by Space Dezain.",
+    "9-category visual product and interior material catalogue engineered and supplied directly by Space Dezain.",
   path: "/products",
   items: PRODUCT_CATEGORY_PAGES.map((c) => ({
     name: c.title,

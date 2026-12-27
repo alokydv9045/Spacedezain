@@ -1105,7 +1105,7 @@ export function AdminConsole({
               </p>
             </div>
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-2">
-              <p className="text-micro text-[var(--gold-700)]">7-Category Catalog</p>
+              <p className="text-micro text-[var(--gold-700)]">9-Category Catalog</p>
               <p className="font-editorial text-3xl font-bold text-[var(--plum-700)]">
                 {CATALOG_CATEGORIES.length} / {CATALOG_ITEMS.length}
               </p>

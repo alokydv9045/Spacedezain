@@ -47,6 +47,11 @@ export function checkRateLimit(
 export function recordRateLimitHit(key: string, windowMs: number): void {
   const buckets = getBuckets();
   const now = Date.now();
+  if (buckets.size > 500) {
+    for (const [entryKey, entry] of buckets.entries()) {
+      if (entry.resetAt <= now) buckets.delete(entryKey);
+    }
+  }
   const bucket = buckets.get(key);
   if (!bucket || bucket.resetAt <= now) {
     buckets.set(key, { count: 1, resetAt: now + windowMs });

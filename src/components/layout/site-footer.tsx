@@ -257,7 +257,7 @@ export function SiteFooter() {
             </Link>
             <span>·</span>
             <Link href="/products" className="hover:text-white transition-colors">
-              7-Category Products
+              9-Category Products
             </Link>
             <span>·</span>
             <Link href="/manufacturing" className="hover:text-white transition-colors">

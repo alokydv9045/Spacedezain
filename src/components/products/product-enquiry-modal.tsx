@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { CheckCircle2, Loader2, PackageCheck, Send, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { toast } from "sonner";
@@ -37,7 +37,7 @@ export function ProductEnquiryModal() {
     register,
     handleSubmit,
     setValue,
-    watch,
+    control,
     reset,
     formState: { errors },
   } = useForm<ProductEnquiryFormValues>({
@@ -52,17 +52,27 @@ export function ProductEnquiryModal() {
     },
   });
 
-  const selectedVariant = watch("productVariant") || "";
+  const selectedVariant =
+    useWatch({
+      control,
+      name: "productVariant",
+    }) || "";
 
   useEffect(() => {
     if (productEnquiryOpen && productEnquiryTarget) {
-      setSubmittedLeadId(null);
       setValue(
         "productVariant",
         productEnquiryTarget.selectedVariant || productEnquiryTarget.variants[0] || ""
       );
     }
   }, [productEnquiryOpen, productEnquiryTarget, setValue]);
+
+  const handleOpenChange = (open: boolean) => {
+    if (!open) {
+      setSubmittedLeadId(null);
+    }
+    setProductEnquiryOpen(open);
+  };
 
   if (!productEnquiryTarget) return null;
 
@@ -110,7 +120,7 @@ export function ProductEnquiryModal() {
   );
 
   return (
-    <Dialog.Root open={productEnquiryOpen} onOpenChange={setProductEnquiryOpen}>
+    <Dialog.Root open={productEnquiryOpen} onOpenChange={handleOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm" />
         <Dialog.Content
@@ -127,7 +137,7 @@ export function ProductEnquiryModal() {
             </div>
             <button
               type="button"
-              onClick={() => setProductEnquiryOpen(false)}
+              onClick={() => handleOpenChange(false)}
               aria-label="Close product enquiry"
               className="rounded-full p-1.5 text-white/80 hover:bg-white/10 hover:text-white cursor-pointer"
             >
@@ -192,7 +202,7 @@ export function ProductEnquiryModal() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    onClick={() => setProductEnquiryOpen(false)}
+                    onClick={() => handleOpenChange(false)}
                   >
                     Done
                   </Button>

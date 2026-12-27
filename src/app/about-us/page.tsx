@@ -120,7 +120,7 @@ export default function AboutUsPage() {
                 href="/products"
                 className="inline-flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--text)] hover:bg-[var(--plum-50)] transition-colors"
               >
-                Explore 7-Category Products
+                Explore 9-Category Products
               </Link>
             </div>
           </div>
