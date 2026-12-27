@@ -138,7 +138,7 @@ export function QuoteDrawer() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 10 }}
                 transition={ARCH_SPRING}
-                className="fixed inset-0 m-auto h-fit z-50 w-[94vw] max-w-2xl max-h-[88vh] overflow-y-auto no-scrollbar rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-6 sm:p-8 shadow-2xl"
+                className="fixed inset-0 m-auto h-fit z-50 w-[94vw] max-w-2xl max-h-[88vh] overflow-y-auto overscroll-contain no-scrollbar rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-6 sm:p-8 shadow-2xl"
               >
           <div className="flex items-start justify-between gap-4 mb-6">
             <div>

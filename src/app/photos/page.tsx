@@ -97,16 +97,16 @@ export default function PhotosPage() {
         <section className="space-y-6 pt-8 border-t border-[var(--border)]">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <span className="text-micro text-[var(--gold-700)]">Full Case Studies</span>
+              <span className="text-micro text-[var(--gold-700)]">Completed &amp; Handed Over</span>
               <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[var(--text)] mt-1">
-                Explore Detailed Project Breakdowns
+                Projects We&apos;ve Completed &amp; Delivered
               </h2>
             </div>
             <Link
               href="/projects"
               className="text-xs font-semibold text-[var(--plum-700)] hover:text-[var(--plum-900)]"
             >
-              View All Projects →
+              View All Completed Projects →
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

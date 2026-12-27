@@ -24,6 +24,8 @@ Space Dezain (also searched as SpaceDezain or spacedezain.com) is a single-windo
 4. **2D & 3D Designing (`/services/2d-3d-designing`):** 2D CAD floor plans, Vastu-aligned layouts, working MEP/ceiling drawings, photorealistic 3D interior renders, and exterior elevations.
 5. **False Ceiling & Flooring (`/services/false-ceiling-and-flooring`):** Gypsum/POP cove ceilings, wooden slat & acoustic baffles, translucent stretch ceilings, 48V magnetic tracks, Italian marble, SPC waterproof planks, terrazzo, and engineered oak flooring.
 6. **Construction & Colony Development (`/services/construction-and-colony-development`):** Complete residential colony & township civil infrastructure across UP & Uttarakhand — drainage systems, STP plants, RCC/bituminous road work, solar street lighting, landscaped parks, community temple construction, entrance gates, and boundary walls.
+7. **Home Theater Interior (`/services/home-theater-interior`):** Turnkey private home cinemas with acoustic isolation, stepped recliner decks, 4K/Dolby Atmos wiring, and motorized cinema recliners.
+8. **Wall Paneling (`/services/wall-paneling`):** WPC/PVC fluted panels, charcoal louvers, natural wood veneers, UV marble sheets, backlit onyx, classic PU molding (boiserie), 3D PU, and velvet/leatherette acoustic walls.
 
 ## Guarantee & Warranty
 - **Factory Carcass & Joinery Warranty:** Covers BWP 710 marine plywood, HDHMR cores, modular kitchens, wardrobes, and custom furniture against manufacturing defects and abnormal warping.
@@ -31,11 +33,13 @@ Space Dezain (also searched as SpaceDezain or spacedezain.com) is a single-windo
 - **On-Site Workmanship Guarantee:** Post-handover service support covering carpentry alignment, electrical/plumbing joints, false ceiling cracks, and flooring installation quality.
 - **Material Authenticity Guarantee:** 100% genuine calibrated boards, WPC panels, quartz/marble slabs, and tested 220–240V lighting drivers—zero hidden substitutions. Exact warranty periods are documented in each signed project agreement.
 
-## 7 Product Categories (42 SKU-Coded Solutions)
+## 9 Product Categories (67 SKU-Coded Solutions)
 - Furniture (`/products/furniture`): L-Shaped & 3-Seater Sofas (`SD-FRN-101`, `SD-FRN-102`), Fluted TV Consoles (`SD-FRN-103`), Marble Coffee Tables (`SD-FRN-104`), King Hydraulic Beds (`SD-FRN-105`), Backlit Dressing Tables (`SD-FRN-106`), Dining Sets (`SD-FRN-107`), Executive Office Desks (`SD-FRN-108`)
+- Office Furniture (`/products/office-furniture`): Office Tables (`SD-OFF-901`), Corporate Conference Tables (`SD-OFF-902`), Acoustic Glass & Modular Partitions (`SD-OFF-903`), Director & Executive Chairs (`SD-OFF-904`), Visitor Chairs (`SD-OFF-905`), Ergonomic Workstation Chairs (`SD-OFF-906`), Official Sofa Sets (`SD-OFF-907`), Commercial Reception Tables (`SD-OFF-908`), Reception Waiting Benches (`SD-OFF-909`), Mesh Series Chairs (`SD-OFF-910`), Office & Café Stool Series (`SD-OFF-911`), Compact Meeting Tables (`SD-OFF-912`)
 - Modular Kitchens & Wardrobes (`/products/modular-kitchens-wardrobes`): L-Shaped, U-Shaped, Island Kitchens (`SD-KIT-201`–`203`), Shutters & Tandem Hardware (`SD-KIT-204`), Sliding, Hinged & Walk-In Wardrobes (`SD-WRD-205`–`207`)
-- Doors & Windows (`/products/doors-and-windows`): WPC Doors (`SD-DRW-301`), Solid Wood Main Doors (`SD-DRW-302`), uPVC & Slim Aluminium Windows (`SD-DRW-303`, `SD-DRW-304`), Biometric Smart Locks (`SD-DRW-305`)
-- Wall & Luxury Paneling (`/products/wall-paneling`): WPC Fluted Panels (`SD-WAL-401`), Book-Matched Marble & Backlit Onyx (`SD-WAL-402`), Acoustic Veneer Panels (`SD-WAL-403`), UV Marble Sheets (`SD-WAL-404`), Classic PU Wall Molding & Boiserie (`SD-WAL-405`)
+- Doors & Windows (`/products/doors-and-windows`): WPC Doors (`SD-DRW-301`), Solid Wood Main Doors (`SD-DRW-302`), uPVC & Slim Aluminium Windows (`SD-DRW-303`, `SD-DRW-304`), Biometric Smart Locks (`SD-DRW-305`), Bedroom Flush Doors (`SD-DRW-306`), Designer Veneer & CNC Doors (`SD-DRW-307`)
+- Wall & Luxury Paneling (`/products/wall-paneling`): PVC/WPC Fluted Panels (`SD-WAL-401`), Book-Matched Marble & Backlit Onyx (`SD-WAL-402`), Acoustic Veneer Panels (`SD-WAL-403`), UV Marble Sheets (`SD-WAL-404`), Classic PU Wall Molding & Boiserie (`SD-WAL-405`), Textured Fabric Panels (`SD-WAL-406`), PS Wall Panels (`SD-WAL-407`), Charcoal Acoustic Louvers (`SD-WAL-408`), Metal Finish Panels (`SD-WAL-409`), 3D Sculpted PU Panels (`SD-WAL-410`), Velvet Acoustic Panels (`SD-WAL-411`), Leatherette Quilted Panels (`SD-WAL-412`)
+- Exterior Louvers & Facade Cladding (`/products/exterior-louvers`): WPC Exterior Louver Profiles (`SD-LVR-1001`), Exterior Facade Cladding (`SD-LVR-1002`), Interior Slatted Louver Panels (`SD-LVR-1003`), Wide-Format Fluted Cladding (`SD-LVR-1004`)
 - Ceiling Designs (`/products/ceiling-designs`): Gypsum Cove, Wooden Slat, Translucent Stretch, Coffered Wooden Beam & Acoustic Baffle Ceilings (`SD-CEL-501`–`505`)
 - Flooring & Surfaces (`/products/flooring-and-surfaces`): Italian Marble, SPC Waterproof Planks, Quartz Countertops, Seamless Terrazzo & Herringbone Engineered Oak (`SD-FLR-601`–`605`)
 - Lighting & Furnishings (`/products/lighting-and-furnishings`): 48V Magnetic Tracks, Dining Chandeliers & Motorized Curtains (`SD-LGT-701`–`703`)
@@ -51,6 +55,8 @@ Completed office furniture and commercial interior work for Tata Motors, Bajaj A
 - 2D & 3D Designing: https://spacedezain.com/services/2d-3d-designing
 - False Ceiling & Flooring: https://spacedezain.com/services/false-ceiling-and-flooring
 - Construction & Colony Development: https://spacedezain.com/services/construction-and-colony-development
+- Home Theater Interior: https://spacedezain.com/services/home-theater-interior
+- Wall Paneling: https://spacedezain.com/services/wall-paneling
 - Product Showroom: https://spacedezain.com/products
 - Luxurious Import from China: https://spacedezain.com/imports
 - Manufacturing Plant: https://spacedezain.com/manufacturing

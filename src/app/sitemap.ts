@@ -6,7 +6,7 @@ import { SITE_CONFIG } from "@/lib/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.url;
-  const updatedAt = new Date("2026-12-25");
+  const updatedAt = new Date("2026-12-27");
 
   // 12 Core Main Pages (+ /photos visual archive)
   const mainRoutes: MetadataRoute.Sitemap = [
@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/terms`, lastModified: updatedAt, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  // 9 Core Service Landing Pages
+  // 11 Core Service Landing Pages
   const serviceRoutes: MetadataRoute.Sitemap = SERVICES.map((s) => ({
     url: `${base}/services/${s.slug}`,
     lastModified: updatedAt,
@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ).map((src) => `${base}${src}`),
   }));
 
-  // 8 Core Product Hub & Category Pages
+  // 10 Core Product Hub & Category Pages
   const productHubAndCategoryRoutes: MetadataRoute.Sitemap = [
     { url: `${base}/products`, lastModified: updatedAt, changeFrequency: "weekly", priority: 0.95 },
     ...PRODUCT_CATEGORY_PAGES.map((c) => ({

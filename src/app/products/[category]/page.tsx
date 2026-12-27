@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Building2, CheckCircle2, Factory, ShieldCheck } from "lucide-react";
 import { CatalogExplorer } from "@/components/catalog/catalog-explorer";
+import { OfficeFurnitureExplorer } from "@/components/products/office-furniture-explorer";
+import { CorporateClientsStrip } from "@/components/home/corporate-clients-strip";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
 import {
@@ -91,38 +94,102 @@ async function ProductCategoryContent({
           Back to Full Product Catalogue
         </Link>
 
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-3xl space-y-4">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="text-micro text-[var(--gold-700)]">{meta.eyebrow}</span>
-              <span className="rounded-full bg-[var(--plum-50)] border border-[var(--plum-100)] px-3 py-0.5 text-[11px] font-semibold text-[var(--plum-700)]">
-                {items.length} Products
-              </span>
-            </div>
-            <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
-              {meta.h1}
-            </h1>
-            <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">{meta.intro}</p>
-            <div className="flex flex-wrap gap-2 pt-1">
-              {meta.subcategories.map((sub) => (
-                <span
-                  key={sub}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--text)]"
-                >
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--gold-700)]" />
-                  {sub}
-                </span>
-              ))}
-            </div>
-          </div>
+        {meta.slug === "office-furniture" ? (
+          <>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 lg:p-10 shadow-sm">
+              <div className="lg:col-span-7 space-y-5">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="text-micro text-[var(--gold-700)]">{meta.eyebrow}</span>
+                  <span className="rounded-full bg-[var(--plum-50)] border border-[var(--plum-100)] px-3 py-0.5 text-[11px] font-semibold text-[var(--plum-700)]">
+                    {items.length} Commercial Lines
+                  </span>
+                </div>
+                <h1 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text)] leading-tight">
+                  {meta.h1}
+                </h1>
+                <p data-aeo-summary className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+                  {meta.intro}
+                </p>
 
-          <ServiceQuoteButton
-            label={`Enquire ${meta.title}`}
-            context={`Category Page: ${meta.title}`}
-          />
-        </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+                    <Building2 className="h-4 w-4 text-[var(--gold-700)] shrink-0" />
+                    <span className="text-xs font-semibold text-[var(--text)]">Bulk Corporate Supply</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+                    <Factory className="h-4 w-4 text-[var(--gold-700)] shrink-0" />
+                    <span className="text-xs font-semibold text-[var(--text)]">In-House Plant Built</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+                    <ShieldCheck className="h-4 w-4 text-[var(--gold-700)] shrink-0" />
+                    <span className="text-xs font-semibold text-[var(--text)]">Warranty Backed</span>
+                  </div>
+                </div>
 
-        <CatalogExplorer lockedCategory={meta.category} />
+                <div className="pt-1">
+                  <ServiceQuoteButton
+                    label="Request Corporate Bulk Quote"
+                    context="Category Page: Office Furniture"
+                  />
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--plum-900)] shadow-md">
+                <Image
+                  src={meta.heroImage}
+                  alt={meta.h1}
+                  fill
+                  priority
+                  fetchPriority="high"
+                  quality={75}
+                  sizes="(max-width: 1024px) 100vw, 480px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+
+            <OfficeFurnitureExplorer products={items} />
+
+            <div className="rounded-3xl overflow-hidden border border-[var(--border)]">
+              <CorporateClientsStrip />
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div className="max-w-3xl space-y-4">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="text-micro text-[var(--gold-700)]">{meta.eyebrow}</span>
+                  <span className="rounded-full bg-[var(--plum-50)] border border-[var(--plum-100)] px-3 py-0.5 text-[11px] font-semibold text-[var(--plum-700)]">
+                    {items.length} Products
+                  </span>
+                </div>
+                <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
+                  {meta.h1}
+                </h1>
+                <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">{meta.intro}</p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {meta.subcategories.map((sub) => (
+                    <span
+                      key={sub}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--text)]"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[var(--gold-700)]" />
+                      {sub}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <ServiceQuoteButton
+                label={`Enquire ${meta.title}`}
+                context={`Category Page: ${meta.title}`}
+              />
+            </div>
+
+            <CatalogExplorer lockedCategory={meta.category} />
+          </>
+        )}
       </div>
     </div>
   );

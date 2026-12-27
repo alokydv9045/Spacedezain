@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
@@ -15,17 +15,30 @@ export function ServiceGalleryGrid({
   subtitle?: string;
   images: ServiceGalleryItem[];
 }) {
+  const [activeCategory, setActiveCategory] = useState<string>("All");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  const categories = useMemo(() => {
+    const cats = Array.from(
+      new Set(images.map((img) => img.category).filter((c): c is string => Boolean(c)))
+    );
+    return cats.length > 1 ? ["All", ...cats] : [];
+  }, [images]);
+
+  const filteredImages = useMemo(() => {
+    if (activeCategory === "All" || categories.length === 0) return images;
+    return images.filter((img) => img.category === activeCategory);
+  }, [images, activeCategory, categories.length]);
 
   const handlePrev = useCallback(() => {
     setActiveIndex((prev) =>
-      prev === null ? null : (prev - 1 + images.length) % images.length
+      prev === null ? null : (prev - 1 + filteredImages.length) % filteredImages.length
     );
-  }, [images.length]);
+  }, [filteredImages.length]);
 
   const handleNext = useCallback(() => {
-    setActiveIndex((prev) => (prev === null ? null : (prev + 1) % images.length));
-  }, [images.length]);
+    setActiveIndex((prev) => (prev === null ? null : (prev + 1) % filteredImages.length));
+  }, [filteredImages.length]);
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -37,7 +50,7 @@ export function ServiceGalleryGrid({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [activeIndex, handlePrev, handleNext]);
 
-  const activeImage = activeIndex !== null ? images[activeIndex] : null;
+  const activeImage = activeIndex !== null ? filteredImages[activeIndex] : null;
 
   return (
     <section className="space-y-6">
@@ -56,12 +69,48 @@ export function ServiceGalleryGrid({
           )}
         </div>
         <span className="text-xs font-semibold text-[var(--plum-700)]">
-          {images.length} Relevant Designs
+          {filteredImages.length} Relevant Designs
         </span>
       </div>
 
+      {categories.length > 0 && (
+        <div className="flex flex-wrap gap-2">
+          {categories.map((cat) => {
+            const count =
+              cat === "All"
+                ? images.length
+                : images.filter((img) => img.category === cat).length;
+            const active = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => {
+                  setActiveCategory(cat);
+                  setActiveIndex(null);
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  active
+                    ? "bg-[var(--plum-700)] text-white shadow-xs"
+                    : "border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--plum-300)] hover:bg-[var(--plum-50)]"
+                }`}
+              >
+                <span>{cat}</span>
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+                    active ? "bg-white/20 text-white" : "bg-[var(--plum-50)] text-[var(--plum-700)]"
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {images.map((item, idx) => (
+        {filteredImages.map((item, idx) => (
           <button
             key={item.src}
             type="button"
@@ -108,7 +157,7 @@ export function ServiceGalleryGrid({
                       {activeImage.caption}
                     </Dialog.Title>
                     <p className="text-xs text-[var(--gold-300)]">
-                      {activeIndex + 1} / {images.length}
+                      {activeIndex + 1} / {filteredImages.length}
                     </p>
                   </div>
                   <button

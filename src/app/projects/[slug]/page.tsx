@@ -78,6 +78,9 @@ async function ProjectDetailContent({
             <span className="rounded-full bg-[var(--plum-50)] border border-[var(--plum-100)] px-3 py-1 text-[var(--plum-700)]">
               {project.style}
             </span>
+            <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-emerald-800">
+              Completed &amp; Delivered
+            </span>
             <span className="inline-flex items-center gap-1 text-[var(--text-muted)]">
               <Layers className="h-3.5 w-3.5 text-[var(--gold-700)]" />
               {project.scopeLabel}

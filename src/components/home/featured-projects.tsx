@@ -26,11 +26,14 @@ export function FeaturedProjects() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div>
               <span className="text-micro text-[var(--gold-700)]">
-                Executed Portfolio
+                Completed &amp; Handed Over
               </span>
               <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[var(--text)] mt-2">
-                Turnkey Projects &amp; Factory Craftsmanship
+                Projects We&apos;ve Built &amp; Delivered
               </h2>
+              <p className="text-sm text-[var(--text-muted)] mt-2 max-w-2xl">
+                Real turnkey residences, modular kitchens, and commercial interiors we have already completed and handed over across Rudrapur, Bareilly, and UP &amp; Uttarakhand.
+              </p>
             </div>
 
             {/* Animated Category Filter */}

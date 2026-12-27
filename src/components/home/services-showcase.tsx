@@ -19,7 +19,7 @@ export function ServicesShowcase() {
                 Our Services
               </span>
               <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[var(--text)] mt-2">
-                Explore Our 6 Specialized Services
+                Explore Our {SERVICES.length} Specialized Services
               </h2>
             </div>
             <Link

@@ -18,8 +18,9 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
   const { wishlistSlugs, toggleWishlist, compareSlugs, toggleCompare, openProductEnquiry } =
     useApp();
 
-  const galleryImages =
-    product.gallery && product.gallery.length > 0 ? product.gallery : [product.image];
+  const galleryImages = (
+    product.gallery && product.gallery.length > 0 ? product.gallery : [product.image]
+  ).slice(0, 5);
 
   const categoryHref = `/products/${product.categorySlug}`;
   const isSaved = wishlistSlugs.includes(product.slug);
@@ -29,7 +30,7 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
     <Dialog.Root open={detailOpen} onOpenChange={setDetailOpen}>
       <article className="group h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden flex flex-col justify-between shadow-xs hover:border-[var(--plum-300)] hover:shadow-lg transition-all duration-300">
         <div>
-          <div className="relative h-56 w-full overflow-hidden bg-[var(--plum-900)]">
+          <div className="relative aspect-[4/3] w-full overflow-hidden bg-white border-b border-[var(--border)]/60">
             <button
               type="button"
               onClick={() => setDetailOpen(true)}
@@ -37,11 +38,11 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
               className="relative block h-full w-full cursor-pointer text-left"
             >
               <Image
-                src={product.image}
+                src={activeImage}
                 alt={product.name}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                className="object-contain p-1 transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </button>
             <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-[var(--plum-900)]/90 px-3 py-1 text-[11px] font-semibold text-[var(--gold-300)]">
@@ -87,25 +88,39 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
             </div>
           </div>
 
-          <div className="p-5 sm:p-6 space-y-3">
-            <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
-              <span className="font-mono uppercase tracking-wider text-[var(--plum-700)]">
-                {product.sku}
-              </span>
-              <span
-                className={cn(
-                  "shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold",
-                  product.availability === "Direct Import"
-                    ? "bg-[var(--gold-100)] text-[var(--gold-900)]"
-                    : product.availability === "Ready Stock"
-                      ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                      : "bg-[var(--plum-50)] text-[var(--plum-700)]"
-                )}
-              >
-                {product.availability}
-              </span>
+          {galleryImages.length > 1 && (
+            <div className="px-4 pt-2.5 pb-1 bg-[var(--bg)]/50 border-b border-[var(--border)]/60">
+              <div className="flex flex-wrap gap-1.5">
+                {galleryImages.map((imgSrc, idx) => {
+                  const selected = activeImage === imgSrc;
+                  return (
+                    <button
+                      key={imgSrc}
+                      type="button"
+                      onClick={() => setActiveImage(imgSrc)}
+                      aria-label={`Preview ${product.name} design ${idx + 1}`}
+                      className={cn(
+                        "relative h-10 w-12 overflow-hidden rounded-lg border bg-white transition-all cursor-pointer",
+                        selected
+                          ? "border-[var(--plum-700)] ring-2 ring-[var(--gold-500)]/60"
+                          : "border-[var(--border)] opacity-80 hover:opacity-100 hover:border-[var(--plum-300)]"
+                      )}
+                    >
+                      <Image
+                        src={imgSrc}
+                        alt={`${product.name} design ${idx + 1}`}
+                        fill
+                        sizes="48px"
+                        className="object-contain p-0.5"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
             </div>
+          )}
 
+          <div className="p-5 sm:p-6 space-y-3">
             <button
               type="button"
               onClick={() => setDetailOpen(true)}
@@ -183,19 +198,15 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
       {/* Product Spec-Sheet Modal */}
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[94vw] max-w-4xl max-h-[90vh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl focus:outline-none">
+        <Dialog.Content
+          data-lenis-prevent
+          className="fixed left-1/2 top-1/2 z-50 w-[94vw] max-w-4xl max-h-[90vh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl focus:outline-none"
+        >
           <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[var(--border)] bg-[var(--surface)]/95 px-6 py-4 backdrop-blur-md">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                <span className="font-mono uppercase tracking-wider text-[var(--plum-700)]">
-                  {product.sku}
-                </span>
-                <span className="text-[var(--border)]">·</span>
                 <span className="uppercase tracking-widest text-[var(--gold-700)]">
                   {product.category}
-                </span>
-                <span className="rounded-full bg-[var(--plum-50)] px-2 py-0.5 text-[10px] text-[var(--plum-700)]">
-                  {product.availability}
                 </span>
               </div>
               <Dialog.Title className="font-editorial text-xl sm:text-2xl font-bold text-[var(--text)] truncate mt-0.5">
@@ -212,13 +223,13 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
 
           <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-12">
             <div className="lg:col-span-5 space-y-4">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--plum-900)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-white">
                 <Image
                   src={activeImage}
                   alt={product.name}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
+                  className="object-contain p-1.5"
                 />
                 <span className="absolute top-3 left-3 rounded-full bg-[var(--plum-900)]/90 px-3 py-1 text-[11px] font-semibold text-[var(--gold-300)]">
                   {product.sourcingOrigin === "Direct China Import"
@@ -238,7 +249,7 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
                         onClick={() => setActiveImage(imgSrc)}
                         aria-label={`View ${product.name} variation ${idx + 1}`}
                         className={cn(
-                          "relative aspect-square overflow-hidden rounded-xl border-2 transition-all cursor-pointer",
+                          "relative aspect-square overflow-hidden rounded-xl border-2 bg-white transition-all cursor-pointer",
                           selected
                             ? "border-[var(--plum-700)] ring-2 ring-[var(--gold-500)]/60"
                             : "border-[var(--border)] opacity-75 hover:opacity-100"
@@ -249,7 +260,7 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
                           alt={`${product.name} design ${idx + 1}`}
                           fill
                           sizes="80px"
-                          className="object-cover"
+                          className="object-contain p-0.5"
                         />
                       </button>
                     );

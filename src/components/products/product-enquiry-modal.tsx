@@ -113,7 +113,10 @@ export function ProductEnquiryModal() {
     <Dialog.Root open={productEnquiryOpen} onOpenChange={setProductEnquiryOpen}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[94vw] max-w-lg max-h-[90vh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl focus:outline-none">
+        <Dialog.Content
+          data-lenis-prevent
+          className="fixed left-1/2 top-1/2 z-50 w-[94vw] max-w-lg max-h-[90vh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl focus:outline-none"
+        >
           {/* Header */}
           <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--plum-900)] px-5 py-4 text-white">
             <div className="flex items-center gap-2">

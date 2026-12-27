@@ -8,6 +8,7 @@ export interface ServiceGalleryItem {
   src: string;
   alt: string;
   caption: string;
+  category?: string;
 }
 
 export interface ServiceItem {
@@ -878,6 +879,363 @@ export const SERVICES: ServiceItem[] = [
       "colony park and temple construction Uttar Pradesh",
     ],
   },
+  {
+    slug: "home-theater-interior",
+    title: "Home Theater Interior",
+    group: "Turnkey Residential",
+    shortDesc:
+      "Sound-isolated private home cinemas, stepped recliner decks, 4K projection & Dolby Atmos acoustics.",
+    overview:
+      "Turnkey private home cinema and media room interiors engineered by Space Dezain across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand. From rockwool acoustic isolation and stepped wooden/steel seating platforms to concealed 4K laser projection & Dolby Atmos conduits, acoustic carpet flooring, starlight/cove ceilings, and imported motorized recliners—everything is executed under one window.",
+    quickAnswer:
+      "Space Dezain builds turnkey private home theater interiors across UP & Uttarakhand—featuring acoustic wall isolation, tiered recliner platforms, concealed 4K/Atmos AV wiring, ambient step lighting, and imported cinema seating (3 – 5 Weeks).",
+    image:
+      "/images/home-theaters/home-theater-tier-recliners-brass-inlay-acoustic-paneling.jpeg",
+    galleryTitle: "Private Home Theater Execution Gallery",
+    galleryImages: [
+      {
+        src: "/images/home-theaters/home-theater-tier-recliners-brass-inlay-acoustic-paneling.jpeg",
+        alt: "Private home theater with tiered motorized recliners and acoustic teal velvet paneling",
+        caption: "Tiered Motorized Recliners & Brass-Inlay Acoustic Walls",
+      },
+      {
+        src: "/images/home-theaters/home-theater-screen-acoustic-teal-velvet-loungers.jpeg",
+        alt: "4K private cinema projection screen with acoustic velvet wall treatment",
+        caption: "4K Projection Screen & Acoustic Front Stage",
+      },
+      {
+        src: "/images/home-theaters/home-theater-recliners-floor-loungers-teal-acoustic-wall.jpeg",
+        alt: "Home theater motorized recliners and plush front floor loungers",
+        caption: "Motorized Cinema Recliners & Front Lounge Seating",
+      },
+      {
+        src: "/images/home-theaters/home-theater-projector-screen-wide-angle-loungers.jpeg",
+        alt: "Wide-angle private home cinema layout showing projection throw and seating",
+        caption: "Wide-Angle Cinema Throw & Stepped Sightlines",
+      },
+      {
+        src: "/images/home-theaters/home-theater-recliner-seating-front-loungers.jpeg",
+        alt: "Stepped acoustic platform and luxury home cinema lounge seating",
+        caption: "Stepped Acoustic Platform & Sound-Isolated Carpet Deck",
+      },
+    ],
+    faqs: [
+      {
+        q: "What acoustic and civil work is included in a turnkey Home Theater Interior?",
+        a: "We execute rockwool/acoustic-board wall isolation, stepped wooden/steel seating platforms for unobstructed sightlines, acoustic carpet flooring, concealed HDMI/speaker/power conduits for 4K projectors and Dolby Atmos setups, dimmable step & cove lighting, and imported motorized recliners.",
+      },
+      {
+        q: "What minimum room size is needed for a private residential home theater?",
+        a: "A comfortable 6-to-8 seater private home theater can be planned cleanly in rooms starting around 12×16 ft (190+ sq.ft), while larger 250–450 sq.ft villa rooms accommodate two stepped tiers plus front floor loungers.",
+      },
+      {
+        q: "Do you handle AV wiring, screen framing, and motorized recliners together?",
+        a: "Yes. Our engineers pre-wire concealed speaker, subwoofer, projector, and ambient dimmer channels before acoustic paneling goes up, and supply & install imported motorized cinema recliners on-site.",
+      },
+    ],
+    priceRange: "Turnkey Acoustic Cinema",
+    timeline: "3 – 5 Weeks",
+    subServices: [
+      "Acoustic Soundproofing: Rockwool, Mass-Loaded Isolation & Acoustic Wall Panels",
+      "Stepped Wooden / Steel Platforms with Low-Glare LED Step Lighting",
+      "Concealed 4K Projector, Screen Wall & Dolby Atmos Speaker Conduits",
+      "Starlight, Recessed Cove Ceilings & Plush Acoustic Carpet Flooring",
+      "Imported Motorized Cinema Recliners & Front Floor Loungers",
+    ],
+    deliverables: [
+      "Acoustic Layout, Sightline Section & Reflected Ceiling Drawings",
+      "Pre-Wired Concealed AV, HDMI, Subwoofer & Dimmer Conduits",
+      "Zero-Echo Velvet/Fabric Acoustic Wall Treatment & Carpet Deck",
+      "Complete On-Site Recliner Assembly & Lighting Handover",
+    ],
+    seoTitle: "Home Theater Interior Design — UP & Uttarakhand",
+    seoDescription:
+      "Turnkey private home theater interiors across Rudrapur, Bareilly, UP & Uttarakhand: acoustic soundproofing, stepped decks, 4K/Atmos wiring & motorized recliners.",
+    keywords: [
+      "home theater interior design Rudrapur Bareilly",
+      "private home cinema contractor Uttarakhand UP",
+      "acoustic home theater room soundproofing India",
+      "motorized recliner home cinema seating",
+    ],
+  },
+  {
+    slug: "wall-paneling",
+    title: "Wall Paneling",
+    group: "Surfaces & Exterior",
+    shortDesc:
+      "Fabric, Leather, Velvet, 3D PU, Charcoal, PS, Metal Finish, Fluted WPC/PVC, Interior & Exterior Louvers, Wood Veneer, PU Molding & UV Marble.",
+    overview:
+      "Architectural and luxury wall paneling supply and dry-fix installation by Space Dezain across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand. Explore all 13 wall paneling & louver systems under one roof—Textured Fabric Panels, Leatherette Quilted Panels, Velvet Acoustic Panels, 3D Sculpted PU Panels, Charcoal Acoustic Louvers, PS (Polystyrene) Panels, Metal-Finish Panels, PVC/WPC Fluted Panels, Interior Louver Panels, Exterior Facade Louvers, Natural Wood Veneer & Timber Wall Panels, Classic PU Molding (Boiserie), and High-Gloss UV Marble & Book-Matched Backlit Onyx.",
+    quickAnswer:
+      "Space Dezain supplies and installs all 13 wall paneling & louver systems across UP & Uttarakhand—Fabric, Leather, Velvet Acoustic, 3D PU, Charcoal, PS, Metal-Finish, Fluted WPC/PVC, Interior & Exterior Louvers, Wood Veneer, PU Molding (Boiserie), and UV Marble & Backlit Onyx (5 – 15 Days).",
+    image: "/images/catalog/wall-paneling/acoustic-veneer-panel.jpg",
+    galleryTitle: "All 13 Wall Paneling & Louver Systems (68 Designs)",
+    galleryImages: [
+      // 1. Fabric Wall Panels (6)
+      {
+        src: "/images/new images/01_fabric_panels/Antique_Gold_Bloom.jpg",
+        alt: "Textured fabric feature wall panels with botanical gold motif",
+        caption: "Fabric Wall Panels — Antique Gold Bloom Motif",
+        category: "Fabric Panels",
+      },
+      ...[6, 7, 8, 9, 10].map((n) => {
+        const num = String(n).padStart(2, "0");
+        return {
+          src: `/images/wall-paneling/fabric-panels/fabric-panels-${num}.jpg`,
+          alt: `Acoustic woven fabric feature wall panel design ${num}`,
+          caption: `Fabric Wall Panels — Acoustic Weave Design ${num}`,
+          category: "Fabric Panels",
+        };
+      }),
+
+      // 2. Leather Panels (6)
+      {
+        src: "/images/new images/10_Leather-Panels/leather-panels-01.jpg",
+        alt: "Leatherette quilted geometric wall panels for bedrooms and offices",
+        caption: "Leather Panels — Stitched Quilted Feature Wall 01",
+        category: "Leather Panels",
+      },
+      ...[6, 7, 8, 9, 10].map((n) => {
+        const num = String(n).padStart(2, "0");
+        return {
+          src: `/images/wall-paneling/leather-panels/leather-panels-${num}.jpg`,
+          alt: `Padded leatherette quilted geometric wall panel design ${num}`,
+          caption: `Leather Panels — Quilted Headboard & Lounge ${num}`,
+          category: "Leather Panels",
+        };
+      }),
+
+      // 3. Velvet Panels (6)
+      {
+        src: "/images/new images/09_Velvet-Panels/velvet-panels-01.jpg",
+        alt: "Quilted acoustic velvet wall panels for bedrooms and media rooms",
+        caption: "Velvet Panels — Plush Acoustic Wall Design 01",
+        category: "Velvet Panels",
+      },
+      ...[6, 7, 8, 9, 10].map((n) => {
+        const num = String(n).padStart(2, "0");
+        return {
+          src: `/images/wall-paneling/velvet-panels/velvet-panels-${num}.jpg`,
+          alt: `Plush velvet upholstered acoustic wall panel design ${num}`,
+          caption: `Velvet Panels — Acoustic Suite & Cinema Wall ${num}`,
+          category: "Velvet Panels",
+        };
+      }),
+
+      // 4. 3D PU Panels (6)
+      {
+        src: "/images/new images/08_3D-PU-Panels/3d-pu-panels-01.jpg",
+        alt: "3D sculpted PU stone-relief architectural feature wall panels",
+        caption: "3D PU Panels — Lightweight Stone & Wave Relief 01",
+        category: "3D PU Panels",
+      },
+      ...[6, 7, 8, 9, 10].map((n) => {
+        const num = String(n).padStart(2, "0");
+        return {
+          src: `/images/wall-paneling/3d-pu-panels/3d-pu-panels-${num}.jpg`,
+          alt: `3D sculpted PU architectural relief wall panel design ${num}`,
+          caption: `3D PU Panels — Sculpted Relief Texture ${num}`,
+          category: "3D PU Panels",
+        };
+      }),
+
+      // 5. Charcoal Panels (6)
+      {
+        src: "/images/new images/05_charcoal_panels/UC1101.jpg",
+        alt: "Matte charcoal louver acoustic wall panels",
+        caption: "Charcoal Panels — Damp-Proof Matte Slatted Louvers",
+        category: "Charcoal Panels",
+      },
+      ...[6, 7, 8, 9, 10].map((n) => {
+        const num = String(n).padStart(2, "0");
+        return {
+          src: `/images/wall-paneling/charcoal-panels/charcoal-interiors-${num}.jpg`,
+          alt: `Matte charcoal fluted interior wall panel design ${num}`,
+          caption: `Charcoal Panels — Architectural Matte Series ${num}`,
+          category: "Charcoal Panels",
+        };
+      }),
+
+      // 6. PS Wall Panels (6)
+      {
+        src: "/images/new images/02_PS_wall_panels/1226-A.jpg",
+        alt: "PS polystyrene interlocking fluted designer wall panels",
+        caption: "PS Wall Panels — Waterproof Interlocking Profiles",
+        category: "PS Wall Panels",
+      },
+      ...[6, 7, 8, 9, 10].map((n) => {
+        const num = String(n).padStart(2, "0");
+        return {
+          src: `/images/wall-paneling/ps-wall-panels/ps-wall-panels-${num}.jpg`,
+          alt: `PS polystyrene designer wall panel profile ${num}`,
+          caption: `PS Wall Panels — Designer Interlock Series ${num}`,
+          category: "PS Wall Panels",
+        };
+      }),
+
+      // 7. Metal Finish Panels (6)
+      {
+        src: "/images/new images/06_metal_panels/Metalixo_page03.jpg",
+        alt: "Brushed gold and bronze metal finish architectural wall panels",
+        caption: "Metal Finish Panels — Brushed Gold, Bronze & Graphite",
+        category: "Metal Finish Panels",
+      },
+      ...[6, 7, 8, 9, 10].map((n) => {
+        const num = String(n).padStart(2, "0");
+        return {
+          src: `/images/wall-paneling/metal-finish-panels/metal-finish-walls-${num}.jpg`,
+          alt: `Metallic brushed architectural wall panel finish ${num}`,
+          caption: `Metal Finish Panels — Metallic Accent Series ${num}`,
+          category: "Metal Finish Panels",
+        };
+      }),
+
+      // 8. Fluted Panels (6)
+      {
+        src: "/images/new images/04_PVC_fluted_panels/CD-3401.jpg",
+        alt: "PVC and WPC fluted vertical wall louver panels",
+        caption: "Fluted Panels — Zero-Termite WPC & PVC TV Walls",
+        category: "Fluted Panels",
+      },
+      ...[6, 7, 8, 9, 10].map((n) => {
+        const num = String(n).padStart(2, "0");
+        return {
+          src: `/images/wall-paneling/fluted-panels/fluted-panels-${num}.jpg`,
+          alt: `Fluted vertical WPC and PVC wall panel design ${num}`,
+          caption: `Fluted Panels — Vertical Ribbed Series ${num}`,
+          category: "Fluted Panels",
+        };
+      }),
+
+      // 9. Interior Louvers (5)
+      ...[6, 7, 8, 9, 10].map((n) => {
+        const num = String(n).padStart(2, "0");
+        return {
+          src: `/images/wall-paneling/interior-louvers/louver-panels-interior-${num}.jpg`,
+          alt: `Interior decorative louver wall panel design ${num}`,
+          caption: `Interior Louvers — Warm Architectural Slats ${num}`,
+          category: "Interior Louvers",
+        };
+      }),
+
+      // 10. Exterior Louvers (5)
+      ...[6, 7, 8, 9, 10].map((n) => {
+        const num = String(n).padStart(2, "0");
+        return {
+          src: `/images/wall-paneling/exterior-louvers/exterior-louvers-${num}.jpg`,
+          alt: `Weatherproof exterior WPC facade louver cladding ${num}`,
+          caption: `Exterior Louvers — UV & Weather-Resistant Facade ${num}`,
+          category: "Exterior Louvers",
+        };
+      }),
+
+      // 11. Wood & Veneer (3)
+      {
+        src: "/images/catalog/wall-paneling/acoustic-veneer-panel.jpg",
+        alt: "Slatted walnut wood veneer and acoustic felt wall paneling with warm LED grazing",
+        caption: "Wood Veneer & Acoustic Slats — Natural Crown-Cut Timber",
+        category: "Wood & Veneer",
+      },
+      {
+        src: "/images/wall-paneling/wood-wall-panels/wood_wall_panels-01.jpg",
+        alt: "Architectural warm timber slatted wall paneling with indirect lighting",
+        caption: "Wood Wall Panels — Warm Timber Slatted Feature Wall 01",
+        category: "Wood & Veneer",
+      },
+      {
+        src: "/images/wall-paneling/wood-wall-panels/wood_wall_panels-02.jpg",
+        alt: "Contemporary wood grain wall cladding in living room suite",
+        caption: "Wood Wall Panels — Contemporary Grain Cladding 02",
+        category: "Wood & Veneer",
+      },
+
+      // 12. Classic PU Molding & Boiserie (4)
+      {
+        src: "/images/catalog/wall-paneling/pu-wall-molding.jpg",
+        alt: "Classic matte warm-ivory PU wall molding and boiserie feature wall",
+        caption: "PU Molding (Boiserie) — Symmetric Classic Frame Profiles",
+        category: "PU Molding & Boiserie",
+      },
+      {
+        src: "/images/wall-paneling/pu-molding-boiserie/pu_molding_boiserie-01.jpg",
+        alt: "Luxury neoclassical PU molding boiserie living room wall",
+        caption: "PU Molding (Boiserie) — Neoclassical Living Wall 01",
+        category: "PU Molding & Boiserie",
+      },
+      {
+        src: "/images/wall-paneling/pu-molding-boiserie/pu_molding_boiserie-02.jpg",
+        alt: "Bespoke painted PU wall trims and wainscoting panel design",
+        caption: "PU Molding (Boiserie) — Painted Wainscoting & Trims 02",
+        category: "PU Molding & Boiserie",
+      },
+      {
+        src: "/images/wall-paneling/pu-molding-boiserie/pu_molding_boiserie-03.jpg",
+        alt: "Full-height architectural PU frame molding hallway detail",
+        caption: "PU Molding (Boiserie) — Full-Height Frame Detailing 03",
+        category: "PU Molding & Boiserie",
+      },
+
+      // 13. Marble & UV Sheets (3)
+      {
+        src: "/images/catalog/wall-paneling/uv-marble-panel.jpg",
+        alt: "High-gloss UV marble wall panels with brushed brass T-profile trims",
+        caption: "UV Marble Sheets — Gloss Book-Matched Panels & Brass Trims",
+        category: "Marble & UV Sheets",
+      },
+      {
+        src: "/images/catalog/wall-paneling/marble-wall-panel.jpg",
+        alt: "Book-matched backlit honey onyx and marble feature wall",
+        caption: "Book-Matched Marble & Backlit Onyx — Translucent Feature Wall",
+        category: "Marble & UV Sheets",
+      },
+      {
+        src: "/images/wall-paneling/marble-feature-wall/marble_feature_wall-01.jpg",
+        alt: "Seamless book-matched Italian marble TV and lobby feature wall",
+        caption: "Marble Feature Wall — Book-Matched Statement Backdrop",
+        category: "Marble & UV Sheets",
+      },
+    ],
+    faqs: [
+      {
+        q: "Which wall paneling materials are waterproof and termite-proof for Indian homes?",
+        a: "WPC fluted panels, PVC fluted louvers, PS (polystyrene) panels, charcoal louvers, UV marble sheets, exterior WPC louvers, and high-density 3D PU panels are 100% waterproof, damp-resistant, and termite-proof—ideal for TV walls, lobbies, balconies, and damp-prone walls.",
+      },
+      {
+        q: "Where should Fabric, Leather, and Velvet panels be used vs Charcoal, Metal, or Exterior Louvers?",
+        a: "Fabric, Leatherette, and Velvet quilted panels are ideal for master bedroom headboards, home theaters, and executive lounges for acoustic softness; Charcoal, PS, Metal-Finish, Wood Veneer, PU Boiserie, and UV Marble shine on TV backdrops, foyers, and dining walls; Exterior WPC Louvers are built for weatherproof elevation facades.",
+      },
+      {
+        q: "How long does wall paneling installation take for a living room or bedroom?",
+        a: "Dry-fix Fabric, Leather, Velvet, WPC, Charcoal, PS, Metal, and UV Marble panel walls are typically completed in 3 – 7 days with minimal dust, while book-matched stone and PU spray boiserie take 7 – 15 days.",
+      },
+    ],
+    priceRange: "Supply & Dry-Fix Install",
+    timeline: "5 – 15 Days",
+    subServices: [
+      "Fabric Panels, Leatherette Quilted Panels & Velvet Acoustic Wall Panels",
+      "3D Sculpted PU Panels, Classic PU Wall Molding & Boiserie Frames",
+      "Charcoal Louver Panels, PS (Polystyrene) Panels & PVC / WPC Fluted Panels",
+      "Interior Louver Slats & Weatherproof Exterior Facade Louvers",
+      "Metal-Finish Architectural Panels (Brushed Gold, Bronze & Graphite)",
+      "Natural Wood Veneer Acoustic Slats, UV Marble Sheets & Backlit Onyx Walls",
+    ],
+    deliverables: [
+      "3D Wall Elevation & Brass/LED Trim Detailing Drawings",
+      "Moisture-Safe Sub-Frame & Laser-Aligned Dry-Fix Installation",
+      "Zero-Joint Seam Finishing & Concealed Electrical/TV Routing",
+      "Material Authenticity & On-Site Workmanship Warranty Support",
+    ],
+    seoTitle: "Wall Paneling & Luxury Feature Walls — UP & Uttarakhand",
+    seoDescription:
+      "WPC fluted panels, charcoal louvers, wood veneer, UV marble, backlit onyx, PU molding, 3D PU & velvet wall paneling by Space Dezain across UP & Uttarakhand.",
+    keywords: [
+      "wall paneling contractor Rudrapur Bareilly",
+      "WPC fluted and charcoal louver panels UP Uttarakhand",
+      "UV marble sheet and backlit onyx wall India",
+      "PU wall molding boiserie and 3D PU panels",
+      "velvet acoustic headboard wall paneling",
+    ],
+  },
 ];
 
 export const WARRANTY_GUARANTEES = [
@@ -916,10 +1274,11 @@ export const WARRANTY_GUARANTEES = [
 export const LEGACY_SERVICE_REDIRECTS: Record<string, string> = {
   "modular-kitchens": "/services/modular-kitchen-design",
   "kitchen-design-services": "/services/modular-kitchen-design",
+  "home-theater-and-wall-paneling": "/services/home-theater-interior",
   "wardrobes-and-closets": "/services/bedroom-interior-design",
   "custom-furniture": "/products/furniture",
-  "wall-paneling-and-ceilings": "/products/wall-paneling",
-  "flooring-and-surfaces": "/products/flooring-and-surfaces",
+  "wall-paneling-and-ceilings": "/services/wall-paneling",
+  "flooring-and-surfaces": "/services/false-ceiling-and-flooring",
   "exterior-elevations": "/services/turnkey-interior-design",
   "turnkey-home-interior-construction": "/services/turnkey-interior-design",
   "commercial-turnkey-spaces": "/services/office-and-commercial-interiors",

@@ -19,15 +19,8 @@ import { ARCH_EASE, ARCH_SPRING } from "@/lib/motion";
 import { useApp } from "@/components/providers/app-providers";
 import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/shared/BrandLogo";
-import { SERVICES, UI_COPY, type ServiceGroup } from "@/data/site-data";
+import { SERVICES, UI_COPY } from "@/data/site-data";
 import { cn, SITE_CONFIG } from "@/lib/utils";
-
-const GROUPS: ServiceGroup[] = [
-  "Modular & Furniture",
-  "Turnkey Residential",
-  "Commercial & Civil",
-  "Surfaces & Exterior",
-];
 
 const PRODUCT_MEGA_GROUPS = [
   {
@@ -35,9 +28,15 @@ const PRODUCT_MEGA_GROUPS = [
     items: [
       {
         title: "Furniture",
-        subtitle: "Sofas, Beds, Dining & Office",
+        subtitle: "Sofas, Beds, Dining & Home",
         href: "/products/furniture",
         image: "/images/living-and-dining/modern-white-marble-tv-unit-fluted-wood-display-shelves.jpeg",
+      },
+      {
+        title: "Office Furniture",
+        subtitle: "Tables, Chairs, Partitions & Sofas",
+        href: "/products/office-furniture",
+        image: "/images/catalog/office-furniture/conference-table.jpg",
       },
       {
         title: "Modular Kitchens & Wardrobes",
@@ -54,13 +53,19 @@ const PRODUCT_MEGA_GROUPS = [
         title: "Doors & Windows",
         subtitle: "Wood, WPC, uPVC & Smart Locks",
         href: "/products/doors-and-windows",
-        image: "/images/exteriors-and-entrances/main-entrance-double-wooden-door-fluted-ceiling-lanterns.jpeg",
+        image: "/images/new images/02_Main-Doors/main-doors-01.jpg",
       },
       {
         title: "Wall & Luxury Paneling",
-        subtitle: "Fluted WPC, Marble & Acoustic",
+        subtitle: "Fabric, PS, 3D PU, Velvet & Leather",
         href: "/products/wall-paneling",
-        image: "/images/foyer-hall-and-panels/hall-cove-ceiling-diamond-backlit-wall-panel.jpeg",
+        image: "/images/new images/08_3D-PU-Panels/3d-pu-panels-01.jpg",
+      },
+      {
+        title: "Exterior Louvers & Cladding",
+        subtitle: "WPC Exterior & Interior Louvers",
+        href: "/products/exterior-louvers",
+        image: "/images/new images/12_Exterior-Louvers/exterior-louvers-01.jpg",
       },
     ],
   },
@@ -385,13 +390,15 @@ export function SiteHeader() {
             className="hidden lg:block absolute left-0 right-0 top-full border-b-2 border-[var(--plum-700)] bg-[var(--plum-50)] shadow-2xl"
           >
             <div className="mx-auto max-w-7xl px-8 pt-7 pb-5 space-y-6">
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 {[
                   "2d-3d-designing",
                   "turnkey-interior-design",
                   "full-house-interior-design",
                   "modular-kitchen-design",
                   "bedroom-interior-design",
+                  "home-theater-interior",
+                  "wall-paneling",
                   "false-ceiling-and-flooring",
                   "salon-and-spa-interiors",
                   "office-and-commercial-interiors",

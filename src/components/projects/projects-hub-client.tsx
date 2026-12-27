@@ -27,13 +27,13 @@ export function ProjectsHubClient() {
       <Reveal>
         <div className="max-w-3xl space-y-4">
           <span className="text-micro text-[var(--gold-700)]">
-            Portfolio &amp; Case Studies
+            Completed &amp; Handed-Over Work
           </span>
           <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
-            Turnkey Spaces &amp; Factory-Direct Execution
+            Projects We&apos;ve Designed, Built &amp; Delivered
           </h1>
           <p className="text-base text-[var(--text-muted)]">
-            Filter by space category or architectural style to inspect materials, execution timelines, and civil-plus-interior workflows.
+            Browse real homes, modular kitchens, offices, and commercial spaces we have already completed and handed over across Rudrapur, Bareilly, and UP &amp; Uttarakhand—filter by category or style to inspect materials and delivery timelines.
           </p>
         </div>
       </Reveal>
