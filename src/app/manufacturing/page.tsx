@@ -244,6 +244,16 @@ export default function ManufacturingFacilityPage() {
                   <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">Single-window ownership from civil layout to final installation</td>
                   <td className="py-3.5 pl-4 text-[var(--text-muted)]">Finger-pointing across separate kitchen, civil, and lighting vendors</td>
                 </tr>
+                <tr>
+                  <th scope="row" className="py-3.5 pr-4 font-semibold text-[var(--text)]">Time Factor &amp; Delivery</th>
+                  <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">Parallel factory production alongside site work cuts delivery timelines with locked milestone dates</td>
+                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">Sequential on-site delays, labour dependency, and missed handover dates</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-3.5 pr-4 font-semibold text-[var(--text)]">Transparency &amp; Billing</th>
+                  <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">Itemized BOQ, pre-approved core boards/hardware, and stage-wise billing with zero hidden surprises</td>
+                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">Vague lump-sum estimates, mid-project cost escalations, and unverified material swaps</td>
+                </tr>
               </tbody>
             </table>
           </div>
