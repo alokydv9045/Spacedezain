@@ -140,6 +140,16 @@ export function SiteHeader() {
       : "bg-[var(--plum-50)]"
   );
 
+  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    setMegaOpen(false);
+    setProductsOpen(false);
+    setMobileOpen(false);
+    if (pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <header
       className={cn(
@@ -158,6 +168,7 @@ export function SiteHeader() {
         {/* Brand Logo */}
         <Link
           href="/"
+          onClick={handleHomeClick}
           aria-label="Space Dezain Home"
           className="group rounded-xl transition-transform hover:scale-[1.02] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--plum-700)]"
         >
@@ -168,6 +179,7 @@ export function SiteHeader() {
         <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Main navigation">
           <Link
             href="/"
+            onClick={handleHomeClick}
             className={navLinkClass(pathname === "/")}
             onMouseEnter={() => {
               setMegaOpen(false);
@@ -582,7 +594,7 @@ export function SiteHeader() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={link.href === "/" ? handleHomeClick : () => setMobileOpen(false)}
                   className={cn(
                     "block rounded-xl px-4 py-2.5 text-base font-semibold transition-colors",
                     pathname === link.href
