@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Layers, SlidersHorizontal } from "lucide-react";
@@ -22,7 +20,7 @@ export function CatalogPreview() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
               <span className="text-micro text-[var(--gold-700)]">
-                7 Complete Product &amp; Material Categories
+                9 Complete Product &amp; Material Categories
               </span>
               <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[var(--text)] mt-2">
                 Thousands of Interior Materials &amp; Custom Solutions

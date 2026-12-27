@@ -30,7 +30,7 @@ const WHY_US = [
       "Deep expertise across wall paneling, backlit marble, false ceilings, SPC/hardwood flooring, uPVC/aluminium windows, lighting, and exterior elevations.",
     icon: <Compass className="h-6 w-6" />,
     className: "md:col-span-1",
-    badge: "7 Full Categories",
+    badge: "9 Full Categories",
   },
   {
     title: "Single-Window System — Zero Middlemen",

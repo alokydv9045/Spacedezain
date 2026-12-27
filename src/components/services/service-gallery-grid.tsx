@@ -16,6 +16,7 @@ export function ServiceGalleryGrid({
   images: ServiceGalleryItem[];
 }) {
   const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [visibleLimit, setVisibleLimit] = useState<number>(18);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const categories = useMemo(() => {
@@ -87,6 +88,7 @@ export function ServiceGalleryGrid({
                 type="button"
                 onClick={() => {
                   setActiveCategory(cat);
+                  setVisibleLimit(18);
                   setActiveIndex(null);
                 }}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
@@ -110,7 +112,7 @@ export function ServiceGalleryGrid({
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {filteredImages.map((item, idx) => (
+        {filteredImages.slice(0, visibleLimit).map((item, idx) => (
           <button
             key={item.src}
             type="button"
@@ -139,6 +141,18 @@ export function ServiceGalleryGrid({
           </button>
         ))}
       </div>
+
+      {filteredImages.length > visibleLimit && (
+        <div className="flex justify-center pt-2">
+          <button
+            type="button"
+            onClick={() => setVisibleLimit((prev) => prev + 18)}
+            className="rounded-full border border-[var(--plum-300)] bg-[var(--surface)] px-6 py-2.5 text-xs sm:text-sm font-semibold text-[var(--plum-700)] hover:bg-[var(--plum-50)] transition-colors cursor-pointer shadow-xs"
+          >
+            Show More Designs ({filteredImages.length - visibleLimit} remaining)
+          </button>
+        </div>
+      )}
 
       <Dialog.Root
         open={activeIndex !== null}

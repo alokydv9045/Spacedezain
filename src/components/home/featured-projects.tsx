@@ -6,18 +6,27 @@ import Link from "next/link";
 import { ArrowRight, Layers } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Reveal } from "@/components/motion/Reveal";
-import { PROJECTS } from "@/data/site-data";
+import type { ProjectItem } from "@/data/site-data";
 import { ARCH_EASE, ARCH_SPRING } from "@/lib/motion";
+
+export type FeaturedProjectSummary = Pick<
+  ProjectItem,
+  "slug" | "title" | "category" | "scopeLabel" | "duration" | "image"
+>;
 
 const CATEGORIES = ["All", "Residential", "Modular Kitchen", "Commercial", "Turnkey & Exterior"] as const;
 
-export function FeaturedProjects() {
+export function FeaturedProjects({
+  projects,
+}: {
+  projects: FeaturedProjectSummary[];
+}) {
   const [activeCat, setActiveCat] = useState<(typeof CATEGORIES)[number]>("All");
 
   const filtered =
     activeCat === "All"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeCat);
+      ? projects
+      : projects.filter((p) => p.category === activeCat);
 
   return (
     <section className="py-20 bg-[var(--bg)]">

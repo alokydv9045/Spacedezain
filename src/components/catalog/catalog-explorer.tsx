@@ -28,6 +28,7 @@ export function CatalogExplorer({
   const [selectedCategory, setSelectedCategory] = useState<"All" | CatalogCategory>(
     initialCategory
   );
+  const [visibleLimit, setVisibleLimit] = useState<number>(18);
 
   const activeCategory: "All" | CatalogCategory = lockedCategory ?? selectedCategory;
 
@@ -43,6 +44,8 @@ export function CatalogExplorer({
       return true;
     });
   }, [activeCategory, queryParam]);
+
+  const visibleItems = filtered.slice(0, visibleLimit);
 
   return (
     <div className="space-y-6">
@@ -60,7 +63,10 @@ export function CatalogExplorer({
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setSelectedCategory(cat)}
+                onClick={() => {
+                  setSelectedCategory(cat);
+                  setVisibleLimit(18);
+                }}
                 className={cn(
                   "rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
                   isActive
@@ -76,7 +82,7 @@ export function CatalogExplorer({
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filtered.map((item, idx) => (
+        {visibleItems.map((item, idx) => (
           <motion.div
             key={item.slug}
             initial={{ opacity: 0, y: 14 }}
@@ -88,6 +94,18 @@ export function CatalogExplorer({
           </motion.div>
         ))}
       </div>
+
+      {filtered.length > visibleLimit && (
+        <div className="flex justify-center pt-2">
+          <button
+            type="button"
+            onClick={() => setVisibleLimit((prev) => prev + 18)}
+            className="rounded-full border border-[var(--plum-300)] bg-[var(--surface)] px-6 py-2.5 text-xs sm:text-sm font-semibold text-[var(--plum-700)] hover:bg-[var(--plum-50)] transition-colors cursor-pointer shadow-xs"
+          >
+            Show More Products ({filtered.length - visibleLimit} remaining)
+          </button>
+        </div>
+      )}
     </div>
   );
 }

@@ -7,7 +7,7 @@ import { CatalogPreview } from "@/components/home/catalog-preview";
 import { FeaturedProjects } from "@/components/home/featured-projects";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PRODUCT_CATEGORY_PAGES } from "@/data/catalog-data";
-import { FAQS } from "@/data/site-data";
+import { FAQS, PROJECTS } from "@/data/site-data";
 import { buildPageMetadata, buildSpeakableSpec } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
@@ -98,7 +98,16 @@ export default function HomePage() {
       <CorporateClientsStrip />
       <FactoryDirectSection />
       <CatalogPreview />
-      <FeaturedProjects />
+      <FeaturedProjects
+        projects={PROJECTS.map((p) => ({
+          slug: p.slug,
+          title: p.title,
+          category: p.category,
+          scopeLabel: p.scopeLabel,
+          duration: p.duration,
+          image: p.image,
+        }))}
+      />
       <WhyUsAndProcess />
       <ConversionSections />
     </>
