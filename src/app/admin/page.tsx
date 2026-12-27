@@ -1,9 +1,11 @@
 import React, { Suspense } from "react";
+import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { getAdminSessionUser } from "@/lib/admin-auth";
 import { AdminConsole, type IntegrationHealth } from "@/components/admin/admin-console";
 
 async function AdminGate() {
+  await io();
   const operator = await getAdminSessionUser();
   if (!operator) {
     redirect("/admin/login");

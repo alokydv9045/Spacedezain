@@ -91,13 +91,16 @@ async function ProjectDetailContent({
           </p>
         </div>
 
-        <div className="relative h-80 sm:h-[520px] overflow-hidden rounded-3xl border border-[var(--border)] shadow-xl">
+        <div className="relative h-80 sm:h-[520px] overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--plum-900)] shadow-xl">
           <Image
             src={project.image}
             alt={project.title}
             fill
             priority
-            sizes="(max-width: 1200px) 100vw, 1152px"
+            fetchPriority="high"
+            loading="eager"
+            quality={75}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 92vw, 1152px"
             className="object-cover"
           />
         </div>
@@ -202,9 +205,10 @@ export default function ProjectDetailPage({
   return (
     <Suspense
       fallback={
-        <div className="py-16 bg-[var(--bg)]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="h-96 rounded-3xl border border-[var(--border)] bg-[var(--surface)] animate-pulse" />
+        <div className="min-h-screen py-16 bg-[var(--bg)]">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="h-24 max-w-2xl rounded-2xl bg-[var(--surface)] animate-pulse" />
+            <div className="h-80 sm:h-[520px] rounded-3xl border border-[var(--border)] bg-[var(--surface)] animate-pulse" />
           </div>
         </div>
       }
