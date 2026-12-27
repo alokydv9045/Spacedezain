@@ -7,8 +7,8 @@ import { CatalogPreview } from "@/components/home/catalog-preview";
 import { FeaturedProjects } from "@/components/home/featured-projects";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PRODUCT_CATEGORY_PAGES } from "@/data/catalog-data";
-import { FAQS, HERO_BACKGROUND } from "@/data/site-data";
-import { buildPageMetadata, buildSpeakableSpec, buildVideoNode } from "@/lib/seo";
+import { FAQS } from "@/data/site-data";
+import { buildPageMetadata, buildSpeakableSpec } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
 const WhyUsAndProcess = dynamic(
@@ -64,14 +64,6 @@ const homepageSchema = {
       about: { "@id": `${SITE_CONFIG.url}/#business` },
       speakable: buildSpeakableSpec(["h1", "[data-aeo-summary]"]),
     },
-    buildVideoNode({
-      name: "Space Dezain 30-Second Architectural & Factory Showcase",
-      description:
-        "30-second silent architectural walkthrough featuring Space Dezain's turnkey residential villas, in-house modular kitchens, wardrobes, fluted paneling, and direct China imported lighting.",
-      thumbnailUrl: HERO_BACKGROUND.src,
-      contentUrl: "/videos/space-dezain-welcome-30s.mp4",
-      duration: "PT30S",
-    }),
     {
       "@type": "OfferCatalog",
       name: "Space Dezain 7-Category Product & Material Catalogue",

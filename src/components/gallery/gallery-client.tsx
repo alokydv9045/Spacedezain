@@ -6,9 +6,6 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   ChevronLeft,
   ChevronRight,
-  Film,
-  Images,
-  Layers,
   Maximize2,
   X,
 } from "lucide-react";
@@ -16,33 +13,20 @@ import { useApp } from "@/components/providers/app-providers";
 import {
   GALLERY_PHOTO_CATEGORIES,
   GALLERY_PHOTOS,
-  GALLERY_VIDEO_CATEGORIES,
-  GALLERY_VIDEOS,
   type GalleryPhotoCategory,
-  type GalleryVideoCategory,
 } from "@/data/gallery-data";
 import { ARCH_EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-type MediaSection = "all" | "photos" | "videos";
-
 export function GalleryClient() {
   const { openQuoteDrawer } = useApp();
-
-  const [activeMedia, setActiveMedia] = useState<MediaSection>("all");
   const [photoCategory, setPhotoCategory] = useState<"All" | GalleryPhotoCategory>("All");
-  const [videoCategory, setVideoCategory] = useState<"All" | GalleryVideoCategory>("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filteredPhotos =
     photoCategory === "All"
       ? GALLERY_PHOTOS
       : GALLERY_PHOTOS.filter((item) => item.category === photoCategory);
-
-  const filteredVideos =
-    videoCategory === "All"
-      ? GALLERY_VIDEOS
-      : GALLERY_VIDEOS.filter((item) => item.category === videoCategory);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -70,55 +54,8 @@ export function GalleryClient() {
 
   return (
     <div className="space-y-16">
-      {/* Media Type Switcher Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 sm:p-4 shadow-xs">
-        <div className="flex flex-wrap items-center gap-2">
-          {[
-            {
-              id: "all" as const,
-              label: `All Media (${GALLERY_PHOTOS.length + GALLERY_VIDEOS.length})`,
-              icon: Layers,
-            },
-            {
-              id: "photos" as const,
-              label: `Photos (${GALLERY_PHOTOS.length})`,
-              icon: Images,
-            },
-            {
-              id: "videos" as const,
-              label: `Videos (${GALLERY_VIDEOS.length})`,
-              icon: Film,
-            },
-          ].map((tab) => {
-            const Icon = tab.icon;
-            const active = activeMedia === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveMedia(tab.id)}
-                className={cn(
-                  "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer",
-                  active
-                    ? "bg-[var(--plum-700)] text-white shadow-xs"
-                    : "bg-[var(--bg)] text-[var(--text-muted)] hover:bg-[var(--plum-50)] hover:text-[var(--plum-700)]"
-                )}
-              >
-                <Icon className="h-4 w-4" />
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <p className="text-xs text-[var(--text-muted)]">
-          Click any photo to view full screen · Play reels directly in HD
-        </p>
-      </div>
-
       {/* PHOTO GALLERY SECTION */}
-      {(activeMedia === "all" || activeMedia === "photos") && (
-        <section id="photos-archive" className="space-y-6">
+      <section id="photos-archive" className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <span className="text-micro text-[var(--gold-700)]">
@@ -214,103 +151,6 @@ export function GalleryClient() {
             ))}
           </div>
         </section>
-      )}
-
-      {/* VIDEO WALKTHROUGH SECTION */}
-      {(activeMedia === "all" || activeMedia === "videos") && (
-        <section id="videos-archive" className="space-y-6 pt-4 border-t border-[var(--border)]">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <span className="text-micro text-[var(--gold-700)]">
-                {GALLERY_VIDEO_CATEGORIES.length} Video Categories
-              </span>
-              <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[var(--text)] mt-1">
-                Project Walkthroughs &amp; Video Reels
-              </h2>
-            </div>
-            <span className="text-xs font-semibold text-[var(--plum-700)]">
-              Showing {filteredVideos.length} of {GALLERY_VIDEOS.length} videos
-            </span>
-          </div>
-
-          {/* Video Category Filter Pills */}
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setVideoCategory("All")}
-              className={cn(
-                "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
-                videoCategory === "All"
-                  ? "border-[var(--plum-700)] bg-[var(--plum-700)] text-white"
-                  : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--plum-300)] hover:text-[var(--plum-700)]"
-              )}
-            >
-              All ({GALLERY_VIDEOS.length})
-            </button>
-            {GALLERY_VIDEO_CATEGORIES.map((cat) => {
-              const count = GALLERY_VIDEOS.filter((v) => v.category === cat).length;
-              const active = videoCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setVideoCategory(cat)}
-                  className={cn(
-                    "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
-                    active
-                      ? "border-[var(--plum-700)] bg-[var(--plum-700)] text-white"
-                      : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--plum-300)] hover:text-[var(--plum-700)]"
-                  )}
-                >
-                  {cat} ({count})
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Video Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredVideos.map((video) => (
-              <div
-                key={video.src}
-                className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xs flex flex-col"
-              >
-                <div className="relative aspect-[9/14] sm:aspect-video w-full bg-[var(--plum-900)] overflow-hidden">
-                  <video
-                    src={video.src}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    className="h-full w-full object-contain bg-[#1a0410]"
-                  />
-                </div>
-                <div className="p-5 space-y-2 flex-1 flex flex-col justify-between">
-                  <div className="space-y-1.5">
-                    <span className="inline-block rounded-full bg-[var(--plum-50)] border border-[var(--plum-100)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--plum-700)]">
-                      {video.category}
-                    </span>
-                    <h3 className="font-editorial text-lg font-bold text-[var(--text)] leading-snug">
-                      {video.title}
-                    </h3>
-                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                      {video.description}
-                    </p>
-                  </div>
-                  <div className="pt-2">
-                    <button
-                      type="button"
-                      onClick={() => openQuoteDrawer(`Gallery Video: ${video.title}`)}
-                      className="text-xs font-semibold text-[var(--plum-700)] hover:text-[var(--gold-700)] transition-colors cursor-pointer"
-                    >
-                      Request Similar Design →
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* Fullscreen Photo Lightbox Modal */}
       <AnimatePresence>

@@ -13,25 +13,10 @@ export type GalleryPhotoCategory =
   | "Manufacturing Plant"
   | "China Imports";
 
-export type GalleryVideoCategory =
-  | "Full Home Walkthroughs"
-  | "Modular Kitchens"
-  | "Living & Furniture"
-  | "Wardrobes & Closets"
-  | "Commercial & Ceilings"
-  | "Exteriors & Elevations";
-
 export interface GalleryPhotoItem {
   src: string;
   title: string;
   category: GalleryPhotoCategory;
-}
-
-export interface GalleryVideoItem {
-  src: string;
-  title: string;
-  description: string;
-  category: GalleryVideoCategory;
 }
 
 export const GALLERY_PHOTO_CATEGORIES: readonly GalleryPhotoCategory[] = [
@@ -46,15 +31,6 @@ export const GALLERY_PHOTO_CATEGORIES: readonly GalleryPhotoCategory[] = [
   "Offices & Commercial",
   "Manufacturing Plant",
   "China Imports",
-] as const;
-
-export const GALLERY_VIDEO_CATEGORIES: readonly GalleryVideoCategory[] = [
-  "Full Home Walkthroughs",
-  "Modular Kitchens",
-  "Living & Furniture",
-  "Wardrobes & Closets",
-  "Commercial & Ceilings",
-  "Exteriors & Elevations",
 ] as const;
 
 export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
@@ -640,109 +616,4 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     title: item.title,
     category: "China Imports" as const,
   })),
-];
-
-export const GALLERY_VIDEOS: GalleryVideoItem[] = [
-  // Full Home Walkthroughs (6)
-  {
-    src: "/videos/luxury-residence-pooja-living-kitchen-tour.mp4",
-    title: "Complete Residence Walkthrough — Living, Pooja & Kitchen",
-    description:
-      "End-to-end tour covering living room seating, backlit pooja mandir joinery, modular kitchen, and finished bedrooms.",
-    category: "Full Home Walkthroughs",
-  },
-  {
-    src: "/videos/complete-home-interior-bedroom-wardrobe-reel.mp4",
-    title: "Full Home Interior — Bedrooms, Wardrobes & Cove Lighting",
-    description:
-      "Warm 3000K cove ceilings, custom upholstered headboards, and floor-to-ceiling wardrobes crafted in our plant.",
-    category: "Full Home Walkthroughs",
-  },
-  {
-    src: "/videos/turnkey-home-kitchen-living-showcase.mp4",
-    title: "Turnkey Residence — Kitchen & Living Room Showcase",
-    description:
-      "Single-window turnkey home execution blending modular cabinetry, stone surfaces, and tailored lighting.",
-    category: "Full Home Walkthroughs",
-  },
-  {
-    src: "/videos/modern-home-kitchen-dining-fluted-tv-unit-tour.mp4",
-    title: "Modern Home Tour — Kitchen, Dining & Fluted TV Console",
-    description:
-      "Walkthrough of custom fluted TV wall paneling, dining zone, and coordinated modular kitchen finishes.",
-    category: "Full Home Walkthroughs",
-  },
-  {
-    src: "/videos/luxury-bedroom-modular-kitchen-living-showcase.mp4",
-    title: "Space Dezain Signature Showcase — Bedroom, Kitchen & Living",
-    description:
-      "Botanical arched headboard bedroom, handleless modular kitchen, and double-height chandelier living hall.",
-    category: "Full Home Walkthroughs",
-  },
-  {
-    src: "/videos/dark-luxury-turnkey-interior-concepts.mp4",
-    title: "Dark Luxury Turnkey Interior Concepts",
-    description:
-      "Moody architectural lighting, veneer paneling, and custom joinery concepts across living and bedroom suites.",
-    category: "Full Home Walkthroughs",
-  },
-  {
-    src: "/videos/white-kitchen-marble-dining-bedroom-concepts.mp4",
-    title: "Bright Marble Dining, White Kitchen & Bedroom Suite",
-    description:
-      "Cohesive stone dining backdrop, clean white modular kitchen lines, and serene bedroom styling.",
-    category: "Full Home Walkthroughs",
-  },
-
-  // Modular Kitchens (2)
-  {
-    src: "/videos/l-shaped-high-gloss-white-modular-kitchen.mp4",
-    title: "L-Shaped High-Gloss White Modular Kitchen",
-    description:
-      "Factory-finished high-gloss shutters, tandem drawers, and quartz worktops built for daily Indian cooking.",
-    category: "Modular Kitchens",
-  },
-  {
-    src: "/videos/acrylic-fluted-glass-modular-kitchen-tour.mp4",
-    title: "Acrylic & Fluted Glass Modular Kitchen Storage Tour",
-    description:
-      "Inside look at fluted glass upper cabinets, pantry pull-outs, and concealed appliance integration.",
-    category: "Modular Kitchens",
-  },
-
-  // Living & Furniture (1)
-  {
-    src: "/videos/curved-boucle-living-room-lounge-reel.mp4",
-    title: "Curved Bouclé Sectional & Swivel Lounge Showcase",
-    description:
-      "Plush modular bouclé seating, monolithic coffee table, sheer drapery, and recessed architectural pendants.",
-    category: "Living & Furniture",
-  },
-
-  // Wardrobes & Closets (1)
-  {
-    src: "/videos/hinged-wardrobe-storage-walkthrough.mp4",
-    title: "Hinged-Door Modular Wardrobe Storage Walkthrough",
-    description:
-      "Full-height hinged wardrobe shutters with soft-close hinges, loft cabinets, and internal drawer organizers.",
-    category: "Wardrobes & Closets",
-  },
-
-  // Commercial & Ceilings (1)
-  {
-    src: "/videos/commercial-gym-wooden-slat-ceiling-transformation.mp4",
-    title: "Commercial Space & Wooden Slat Ceiling Execution",
-    description:
-      "Linear wooden slat ceiling baffles and high-impact commercial interior fit-out execution.",
-    category: "Commercial & Ceilings",
-  },
-
-  // Exteriors & Elevations (1)
-  {
-    src: "/videos/modern-villa-architecture-3d-elevation-preview.mp4",
-    title: "Modern Villa Architecture & 3D Exterior Elevation",
-    description:
-      "Architectural exterior facade preview combining cantilevered slabs, warm louvers, and glass balconies.",
-    category: "Exteriors & Elevations",
-  },
 ];

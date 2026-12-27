@@ -362,30 +362,3 @@ export function buildCategoryProductsJsonLd({
     ],
   };
 }
-
-export function buildVideoNode({
-  name,
-  description,
-  thumbnailUrl,
-  contentUrl,
-  duration = "PT30S",
-  uploadDate = "2026-12-17",
-}: {
-  name: string;
-  description: string;
-  thumbnailUrl: string;
-  contentUrl: string;
-  duration?: string;
-  uploadDate?: string;
-}) {
-  return {
-    "@type": "VideoObject",
-    name,
-    description,
-    thumbnailUrl: `${SITE_CONFIG.url}${thumbnailUrl}`,
-    contentUrl: `${SITE_CONFIG.url}${contentUrl}`,
-    duration,
-    uploadDate,
-    publisher: { "@id": `${SITE_CONFIG.url}/#business` },
-  };
-}
