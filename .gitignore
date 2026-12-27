@@ -43,6 +43,3 @@ next-env.d.ts
 
 # local runtime data store
 /.data
-
-# local unused image archive
-/public/unused images/
