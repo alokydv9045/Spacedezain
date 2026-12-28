@@ -419,36 +419,6 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     title: "Shyama Shyam Garden Phase-2 Gate — Closeup",
     category: "Exteriors & Entrances",
   },
-  {
-    src: "/images/exteriors-and-entrances/colony-gate-clock-tower-neoclassical.png",
-    title: "Neoclassical Clock-Tower Triple-Arch Colony Gate",
-    category: "Exteriors & Entrances",
-  },
-  {
-    src: "/images/exteriors-and-entrances/colony-gate-modern-cantilever-louver.png",
-    title: "Modern Cantilevered Louver & Water-Wall Colony Gate",
-    category: "Exteriors & Entrances",
-  },
-  {
-    src: "/images/exteriors-and-entrances/colony-gate-twin-arch-fountain.png",
-    title: "Twin Grand Arch & Central Fountain Township Gate",
-    category: "Exteriors & Entrances",
-  },
-  {
-    src: "/images/exteriors-and-entrances/colony-gate-heritage-dome-arch.png",
-    title: "Heritage Domed Gazebo & Wrought-Iron Estate Gate",
-    category: "Exteriors & Entrances",
-  },
-  {
-    src: "/images/exteriors-and-entrances/colony-gate-grand-colonnade-roundabout.png",
-    title: "Grand Curved Colonnade Portico & Roundabout Entrance",
-    category: "Exteriors & Entrances",
-  },
-  {
-    src: "/images/exteriors-and-entrances/colony-gate-travertine-jali-greenwall.png",
-    title: "Contemporary Travertine Jali & Green-Wall Colony Gate",
-    category: "Exteriors & Entrances",
-  },
 
   // Offices & Commercial (2)
   {
