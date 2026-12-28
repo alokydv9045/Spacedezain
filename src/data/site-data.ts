@@ -55,7 +55,7 @@ export interface ProjectItem {
 }
 
 export const HERO_BACKGROUND = {
-  src: "/images/hero/Warm Modern Luxury Living Room.png",
+  src: "/images/hero/Warm Modern Luxury Living Room.webp",
   alt: "Warm modern luxury living room by Space Dezain featuring WPC fluted wall paneling, backlit display shelving, gold-veined marble wall, custom sofa, and recessed track lighting",
 } as const;
 
@@ -842,37 +842,37 @@ export const SERVICES: ServiceItem[] = [
         category: "STP, Roads & Landscaping",
       },
       {
-        src: "/images/exteriors-and-entrances/colony-gate-clock-tower-neoclassical.png",
+        src: "/images/exteriors-and-entrances/colony-gate-clock-tower-neoclassical.webp",
         alt: "Neoclassical triple-arch sandstone colony entrance gate with clock tower and boom barriers",
         caption: "Neoclassical Clock-Tower Triple-Arch Colony Entrance Gate",
         category: "Colony Entrance Gates",
       },
       {
-        src: "/images/exteriors-and-entrances/colony-gate-modern-cantilever-louver.png",
+        src: "/images/exteriors-and-entrances/colony-gate-modern-cantilever-louver.webp",
         alt: "Modern cantilevered steel and vertical louver colony entrance gate with security cabin and water wall",
         caption: "Modern Cantilevered Louver & Water-Wall Township Gate",
         category: "Colony Entrance Gates",
       },
       {
-        src: "/images/exteriors-and-entrances/colony-gate-twin-arch-fountain.png",
+        src: "/images/exteriors-and-entrances/colony-gate-twin-arch-fountain.webp",
         alt: "Grand twin curved arch colony entrance gate with gold mosaic inlays and central tiered fountain",
         caption: "Twin Grand Arch & Central Fountain Boulevard Entrance",
         category: "Colony Entrance Gates",
       },
       {
-        src: "/images/exteriors-and-entrances/colony-gate-heritage-dome-arch.png",
+        src: "/images/exteriors-and-entrances/colony-gate-heritage-dome-arch.webp",
         alt: "Royal heritage arched colony gate with wrought-iron double gates and flanking domed gazebos",
         caption: "Heritage Domed Gazebo & Wrought-Iron Estate Entrance Gate",
         category: "Colony Entrance Gates",
       },
       {
-        src: "/images/exteriors-and-entrances/colony-gate-grand-colonnade-roundabout.png",
+        src: "/images/exteriors-and-entrances/colony-gate-grand-colonnade-roundabout.webp",
         alt: "Grand curved stone colonnade portico and fountain roundabout entrance for luxury township",
         caption: "Grand Curved Colonnade Portico & Roundabout Entrance",
         category: "Colony Entrance Gates",
       },
       {
-        src: "/images/exteriors-and-entrances/colony-gate-travertine-jali-greenwall.png",
+        src: "/images/exteriors-and-entrances/colony-gate-travertine-jali-greenwall.webp",
         alt: "Contemporary travertine CNC jali colony entrance gate with living green wall and glass guard booth",
         caption: "Contemporary Travertine Jali & Green-Wall Colony Gate",
         category: "Colony Entrance Gates",

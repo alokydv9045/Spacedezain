@@ -162,7 +162,7 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
 
   // Living & Dining (9)
   {
-    src: "/images/hero/Warm Modern Luxury Living Room.png",
+    src: "/images/hero/Warm Modern Luxury Living Room.webp",
     title: "Warm Modern Luxury Living Room & Fluted Lounge",
     category: "Living & Dining",
   },
