@@ -250,35 +250,35 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom Legal & Social Row */}
-        <div className="border-t border-white/12 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[var(--plum-100)]">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="border-t border-white/12 pt-6 flex flex-col lg:flex-row items-center justify-between gap-5 text-xs text-[var(--plum-100)]">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-center">
             <Link href="/faqs" className="hover:text-white transition-colors">
               FAQs
             </Link>
-            <span>·</span>
             <Link href="/products" className="hover:text-white transition-colors">
               9-Category Products
             </Link>
-            <span>·</span>
             <Link href="/manufacturing" className="hover:text-white transition-colors">
               Manufacturing Plant
             </Link>
-            <span>·</span>
             <Link href="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
-            <span>·</span>
             <Link href="/terms" className="hover:text-white transition-colors">
               Terms
             </Link>
           </div>
 
-          <div className="text-center space-y-1.5">
-            <p>© 2026 Space Dezain · www.spacedezain.com · 15 Years of Turnkey Craft</p>
+          <div className="text-center space-y-1.5 leading-relaxed">
+            <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
+              <span>© 2026 Space Dezain · www.spacedezain.com</span>
+              <span className="hidden sm:inline">·</span>
+              <span>15 Years of Turnkey Craft</span>
+            </p>
             <p className="text-[var(--plum-300)]">
               Developed by{" "}
               <a
-                href="https://alokydv.vercel.app/"
+                href="https://www.linkedin.com/in/alok-yadav-906920292/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-white hover:text-[var(--gold-300)] underline underline-offset-4 decoration-[var(--gold-500)]/60 transition-colors"
@@ -288,7 +288,7 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-center lg:justify-end gap-2.5">
             {[
               {
                 label: "Instagram",
