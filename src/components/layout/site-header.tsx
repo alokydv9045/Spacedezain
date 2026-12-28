@@ -546,7 +546,7 @@ export function SiteHeader() {
                   </span>
                   <div>
                     <p className="text-xs font-semibold text-[var(--gold-300)] uppercase tracking-wider">
-                      7 Product Categories &amp; Direct China Imports
+                      9 Product Categories &amp; Direct China Imports
                     </p>
                     <p className="text-xs text-[var(--plum-100)]">
                       In-house plant furniture, kitchens &amp; wardrobes · Direct China lighting &amp; furniture with complete on-site installation
@@ -560,7 +560,7 @@ export function SiteHeader() {
                     onClick={() => setProductsOpen(false)}
                     className="rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
                   >
-                    All 7 Categories
+                    All 9 Categories
                   </Link>
                   <Button
                     size="sm"

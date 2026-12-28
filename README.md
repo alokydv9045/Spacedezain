@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Space Dezain
 
-## Getting Started
+Web platform for **Space Dezain** (`www.spacedezain.com`) — a turnkey interior design, civil construction, and custom manufacturing firm based in Rudrapur, Uttarakhand, with an in-house manufacturing plant in Bareilly, Uttar Pradesh.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Framework:** Next.js 16 (App Router, React 19, TypeScript)
+- **Styling:** Tailwind CSS v4 with custom Plum/Gold design tokens (`Poppins` & `Roboto Slab` via `next/font`)
+- **UI & Motion:** Radix UI, Lucide React, Motion, Lenis smooth scroll
+- **Backend & Storage:** Next.js Route Handlers, PostgreSQL (`pg`), Zod validation, Nodemailer notifications
+- **Deployment:** AWS Amplify (flat-rate hosting with static caching and optimized media)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Public showcase for 11 turnkey services, 9 product & material categories, direct China imports, manufacturing plant, projects, and gallery
+- Lead & consultation capture with quote drawer, product enquiry modal, floor plan uploads, and admin portal (`/admin`)
+- Built-in SEO metadata, OpenGraph image generation, sitemap, `robots.txt`, and JSON-LD structured data
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Local Development
 
-## Learn More
+1. Copy environment variables:
+   ```bash
+   cp .env.example .env.local
+   ```
+   Configure `DATABASE_URL`, admin credentials, and SMTP settings as documented in `.env.example`.
 
-To learn more about Next.js, take a look at the following resources:
+2. Install dependencies and start the dev server:
+   ```bash
+   npm install
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Open `http://localhost:3000`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — Start local development server
+- `npm run build` — Create production build
+- `npm run start` — Serve production build
+- `npm run lint` — Run ESLint
+- `npx tsc --noEmit` — Run TypeScript type checking

@@ -39,7 +39,7 @@ export function CatalogPreview() {
           </div>
         </Reveal>
 
-        {/* 7 Categories Cards */}
+        {/* 9 Categories Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {CATALOG_CATEGORIES.map((category, idx) => {
             const groups = CATALOG_ITEMS.filter((i) => i.category === category);

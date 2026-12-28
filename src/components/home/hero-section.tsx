@@ -91,9 +91,27 @@ export function HeroSection() {
                     stroke="var(--gold-500)"
                     strokeWidth="4.5"
                     strokeLinecap="round"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.85, delay: 0.25, ease: ARCH_EASE }}
+                    initial={prefersReduced ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
+                    animate={
+                      prefersReduced
+                        ? { pathLength: 1, opacity: 1 }
+                        : {
+                            pathLength: [0, 1, 1, 0],
+                            opacity: [0, 1, 1, 0],
+                          }
+                    }
+                    transition={
+                      prefersReduced
+                        ? undefined
+                        : {
+                            duration: 3.4,
+                            times: [0, 0.28, 0.78, 1],
+                            ease: "easeInOut",
+                            repeat: Infinity,
+                            repeatDelay: 0.6,
+                            delay: 0.25,
+                          }
+                    }
                   />
                 </svg>
               </span>

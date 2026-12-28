@@ -117,7 +117,7 @@ export default function DirectImportsPage() {
     <div className="py-12 sm:py-16 bg-[var(--bg)]">
       <JsonLd data={importsSchema} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-20">
-        {/* 01. Editorial Hero + Multi-Photo Luxury Collage */}
+        {/* Editorial Hero + Multi-Photo Luxury Collage */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <Reveal variant="left" className="lg:col-span-6 space-y-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--gold-500)]/45 bg-[var(--plum-50)] px-3.5 py-1.5 text-xs font-semibold text-[var(--plum-700)]">
@@ -213,7 +213,7 @@ export default function DirectImportsPage() {
           </Reveal>
         </section>
 
-        {/* 02. 4-Metric Trust Strip */}
+        {/* 4-Metric Trust Strip */}
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {IMPORT_STATS.map((stat, idx) => (
             <Reveal key={stat.label} variant="up" delay={idx * 0.06}>
@@ -229,7 +229,7 @@ export default function DirectImportsPage() {
           ))}
         </section>
 
-        {/* 03. Interactive 7-Collection Explorer */}
+        {/* Interactive 7-Collection Explorer */}
         <section className="space-y-8">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -251,7 +251,7 @@ export default function DirectImportsPage() {
           <ImportsShowcaseClient />
         </section>
 
-        {/* 04. Two Core Import Pillars */}
+        {/* Two Core Import Pillars */}
         <section className="space-y-8">
           <Reveal>
             <div className="max-w-2xl">
@@ -297,7 +297,7 @@ export default function DirectImportsPage() {
           </div>
         </section>
 
-        {/* 05. 4-Step End-to-End Execution Process */}
+        {/* 4-Step End-to-End Execution Process */}
         <section className="rounded-3xl bg-[var(--plum-900)] text-white p-8 sm:p-12 border border-[var(--gold-500)]/35 space-y-8">
           <Reveal>
             <div className="max-w-2xl space-y-2">
@@ -336,7 +336,7 @@ export default function DirectImportsPage() {
           </div>
         </section>
 
-        {/* 06. Ready-to-Quote Import SKUs */}
+        {/* Ready-to-Quote Import SKUs */}
         <section className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -349,7 +349,7 @@ export default function DirectImportsPage() {
               href="/products"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--plum-700)] hover:text-[var(--plum-900)]"
             >
-              Browse All 7 Categories <ArrowRight className="h-4 w-4" />
+              Browse All 9 Categories <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
@@ -360,7 +360,7 @@ export default function DirectImportsPage() {
           </div>
         </section>
 
-        {/* 07. Import FAQs */}
+        {/* Import FAQs */}
         <section className="space-y-6">
           <div className="max-w-2xl">
             <span className="text-micro text-[var(--gold-700)]">Frequently Asked Questions</span>
@@ -382,7 +382,7 @@ export default function DirectImportsPage() {
           </div>
         </section>
 
-        {/* 08. Bottom CTA */}
+        {/* Bottom CTA */}
         <Reveal variant="scale">
           <section className="rounded-3xl bg-[var(--plum-700)] border border-[var(--gold-500)]/45 p-8 sm:p-12 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xl">
             <div className="space-y-2 max-w-2xl">

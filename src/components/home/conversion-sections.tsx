@@ -57,7 +57,7 @@ export function ConversionSections() {
 
   return (
     <>
-      {/* 07. Materials & Finishes + Finish Compare */}
+      {/* Materials & Finishes + Finish Compare */}
       <section className="py-16 sm:py-24 bg-[var(--surface)]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
           {/* Materials & Finishes Visual Showcase */}
@@ -165,7 +165,7 @@ export function ConversionSections() {
         </div>
       </section>
 
-      {/* 09. Testimonials Carousel */}
+      {/* Testimonials Carousel */}
       <section className="py-16 sm:py-24 bg-[var(--plum-50)]/65 border-y border-[var(--border)]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>

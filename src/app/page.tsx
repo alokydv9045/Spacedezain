@@ -92,7 +92,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={homepageSchema} />
-      {/* 01. Hero Section */}
+      {/* Hero Section */}
       <HeroSection />
       <ServicesShowcase />
       <CorporateClientsStrip />

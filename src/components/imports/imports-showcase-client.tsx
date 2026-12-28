@@ -9,7 +9,7 @@ import {
   ChevronRight,
   Globe,
   Maximize2,
-  Sparkles,
+  FileText,
   X,
 } from "lucide-react";
 import { useApp } from "@/components/providers/app-providers";
@@ -229,7 +229,7 @@ export function ImportsShowcaseClient() {
           }
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--gold-700)] hover:text-[var(--plum-700)] cursor-pointer"
         >
-          <Sparkles className="h-3.5 w-3.5" />
+          <FileText className="h-3.5 w-3.5" />
           Request Import Pricing &amp; Catalog
         </button>
       </div>
