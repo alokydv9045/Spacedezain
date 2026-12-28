@@ -23,8 +23,7 @@ export function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "8%"]);
 
   return (
     <>
@@ -34,7 +33,7 @@ export function HeroSection() {
       >
         {/* Single Hero Section Background Image with Scroll Parallax */}
         <motion.div
-          style={prefersReduced ? undefined : { y: bgY, scale: bgScale }}
+          style={prefersReduced ? undefined : { y: bgY }}
           className="absolute inset-0 pointer-events-none will-change-transform"
         >
           <Image

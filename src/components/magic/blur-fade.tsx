@@ -25,15 +25,15 @@ export function BlurFade({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset, filter: "blur(4px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y: yOffset }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT_CONFIG}
       transition={{
-        duration: 0.5,
+        duration: 0.45,
         delay,
         ease: ARCH_EASE,
       }}
-      className={cn("will-change-transform", className)}
+      className={cn(className)}
     >
       {children}
     </motion.div>

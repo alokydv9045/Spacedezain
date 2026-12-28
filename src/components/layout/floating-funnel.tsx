@@ -21,7 +21,11 @@ export function FloatingFunnel() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (document.documentElement.classList.contains("lenis")) {
+      window.dispatchEvent(new CustomEvent("sd-scroll-top"));
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (

@@ -23,11 +23,10 @@ export function SmoothScroll({ paused = false }: SmoothScrollProps) {
     if (reduced || coarsePointer) return;
 
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.1,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.4,
+      syncTouch: false,
+      wheelMultiplier: 0.9,
       autoRaf: false,
     });
 
@@ -54,11 +53,17 @@ export function SmoothScroll({ paused = false }: SmoothScrollProps) {
       }
     };
 
+    const handleScrollTop = () => {
+      lenis.scrollTo(0, { duration: 0.8 });
+    };
+
     document.addEventListener("visibilitychange", handleVisibility);
+    window.addEventListener("sd-scroll-top", handleScrollTop);
     rafId = requestAnimationFrame(raf);
 
     return () => {
       document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("sd-scroll-top", handleScrollTop);
       if (rafId) cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;

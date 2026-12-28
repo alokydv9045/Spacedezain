@@ -33,7 +33,7 @@ export function Reveal({
       whileInView="visible"
       viewport={VIEWPORT_CONFIG}
       transition={{ duration, delay, ease: ARCH_EASE }}
-      className={cn("will-change-transform", className)}
+      className={cn(className)}
     >
       {children}
     </motion.div>

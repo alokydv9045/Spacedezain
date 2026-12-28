@@ -151,7 +151,11 @@ export function SiteHeader() {
     setMobileOpen(false);
     if (pathname === "/") {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (document.documentElement.classList.contains("lenis")) {
+        window.dispatchEvent(new CustomEvent("sd-scroll-top"));
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
   };
 
@@ -162,7 +166,7 @@ export function SiteHeader() {
         isHome ? "fixed" : "sticky",
         isOverHero
           ? "border-b border-transparent bg-gradient-to-b from-black/45 via-black/15 to-transparent"
-          : "border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md shadow-xs"
+          : "border-b border-[var(--border)] bg-[var(--surface)]/98 shadow-xs"
       )}
       onMouseLeave={() => {
         setMegaOpen(false);

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll } from "motion/react";
 import { Reveal } from "@/components/motion/Reveal";
 
 export interface TimelineEntry {
@@ -19,15 +19,13 @@ export function ArchitecturalTimeline({ data }: { data: readonly TimelineEntry[]
     offset: ["start 75%", "end 60%"],
   });
 
-  const heightTransform = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-
   return (
     <div ref={containerRef} className="relative max-w-5xl mx-auto">
       {/* Vertical plum-to-gold track */}
       <div className="hidden md:block absolute left-8 top-4 bottom-4 w-[2px] bg-[var(--border)] overflow-hidden">
         <motion.div
-          style={{ height: heightTransform }}
-          className="w-full bg-gradient-to-b from-[var(--plum-700)] to-[var(--gold-500)] origin-top"
+          style={{ scaleY: scrollYProgress }}
+          className="h-full w-full bg-gradient-to-b from-[var(--plum-700)] to-[var(--gold-500)] origin-top"
         />
       </div>
 
