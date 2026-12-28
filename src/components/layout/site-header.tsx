@@ -627,7 +627,7 @@ export function SiteHeader() {
                 >
                   {t.ctaQuote}
                 </Button>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <a
                     href={`tel:${SITE_CONFIG.phoneRaw}`}
                     className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] py-2.5 text-xs font-semibold text-[var(--text)]"

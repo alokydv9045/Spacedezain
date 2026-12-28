@@ -1254,14 +1254,14 @@ export function AdminConsole({
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-3 rounded-xl bg-[var(--plum-50)] border border-[var(--plum-100)] p-4 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl bg-[var(--plum-50)] border border-[var(--plum-100)] p-4 text-xs">
               <div>
                 <span className="text-[var(--text-muted)]">Budget</span>
                 <p className="font-semibold text-[var(--gold-700)] mt-0.5">{selectedLead.budget}</p>
               </div>
               <div>
                 <span className="text-[var(--text-muted)]">Floor Plan Attached</span>
-                <p className="font-semibold text-[var(--plum-700)] mt-0.5">
+                <p className="font-semibold text-[var(--plum-700)] mt-0.5 break-all">
                   {selectedLead.floorPlanName || "None uploaded"}
                 </p>
                 {selectedLead.floorPlanAttachment && (

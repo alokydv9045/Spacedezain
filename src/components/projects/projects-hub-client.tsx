@@ -96,7 +96,7 @@ export function ProjectsHubClient() {
 
       {/* Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-12 text-center">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-12 text-center">
           <p className="text-sm text-[var(--text-muted)]">
             No projects match that exact combination. Reset filters to view all Space Dezain case studies.
           </p>

@@ -239,7 +239,7 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
               </div>
 
               {galleryImages.length > 1 && (
-                <div className="grid grid-cols-5 gap-2">
+                <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
                   {galleryImages.map((imgSrc, idx) => {
                     const selected = activeImage === imgSrc;
                     return (

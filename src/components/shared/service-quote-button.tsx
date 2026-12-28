@@ -17,9 +17,14 @@ export function ServiceQuoteButton({
   const { openQuoteDrawer } = useApp();
 
   return (
-    <Button variant={variant} size="lg" onClick={() => openQuoteDrawer(context)}>
-      <Compass className="h-4 w-4" />
-      {label}
+    <Button
+      variant={variant}
+      size="lg"
+      className="w-full sm:w-auto"
+      onClick={() => openQuoteDrawer(context)}
+    >
+      <Compass className="h-4 w-4 shrink-0" />
+      <span>{label}</span>
     </Button>
   );
 }

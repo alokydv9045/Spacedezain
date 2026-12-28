@@ -93,7 +93,7 @@ export default function AboutUsPage() {
               Alongside deep knowledge of thousands of interior materials, we operate our own Bareilly manufacturing plant for all kinds of custom manufacturing—modular kitchens, wardrobes, sofas, beds, doors, and commercial fixtures—backed by written Guarantee &amp; Warranty coverage on factory carcasses, branded hardware, genuine materials, and on-site workmanship. We also directly import premium furniture and designer lighting from China, handling everything from supply to complete on-site installation across all of Uttar Pradesh and Uttarakhand.
             </p>
 
-            <div className="grid grid-cols-3 gap-3 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
               <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
                 <p className="font-editorial text-2xl sm:text-3xl font-bold text-[var(--plum-700)]">
                   15 Years
@@ -152,7 +152,7 @@ export default function AboutUsPage() {
         </div>
 
         {/* Dedicated Design Leadership Spotlight — Founder Vivek Gupta & Design Team */}
-        <section className="rounded-3xl bg-[var(--plum-900)] text-white p-7 sm:p-10 lg:p-12 border border-[var(--gold-500)]/35 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <section className="overflow-hidden rounded-3xl bg-[var(--plum-900)] text-white p-5 sm:p-10 lg:p-12 border border-[var(--gold-500)]/35 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-4">
             <div className="overflow-hidden rounded-2xl border border-[var(--gold-500)]/45 bg-[#230415] shadow-lg">
               <div className="relative aspect-[4/5] w-full overflow-hidden">

@@ -214,11 +214,11 @@ export default function DirectImportsPage() {
         </section>
 
         {/* 02. 4-Metric Trust Strip */}
-        <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {IMPORT_STATS.map((stat, idx) => (
             <Reveal key={stat.label} variant="up" delay={idx * 0.06}>
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 text-center shadow-xs hover:border-[var(--plum-300)] transition-colors">
-                <p className="font-editorial text-3xl sm:text-4xl font-bold text-[var(--plum-700)]">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6 text-center shadow-xs hover:border-[var(--plum-300)] transition-colors">
+                <p className="font-editorial text-2xl sm:text-4xl font-bold text-[var(--plum-700)]">
                   {stat.value}
                 </p>
                 <p className="text-xs sm:text-sm font-medium text-[var(--text-muted)] mt-1">
