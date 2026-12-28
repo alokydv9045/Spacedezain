@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock, Factory, Layers } from "lucide-react";
 import { PROJECTS } from "@/data/site-data";
-import { ServiceGalleryGrid } from "@/components/services/service-gallery-grid";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
+
+const ServiceGalleryGrid = dynamic(
+  () => import("@/components/services/service-gallery-grid").then((m) => m.ServiceGalleryGrid),
+  {
+    loading: () => <div className="h-[460px] rounded-2xl bg-[var(--surface)] animate-pulse" aria-hidden="true" />,
+  }
+);
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -103,7 +110,7 @@ async function ProjectDetailContent({
             fetchPriority="high"
             loading="eager"
             quality={75}
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 92vw, 1152px"
+            sizes="(max-width: 640px) 94vw, (max-width: 1024px) 92vw, 1152px"
             className="object-cover"
           />
         </div>
@@ -209,8 +216,8 @@ export default function ProjectDetailPage({
     <Suspense
       fallback={
         <div className="min-h-screen py-16 bg-[var(--bg)]">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
-            <div className="h-24 max-w-2xl rounded-2xl bg-[var(--surface)] animate-pulse" />
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+            <div className="h-44 sm:h-48 max-w-3xl rounded-2xl bg-[var(--surface)] animate-pulse" />
             <div className="h-80 sm:h-[520px] rounded-3xl border border-[var(--border)] bg-[var(--surface)] animate-pulse" />
           </div>
         </div>
