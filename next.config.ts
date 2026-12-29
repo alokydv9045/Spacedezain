@@ -23,9 +23,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "motion"],
   },
   images: {
-    formats: ["image/avif", "image/webp"],
-    qualities: [75, 90],
-    minimumCacheTTL: 2592000,
+    unoptimized: true,
   },
   async headers() {
     return [
