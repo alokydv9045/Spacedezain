@@ -1,22 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock, Factory, Layers } from "lucide-react";
 import { PROJECTS } from "@/data/site-data";
+import { ServiceGalleryGrid } from "@/components/services/service-gallery-grid";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
-
-const ServiceGalleryGrid = dynamic(
-  () => import("@/components/services/service-gallery-grid").then((m) => m.ServiceGalleryGrid),
-  {
-    loading: () => <div className="h-[460px] rounded-2xl bg-[var(--surface)] animate-pulse" aria-hidden="true" />,
-  }
-);
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -101,7 +94,7 @@ async function ProjectDetailContent({
           </p>
         </div>
 
-        <div className="relative h-80 sm:h-[520px] overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--plum-900)] shadow-xl">
+        <div className="relative h-72 sm:h-[480px] overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--plum-900)] shadow-xl">
           <Image
             src={project.image}
             alt={project.title}
@@ -217,8 +210,14 @@ export default function ProjectDetailPage({
       fallback={
         <div className="min-h-screen py-16 bg-[var(--bg)]">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
-            <div className="h-44 sm:h-48 max-w-3xl rounded-2xl bg-[var(--surface)] animate-pulse" />
-            <div className="h-80 sm:h-[520px] rounded-3xl border border-[var(--border)] bg-[var(--surface)] animate-pulse" />
+            <div className="h-4 w-32 rounded-full bg-[var(--border)] animate-pulse" />
+            <div className="space-y-4">
+              <div className="h-7 w-72 rounded-full bg-[var(--plum-100)]/60 animate-pulse" />
+              <div className="h-12 w-3/4 rounded-2xl bg-[var(--surface)] animate-pulse" />
+              <div className="h-5 w-2/3 rounded-lg bg-[var(--border)] animate-pulse" />
+            </div>
+            <div className="h-72 sm:h-[480px] rounded-3xl border border-[var(--border)] bg-[var(--surface)] animate-pulse" />
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 h-24 animate-pulse" />
           </div>
         </div>
       }

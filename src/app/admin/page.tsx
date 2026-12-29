@@ -25,8 +25,31 @@ export default function AdminDashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-[70vh] flex items-center justify-center text-sm text-[var(--text-muted)]">
-          Verifying admin session...
+        <div
+          className="min-h-screen bg-[var(--bg)] py-8 px-4 sm:px-6 lg:px-8"
+          role="status"
+          aria-label="Loading admin dashboard"
+        >
+          <div className="mx-auto max-w-7xl space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="h-10 w-60 rounded-xl bg-[var(--surface)] border border-[var(--border)] animate-pulse" />
+              <div className="h-10 w-36 rounded-xl bg-[var(--plum-100)]/60 animate-pulse" />
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <div
+                  key={i}
+                  className="h-24 rounded-2xl border border-[var(--border)] bg-[var(--surface)] animate-pulse"
+                />
+              ))}
+            </div>
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3">
+              <div className="h-9 w-full max-w-md rounded-xl bg-[var(--bg)] animate-pulse" />
+              {[0, 1, 2, 3, 4].map((i) => (
+                <div key={i} className="h-12 w-full rounded-xl bg-[var(--bg)] animate-pulse" />
+              ))}
+            </div>
+          </div>
         </div>
       }
     >
