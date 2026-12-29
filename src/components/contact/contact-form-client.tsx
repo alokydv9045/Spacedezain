@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, FileUp, Loader2 } from "lucide-react";
+import { CheckCircle2, FileUp, Loader2, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { useApp } from "@/components/providers/app-providers";
 import { quoteFormSchema, type QuoteFormValues } from "@/lib/schemas";
@@ -90,10 +90,18 @@ export function ContactFormClient() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <h2 className="font-editorial text-2xl font-bold text-[var(--text)]">
-          Share Your Plot Size or Floor Plan
-        </h2>
+      <div className="flex flex-wrap items-start justify-between gap-2 mb-3 pb-4 border-b border-[var(--border)]">
+        <div className="space-y-1">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--gold-700)]">
+            Direct Studio Consultation
+          </p>
+          <h2 className="font-editorial text-2xl font-bold text-[var(--text)]">
+            Request a Studio Review or Site Visit
+          </h2>
+          <p className="text-xs text-[var(--text-muted)]">
+            Share your project details below — our own design &amp; engineering team responds directly.
+          </p>
+        </div>
         {wishlistSlugs.length > 0 && (
           <span className="rounded-full bg-[var(--plum-50)] border border-[var(--plum-300)] px-3 py-1 text-[11px] font-semibold text-[var(--plum-700)]">
             {wishlistSlugs.length} shortlisted product(s) attached
@@ -261,9 +269,14 @@ export function ContactFormClient() {
             <Loader2 className="h-4 w-4 animate-spin" /> Submitting...
           </>
         ) : (
-          "Schedule Free Consultation / Site Visit"
+          "Book Direct Studio Consultation"
         )}
       </Button>
+
+      <p className="flex items-center justify-center gap-1.5 text-[11px] text-[var(--text-muted)] text-center pt-1">
+        <Lock className="h-3.5 w-3.5 text-[var(--gold-700)] shrink-0" />
+        <span>Your details stay strictly private with Space Dezain — zero spam, zero broker calls.</span>
+      </p>
     </form>
   );
 }

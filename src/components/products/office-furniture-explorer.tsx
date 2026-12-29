@@ -66,6 +66,7 @@ const OFFICE_TYPE_FILTERS: TypeFilterMeta[] = [
   { slug: "breakout-cafe-chairs", label: "Breakout Chair", group: "stools" },
   { slug: "pantry-bar-stools", label: "Pantry Bar Stool", group: "stools" },
   { slug: "collaborative-lounge-stools", label: "Lounge Chair", group: "stools" },
+  { slug: "designer-puff-chairs", label: "Puff Chair", group: "stools" },
 ];
 
 const TYPE_GROUP_MAP = new Map<string, Exclude<OfficeGroupKey, "all">>(

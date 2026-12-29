@@ -32,10 +32,10 @@ export const IMPORT_COLLECTIONS: ImportCollectionMeta[] = [
     slug: "luxury-beds",
     title: "Luxury Sculptural Beds & Suites",
     shortTitle: "Luxury Beds",
-    eyebrow: "7 Highlighted Models",
+    eyebrow: "13 Highlighted Models",
     description:
       "Oversized architectural headboards with brushed brass inlays, top-grain nubuck/velvet upholstery, and integrated designer bedside consoles.",
-    totalCatalogModels: 7,
+    totalCatalogModels: 13,
     coverImage: "/images/imports/luxury-beds/luxury-bed-010.jpg",
     originNote: "Direct Factory Import · Custom King / Super-King Sizing",
   },
@@ -43,10 +43,10 @@ export const IMPORT_COLLECTIONS: ImportCollectionMeta[] = [
     slug: "center-tables",
     title: "Marble & Smoked-Glass Center Tables",
     shortTitle: "Center Tables",
-    eyebrow: "6 Highlighted Models",
+    eyebrow: "5 Highlighted Models",
     description:
       "Nested Italian marble, onyx, and bent smoked-glass center tables paired with curved luxury sectionals for modern living lounges.",
-    totalCatalogModels: 6,
+    totalCatalogModels: 5,
     coverImage: "/images/imports/center-tables/center-table-001.jpg",
     originNote: "Reinforced Crate Transit · On-Site Slab Placement",
   },
@@ -54,11 +54,11 @@ export const IMPORT_COLLECTIONS: ImportCollectionMeta[] = [
     slug: "bm-casa",
     title: "BM Casa Modern & Italian Suites",
     shortTitle: "BM Casa",
-    eyebrow: "8 Highlighted Models",
+    eyebrow: "14 Highlighted Models",
     description:
       "Contemporary Italian-inspired platform beds, minimalist lounge seating, and statement bedroom ensembles tailored for sleek urban residences.",
-    totalCatalogModels: 8,
-    coverImage: "/images/imports/bm-casa/bm-casa-002.jpg",
+    totalCatalogModels: 14,
+    coverImage: "/images/imports/bm-casa-1/bm-casa-002.jpg",
     originNote: "Direct China Studio Sourcing · Full Assembly Included",
   },
   {
@@ -165,6 +165,55 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
     collectionLabel: "Luxury Beds",
     materialNote: "Full-Span Architectural Headboard · Satin Sheen",
   },
+  // Eltop Designer Beds (Unique Selections)
+  {
+    id: "eltop-douro-room",
+    src: "/images/imports/Eltop/Douro_Bed_Room_01.jpg",
+    title: "Douro Architectural Master Suite Bed",
+    collection: "luxury-beds",
+    collectionLabel: "Luxury Beds",
+    materialNote: "Eltop Collection · Wide Upholstered Frame & Side Consoles",
+  },
+  {
+    id: "eltop-black-gold",
+    src: "/images/imports/Eltop/Black_Gold_Headboard_Room_01.jpg",
+    title: "Noir & Brushed Gold Statement Headboard Bed",
+    collection: "luxury-beds",
+    collectionLabel: "Luxury Beds",
+    materialNote: "Eltop Collection · Metallic Accent Paneling · King Sizing",
+  },
+  {
+    id: "eltop-kintsukuroi-cream",
+    src: "/images/imports/Eltop/Kintsukuroi_Bed_Cream_Room_01.jpg",
+    title: "Kintsukuroi Ivory & Gold-Vein Suite Bed",
+    collection: "luxury-beds",
+    collectionLabel: "Luxury Beds",
+    materialNote: "Eltop Collection · Cream Upholstered Back · Gold Seam Detail",
+  },
+  {
+    id: "eltop-lovy",
+    src: "/images/imports/Eltop/Lovy_01.jpg",
+    title: "Lovy Soft-Winged Upholstered Platform Bed",
+    collection: "luxury-beds",
+    collectionLabel: "Luxury Beds",
+    materialNote: "Eltop Collection · Sculpted Wraparound Headboard",
+  },
+  {
+    id: "eltop-jacqueline",
+    src: "/images/imports/Eltop/Jacqueline_01.jpg",
+    title: "Jacqueline Curved Velvet Lounge Bed",
+    collection: "luxury-beds",
+    collectionLabel: "Luxury Beds",
+    materialNote: "Eltop Collection · Tailored Soft-Curve Silhouette",
+  },
+  {
+    id: "eltop-febo",
+    src: "/images/imports/Eltop/Febo_01.jpg",
+    title: "Febo Contemporary Italian Tailored Bed",
+    collection: "luxury-beds",
+    collectionLabel: "Luxury Beds",
+    materialNote: "Eltop Collection · Contrast Blanket-Stitch Piping",
+  },
 
   // Center Tables
   {
@@ -185,7 +234,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   },
   {
     id: "ct-004",
-    src: "/images/imports/center-tables/center-table-004.jpg",
+    src: "/images/imports/center-tables/luxury-onyx-portoro-nested-table.webp",
     title: "3-Piece Overlapping Onyx & Portoro Marble Center Table",
     collection: "center-tables",
     collectionLabel: "Center Tables",
@@ -193,7 +242,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   },
   {
     id: "ct-007",
-    src: "/images/imports/center-tables/center-table-007.jpg",
+    src: "/images/imports/center-tables/luxury-emerald-smoked-glass-table.webp",
     title: "Emerald Vein Marble & Smoked Curved Glass Coffee Table",
     collection: "center-tables",
     collectionLabel: "Center Tables",
@@ -201,25 +250,17 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   },
   {
     id: "ct-013",
-    src: "/images/imports/center-tables/center-table-013.jpg",
+    src: "/images/imports/center-tables/luxury-portoro-marble-living-room.webp",
     title: "Grey Portoro Marble Monolith Coffee Table with Serving Tray",
     collection: "center-tables",
     collectionLabel: "Center Tables",
     materialNote: "Inset Matte Black Tray · Thick Chamfered Stone Slab",
   },
-  {
-    id: "ct-015",
-    src: "/images/imports/center-tables/center-table-015.jpg",
-    title: "Black & Gold Marble Coffee Table on Brushed Brass Cross Base",
-    collection: "center-tables",
-    collectionLabel: "Center Tables",
-    materialNote: "Crossed Brass Inlay Channels · Nero Portoro Marble",
-  },
 
   // BM Casa
   {
     id: "bm-002",
-    src: "/images/imports/bm-casa/bm-casa-002.jpg",
+    src: "/images/imports/bm-casa-1/bm-casa-002.jpg",
     title: "BM Casa Low-Profile Ivory Leather Architectural Bed",
     collection: "bm-casa",
     collectionLabel: "BM Casa",
@@ -227,7 +268,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   },
   {
     id: "bm-008",
-    src: "/images/imports/bm-casa/bm-casa-008.jpg",
+    src: "/images/imports/bm-casa-1/bm-casa-008.jpg",
     title: "BM Casa Dual-Tone Ruched Leather Headboard Suite",
     collection: "bm-casa",
     collectionLabel: "BM Casa",
@@ -235,7 +276,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   },
   {
     id: "bm-001",
-    src: "/images/imports/bm-casa/bm-casa-001.jpg",
+    src: "/images/imports/bm-casa-1/bm-casa-001.jpg",
     title: "BM Casa Tufted White Leather Wingback Bed Frame",
     collection: "bm-casa",
     collectionLabel: "BM Casa",
@@ -243,7 +284,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   },
   {
     id: "bm-004",
-    src: "/images/imports/bm-casa/bm-casa-004.jpg",
+    src: "/images/imports/bm-casa-1/bm-casa-004.jpg",
     title: "BM Casa Burr Walnut & Antique Brass Heritage Credenza",
     collection: "bm-casa",
     collectionLabel: "BM Casa",
@@ -251,7 +292,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   },
   {
     id: "bm-012",
-    src: "/images/imports/bm-casa/bm-casa-012.jpg",
+    src: "/images/imports/bm-casa-1/bm-casa-012.jpg",
     title: "BM Casa Slate Woven Wingback Bed & Fluted Acoustic Wall",
     collection: "bm-casa",
     collectionLabel: "BM Casa",
@@ -259,7 +300,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   },
   {
     id: "bm-014",
-    src: "/images/imports/bm-casa/bm-casa-014.jpg",
+    src: "/images/imports/bm-casa-1/bm-casa-014.jpg",
     title: "BM Casa Minimalist Charcoal Linen Platform Bed",
     collection: "bm-casa",
     collectionLabel: "BM Casa",
@@ -267,7 +308,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   },
   {
     id: "bm-016",
-    src: "/images/imports/bm-casa/bm-casa-016.jpg",
+    src: "/images/imports/bm-casa-1/bm-casa-016.jpg",
     title: "BM Casa Taupe Tufted Leather Bed & Standing Valet Suite",
     collection: "bm-casa",
     collectionLabel: "BM Casa",
@@ -275,11 +316,60 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   },
   {
     id: "bm-018",
-    src: "/images/imports/bm-casa/bm-casa-018.jpg",
+    src: "/images/imports/bm-casa-1/bm-casa-018.jpg",
     title: "BM Casa Terracotta Rose Leather Bed & Vanity Console",
     collection: "bm-casa",
     collectionLabel: "BM Casa",
     materialNote: "Double Bolster Headboard · Walnut Dressing Table",
+  },
+  // BM Casa Expanded Bed Collection (Unique Model IDs)
+  {
+    id: "bm-a2262",
+    src: "/images/imports/BM_Casa/BM_A2262_01.jpg",
+    title: "BM Casa A2262 Architectural Platform Bed",
+    collection: "bm-casa",
+    collectionLabel: "BM Casa",
+    materialNote: "Model A2262 · Contemporary Low-Profile Master Suite",
+  },
+  {
+    id: "bm-a2261",
+    src: "/images/imports/BM_Casa/BM_A2261_01.jpg",
+    title: "BM Casa A2261 Italian Modern Master Bed",
+    collection: "bm-casa",
+    collectionLabel: "BM Casa",
+    materialNote: "Model A2261 · Upholstered Wing Headboard · King Sizing",
+  },
+  {
+    id: "bm-k3232",
+    src: "/images/imports/BM_Casa/BM_K3232_01.jpg",
+    title: "BM Casa K3232 Signature Upholstered Suite Bed",
+    collection: "bm-casa",
+    collectionLabel: "BM Casa",
+    materialNote: "Model K3232 · Wide Cushioned Backrest · Designer Rails",
+  },
+  {
+    id: "bm-a2311",
+    src: "/images/imports/BM_Casa/BM_A2311_01.jpg",
+    title: "BM Casa A2311 Grand Low-Profile Suite Bed",
+    collection: "bm-casa",
+    collectionLabel: "BM Casa",
+    materialNote: "Model A2311 · High-Definition Panoramic Master Bed",
+  },
+  {
+    id: "bm-a2172",
+    src: "/images/imports/BM_Casa/BM_A2172_01.jpg",
+    title: "BM Casa A2172 Contemporary Wingback Bed",
+    collection: "bm-casa",
+    collectionLabel: "BM Casa",
+    materialNote: "Model A2172 · Soft Structured Sides · Direct Import",
+  },
+  {
+    id: "bm-a2232",
+    src: "/images/imports/BM_Casa/BM_A2232_01.jpg",
+    title: "BM Casa A2232 Minimalist Studio Platform Bed",
+    collection: "bm-casa",
+    collectionLabel: "BM Casa",
+    materialNote: "Model A2232 · Clean Linear Frame · Custom Finish Options",
   },
 
   // Massa Home

@@ -13,6 +13,45 @@ export type GalleryPhotoCategory =
   | "Manufacturing Plant"
   | "China Imports";
 
+export interface ProjectVideoItem {
+  id: string;
+  src: string;
+  poster: string;
+  title: string;
+  tag: string;
+}
+
+export const PROJECT_VIDEOS: readonly ProjectVideoItem[] = [
+  {
+    id: "walkthrough-01",
+    src: "/video/project-walkthrough-01.mp4",
+    poster: "/video/project-walkthrough-01.jpg",
+    title: "Completed Site Walkthrough — Full Interior Tour",
+    tag: "Site Tour",
+  },
+  {
+    id: "walkthrough-02",
+    src: "/video/project-walkthrough-02.mp4",
+    poster: "/video/project-walkthrough-02.jpg",
+    title: "Finished Space Highlights & Detailing",
+    tag: "Completed Work",
+  },
+  {
+    id: "walkthrough-03",
+    src: "/video/project-walkthrough-03.mp4",
+    poster: "/video/project-walkthrough-03.jpg",
+    title: "Lighting, Ceiling & Joinery Showcase",
+    tag: "Project Clip",
+  },
+  {
+    id: "walkthrough-04",
+    src: "/video/project-walkthrough-04.mp4",
+    poster: "/video/project-walkthrough-04.jpg",
+    title: "Turnkey Execution & Handover Reel",
+    tag: "Handover",
+  },
+];
+
 export interface GalleryPhotoItem {
   src: string;
   title: string;

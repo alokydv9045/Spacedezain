@@ -218,38 +218,152 @@ export const SERVICES: ServiceItem[] = [
       "Cohesive full-home design and execution across apartments, villas, and independent floors—combining bespoke sofas, beds, dining tables, wardrobes, WPC/marble wall paneling, gypsum cove ceilings, SPC/marble flooring, lighting, and custom drapes.",
     quickAnswer:
       "Cohesive whole-home 2D/3D interior design uniting living, dining, foyer, bedrooms, wall paneling, ceilings, and all kinds of factory-built furniture (5 – 10 Weeks) across entire Uttar Pradesh & Uttarakhand.",
-    image: "/images/living-and-dining/living-tv-unit-marble-cladding-fluted-wall-shelves.jpeg",
-    galleryTitle: "Full House Interior Gallery",
+    image: "/images/living-and-dining/residence-living-lounge.jpg",
+    galleryTitle: "Full House Interior & Exterior Gallery",
     galleryImages: [
+      // Exterior & Outdoor
       {
-        src: "/images/living-and-dining/living-tv-unit-marble-cladding-fluted-wall-shelves.jpeg",
-        alt: "Living room TV unit with marble cladding and fluted wall shelves",
-        caption: "Living Room Marble TV Unit & Display Shelves",
+        src: "/images/exteriors-and-entrances/modern-villa-exterior-facade-glass-balcony-dusk.jpeg",
+        alt: "Modern luxury villa exterior facade with glass balconies illuminated at dusk",
+        caption: "Modern Villa Exterior Elevation & Glass Balcony (Dusk)",
+        category: "Exterior & Outdoor",
+      },
+      {
+        src: "/images/exteriors-and-entrances/villa-elevation-daylight.jpg",
+        alt: "Contemporary residence exterior elevation in natural daylight",
+        caption: "Contemporary Home Facade & Daylight Elevation",
+        category: "Exterior & Outdoor",
+      },
+      {
+        src: "/images/exteriors-and-entrances/villa-terrace-pergola.jpg",
+        alt: "Rooftop terrace pergola lounge with outdoor seating and warm lighting",
+        caption: "Terrace Pergola Lounge & Outdoor Living Area",
+        category: "Exterior & Outdoor",
+      },
+      {
+        src: "/images/exteriors-and-entrances/luxury-villa-exterior-landscaped-lawn-garden-view.jpeg",
+        alt: "Landscaped residential villa garden lawn with pathways and exterior lighting",
+        caption: "Landscaped Home Lawn, Pathways & Garden Lighting",
+        category: "Exterior & Outdoor",
+      },
+      {
+        src: "/images/exteriors-and-entrances/main-entrance-double-wooden-door-fluted-ceiling-lanterns.jpeg",
+        alt: "Grand double wooden main entrance door with fluted ceiling and warm lanterns",
+        caption: "Grand Double-Door Main Entrance & Fluted Ceiling Porch",
+        category: "Exterior & Outdoor",
+      },
+      // Living & Dining
+      {
+        src: "/images/living-and-dining/living-room-retractable-fandelier-sliding-glass-door.jpeg",
+        alt: "Finished living room lounge with retractable crystal fandelier and sliding glass door",
+        caption: "Living Room Lounge with Designer Fandelier & Glass Door",
+        category: "Living & Dining",
       },
       {
         src: "/images/living-and-dining/modern-white-marble-tv-unit-fluted-wood-display-shelves.jpeg",
         alt: "Modern white marble TV unit with fluted wood paneling",
         caption: "Fluted Wood & White Marble Media Lounge",
+        category: "Living & Dining",
+      },
+      {
+        src: "/images/living-and-dining/residence-living-lounge.jpg",
+        alt: "Spacious contemporary residential living lounge with custom seating",
+        caption: "Open-Plan Contemporary Living Lounge",
+        category: "Living & Dining",
+      },
+      {
+        src: "/images/living-and-dining/residence-dining-marble.jpg",
+        alt: "Modern residential dining room with marble dining table and pendant lights",
+        caption: "Marble Dining Suite & Designer Lighting",
+        category: "Living & Dining",
       },
       {
         src: "/images/living-and-dining/01-dining-staircase-window-wide-view.jpeg",
         alt: "Dining area with staircase view and full-height windows",
         caption: "Open Dining Space & Staircase Integration",
+        category: "Living & Dining",
+      },
+      // Foyer & Double-Height Hall
+      {
+        src: "/images/foyer-hall-and-panels/double-height-foyer-crystal-chandelier-3d-wall.jpeg",
+        alt: "Double-height home foyer with crystal chandelier and 3D sculpted feature wall",
+        caption: "Double-Height Foyer, Crystal Chandelier & 3D Wall",
+        category: "Foyer & Hall",
+      },
+      {
+        src: "/images/foyer-hall-and-panels/double-height-backlit-geometric-wall-chandelier.jpeg",
+        alt: "Backlit geometric feature wall in double-height residential hall",
+        caption: "Backlit Geometric Hall Wall & Statement Chandelier",
+        category: "Foyer & Hall",
+      },
+      {
+        src: "/images/foyer-hall-and-panels/foyer-lobby-marble-flooring-brass-inlay-doors-elevator.jpeg",
+        alt: "Home foyer lobby with Italian marble flooring and brass inlay detailing",
+        caption: "Marble Foyer Lobby with Brass Inlay Flooring",
+        category: "Foyer & Hall",
+      },
+      // Bedrooms & Wardrobes
+      {
+        src: "/images/bedrooms/master-suite-marble.png",
+        alt: "Luxury master bedroom suite with marble wall cladding and warm lighting",
+        caption: "Luxury Master Suite with Marble Feature Wall",
+        category: "Bedrooms & Wardrobes",
+      },
+      {
+        src: "/images/bedrooms/bedroom-upholstered-suede-brass-inlay-feature-wall.jpeg",
+        alt: "Bedroom with upholstered suede headboard wall and brass inlays",
+        caption: "Suede Upholstered Headboard & Brass Inlay Suite",
+        category: "Bedrooms & Wardrobes",
       },
       {
         src: "/images/wardrobes/walk-in-wardrobe-fluted-glass-profile-shutters.jpeg",
         alt: "Walk-in wardrobe with fluted glass aluminium-profile shutters",
-        caption: "Floor-to-Ceiling Glass-Profile Wardrobe",
+        caption: "Floor-to-Ceiling Fluted Glass Walk-In Wardrobe",
+        category: "Bedrooms & Wardrobes",
+      },
+      {
+        src: "/images/wardrobes/tall-glass-profile-wardrobe-warm-led-strip-lighting.jpeg",
+        alt: "Tall tinted glass-profile wardrobe with integrated warm LED lighting",
+        caption: "Backlit Tinted Glass-Profile Bedroom Wardrobe",
+        category: "Bedrooms & Wardrobes",
+      },
+      // Kitchen & Home Theater
+      {
+        src: "/images/kitchens/modular-kitchen-island-glass-pantry-globe-pendant.jpeg",
+        alt: "Island modular kitchen with glass pantry cabinets and globe pendant lights",
+        caption: "Island Modular Kitchen & Illuminated Glass Pantry",
+        category: "Kitchen & Theater",
+      },
+      {
+        src: "/images/kitchens/sage-green-modular-kitchen-dining-pantry-cove-ceiling.jpeg",
+        alt: "Sage green modular kitchen integrated with dining area and cove ceiling",
+        caption: "Sage Green Modular Kitchen & Cove Ceiling",
+        category: "Kitchen & Theater",
+      },
+      {
+        src: "/images/home-theaters/home-theater-tier-recliners-brass-inlay-acoustic-paneling.jpeg",
+        alt: "Private residential home theater with tiered recliners and acoustic wall paneling",
+        caption: "Private Home Theater with Tiered Recliners & Acoustic Walls",
+        category: "Kitchen & Theater",
+      },
+      // Ceilings & Wall Paneling
+      {
+        src: "/images/ceilings-and-lighting/spiral-sculptural-false-ceiling-backlit-led-corridor.jpeg",
+        alt: "Sculptural spiral backlit false ceiling in a modern home corridor",
+        caption: "Sculptural Backlit Corridor False Ceiling",
+        category: "Ceilings & Walls",
+      },
+      {
+        src: "/images/ceilings-and-lighting/hall-geometric-led-ceiling-luxury-fans.jpeg",
+        alt: "Living hall geometric LED false ceiling with designer ceiling fans",
+        caption: "Geometric LED False Ceiling & Hall Lighting",
+        category: "Ceilings & Walls",
       },
       {
         src: "/images/catalog/wall-paneling/wpc-fluted-panel.jpg",
         alt: "Walnut WPC fluted wall paneling with brushed brass vertical inlays",
         caption: "WPC Fluted Feature Wall with Brass Inlays",
-      },
-      {
-        src: "/images/catalog/ceilings/wooden-slat-ceiling.jpg",
-        alt: "Solid teak wooden slat false ceiling with recessed linear LED lights",
-        caption: "Wooden Slat Ceiling with Linear LED Profiles",
+        category: "Ceilings & Walls",
       },
     ],
     faqs: [
@@ -278,7 +392,7 @@ export const SERVICES: ServiceItem[] = [
       "Full 3D Renders & Room-by-Room Material Boards",
       "Factory-Built Custom Furniture Proportioned to Plan",
       "Clean On-Site False Ceiling, Electrical & Painting Execution",
-      "Zero Vendor Markups Across 7 Product Categories",
+      "Zero Vendor Markups Across 9 Product Categories",
     ],
     seoTitle: "Full House Interior Design & Furniture",
     seoDescription:
@@ -300,38 +414,107 @@ export const SERVICES: ServiceItem[] = [
       "Peaceful, storage-rich bedrooms crafted under one roof: custom hydraulic king/queen beds, cushioned or backlit onyx headboards, floor-to-ceiling hinged or sliding wardrobes, walk-in closets, dressing consoles, wooden flooring, and warm 3000K lighting.",
     quickAnswer:
       "Ergonomic master and kids' bedroom suites featuring factory-built hydraulic beds, sliding/walk-in wardrobes, backlit dressing vanities, and warm cove lighting (3 – 5 Weeks) with zero middleman markups.",
-    image: "/images/bedrooms/master-bedroom-diamond-upholstered-headboard-mosaic-mirror.jpeg",
-    galleryTitle: "Bedroom Interior Design Gallery",
+    image: "/images/imports/BM_Casa/BM_A2318_01.jpg",
+    galleryTitle: "Bedroom Interior Design & Suites Gallery",
     galleryImages: [
+      // Designer Bed Suites (Unused high-res BM Casa selections)
+      {
+        src: "/images/imports/BM_Casa/BM_A2318_01.jpg",
+        alt: "Luxury architectural bedroom with arched walls, pleated taupe leather bed, and bouclé lounge chair",
+        caption: "Arched Minimalist Suite & Pleated Leather Bed",
+        category: "Designer Bed Suites",
+      },
+      {
+        src: "/images/imports/BM_Casa/BM_A2320_01.jpg",
+        alt: "Contemporary master bed suite with wide tailored upholstered headboard",
+        caption: "Contemporary Upholstered Master Bed Suite",
+        category: "Designer Bed Suites",
+      },
+      {
+        src: "/images/imports/BM_Casa/BM_K3259_01.jpg",
+        alt: "Luxury upholstered king bed with warm ambient lighting and side tables",
+        caption: "King Upholstered Bed & Warm Bedside Suite",
+        category: "Designer Bed Suites",
+      },
+      {
+        src: "/images/imports/BM_Casa/BM_A2535B_01.jpg",
+        alt: "Modern low-profile designer bedroom suite with soft padded rails",
+        caption: "Low-Profile Designer Platform Bed Suite",
+        category: "Designer Bed Suites",
+      },
+      {
+        src: "/images/imports/BM_Casa/BM_A2511_01.jpg",
+        alt: "Refined contemporary master bedroom with structured wingback headboard",
+        caption: "Structured Wingback Headboard Master Bed",
+        category: "Designer Bed Suites",
+      },
+      {
+        src: "/images/imports/BM_Casa/BM_A2561_01.jpg",
+        alt: "Plush modern luxury bed with tailored seam stitching and side console",
+        caption: "Tailored Plush Leather Master Bed & Console",
+        category: "Designer Bed Suites",
+      },
+      // Completed Bedrooms
       {
         src: "/images/bedrooms/master-bedroom-diamond-upholstered-headboard-mosaic-mirror.jpeg",
         alt: "Master bedroom with diamond upholstered headboard and mosaic mirror accents",
         caption: "Diamond-Tufted Master Suite & Mirror Wall",
+        category: "Completed Bedrooms",
       },
       {
         src: "/images/bedrooms/bedroom-tufted-chandelier.png",
         alt: "Luxury tufted bedroom suite with statement chandelier",
         caption: "Upholstered Bed & Ambient Chandelier Suite",
+        category: "Completed Bedrooms",
       },
       {
         src: "/images/bedrooms/bedroom-upholstered-headboard-bird-pendants.jpeg",
         alt: "Contemporary bedroom with upholstered headboard and bird pendant lights",
         caption: "Soft Suede Headboard & Bedside Pendants",
-      },
-      {
-        src: "/images/bedrooms/bedroom-upholstered-suede-brass-inlay-feature-wall.jpeg",
-        alt: "Bedroom suede feature wall with brushed brass inlays",
-        caption: "Suede Paneling & Brushed Brass Inlay Backdrop",
+        category: "Completed Bedrooms",
       },
       {
         src: "/images/bedrooms/bedroom-botanical-wallpaper-linear-ceiling-light.jpeg",
         alt: "Modern bedroom with botanical wallpaper and linear ceiling LED",
         caption: "Botanical Feature Wall & Linear Ceiling Light",
+        category: "Completed Bedrooms",
+      },
+      {
+        src: "/images/bedrooms/bedroom-geometric-wooden-shelf-wall-linear-lights.jpeg",
+        alt: "Bedroom with geometric wooden shelving wall and warm linear LED lighting",
+        caption: "Geometric Wooden Shelf Wall & Warm Lighting",
+        category: "Completed Bedrooms",
+      },
+      {
+        src: "/images/bedrooms/study-desk-fluted-wall-wooden-shelves.jpeg",
+        alt: "Integrated bedroom study desk with fluted wall paneling and wooden shelves",
+        caption: "Fluted Wall Study Corner & Floating Shelves",
+        category: "Completed Bedrooms",
+      },
+      // Wardrobes & Vanities
+      {
+        src: "/images/wardrobes/walk-in-wardrobe-glass-shutters-arched-vanity-mirror.jpeg",
+        alt: "Walk-in wardrobe with glass profile shutters and backlit arched vanity mirror",
+        caption: "Walk-In Closet with Arched Vanity Mirror",
+        category: "Wardrobes & Vanities",
+      },
+      {
+        src: "/images/wardrobes/tinted-glass-profile-wardrobe-bedroom-reflection.jpeg",
+        alt: "Full-height tinted glass-profile sliding wardrobe in modern bedroom",
+        caption: "Tinted Glass-Profile Bedroom Wardrobe",
+        category: "Wardrobes & Vanities",
+      },
+      {
+        src: "/images/wardrobes/factory-built-four-door-modular-wardrobe-open-shelving.jpeg",
+        alt: "Factory-built four-door modular wardrobe with integrated open shelving",
+        caption: "Four-Door Modular Wardrobe & Open Display Unit",
+        category: "Wardrobes & Vanities",
       },
       {
         src: "/images/catalog/furniture/dressing-table-vanity.jpg",
         alt: "Modern bedroom dressing vanity table with backlit arched mirror and boucle stool",
         caption: "Backlit Arched Vanity & Fluted Drawer Console",
+        category: "Wardrobes & Vanities",
       },
     ],
     faqs: [
@@ -391,16 +574,6 @@ export const SERVICES: ServiceItem[] = [
         caption: "L-Shaped Modular Kitchen — Wide Layout",
       },
       {
-        src: "/images/kitchens/02-l-kitchen-sink-window-view.jpeg",
-        alt: "L-shaped modular kitchen sink and window counter view",
-        caption: "Wet-Zone Sink Module & Natural Daylight Counter",
-      },
-      {
-        src: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
-        alt: "Modular kitchen hob, chimney, and refrigerator bay",
-        caption: "Integrated Hob, Chimney & Tall Appliance Zone",
-      },
-      {
         src: "/images/kitchens/u-shaped-modular-kitchen-taupe-sage-acrylic-cabinets.jpeg",
         alt: "U-shaped modular kitchen with taupe and sage acrylic cabinets",
         caption: "U-Shaped Taupe & Sage Acrylic Cabinetry",
@@ -409,6 +582,16 @@ export const SERVICES: ServiceItem[] = [
         src: "/images/kitchens/grey-high-gloss-modular-kitchen-fluted-glass-cabinets.jpeg",
         alt: "High-gloss grey modular kitchen with fluted glass uppers",
         caption: "High-Gloss Slate Grey & Fluted Glass Uppers",
+      },
+      {
+        src: "/images/kitchens/modular-kitchen-island-glass-pantry-globe-pendant.jpeg",
+        alt: "Island modular kitchen with glass pantry and globe pendant lighting",
+        caption: "Open-Plan Kitchen Island & Pendant Lighting",
+      },
+      {
+        src: "/images/kitchens/02-l-kitchen-sink-window-view.jpeg",
+        alt: "L-shaped modular kitchen sink and window counter view",
+        caption: "Wet-Zone Sink Module & Natural Daylight Counter",
       },
       {
         src: "/images/catalog/kitchens-wardrobes/kitchen-shutters-hardware.jpg",
@@ -421,14 +604,14 @@ export const SERVICES: ServiceItem[] = [
         caption: "Complete Kitchen Renovation & Dining Pantry",
       },
       {
-        src: "/images/kitchens/modular-kitchen-island-glass-pantry-globe-pendant.jpeg",
-        alt: "Island modular kitchen with glass pantry and globe pendant lighting",
-        caption: "Open-Plan Kitchen Island & Pendant Lighting",
-      },
-      {
         src: "/images/catalog/flooring/quartz-countertop.jpg",
         alt: "Veined white and gold quartz waterfall kitchen island countertop",
         caption: "Stain-Proof Quartz Waterfall Countertop Detail",
+      },
+      {
+        src: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
+        alt: "Modular kitchen hob, chimney, and refrigerator bay",
+        caption: "Integrated Hob, Chimney & Tall Appliance Zone",
       },
     ],
     faqs: [
@@ -677,6 +860,26 @@ export const SERVICES: ServiceItem[] = [
         src: "/images/living-and-dining/tv-unit-3d-viewport-wip.jpeg",
         alt: "Custom TV console working 3D elevation viewport model",
         caption: "Detailed Millwork & TV Console 3D Working Model",
+      },
+      {
+        src: "/images/services/designing-2d-3d/2d-plan-to-3d-living-room.webp",
+        alt: "Living room 2D CAD floor plan transformed into a photorealistic 3D interior design",
+        caption: "Living Room — 2D CAD Plan to 3D Design Transformation",
+      },
+      {
+        src: "/images/services/designing-2d-3d/2d-to-3d-modern-living-room.webp",
+        alt: "Modern living room side-by-side 2D blueprint layout and 3D interior render",
+        caption: "2D Layout to 3D Modern Living Room Visualization",
+      },
+      {
+        src: "/images/services/designing-2d-3d/2d-plan-to-3d-living-space.webp",
+        alt: "Complete living space 2D architectural plan converted into warm 3D render",
+        caption: "2D Space Plan to Photorealistic 3D Living Space",
+      },
+      {
+        src: "/images/services/designing-2d-3d/3d-wireframe-to-render-living.webp",
+        alt: "Split 3D CAD wireframe model transitioning into a photorealistic luxury living room render",
+        caption: "3D Wireframe Model to Photorealistic Interior Render",
       },
     ],
     faqs: [

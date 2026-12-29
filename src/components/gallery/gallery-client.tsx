@@ -10,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { useApp } from "@/components/providers/app-providers";
+import { ProjectVideosSection } from "@/components/shared/project-videos-section";
 import {
   GALLERY_PHOTO_CATEGORIES,
   GALLERY_PHOTOS,
@@ -151,6 +152,9 @@ export function GalleryClient() {
             ))}
           </div>
         </section>
+
+      {/* PROJECT VIDEOS SECTION (Bottom of Gallery Page) */}
+      <ProjectVideosSection />
 
       {/* Fullscreen Photo Lightbox Modal */}
       <AnimatePresence>

@@ -541,8 +541,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     items: [
       "WPC exterior louvers",
       "Weatherproof facade cladding",
+      "WPC soffit ceiling panels",
       "Interior louver partition panels",
       "Wide-format fluted exterior panels",
+      "Installed facade, porch & pergola applications",
     ],
     description:
       "UV-stable WPC exterior facade louvers, interior slatted louver panels, and wide-format fluted cladding built for Indian weather and bold architectural elevations.",
@@ -567,7 +569,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Engineered corporate desks, 10-seater conference tables, meeting tables, and sculpted reception counters with concealed power cable management.",
     factoryHighlight: "Built in-house to exact cabin & floor-plan dimensions",
-    image: "/images/new images/05_tables/REL-1565.jpg",
+    image: "/images/catalog/office-furniture/office-table-03.jpg",
     rooms: ["Office"],
     materials: ["HDHMR", "BWP Plywood", "Aluminium"],
     finishes: ["Natural Veneer", "Matte", "Fluted"],
@@ -700,19 +702,22 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     h1: "Architectural Doors, uPVC Windows & Smart Hardware",
     eyebrow: "Weatherproof Shell & Precision Fittings",
     intro:
-      "Solid wooden main entrance doors, waterproof WPC bathroom doors, fluted glass partitions, acoustic uPVC sliding/casement windows, slim aluminium frames, and biometric smart locks aligned by our civil engineers.",
+      "Solid wooden main entrance doors, heavy-duty metal & steel security doors, waterproof WPC bathroom doors, steel-framed fluted glass partitions, acoustic uPVC sliding/casement windows, slim aluminium frames, and biometric smart locks aligned by our civil engineers.",
     heroImage: "/images/exteriors-and-entrances/shyama-shyam-garden-phase-2-entrance-gate-wide-view.jpeg",
     subcategories: [
       "Wooden and flush doors",
+      "Metal & steel security doors",
       "WPC waterproof doors",
       "uPVC windows",
       "Aluminium windows",
       "Smart locks and hardware",
     ],
-    seoTitle: "Doors, uPVC Windows & Smart Locks",
+    seoTitle: "Doors, Metal Doors, uPVC Windows & Smart Locks",
     seoDescription:
-      "Architectural main wooden doors, waterproof WPC doors, acoustic uPVC and slim aluminium windows with biometric smart locks.",
+      "Architectural main wooden doors, powder-coated steel metal security doors, steel fluted-glass doors, waterproof WPC doors, acoustic uPVC and slim aluminium windows with biometric smart locks.",
     keywords: [
+      "metal door design India",
+      "steel security main entrance door",
       "WPC waterproof door",
       "uPVC sliding window supplier",
       "slim aluminium windows",
@@ -835,19 +840,22 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     h1: "Weatherproof WPC Exterior Louvers & Fluted Cladding",
     eyebrow: "UV-Stable Facades & Interior Slats",
     intro:
-      "Architectural WPC exterior louvers, weather-resistant facade cladding, interior slatted louver partitions, and wide-format fluted panels engineered for zero-termite durability and striking elevations.",
+      "Architectural WPC exterior louvers, weatherproof soffit ceiling panels, facade cladding, interior slatted partitions, and real installed elevation applications engineered for zero-termite durability across UP & Uttarakhand.",
     heroImage: "/images/new images/12_Exterior-Louvers/exterior-louvers-01.jpg",
     subcategories: [
       "WPC exterior louver profiles",
       "Exterior facade cladding",
+      "WPC soffit ceiling panels",
       "Interior louver panels",
       "Wide-format fluted panels",
+      "Installed facade & gate applications",
     ],
-    seoTitle: "Exterior Louvers & WPC Facade Cladding",
+    seoTitle: "Exterior Louvers, Soffit Panels & WPC Facade Cladding",
     seoDescription:
-      "UV-stable WPC exterior louvers, architectural facade cladding, interior louver panels, and wide fluted panels by Space Dezain.",
+      "UV-stable WPC exterior louvers, balcony & porch soffit ceiling panels, architectural facade cladding, interior louver panels, and installed villa elevations by Space Dezain.",
     keywords: [
       "WPC exterior louvers India",
+      "WPC soffit ceiling panels Uttarakhand UP",
       "facade louver cladding Uttarakhand UP",
       "exterior fluted wall panels",
       "interior louver partition panels",
@@ -1574,6 +1582,40 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     factoryLeadTime: "14 – 22 Days",
     customSizing: "Standard & custom architectural openings",
   },
+  {
+    slug: "metal-pivot-security-door",
+    sku: "SD-DRW-320",
+    name: "Matte-Black Steel & Brass-Inlay Metal Security Door",
+    groupId: "dw-doors",
+    variants: ["39×84\"", "42×96\" Pivot", "Double Leaf Entry", "Smart Lock Ready"],
+    productSummary:
+      "Heavy-duty powder-coated steel main entrance metal door featuring vertical brushed-brass architectural pull handles, recessed bronze geometric inlays, multi-point security deadbolts, and optional concealed warm frame LED.",
+    image: "/images/catalog/doors-windows/metal-pivot-security-door.webp",
+    gallery: ["/images/catalog/doors-windows/metal-pivot-security-door.webp"],
+    highlights: ["Heavy-gauge galvanized steel security core", "Termite-proof, rust-resistant powder coating", "Multi-point locking & biometric smart lock compatible"],
+    coreMaterial: "Galvanized Steel Sheet + Insulated Honeycomb Core",
+    finishOptions: "Matte Black, Graphite Bronze, Antique Brass Inlay",
+    hardwareAndFit: "Concealed pivot/heavy hinges & multi-point deadbolt",
+    factoryLeadTime: "14 – 24 Days",
+    customSizing: "Single & double-leaf villa main entrances",
+  },
+  {
+    slug: "steel-fluted-glass-metal-door",
+    sku: "SD-DRW-321",
+    name: "Slim Steel & Fluted-Glass Metal Interior Door",
+    groupId: "dw-doors",
+    variants: ["Single Swing", "Double Leaf", "Sliding Track", "With Sidelights"],
+    productSummary:
+      "Architectural slim-profile matte-black welded steel metal doors paired with translucent fluted tempered glass—bringing natural daylight and crisp modern separation between living, dining, kitchen, and study spaces.",
+    image: "/images/catalog/doors-windows/steel-fluted-glass-metal-door.webp",
+    gallery: ["/images/catalog/doors-windows/steel-fluted-glass-metal-door.webp"],
+    highlights: ["Ultra-slim powder-coated steel muntin grid", "8 mm–10 mm tempered fluted privacy glass", "Soft-close hinges or top-hung sliding tracks"],
+    coreMaterial: "Powder-Coated MS/Aluminium Frame + Toughened Fluted Glass",
+    finishOptions: "Matte Black, Charcoal Grey & Brushed Champagne",
+    hardwareAndFit: "Minimalist lever handles & magnetic acoustic seals",
+    factoryLeadTime: "12 – 20 Days",
+    customSizing: "Living dividers, kitchens, offices & balconies",
+  },
 
   // Wall Paneling
   {
@@ -2137,7 +2179,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     variants: ["Curved Sectional", "Sculptural Lounge Chair", "Center Table"],
     productSummary:
       "Curated curved bouclé sofas, sculpted accent lounge chairs, and designer center tables imported directly from China partner factories.",
-    image: "/images/imports/center-tables/center-table-007.jpg",
+    image: "/images/imports/center-tables/luxury-emerald-smoked-glass-table.webp",
     highlights: [
       "Directly imported from vetted China partner factories without middlemen",
       "Curated curved sectionals, sculptural lounge chairs & console units",
@@ -2223,8 +2265,8 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     image: "/images/catalog/imports/imported-arch-lighting.jpg",
     gallery: [
       "/images/catalog/imports/imported-arch-lighting.jpg",
-      "/images/imports/bm-casa/bm-casa-012.jpg",
-      "/images/imports/bm-casa/bm-casa-014.jpg",
+      "/images/imports/bm-casa-1/bm-casa-012.jpg",
+      "/images/imports/bm-casa-1/bm-casa-014.jpg",
     ],
     highlights: [
       "Curated designer island pendants, bedside wall sconces & 48V magnetic tracks",
@@ -2335,6 +2377,30 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     factoryLeadTime: "6 – 12 Days",
     customSizing: "Full-height wall elevations & soffit panels",
   },
+  {
+    slug: "wpc-soffit-ceiling-panels",
+    sku: "SD-LVR-1005",
+    name: "WPC Soffit Ceiling Panels (Balcony, Porch & Overhangs)",
+    groupId: "ext-louvers",
+    availability: "Ready Stock",
+    variants: ["Warm Teak Soffit", "Walnut Groove", "Charcoal Slate", "With Linear LED"],
+    productSummary:
+      "Interlocking weatherproof WPC soffit ceiling panels engineered for balcony ceilings, entrance porch overhangs, terrace eaves, and covered corridors—delivering a seamless warm-wood ceiling with zero termite or dampness issues.",
+    image: "/images/wall-paneling/exterior-louvers/exterior-louvers-06.jpg",
+    gallery: [
+      "/images/wall-paneling/exterior-louvers/exterior-louvers-06.jpg",
+      "/images/wall-paneling/exterior-louvers/exterior-louvers-07.jpg",
+      "/images/wall-paneling/exterior-louvers/exterior-louvers-08.jpg",
+      "/images/wall-paneling/exterior-louvers/exterior-louvers-09.jpg",
+      "/images/wall-paneling/exterior-louvers/exterior-louvers-10.jpg",
+    ],
+    highlights: ["Moisture- & humidity-proof outdoor ceiling finish", "Flush tongue-and-groove joints hide fasteners", "Ready for recessed COB spots & linear LED strips"],
+    coreMaterial: "UV-Stabilized Cellular WPC Soffit Board",
+    finishOptions: "Teak, Golden Oak, Smoked Walnut & Matte Charcoal",
+    hardwareAndFit: "Aluminium grid framing & concealed SS starter clips",
+    factoryLeadTime: "6 – 12 Days",
+    customSizing: "Balcony soffits, porch ceilings, eaves & entrance canopies",
+  },
   // Office Furniture (12 Complete Commercial SKUs)
   {
     slug: "office-table-series",
@@ -2344,10 +2410,8 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     variants: ["5 ft Manager Desk", "6 ft Executive", "8 ft Director L-Table"],
     productSummary:
       "Heavy-duty executive and modular office tables engineered with scratch-resistant laminate/veneer tops, side credenza returns, and concealed IT cable grommets.",
-    image: "/images/new images/05_tables/REL-1565.jpg",
+    image: "/images/catalog/office-furniture/office-table-03.jpg",
     gallery: [
-      "/images/new images/05_tables/REL-1565.jpg",
-      "/images/new images/05_tables/REL-1567.jpg",
       "/images/catalog/office-furniture/office-table-03.jpg",
       "/images/catalog/office-furniture/office-table-04.jpg",
       "/images/catalog/office-furniture/office-table-05.jpg",
@@ -2370,8 +2434,6 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     image: "/images/catalog/office-furniture/conference-table.jpg",
     gallery: [
       "/images/catalog/office-furniture/conference-table.jpg",
-      "/images/new images/05_tables/REL-1568.jpg",
-      "/images/new images/05_tables/REL-1573.jpg",
       "/images/catalog/office-furniture/conference-table-04.jpg",
       "/images/catalog/office-furniture/conference-table-05.jpg",
     ],
@@ -2593,9 +2655,8 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     variants: ["4-Seater Round", "4-Seater Rectangular", "6-Seater Discussion"],
     productSummary:
       "Versatile 4- to 6-seater meeting and discussion tables built for quick team huddles, client consultation pods, and breakout collaboration rooms.",
-    image: "/images/new images/05_tables/REL-1574.jpg",
+    image: "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_05.jpg",
     gallery: [
-      "/images/new images/05_tables/REL-1574.jpg",
       "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_05.jpg",
       "/images/catalog/office-furniture/meeting-table-03.jpg",
       "/images/catalog/office-furniture/meeting-table-04.jpg",
@@ -2762,6 +2823,27 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     hardwareAndFit: "Reinforced cross-frame with floor glides",
     factoryLeadTime: "4 – 10 Days",
     customSizing: "Pair with huddle & café tables",
+  },
+  {
+    slug: "designer-puff-chairs",
+    sku: "SD-OFF-921",
+    name: "Designer Puff Chair & Pouf Ottoman",
+    groupId: "office-seating",
+    availability: "Ready Stock",
+    variants: ["Bouclé Pleated Puff", "Velvet Brass-Base Pouf", "Leatherette Low Ottoman"],
+    productSummary:
+      "Plush upholstered puff chairs and round pouf ottomans tailored for office lounges, reception waiting zones, studio cafés, and modern breakout corners.",
+    image: "/images/catalog/office-furniture/puff-chairs-trio.webp",
+    gallery: [
+      "/images/catalog/office-furniture/puff-chairs-trio.webp",
+      "/images/catalog/office-furniture/puff-chairs-ribbed-collection.webp",
+    ],
+    highlights: ["High-density resilient HR foam core", "Stain-resistant bouclé, velvet & leatherette options", "Lightweight & easy to rearrange for breakout zones"],
+    coreMaterial: "Hardwood/Plywood Core + HR Foam Upholstery",
+    finishOptions: "Cream Bouclé, Deep Plum Velvet, Taupe & Mustard",
+    hardwareAndFit: "Concealed brushed-brass plinth ring & floor glides",
+    factoryLeadTime: "5 – 10 Days",
+    customSizing: "Single poufs or coordinated 3-piece lounge sets",
   },
 ];
 

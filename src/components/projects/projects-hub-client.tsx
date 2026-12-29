@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, Layers } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Reveal } from "@/components/motion/Reveal";
+import { ProjectVideosSection } from "@/components/shared/project-videos-section";
 import { PROJECTS } from "@/data/site-data";
 import { ARCH_EASE, ARCH_SPRING } from "@/lib/motion";
 
@@ -156,6 +157,15 @@ export function ProjectsHubClient() {
           </AnimatePresence>
         </motion.div>
       )}
+
+      {/* Completed Project Walkthrough Videos */}
+      <div className="pt-8 border-t border-[var(--border)]">
+        <ProjectVideosSection
+          id="completed-project-videos"
+          title="Completed Site Walkthrough Videos"
+          subtitle="Real delivered homes and interiors captured on site — tap any video to watch in full view."
+        />
+      </div>
     </div>
   );
 }

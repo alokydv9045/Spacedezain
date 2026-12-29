@@ -34,11 +34,11 @@ export const metadata = buildPageMetadata({
     "luxury sculptural beds and marble center tables",
     "Space Dezain direct imports",
   ],
-  image: "/images/imports/center-tables/center-table-004.jpg",
+  image: "/images/imports/center-tables/luxury-onyx-portoro-nested-table.webp",
 });
 
 const IMPORT_STATS = [
-  { value: "45+", label: "Curated Import Models" },
+  { value: "56+", label: "Curated Import Models" },
   { value: "7", label: "Signature Collections" },
   { value: "220–240V", label: "India-Tested Lighting" },
   { value: "100%", label: "Supply to On-Site Install" },
@@ -236,14 +236,14 @@ export default function DirectImportsPage() {
               <div className="max-w-2xl space-y-2">
                 <span className="inline-flex items-center gap-1.5 text-micro text-[var(--gold-700)]">
                   <Layers className="h-3.5 w-3.5" />
-                  7 Imported Collections · 45 Curated Pieces
+                  7 Imported Collections · 56 Curated Pieces
                 </span>
                 <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[var(--text)]">
                   Browse Curated China Import Collections
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md">
-                Select any collection below to preview imported pieces, inspect high-resolution details, or request direct import pricing.
+                Filter by collection below and click any piece to inspect high-resolution details or request direct import pricing.
               </p>
             </div>
           </Reveal>

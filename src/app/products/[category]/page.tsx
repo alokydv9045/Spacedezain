@@ -9,6 +9,7 @@ import { OfficeFurnitureExplorer } from "@/components/products/office-furniture-
 import { CorporateClientsStrip } from "@/components/home/corporate-clients-strip";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ServiceQuoteButton } from "@/components/shared/service-quote-button";
+import { ServiceGalleryGrid } from "@/components/services/service-gallery-grid";
 import {
   PRODUCT_CATEGORY_PAGES,
   getProductCategoryBySlug,
@@ -188,6 +189,42 @@ async function ProductCategoryContent({
             </div>
 
             <CatalogExplorer lockedCategory={meta.category} />
+
+            {meta.slug === "exterior-louvers" && (
+              <div className="pt-4">
+                <ServiceGalleryGrid
+                  title="Installed Louver, Soffit & Facade Applications"
+                  subtitle="Real exterior elevations showing where WPC louvers, fluted soffit ceilings, and facade cladding are installed — click any photo to view full size."
+                  images={[
+                    {
+                      src: "/images/exteriors-and-entrances/main-entrance-double-wooden-door-fluted-ceiling-lanterns.jpeg",
+                      alt: "Entrance porch fluted soffit ceiling with double wooden door and warm lanterns",
+                      caption: "Entrance Porch Fluted Soffit Ceiling & Main Door",
+                    },
+                    {
+                      src: "/images/exteriors-and-entrances/modern-villa-exterior-facade-glass-balcony-dusk.jpeg",
+                      alt: "Modern villa exterior facade with balcony soffit cladding illuminated at dusk",
+                      caption: "Modern Villa Balcony Soffit & Facade (Dusk)",
+                    },
+                    {
+                      src: "/images/exteriors-and-entrances/villa-terrace-pergola.jpg",
+                      alt: "Rooftop terrace pergola lounge with slatted louver ceiling",
+                      caption: "Rooftop Terrace Pergola & Slatted Louver Ceiling",
+                    },
+                    {
+                      src: "/images/exteriors-and-entrances/villa-elevation-daylight.jpg",
+                      alt: "Daylight villa elevation showcasing exterior facade cladding",
+                      caption: "Full Daylight Residence Facade & Cladding",
+                    },
+                    {
+                      src: "/images/exteriors-and-entrances/colony-gate-modern-cantilever-louver.webp",
+                      alt: "Modern cantilevered vertical louver township entrance gate with linear LED soffit",
+                      caption: "Cantilevered Vertical Louver & LED Soffit Gate",
+                    },
+                  ]}
+                />
+              </div>
+            )}
           </>
         )}
       </div>
