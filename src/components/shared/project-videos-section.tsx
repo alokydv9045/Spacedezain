@@ -85,6 +85,7 @@ export function ProjectVideosSection({
                   src={video.poster}
                   alt={video.title}
                   fill
+                  unoptimized
                   loading="lazy"
                   sizes={
                     isFeatured
