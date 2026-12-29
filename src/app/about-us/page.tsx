@@ -152,66 +152,107 @@ export default function AboutUsPage() {
         </div>
 
         {/* Dedicated Design Leadership Spotlight — Founder Vivek Gupta & Design Team */}
-        <section className="overflow-hidden rounded-3xl bg-[var(--plum-900)] text-white p-5 sm:p-10 lg:p-12 border border-[var(--gold-500)]/35 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div className="lg:col-span-4">
-            <div className="overflow-hidden rounded-2xl border border-[var(--gold-500)]/45 bg-[#230415] shadow-lg">
-              <div className="relative aspect-[4/5] w-full overflow-hidden">
-                <Image
-                  src="/images/team/founder-vivek-gupta.jpeg"
-                  alt="Vivek Gupta — Founder & Interior Designer at Space Dezain"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 32vw"
-                  className="object-cover object-top"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1f0313]/90 to-transparent" />
-              </div>
-              <div className="border-t border-[var(--gold-500)]/25 px-4 py-3 flex items-center justify-between gap-2">
-                <div>
-                  <p className="font-editorial text-base font-bold text-white leading-tight">
-                    Vivek Gupta
-                  </p>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--gold-300)] mt-0.5">
-                    Founder · Interior Designer
-                  </p>
-                </div>
-                <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-[10px] font-semibold text-[var(--plum-100)]">
-                  20+ Yrs Exp
-                </span>
-              </div>
-            </div>
-          </div>
+        <section className="relative overflow-hidden rounded-3xl bg-[var(--plum-900)] text-white p-5 sm:p-10 lg:p-12 border border-[var(--gold-500)]/40 shadow-2xl">
+          {/* Subtle architectural ambient glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-28 -right-28 h-72 w-72 rounded-full bg-[var(--gold-500)]/12 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[var(--plum-500)]/20 blur-3xl"
+          />
 
-          <div className="lg:col-span-8 space-y-5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--gold-500)]/40 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--gold-300)]">
-              <Palette className="h-3.5 w-3.5" />
-              Interior Designer · Space Dezain
-            </span>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-white">
-              Vivek Gupta &amp; Design Team
-            </h2>
-            <p className="text-base text-[var(--plum-100)] leading-relaxed max-w-3xl">
-              Led by Interior Designer Vivek Gupta, our experienced design team combines spatial ergonomics with deep knowledge of thousands of interior materials—with expertise in 2D &amp; 3D designing and turnkey projects.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {DESIGN_DISCIPLINES.map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1 text-xs font-medium text-[var(--plum-50)]"
-                >
-                  <Compass className="h-3 w-3 text-[var(--gold-400)]" />
-                  {item}
-                </span>
-              ))}
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-4">
+              <div className="overflow-hidden rounded-2xl border border-[var(--gold-500)]/50 bg-[#230415] shadow-xl ring-1 ring-white/10">
+                <div className="relative aspect-[4/5] w-full overflow-hidden">
+                  <Image
+                    src="/images/team/founder-vivek-gupta.jpeg"
+                    alt="Vivek Gupta — Founder & Interior Designer at Space Dezain"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 32vw"
+                    className="object-cover object-top"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1f0313]/95 via-[#1f0313]/40 to-transparent" />
+                  <span className="absolute top-3.5 left-3.5 rounded-full border border-[var(--gold-500)]/45 bg-[#1f0313]/80 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[var(--gold-300)]">
+                    20+ Yrs Experience
+                  </span>
+                </div>
+                <div className="border-t border-[var(--gold-500)]/30 bg-[#1c0311] px-4 py-3.5 flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-editorial text-lg font-bold text-white leading-tight">
+                      Vivek Gupta
+                    </p>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--gold-300)] mt-0.5">
+                      Founder &amp; Principal Designer
+                    </p>
+                  </div>
+                  <span className="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-semibold text-[var(--plum-100)] shrink-0">
+                    Space Dezain
+                  </span>
+                </div>
+              </div>
             </div>
-            <div className="pt-2 flex flex-wrap items-center gap-4">
-              <ServiceQuoteButton
-                label="Consult Vivek Gupta & Team"
-                context="About Us: Design Team Spotlight"
-                variant="gold"
-              />
-              <p className="text-xs text-[var(--plum-100)] max-w-xs">
-                Direct studio review of your 2D/3D floor plan, material finishes, windows &amp; elevations, and all kinds of furniture scope.
-              </p>
+
+            <div className="lg:col-span-8 space-y-6">
+              <div className="space-y-3">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[var(--gold-500)]/40 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-[var(--gold-300)]">
+                  <Palette className="h-3.5 w-3.5" />
+                  Design Leadership &amp; Studio Vision
+                </span>
+                <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-white leading-tight">
+                  Vivek Gupta &amp; Design Team
+                </h2>
+                <p className="text-sm sm:text-base text-[var(--plum-100)] leading-relaxed max-w-3xl">
+                  With over two decades of hands-on practice, Founder Vivek Gupta personally oversees every major concept—blending spatial ergonomics, Vastu-aware planning, and deep mastery of thousands of interior materials with execution straight from our Bareilly manufacturing plant.
+                </p>
+              </div>
+
+              {/* Founder Quote Callout */}
+              <blockquote className="border-l-2 border-[var(--gold-500)] bg-white/[0.04] rounded-r-2xl px-4 sm:px-5 py-3.5 text-sm italic text-[var(--plum-50)] leading-relaxed">
+                &ldquo;A great space shouldn&apos;t only look impressive in 3D—it should feel effortless to live in, age gracefully for decades, and be delivered transparently with zero broker markups.&rdquo;
+              </blockquote>
+
+              {/* Authority Metrics Strip */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="rounded-xl border border-white/12 bg-white/[0.06] px-4 py-3">
+                  <p className="font-editorial text-xl font-bold text-[var(--gold-300)]">20+ Years</p>
+                  <p className="text-[11px] text-[var(--plum-100)] mt-0.5">Hands-on design leadership</p>
+                </div>
+                <div className="rounded-xl border border-white/12 bg-white/[0.06] px-4 py-3">
+                  <p className="font-editorial text-xl font-bold text-[var(--gold-300)]">100% Direct</p>
+                  <p className="text-[11px] text-[var(--plum-100)] mt-0.5">Studio + Bareilly CNC plant</p>
+                </div>
+                <div className="rounded-xl border border-white/12 bg-white/[0.06] px-4 py-3">
+                  <p className="font-editorial text-xl font-bold text-[var(--gold-300)]">UP &amp; UK</p>
+                  <p className="text-[11px] text-[var(--plum-100)] mt-0.5">Single-window turnkey delivery</p>
+                </div>
+              </div>
+
+              {/* Balanced 3×3 Core Disciplines Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                {DESIGN_DISCIPLINES.map((item) => (
+                  <span
+                    key={item}
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.06] px-3 py-2 text-xs font-medium text-[var(--plum-50)]"
+                  >
+                    <Compass className="h-3.5 w-3.5 text-[var(--gold-400)] shrink-0" />
+                    <span className="truncate">{item}</span>
+                  </span>
+                ))}
+              </div>
+
+              <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-4">
+                <ServiceQuoteButton
+                  label="Consult Vivek Gupta & Team"
+                  context="About Us: Design Team Spotlight"
+                  variant="gold"
+                />
+                <p className="text-xs text-[var(--plum-100)] max-w-sm leading-relaxed">
+                  Direct review of your 2D/3D layout, material finishes, elevations &amp; custom furniture scope — no brokers, no call centers.
+                </p>
+              </div>
             </div>
           </div>
         </section>

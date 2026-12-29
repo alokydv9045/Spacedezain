@@ -862,19 +862,14 @@ export const SERVICES: ServiceItem[] = [
         caption: "Detailed Millwork & TV Console 3D Working Model",
       },
       {
-        src: "/images/services/designing-2d-3d/2d-plan-to-3d-living-room.webp",
-        alt: "Living room 2D CAD floor plan transformed into a photorealistic 3D interior design",
-        caption: "Living Room — 2D CAD Plan to 3D Design Transformation",
-      },
-      {
         src: "/images/services/designing-2d-3d/2d-to-3d-modern-living-room.webp",
         alt: "Modern living room side-by-side 2D blueprint layout and 3D interior render",
         caption: "2D Layout to 3D Modern Living Room Visualization",
       },
       {
-        src: "/images/services/designing-2d-3d/2d-plan-to-3d-living-space.webp",
-        alt: "Complete living space 2D architectural plan converted into warm 3D render",
-        caption: "2D Space Plan to Photorealistic 3D Living Space",
+        src: "/images/services/designing-2d-3d/2d-plan-to-3d-villa-courtyard.webp",
+        alt: "Villa 2D architectural floor plan with courtyard pool converted into photorealistic 3D interior visualization",
+        caption: "2D Villa Courtyard Plan to 3D Interior Visualization",
       },
       {
         src: "/images/services/designing-2d-3d/3d-wireframe-to-render-living.webp",

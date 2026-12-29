@@ -23,11 +23,25 @@ export interface ProjectVideoItem {
 
 export const PROJECT_VIDEOS: readonly ProjectVideoItem[] = [
   {
+    id: "walkthrough-05",
+    src: "/video/project-walkthrough-05.mp4",
+    poster: "/video/project-walkthrough-05.jpg",
+    title: "Complete Turnkey Project Walkthrough — Featured Tour",
+    tag: "Featured Tour",
+  },
+  {
     id: "walkthrough-01",
     src: "/video/project-walkthrough-01.mp4",
     poster: "/video/project-walkthrough-01.jpg",
     title: "Completed Site Walkthrough — Full Interior Tour",
     tag: "Site Tour",
+  },
+  {
+    id: "walkthrough-04",
+    src: "/video/project-walkthrough-04.mp4",
+    poster: "/video/project-walkthrough-04.jpg",
+    title: "Turnkey Execution & Handover Reel",
+    tag: "Handover",
   },
   {
     id: "walkthrough-02",
@@ -42,13 +56,6 @@ export const PROJECT_VIDEOS: readonly ProjectVideoItem[] = [
     poster: "/video/project-walkthrough-03.jpg",
     title: "Lighting, Ceiling & Joinery Showcase",
     tag: "Project Clip",
-  },
-  {
-    id: "walkthrough-04",
-    src: "/video/project-walkthrough-04.mp4",
-    poster: "/video/project-walkthrough-04.jpg",
-    title: "Turnkey Execution & Handover Reel",
-    tag: "Handover",
   },
 ];
 

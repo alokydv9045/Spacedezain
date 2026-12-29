@@ -11,6 +11,13 @@ import { FAQS, PROJECTS } from "@/data/site-data";
 import { buildPageMetadata, buildSpeakableSpec } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
+const ProjectVideosSection = dynamic(
+  () => import("@/components/shared/project-videos-section").then((m) => m.ProjectVideosSection),
+  {
+    loading: () => <div className="h-[460px] bg-[var(--bg)]" aria-hidden="true" />,
+  }
+);
+
 const WhyUsAndProcess = dynamic(
   () => import("@/components/home/why-us-and-process").then((m) => m.WhyUsAndProcess),
   {
@@ -108,6 +115,15 @@ export default function HomePage() {
           image: p.image,
         }))}
       />
+      <section className="py-16 sm:py-20 bg-[var(--bg)] border-b border-[var(--border)]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ProjectVideosSection
+            id="home-project-videos"
+            title="Completed Site Walkthrough Videos"
+            subtitle="Real delivered homes and interiors captured on site — tap any video to watch in full view."
+          />
+        </div>
+      </section>
       <WhyUsAndProcess />
       <ConversionSections />
     </>

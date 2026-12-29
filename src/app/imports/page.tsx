@@ -38,7 +38,7 @@ export const metadata = buildPageMetadata({
 });
 
 const IMPORT_STATS = [
-  { value: "56+", label: "Curated Import Models" },
+  { value: "47+", label: "Curated Import Models" },
   { value: "7", label: "Signature Collections" },
   { value: "220–240V", label: "India-Tested Lighting" },
   { value: "100%", label: "Supply to On-Site Install" },
@@ -236,7 +236,7 @@ export default function DirectImportsPage() {
               <div className="max-w-2xl space-y-2">
                 <span className="inline-flex items-center gap-1.5 text-micro text-[var(--gold-700)]">
                   <Layers className="h-3.5 w-3.5" />
-                  7 Imported Collections · 56 Curated Pieces
+                  7 Imported Collections · 47 Curated Pieces
                 </span>
                 <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[var(--text)]">
                   Browse Curated China Import Collections

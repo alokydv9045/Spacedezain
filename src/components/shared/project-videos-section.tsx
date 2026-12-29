@@ -22,11 +22,20 @@ export function ProjectVideosSection({
 
   useEffect(() => {
     if (!activeVideo) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveVideo(null);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [activeVideo]);
 
   return (
@@ -49,45 +58,68 @@ export function ProjectVideosSection({
         </span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {PROJECT_VIDEOS.map((video, idx) => (
-          <motion.button
-            key={video.id}
-            type="button"
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.3, delay: idx * 0.05, ease: ARCH_EASE }}
-            onClick={() => setActiveVideo(video)}
-            className="group text-left overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--plum-300)] hover:shadow-lg transition-all cursor-pointer flex flex-col"
-          >
-            <div className="relative aspect-[9/14] w-full overflow-hidden bg-[var(--plum-900)]">
-              <Image
-                src={video.poster}
-                alt={video.title}
-                fill
-                loading="lazy"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
-              <span className="absolute top-3 left-3 rounded-full bg-[#33071F]/85 border border-white/15 px-2.5 py-1 text-[10px] font-semibold text-[var(--gold-300)]">
-                {video.tag}
-              </span>
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 flex items-center justify-center"
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        {PROJECT_VIDEOS.map((video, idx) => {
+          const isFeatured = idx === 0 && PROJECT_VIDEOS.length === 5;
+          return (
+            <motion.button
+              key={video.id}
+              type="button"
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.3, delay: idx * 0.05, ease: ARCH_EASE }}
+              onClick={() => setActiveVideo(video)}
+              className={`group text-left overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--plum-300)] hover:shadow-lg transition-all cursor-pointer flex flex-col ${
+                isFeatured ? "sm:col-span-2 lg:col-span-2 lg:row-span-2" : ""
+              }`}
+            >
+              <div
+                className={`relative w-full overflow-hidden bg-[var(--plum-900)] ${
+                  isFeatured
+                    ? "h-64 sm:h-72 lg:h-full lg:min-h-[376px]"
+                    : "h-48 sm:h-52 lg:h-[180px]"
+                }`}
               >
-                <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--gold-500)] text-[var(--plum-900)] shadow-xl ring-4 ring-white/25 transition-transform duration-300 group-hover:scale-110">
-                  <Play className="h-6 w-6 fill-current ml-0.5" />
+                <Image
+                  src={video.poster}
+                  alt={video.title}
+                  fill
+                  loading="lazy"
+                  sizes={
+                    isFeatured
+                      ? "(max-width: 1024px) 100vw, 50vw"
+                      : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  }
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                <span className="absolute top-2.5 left-2.5 rounded-full bg-[#33071F]/85 border border-white/15 px-2.5 py-0.5 text-[10px] font-semibold text-[var(--gold-300)]">
+                  {video.tag}
                 </span>
-              </span>
-              <p className="absolute inset-x-0 bottom-0 p-4 text-xs sm:text-sm font-semibold text-white leading-snug">
-                {video.title}
-              </p>
-            </div>
-          </motion.button>
-        ))}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 flex items-center justify-center"
+                >
+                  <span
+                    className={`inline-flex items-center justify-center rounded-full bg-[var(--gold-500)] text-[var(--plum-900)] shadow-lg ring-4 ring-white/25 transition-transform duration-300 group-hover:scale-110 ${
+                      isFeatured ? "h-14 w-14" : "h-11 w-11"
+                    }`}
+                  >
+                    <Play className={`${isFeatured ? "h-6 w-6" : "h-4 w-4"} fill-current ml-0.5`} />
+                  </span>
+                </span>
+                <p
+                  className={`absolute inset-x-0 bottom-0 p-3 font-semibold text-white leading-snug line-clamp-2 ${
+                    isFeatured ? "text-sm sm:text-base p-4" : "text-xs"
+                  }`}
+                >
+                  {video.title}
+                </p>
+              </div>
+            </motion.button>
+          );
+        })}
       </div>
 
       {/* Video Player Lightbox Modal */}
@@ -97,10 +129,11 @@ export function ProjectVideosSection({
             role="dialog"
             aria-modal="true"
             aria-label={activeVideo.title}
+            data-lenis-prevent
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+            className="fixed inset-0 z-[60] bg-black/88 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overscroll-contain touch-none"
             onClick={() => setActiveVideo(null)}
           >
             <motion.div
@@ -108,15 +141,15 @@ export function ProjectVideosSection({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.22, ease: ARCH_EASE }}
-              className="relative w-full max-w-4xl rounded-3xl border border-white/15 bg-[#1b0511] overflow-hidden shadow-2xl"
+              className="relative flex flex-col w-full max-w-[430px] max-h-[86vh] rounded-3xl border border-white/15 bg-[#1b0511] overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-white/10 text-white">
+              <div className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10 text-white">
                 <div className="min-w-0">
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--gold-300)]">
                     {activeVideo.tag}
                   </span>
-                  <h3 className="text-sm sm:text-base font-semibold truncate">
+                  <h3 className="text-sm font-semibold truncate">
                     {activeVideo.title}
                   </h3>
                 </div>
@@ -124,12 +157,12 @@ export function ProjectVideosSection({
                   type="button"
                   aria-label="Close video player"
                   onClick={() => setActiveVideo(null)}
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <div className="bg-black flex items-center justify-center">
+              <div className="flex-1 min-h-0 bg-black flex items-center justify-center overflow-hidden">
                 <video
                   src={activeVideo.src}
                   poster={activeVideo.poster}
@@ -138,7 +171,7 @@ export function ProjectVideosSection({
                   muted
                   playsInline
                   preload="metadata"
-                  className="max-h-[75vh] w-full object-contain"
+                  className="w-full h-full max-h-[calc(86vh-62px)] object-contain"
                 />
               </div>
             </motion.div>
