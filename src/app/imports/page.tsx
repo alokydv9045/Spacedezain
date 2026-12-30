@@ -50,7 +50,7 @@ const IMPORT_PILLARS = [
     eyebrow: "Statement Architectural & Decorative Lights",
     title: "Direct China-Imported Designer Lighting",
     description:
-      "Double-height crystal & alabaster chandeliers, sculptural dining pendants, 48V magnetic tracks, and warm architectural wall sconces—tested for 220–240V India compatibility and rigged cleanly on-site.",
+      "Double-height crystal & alabaster chandeliers, sculptural dining pendants, 48V magnetic tracks, and warm architectural wall sconces, tested for 220–240V India compatibility and rigged cleanly on-site.",
     items: [
       "Double-height foyer chandeliers & staircase cascades",
       "Alabaster, fluted glass & brushed brass dining pendants",
@@ -93,7 +93,7 @@ const importsSchema = {
       areaServed: { "@type": "Country", name: "India" },
       url: `${SITE_CONFIG.url}/imports`,
       description:
-        "Space Dezain directly imports luxury furniture, sculptural beds, marble center tables, French carved salons, designer chandeliers, and crystal decor from China—handling supply through complete on-site installation.",
+        "Space Dezain directly imports luxury furniture, sculptural beds, marble center tables, French carved salons, designer chandeliers, and crystal decor from China, handling supply through complete on-site installation.",
     },
     {
       "@type": "FAQPage",
@@ -130,11 +130,11 @@ export default function DirectImportsPage() {
             </h1>
 
             <p data-aeo-summary className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
-              We directly import premium furniture, sculptural beds, Italian marble center tables, French carved living salons, designer chandeliers, and Castilian crystal decor from China—handling everything from factory sourcing and crate protection to complete on-site installation.
+              We directly import premium furniture, sculptural beds, Italian marble center tables, French carved living salons, designer chandeliers, and Castilian crystal decor from China, handling everything from factory sourcing and crate protection to complete on-site installation.
             </p>
 
             <div className="rounded-2xl border border-[var(--plum-100)] bg-[var(--plum-50)]/75 p-4 text-sm text-[var(--plum-900)] font-medium">
-              Hum China se luxury furniture, designer lights aur decor direct import bhi karte hain—aur supply se lekar complete on-site installation tak sab khud handle karte hain.
+              Hum China se luxury furniture, designer lights aur decor direct import bhi karte hain, aur supply se lekar complete on-site installation tak sab khud handle karte hain.
             </div>
 
             <div className="flex flex-wrap gap-3 pt-1">
@@ -309,7 +309,7 @@ export default function DirectImportsPage() {
                 From China Sourcing to Complete On-Site Installation
               </h2>
               <p className="text-sm text-[var(--plum-100)]">
-                We don&apos;t drop crates at your gate—our electricians, carpenters, and site engineers uncrate, assemble, test, and install every fixture cleanly.
+                We don&apos;t drop crates at your gate, our electricians, carpenters, and site engineers uncrate, assemble, test, and install every fixture cleanly.
               </p>
             </div>
           </Reveal>
@@ -393,7 +393,7 @@ export default function DirectImportsPage() {
                 Planning to import designer lights or luxury furniture for your project?
               </h2>
               <p className="text-sm text-[var(--plum-100)]">
-                Share your floor plan, chandelier ceiling height, or room moodboard—we&apos;ll curate direct-import options from our China catalog collections and manage installation end-to-end.
+                Share your floor plan, chandelier ceiling height, or room moodboard, we&apos;ll curate direct-import options from our China catalog collections and manage installation end-to-end.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">

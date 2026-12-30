@@ -10,7 +10,7 @@ import { SITE_CONFIG } from "@/lib/utils";
 export const metadata = buildPageMetadata({
   title: "All-Kinds Interior & Furniture Manufacturing Plant",
   description:
-    "Explore Space Dezain's in-house plant handling all kinds of custom manufacturing—modular kitchens, wardrobes, sofas, beds, doors, paneling & commercial fixtures across entire Uttar Pradesh and Uttarakhand.",
+    "Explore Space Dezain's in-house plant handling all kinds of custom manufacturing, modular kitchens, wardrobes, sofas, beds, doors, paneling & commercial fixtures across entire Uttar Pradesh and Uttarakhand.",
   path: "/manufacturing",
   keywords: [
     "modular kitchen manufacturing plant",
@@ -51,7 +51,7 @@ export default function ManufacturingFacilityPage() {
               In-House Plant for All Kinds of Custom Interior &amp; Furniture Manufacturing
             </h1>
             <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
-              Space Dezain runs its own manufacturing facility alongside in-house civil engineers and interior designers—handling all kinds of custom manufacturing under one roof: modular kitchens, wardrobes, sofas, hydraulic beds, dining sets, office workstations, wooden &amp; WPC doors, fluted wall paneling, and bespoke commercial fixtures. We deliver and install across {SITE_CONFIG.serviceRadius} straight from our factory with zero middlemen.
+              Space Dezain runs its own manufacturing facility alongside in-house civil engineers and interior designers, handling all kinds of custom manufacturing under one roof: modular kitchens, wardrobes, sofas, hydraulic beds, dining sets, office workstations, wooden &amp; WPC doors, fluted wall paneling, and bespoke commercial fixtures. We deliver and install across {SITE_CONFIG.serviceRadius} straight from our factory with zero middlemen.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <ServiceQuoteButton label="Get Factory-Direct Quote" context="Manufacturing Page: Factory Quote" />
@@ -160,9 +160,9 @@ export default function ManufacturingFacilityPage() {
             <ul className="space-y-2.5 text-sm text-[var(--plum-100)]">
               {[
                 "Inspect BWP 710 plywood, HDHMR density, acrylic/PU finishes & hardware before order lock",
-                "Site civil work runs in parallel with factory joinery—saving weeks on handover schedules",
+                "Site civil work runs in parallel with factory joinery, saving weeks on handover schedules",
                 "Clear factory-direct pricing eliminates third-party dealer & broker commissions",
-                "Also includes direct China import of designer lighting & luxury furniture—from supply to complete on-site installation",
+                "Also includes direct China import of designer lighting & luxury furniture, from supply to complete on-site installation",
               ].map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5">
                   <CheckCircle2 className="h-4 w-4 text-[var(--gold-500)] shrink-0 mt-0.5" />

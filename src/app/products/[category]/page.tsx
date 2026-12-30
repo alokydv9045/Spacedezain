@@ -54,7 +54,7 @@ async function ProductCategoryContent({
   const categoryFaqs = [
     {
       q: `Are ${meta.title} manufactured in-house or sourced directly?`,
-      a: `Space Dezain manufactures modular cabinetry, wardrobes, and custom woodwork in-house at our Bareilly plant while directly importing select designer furniture and architectural lighting from China—with complete on-site installation.`,
+      a: `Space Dezain manufactures modular cabinetry, wardrobes, and custom woodwork in-house at our Bareilly plant while directly importing select designer furniture and architectural lighting from China, with complete on-site installation.`,
     },
     {
       q: `Can sizes, materials, and finishes be customized for my floor plan?`,

@@ -133,7 +133,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "End-to-end plot-to-key execution led by in-house civil engineers, designers, and our own plant.",
     overview:
-      "Complete turnkey interior design and civil construction under a single window—from structural layout, masonry, MEP, and exterior elevations to flooring, ceilings, doors/windows, and factory-built kitchens, wardrobes, and all kinds of furniture.",
+      "Complete turnkey interior design and civil construction under a single window, from structural layout, masonry, MEP, and exterior elevations to flooring, ceilings, doors/windows, and factory-built kitchens, wardrobes, and all kinds of furniture.",
     quickAnswer:
       "Single-window plot-to-key execution combining qualified civil engineers, 2D/3D designers, windows & exterior elevations, and parallel in-house manufacturing (6 – 16 Weeks) across entire Uttar Pradesh & Uttarakhand.",
     image: "/images/exteriors-and-entrances/shyama-shyam-garden-phase-2-entrance-gate-perspective-render.jpeg",
@@ -215,7 +215,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Complete residence interiors spanning living room, dining, bedrooms, ceilings, walls & furnishings.",
     overview:
-      "Cohesive full-home design and execution across apartments, villas, and independent floors—combining bespoke sofas, beds, dining tables, wardrobes, WPC/marble wall paneling, gypsum cove ceilings, SPC/marble flooring, lighting, and custom drapes.",
+      "Cohesive full-home design and execution across apartments, villas, and independent floors, combining bespoke sofas, beds, dining tables, wardrobes, WPC/marble wall paneling, gypsum cove ceilings, SPC/marble flooring, lighting, and custom drapes.",
     quickAnswer:
       "Cohesive whole-home 2D/3D interior design uniting living, dining, foyer, bedrooms, wall paneling, ceilings, and all kinds of factory-built furniture (5 – 10 Weeks) across entire Uttar Pradesh & Uttarakhand.",
     image: "/images/living-and-dining/residence-living-lounge.jpg",
@@ -377,7 +377,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         q: "Can Direct China Import lights or statement furniture be included?",
-        a: "Yes. You can pair in-house manufacturing with China-imported chandeliers, pendants, and luxury center tables or beds—supplied and installed on-site by our team.",
+        a: "Yes. You can pair in-house manufacturing with China-imported chandeliers, pendants, and luxury center tables or beds, supplied and installed on-site by our team.",
       },
     ],
     priceRange: "Factory Direct",
@@ -562,7 +562,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Plant-built L/U/island modular kitchens plus civil, plumbing, electrical, countertops & appliance integration.",
     overview:
-      "Complete modular kitchen design and manufacturing under one roof: automated factory fabrication on calibrated BWP 710 marine plywood and HDHMR cores with acrylic, PU, membrane, laminate & glass-profile shutters—paired with civil alterations, concealed plumbing, chimney ducting, quartz/sintered-stone countertops, and built-in appliance integration.",
+      "Complete modular kitchen design and manufacturing under one roof: automated factory fabrication on calibrated BWP 710 marine plywood and HDHMR cores with acrylic, PU, membrane, laminate & glass-profile shutters, paired with civil alterations, concealed plumbing, chimney ducting, quartz/sintered-stone countertops, and built-in appliance integration.",
     quickAnswer:
       "Complete single-window modular kitchen manufacturing plus civil/MEP prep, chimney ducting, quartz countertops, and soft-close tandem hardware (25 – 35 Days) across entire Uttar Pradesh & Uttarakhand.",
     image: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
@@ -666,7 +666,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "High-craft turnkey fit-outs for hair salons, beauty studios, wellness spas & aesthetic clinics.",
     overview:
-      "Specialized commercial salon and spa interiors balancing serene ambiance with heavy daily wet-zone performance—custom styling stations with brass inlay backlit mirrors, shampoo plumbing prep, terrazzo/waterproof flooring, acoustic ceilings, and crisp CRI 90+ lighting.",
+      "Specialized commercial salon and spa interiors balancing serene ambiance with heavy daily wet-zone performance, custom styling stations with brass inlay backlit mirrors, shampoo plumbing prep, terrazzo/waterproof flooring, acoustic ceilings, and crisp CRI 90+ lighting.",
     quickAnswer:
       "High-craft commercial salon, beauty studio, and spa fit-outs featuring backlit brass styling stations, wet-zone shampoo plumbing, marble/terrazzo floors, and CRI 90+ true-color lighting (4 – 8 Weeks).",
     image: "/images/salon-and-spa/salon-styling-stations.jpg",
@@ -748,9 +748,9 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Corporate offices, custom office furniture, executive cabins, showrooms, retail stores & facades.",
     overview:
-      "Fast-track commercial interior design, custom office furniture manufacturing, and turnkey construction backed by 15 years of industry experience—featuring director desks, modular team workstations, conference tables, lockable pedestals, reception counters, acoustic glass-partition cabins, commercial flooring, and exterior elevations.",
+      "Fast-track commercial interior design, custom office furniture manufacturing, and turnkey construction backed by 15 years of industry experience, featuring director desks, modular team workstations, conference tables, lockable pedestals, reception counters, acoustic glass-partition cabins, commercial flooring, and exterior elevations.",
     quickAnswer:
-      "Fast-track turnkey corporate offices and complete in-house office furniture manufacturing—executive desks, modular workstations, conference tables, storage credenzas, and acoustic cabins (4 – 10 Weeks).",
+      "Fast-track turnkey corporate offices and complete in-house office furniture manufacturing, executive desks, modular workstations, conference tables, storage credenzas, and acoustic cabins (4 – 10 Weeks).",
     image: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
     galleryTitle: "Office Interiors & Custom Office Furniture Gallery",
     galleryImages: [
@@ -830,7 +830,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "2D CAD floor plans, Vastu-aligned layouts, photorealistic 3D interior renders & exterior elevations.",
     overview:
-      "Complete architectural visualization before on-site execution begins. Led by Principal Interior Designer Vivek Gupta, our design studio produces detailed 2D CAD floor plans, working MEP/ceiling drawings, photorealistic 3D interior renders for every room, and modern 3D exterior elevations—ensuring zero guesswork on layout, materials, lighting, or budget across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand.",
+      "Complete architectural visualization before on-site execution begins. Led by Principal Interior Designer Vivek Gupta, our design studio produces detailed 2D CAD floor plans, working MEP/ceiling drawings, photorealistic 3D interior renders for every room, and modern 3D exterior elevations, ensuring zero guesswork on layout, materials, lighting, or budget across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand.",
     quickAnswer:
       "Space Dezain delivers 2D CAD floor plans, Vastu-aligned space planning, photorealistic 3D interior renders, exterior elevations, and full working drawings (electrical, plumbing, false ceiling & furniture) in 7 – 15 days across UP & Uttarakhand.",
     image: "/images/services/designing-2d-3d/3d-living-render-studio.jpg",
@@ -926,7 +926,7 @@ export const SERVICES: ServiceItem[] = [
     overview:
       "Integrated ceiling and flooring execution coordinated by our in-house civil engineers and lighting designers. We deliver crack-free moisture-resistant gypsum and POP cove ceilings, wooden slat baffles, translucent stretch ceilings, and plaster-in 48V magnetic tracks paired with mirror-polished Italian marble, waterproof SPC herringbone planks, seamless terrazzo, and engineered oak flooring across Uttar Pradesh and Uttarakhand.",
     quickAnswer:
-      "Turnkey false ceiling and flooring services—moisture-resistant gypsum/POP cove ceilings, wooden slat baffles, stretch ceilings, 48V magnetic tracks, Italian marble, SPC waterproof planks, terrazzo, and engineered hardwood (10 – 25 Days).",
+      "Turnkey false ceiling and flooring services, moisture-resistant gypsum/POP cove ceilings, wooden slat baffles, stretch ceilings, 48V magnetic tracks, Italian marble, SPC waterproof planks, terrazzo, and engineered hardwood (10 – 25 Days).",
     image: "/images/services/ceiling-and-flooring/gypsum-cove-living-ceiling.jpg",
     galleryTitle: "False Ceiling & Flooring Execution Gallery",
     galleryImages: [
@@ -1003,9 +1003,9 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Complete township & colony infrastructure: drainage, STP plant, road work, solar systems, parks & temple.",
     overview:
-      "Full-scale residential colony, gated township, and civil infrastructure development led by Space Dezain's qualified in-house civil engineers across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand. We execute every layer of modern colony development under one accountable contract—from underground drainage systems, STP plants, and RCC/bituminous road work to solar street lighting, landscaped parks, community temples, entrance gates, and boundary walls.",
+      "Full-scale residential colony, gated township, and civil infrastructure development led by Space Dezain's qualified in-house civil engineers across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand. We execute every layer of modern colony development under one accountable contract, from underground drainage systems, STP plants, and RCC/bituminous road work to solar street lighting, landscaped parks, community temples, entrance gates, and boundary walls.",
     quickAnswer:
-      "Space Dezain provides end-to-end residential colony & township development across UP & Uttarakhand—covering underground drainage systems, STP plants, RCC road work, solar lighting systems, landscaped parks, temple construction, and complete civil infrastructure.",
+      "Space Dezain provides end-to-end residential colony & township development across UP & Uttarakhand, covering underground drainage systems, STP plants, RCC road work, solar lighting systems, landscaped parks, temple construction, and complete civil infrastructure.",
     image: "/images/services/colony-development/colony-stp-plant-utility.jpg",
     galleryTitle: "Colony & Township Infrastructure Development Gallery",
     galleryImages: [
@@ -1125,9 +1125,9 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Sound-isolated private home cinemas, stepped recliner decks, 4K projection & Dolby Atmos acoustics.",
     overview:
-      "Turnkey private home cinema and media room interiors engineered by Space Dezain across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand. From rockwool acoustic isolation and stepped wooden/steel seating platforms to concealed 4K laser projection & Dolby Atmos conduits, acoustic carpet flooring, starlight/cove ceilings, and imported motorized recliners—everything is executed under one window.",
+      "Turnkey private home cinema and media room interiors engineered by Space Dezain across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand. From rockwool acoustic isolation and stepped wooden/steel seating platforms to concealed 4K laser projection & Dolby Atmos conduits, acoustic carpet flooring, starlight/cove ceilings, and imported motorized recliners, everything is executed under one window.",
     quickAnswer:
-      "Space Dezain builds turnkey private home theater interiors across UP & Uttarakhand—featuring acoustic wall isolation, tiered recliner platforms, concealed 4K/Atmos AV wiring, ambient step lighting, and imported cinema seating (3 – 5 Weeks).",
+      "Space Dezain builds turnkey private home theater interiors across UP & Uttarakhand, featuring acoustic wall isolation, tiered recliner platforms, concealed 4K/Atmos AV wiring, ambient step lighting, and imported cinema seating (3 – 5 Weeks).",
     image:
       "/images/home-theaters/home-theater-tier-recliners-brass-inlay-acoustic-paneling.jpeg",
     galleryTitle: "Private Home Theater Execution Gallery",
@@ -1204,9 +1204,9 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Fabric, Leather, Velvet, 3D PU, Charcoal, PS, Metal Finish, Fluted WPC/PVC, Interior & Exterior Louvers, Wood Veneer, PU Molding & UV Marble.",
     overview:
-      "Architectural and luxury wall paneling supply and dry-fix installation by Space Dezain across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand. Explore all 13 wall paneling & louver systems under one roof—Textured Fabric Panels, Leatherette Quilted Panels, Velvet Acoustic Panels, 3D Sculpted PU Panels, Charcoal Acoustic Louvers, PS (Polystyrene) Panels, Metal-Finish Panels, PVC/WPC Fluted Panels, Interior Louver Panels, Exterior Facade Louvers, Natural Wood Veneer & Timber Wall Panels, Classic PU Molding (Boiserie), and High-Gloss UV Marble & Book-Matched Backlit Onyx.",
+      "Architectural and luxury wall paneling supply and dry-fix installation by Space Dezain across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand. Explore all 13 wall paneling & louver systems under one roof, Textured Fabric Panels, Leatherette Quilted Panels, Velvet Acoustic Panels, 3D Sculpted PU Panels, Charcoal Acoustic Louvers, PS (Polystyrene) Panels, Metal-Finish Panels, PVC/WPC Fluted Panels, Interior Louver Panels, Exterior Facade Louvers, Natural Wood Veneer & Timber Wall Panels, Classic PU Molding (Boiserie), and High-Gloss UV Marble & Book-Matched Backlit Onyx.",
     quickAnswer:
-      "Space Dezain supplies and installs all 13 wall paneling & louver systems across UP & Uttarakhand—Fabric, Leather, Velvet Acoustic, 3D PU, Charcoal, PS, Metal-Finish, Fluted WPC/PVC, Interior & Exterior Louvers, Wood Veneer, PU Molding (Boiserie), and UV Marble & Backlit Onyx (5 – 15 Days).",
+      "Space Dezain supplies and installs all 13 wall paneling & louver systems across UP & Uttarakhand, Fabric, Leather, Velvet Acoustic, 3D PU, Charcoal, PS, Metal-Finish, Fluted WPC/PVC, Interior & Exterior Louvers, Wood Veneer, PU Molding (Boiserie), and UV Marble & Backlit Onyx (5 – 15 Days).",
     image: "/images/catalog/wall-paneling/acoustic-veneer-panel.jpg",
     galleryTitle: "All 13 Wall Paneling & Louver Systems (68 Designs)",
     galleryImages: [
@@ -1437,7 +1437,7 @@ export const SERVICES: ServiceItem[] = [
     faqs: [
       {
         q: "Which wall paneling materials are waterproof and termite-proof for Indian homes?",
-        a: "WPC fluted panels, PVC fluted louvers, PS (polystyrene) panels, charcoal louvers, UV marble sheets, exterior WPC louvers, and high-density 3D PU panels are 100% waterproof, damp-resistant, and termite-proof—ideal for TV walls, lobbies, balconies, and damp-prone walls.",
+        a: "WPC fluted panels, PVC fluted louvers, PS (polystyrene) panels, charcoal louvers, UV marble sheets, exterior WPC louvers, and high-density 3D PU panels are 100% waterproof, damp-resistant, and termite-proof, ideal for TV walls, lobbies, balconies, and damp-prone walls.",
       },
       {
         q: "Where should Fabric, Leather, and Velvet panels be used vs Charcoal, Metal, or Exterior Louvers?",
@@ -1500,7 +1500,7 @@ export const WARRANTY_GUARANTEES = [
     title: "Material Authenticity Guarantee",
     badge: "Zero Substitution",
     description:
-      "100% genuine calibrated boards, WPC panels, quartz and marble slabs, plus tested 220–240V India-compatible lighting drivers—never hidden downgrades.",
+      "100% genuine calibrated boards, WPC panels, quartz and marble slabs, plus tested 220–240V India-compatible lighting drivers, never hidden downgrades.",
   },
   {
     title: "Timeline & Single-Window Commitment",
@@ -1549,7 +1549,7 @@ export const MANUFACTURING_CAPABILITIES = [
     code: "04",
     title: "Pre-Dispatch Dry Fit & Hardware Check",
     description:
-      "Tandem boxes, soft-close sliding channels, concealed hinges, and tall larder units are checked before dispatch—so site installation stays fast and clean.",
+      "Tandem boxes, soft-close sliding channels, concealed hinges, and tall larder units are checked before dispatch, so site installation stays fast and clean.",
     spec: "Zero middleman markups · Direct plant supply",
   },
 ] as const;
@@ -1629,7 +1629,7 @@ export const PROJECTS: ProjectItem[] = [
     materials: ["Book-Matched Marble", "BWP 710 Plywood", "Natural Wood Veneer", "Magnetic Track Lights"],
     testimonial: {
       quote:
-        "We were honestly worried about coordinating civil work, false ceiling, and furniture separately. Vivek ji's team handled everything under one roof—the marble TV wall and fluted paneling turned out cleaner than our 3D renders, and handover happened right on the promised date.",
+        "We were honestly worried about coordinating civil work, false ceiling, and furniture separately. Vivek ji's team handled everything under one roof, the marble TV wall and fluted paneling turned out cleaner than our 3D renders, and handover happened right on the promised date.",
       author: "Rajesh Agarwal",
       role: "4 BHK Turnkey Home · Rudrapur",
     },
@@ -1785,7 +1785,7 @@ export const PROJECTS: ProjectItem[] = [
     materials: ["Brushed Brass Inlays", "Terrazzo Flooring", "CRI 90+ LED Profiles", "PU Consoles"],
     testimonial: {
       quote:
-        "Launching a salon means strict opening deadlines. Space Dezain handled concealed wash-station plumbing, mirror lighting, reception desk, and flooring together—our studio opened on time and clients genuinely compliment the ambience.",
+        "Launching a salon means strict opening deadlines. Space Dezain handled concealed wash-station plumbing, mirror lighting, reception desk, and flooring together, our studio opened on time and clients genuinely compliment the ambience.",
       author: "Ritu Saxena",
       role: "Salon Studio Owner · Kashipur",
     },
@@ -1993,7 +1993,7 @@ export const PROJECTS: ProjectItem[] = [
     materials: ["Acoustic Velvet Panels", "Brushed Brass Inlay", "Motorized Recliners", "Acoustic Carpet"],
     testimonial: {
       quote:
-        "We always wanted a proper family cinema room at home. Space Dezain managed the stepped platform, acoustic velvet paneling, sound isolation, and imported motorized recliners smoothly—movie nights genuinely feel like a private theatre.",
+        "We always wanted a proper family cinema room at home. Space Dezain managed the stepped platform, acoustic velvet paneling, sound isolation, and imported motorized recliners smoothly, movie nights genuinely feel like a private theatre.",
       author: "Vikram Chauhan",
       role: "Private Home Theater · Dehradun",
     },
@@ -2097,7 +2097,7 @@ export const PROJECTS: ProjectItem[] = [
     materials: ["Toughened Glass Railing", "Exterior Stone Cladding", "Vertical Facade Fins", "Weatherproof Texture"],
     testimonial: {
       quote:
-        "Giving both our villa exterior elevation and full interior furniture to one team was the best decision we made. The front facade, glass railings, windows, and interiors feel completely connected—and everything finished right on time.",
+        "Giving both our villa exterior elevation and full interior furniture to one team was the best decision we made. The front facade, glass railings, windows, and interiors feel completely connected, and everything finished right on time.",
       author: "Manish Rawat",
       role: "Independent Villa · Nainital Road",
     },
@@ -2166,7 +2166,7 @@ export const DIRECT_IMPORT_WORKFLOW = [
     step: "02",
     title: "Direct China Sourcing",
     description:
-      "Procured directly from vetted partner manufacturers in China—bypassing retail showroom markups and distributor commissions.",
+      "Procured directly from vetted partner manufacturers in China, bypassing retail showroom markups and distributor commissions.",
   },
   {
     step: "03",
@@ -2189,7 +2189,7 @@ export const IMPORT_FAQS = [
   },
   {
     q: "Does Space Dezain handle shipping, customs, and complete on-site installation?",
-    a: "Yes. From China factory sourcing and protective export crating to safe delivery, ceiling reinforcement, electrical driver hookups, and furniture assembly on-site—our team handles everything end-to-end.",
+    a: "Yes. From China factory sourcing and protective export crating to safe delivery, ceiling reinforcement, electrical driver hookups, and furniture assembly on-site, our team handles everything end-to-end.",
   },
   {
     q: "Are China-imported lights compatible with Indian 220–240V power?",
@@ -2204,23 +2204,23 @@ export const IMPORT_FAQS = [
 export const FAQS = [
   {
     q: "What is Space Dezain (spacedezain.com)?",
-    a: "Space Dezain (www.spacedezain.com) is a single-window turnkey interior design, civil construction, and all-kinds custom manufacturing firm headquartered in Rudrapur, Uttarakhand—serving entire Uttar Pradesh and Uttarakhand. Led by Interior Designer Vivek Gupta with 15 years of experience, Space Dezain operates its own manufacturing plant in Bareilly and directly imports designer lighting and luxury furniture from China with complete on-site installation.",
+    a: "Space Dezain (www.spacedezain.com) is a single-window turnkey interior design, civil construction, and all-kinds custom manufacturing firm headquartered in Rudrapur, Uttarakhand, serving entire Uttar Pradesh and Uttarakhand. Led by Interior Designer Vivek Gupta with 15 years of experience, Space Dezain operates its own manufacturing plant in Bareilly and directly imports designer lighting and luxury furniture from China with complete on-site installation.",
   },
   {
     q: "What makes Space Dezain different from typical interior designers or contractors?",
-    a: "We are a complete turnkey interior design and construction firm with 15 years of industry experience, our own in-house civil engineers and designers, and our own manufacturing plant for modular kitchens, wardrobes, and custom furniture. Everything runs through a single-window system directly from our factory—eliminating middlemen and vendor commissions.",
+    a: "We are a complete turnkey interior design and construction firm with 15 years of industry experience, our own in-house civil engineers and designers, and our own manufacturing plant for modular kitchens, wardrobes, and custom furniture. Everything runs through a single-window system directly from our factory, eliminating middlemen and vendor commissions.",
   },
   {
     q: "Which cities and areas does Space Dezain serve?",
-    a: "We serve the entire states of Uttar Pradesh and Uttarakhand—including Rudrapur, Haldwani, Nainital, Kashipur, Pantnagar, Dehradun, Haridwar, Bareilly, Moradabad, Rampur, Lucknow, and Noida. We also supply and install curated Direct China Import packages pan-India.",
+    a: "We serve the entire states of Uttar Pradesh and Uttarakhand, including Rudrapur, Haldwani, Nainital, Kashipur, Pantnagar, Dehradun, Haridwar, Bareilly, Moradabad, Rampur, Lucknow, and Noida. We also supply and install curated Direct China Import packages pan-India.",
   },
   {
     q: "How can we inspect materials or finalize our project scope?",
-    a: "Share your plot size or floor plan and book a free consultation or site visit with our team at Bhoorarani road, opp Shyam Shyam phase 1, Rudrapur—we bring calibrated BWP plywood, HDHMR, WPC, acrylic/PU, and hardware sample kits directly to your consultation.",
+    a: "Share your plot size or floor plan and book a free consultation or site visit with our team at Bhoorarani road, opp Shyam Shyam phase 1, Rudrapur, we bring calibrated BWP plywood, HDHMR, WPC, acrylic/PU, and hardware sample kits directly to your consultation.",
   },
   {
     q: "Do you handle both civil construction / exterior elevations and interiors?",
-    a: "Yes. Our qualified civil engineers and designers handle complete turnkey scopes—from civil layout, exterior elevations, doors and uPVC/aluminium windows, false ceilings, and flooring to custom furniture, lighting, and soft furnishings.",
+    a: "Yes. Our qualified civil engineers and designers handle complete turnkey scopes, from civil layout, exterior elevations, doors and uPVC/aluminium windows, false ceilings, and flooring to custom furniture, lighting, and soft furnishings.",
   },
   {
     q: "What product categories and finishes can we select from Space Dezain?",
@@ -2236,7 +2236,7 @@ export const FAQS = [
   },
   {
     q: "How does your direct manufacturer pricing keep project budgets predictable?",
-    a: "Because Space Dezain operates its own plant for modular kitchens, wardrobes, and custom furniture alongside direct sourcing across thousands of materials, you avoid multiple vendor commissions and middleman markups—with clear scope specifications locked before production begins.",
+    a: "Because Space Dezain operates its own plant for modular kitchens, wardrobes, and custom furniture alongside direct sourcing across thousands of materials, you avoid multiple vendor commissions and middleman markups, with clear scope specifications locked before production begins.",
   },
   {
     q: "What Guarantee and Warranty does Space Dezain provide on interiors and manufacturing?",
@@ -2244,7 +2244,7 @@ export const FAQS = [
   },
   {
     q: "Do you handle colony development works like drainage, STP plant, roads, solar, parks, and temples?",
-    a: "Yes. Our in-house civil engineering team executes complete residential colony and township development across entire Uttar Pradesh and Uttarakhand—including underground drainage systems, STP plants, RCC/bituminous road work, solar street lighting, landscaped parks, temple construction, entrance gates, and boundary walls.",
+    a: "Yes. Our in-house civil engineering team executes complete residential colony and township development across entire Uttar Pradesh and Uttarakhand, including underground drainage systems, STP plants, RCC/bituminous road work, solar street lighting, landscaped parks, temple construction, entrance gates, and boundary walls.",
   },
   ...IMPORT_FAQS,
 ] as const;
@@ -2265,7 +2265,7 @@ export const UI_COPY = {
   heroBadge: "15 Years Experience · In-House Plant · Single-Window Turnkey",
   heroTitle: "We shape what you imagine",
   heroSubtitle:
-    "Turnkey interior design, civil construction, and all-kinds custom manufacturing across entire Uttar Pradesh & Uttarakhand—backed by 15 years of experience and in-house engineers.",
+    "Turnkey interior design, civil construction, and all-kinds custom manufacturing across entire Uttar Pradesh & Uttarakhand, backed by 15 years of experience and in-house engineers.",
 } as const;
 
 export interface CorporateClient {

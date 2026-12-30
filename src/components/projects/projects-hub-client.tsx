@@ -34,7 +34,7 @@ export function ProjectsHubClient() {
             Projects We&apos;ve Designed, Built &amp; Delivered
           </h1>
           <p className="text-base text-[var(--text-muted)]">
-            Browse real homes, modular kitchens, offices, and commercial spaces we have already completed and handed over across Rudrapur, Bareilly, and UP &amp; Uttarakhand—filter by category or style to inspect materials and delivery timelines.
+            Browse real homes, modular kitchens, offices, and commercial spaces we have already completed and handed over across Rudrapur, Bareilly, and UP &amp; Uttarakhand, filter by category or style to inspect materials and delivery timelines.
           </p>
         </div>
       </Reveal>

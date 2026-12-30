@@ -198,7 +198,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       "Island kitchens",
     ],
     description:
-      "Precision-planned kitchen layouts engineered around the cooking work triangle—straight, L-shaped, U-shaped, parallel galley, and statement island kitchens.",
+      "Precision-planned kitchen layouts engineered around the cooking work triangle, straight, L-shaped, U-shaped, parallel galley, and statement island kitchens.",
     factoryHighlight: "Manufactured in our in-house automated plant",
     image: "/images/kitchens/kitchen-greige-led.png",
     rooms: ["Kitchen", "Dining"],
@@ -525,7 +525,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       "Cushion covers",
     ],
     description:
-      "Tailored window treatments—roller and zebra blinds, double-layer sheer + blackout drapes, motorized curtain tracks, hand-tufted rugs, and coordinated cushions.",
+      "Tailored window treatments, roller and zebra blinds, double-layer sheer + blackout drapes, motorized curtain tracks, hand-tufted rugs, and coordinated cushions.",
     factoryHighlight: "Exact window-drop measurement & complete hardware installation",
     image: "/images/bedrooms/bedroom-upholstered-headboard-bird-pendants.jpeg",
     rooms: ["Living Room", "Master Bedroom", "Kids' Room", "Dining", "Office", "Balcony"],
@@ -588,7 +588,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       "Office & café stool series",
     ],
     description:
-      "Complete commercial seating range—ergonomic director & mesh task chairs, visitor seating, official sofa sets, multi-seater reception benches, and café stools.",
+      "Complete commercial seating range, ergonomic director & mesh task chairs, visitor seating, official sofa sets, multi-seater reception benches, and café stools.",
     factoryHighlight: "Heavy-duty commercial frames & ergonomic lumbar support",
     image: "/images/new images/02_executive_chairs/REL-011.jpg",
     rooms: ["Office"],
@@ -648,7 +648,7 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     h1: "Custom Factory-Direct Home & Office Furniture",
     eyebrow: "In-House Upholstery & CNC Joinery",
     intro:
-      "Manufactured in our own plant to exact room dimensions—L-shaped and 3-seater sofas, hydraulic double beds, 4/6/8-seater dining sets, TV consoles, crockery units, and executive office desks without showroom markups.",
+      "Manufactured in our own plant to exact room dimensions, L-shaped and 3-seater sofas, hydraulic double beds, 4/6/8-seater dining sets, TV consoles, crockery units, and executive office desks without showroom markups.",
     heroImage: "/images/living-and-dining/02-dining-under-stair-storage-view.jpeg",
     subcategories: [
       "Living room furniture",
@@ -675,7 +675,7 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     h1: "Plant-Manufactured Modular Kitchens & Wardrobes",
     eyebrow: "Automated CNC & Dust-Free PU Finish",
     intro:
-      "Straight, L-shaped, U-shaped, parallel, and island kitchens paired with acrylic, PU, membrane, laminate, or glass-profile shutters—plus custom hinged, sliding, and walk-in wardrobes built to fit your room.",
+      "Straight, L-shaped, U-shaped, parallel, and island kitchens paired with acrylic, PU, membrane, laminate, or glass-profile shutters, plus custom hinged, sliding, and walk-in wardrobes built to fit your room.",
     heroImage: "/images/kitchens/straight-kitchen-fluted-wood-elevation.jpeg",
     subcategories: [
       "L-shaped, U-shaped, island kitchens",
@@ -868,7 +868,7 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     h1: "Commercial Office Tables, Chairs, Partitions & Seating",
     eyebrow: "Factory-Direct Corporate Fit-Outs",
     intro:
-      "Complete commercial office furniture supplied and installed for corporate offices, showrooms, clinics, and institutions—covering office tables, conference & meeting tables, acoustic partitions, director/visitor/workstation/mesh chairs, official sofa sets, reception tables, benches, and stool series.",
+      "Complete commercial office furniture supplied and installed for corporate offices, showrooms, clinics, and institutions, covering office tables, conference & meeting tables, acoustic partitions, director/visitor/workstation/mesh chairs, official sofa sets, reception tables, benches, and stool series.",
     heroImage: "/images/catalog/office-furniture/conference-table.jpg",
     subcategories: [
       "Office & conference tables",
@@ -1408,7 +1408,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     availability: "Ready Stock",
     variants: ["Fingerprint + PIN + RFID", "Video Smart Lock", "Bedroom Mortise"],
     productSummary:
-      "Zinc-alloy biometric digital door lock with fingerprint, PIN, RFID card, and mechanical key override—compatible with 35–65mm wood and WPC doors.",
+      "Zinc-alloy biometric digital door lock with fingerprint, PIN, RFID card, and mechanical key override, compatible with 35–65mm wood and WPC doors.",
     image: "/images/catalog/smart-lock.jpg",
     gallery: [
       "/images/catalog/smart-lock.jpg",
@@ -1606,7 +1606,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     groupId: "dw-doors",
     variants: ["Single Swing", "Double Leaf", "Sliding Track", "With Sidelights"],
     productSummary:
-      "Architectural slim-profile matte-black welded steel metal doors paired with translucent fluted tempered glass—bringing natural daylight and crisp modern separation between living, dining, kitchen, and study spaces.",
+      "Architectural slim-profile matte-black welded steel metal doors paired with translucent fluted tempered glass, bringing natural daylight and crisp modern separation between living, dining, kitchen, and study spaces.",
     image: "/images/catalog/doors-windows/steel-fluted-glass-metal-door.webp",
     gallery: ["/images/catalog/doors-windows/steel-fluted-glass-metal-door.webp"],
     highlights: ["Ultra-slim powder-coated steel muntin grid", "8 mm–10 mm tempered fluted privacy glass", "Soft-close hinges or top-hung sliding tracks"],
@@ -1869,7 +1869,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     groupId: "wall-luxury",
     variants: ["Vertical Channel", "Geometric Quilt", "Custom Palette"],
     productSummary:
-      "Plush upholstered velvet wall paneling crafted over acoustic foam backing—bringing cinema-grade sound dampening and warm suite comfort to bedrooms and media rooms.",
+      "Plush upholstered velvet wall paneling crafted over acoustic foam backing, bringing cinema-grade sound dampening and warm suite comfort to bedrooms and media rooms.",
     image: "/images/new images/09_Velvet-Panels/velvet-panels-01.jpg",
     gallery: [
       "/images/new images/09_Velvet-Panels/velvet-panels-01.jpg",
@@ -2055,7 +2055,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     groupId: "floor-counters",
     variants: ["20mm Quartz", "Sintered Stone Slab", "45° Waterfall Edge"],
     productSummary:
-      "Zero-porosity engineered quartz and sintered stone countertop slabs resistant to turmeric, oil stains, and heat—CNC cut for sinks and hobs.",
+      "Zero-porosity engineered quartz and sintered stone countertop slabs resistant to turmeric, oil stains, and heat, CNC cut for sinks and hobs.",
     image: "/images/catalog/flooring/quartz-countertop.jpg",
     gallery: [
       "/images/catalog/flooring/quartz-countertop.jpg",
@@ -2435,7 +2435,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     availability: "Ready Stock",
     variants: ["Warm Teak Soffit", "Walnut Groove", "Charcoal Slate", "With Linear LED"],
     productSummary:
-      "Interlocking weatherproof WPC soffit ceiling panels engineered for balcony ceilings, entrance porch overhangs, terrace eaves, and covered corridors—delivering a seamless warm-wood ceiling with zero termite or dampness issues.",
+      "Interlocking weatherproof WPC soffit ceiling panels engineered for balcony ceilings, entrance porch overhangs, terrace eaves, and covered corridors, delivering a seamless warm-wood ceiling with zero termite or dampness issues.",
     image: "/images/wall-paneling/exterior-louvers/exterior-louvers-06.jpg",
     gallery: [
       "/images/wall-paneling/exterior-louvers/exterior-louvers-06.jpg",
@@ -2460,9 +2460,11 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     variants: ["5 ft Manager Desk", "6 ft Executive", "8 ft Director L-Table"],
     productSummary:
       "Heavy-duty executive and modular office tables engineered with scratch-resistant laminate/veneer tops, side credenza returns, and concealed IT cable grommets.",
-    image: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
+    image: "/images/catalog/office-furniture/ceo-executive-table-walnut-marble.webp",
     gallery: [
-      "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
+      "/images/catalog/office-furniture/ceo-executive-table-walnut-marble.webp",
+      "/images/catalog/office-furniture/md-executive-desk-ivory-marble.webp",
+      "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_05.jpg",
       "/images/catalog/office-furniture/office-table-04.jpg",
     ],
     highlights: ["Integrated flip-top power & LAN raceway", "Side return storage & lockable drawer", "Durable commercial matte laminate/veneer"],
@@ -2704,9 +2706,8 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     variants: ["4-Seater Round", "4-Seater Rectangular", "6-Seater Discussion"],
     productSummary:
       "Versatile 4- to 6-seater meeting and discussion tables built for quick team huddles, client consultation pods, and breakout collaboration rooms.",
-    image: "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_05.jpg",
+    image: "/images/catalog/office-furniture/meeting-table-03.jpg",
     gallery: [
-      "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_05.jpg",
       "/images/catalog/office-furniture/meeting-table-03.jpg",
       "/images/catalog/office-furniture/meeting-table-04.jpg",
       "/images/catalog/office-furniture/meeting-table-05.jpg",
@@ -2799,7 +2800,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     groupId: "office-partitions",
     variants: ["Floor-to-Ceiling Slat", "Half-Height Louver", "Reception Screen"],
     productSummary:
-      "Architectural slatted walnut louver partition anchored by slim black rails—zoning reception lobbies and meeting pods while keeping airflow open.",
+      "Architectural slatted walnut louver partition anchored by slim black rails, zoning reception lobbies and meeting pods while keeping airflow open.",
     image: "/images/catalog/office-furniture/office-partition-05.jpg",
     gallery: ["/images/catalog/office-furniture/office-partition-05.jpg"],
     highlights: ["Warm walnut vertical louver rhythm", "Slim ceiling-to-floor steel anchor rails", "Ideal for reception & meeting zones"],

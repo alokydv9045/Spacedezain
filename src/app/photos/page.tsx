@@ -56,7 +56,7 @@ export default function PhotosPage() {
               Photo Gallery
             </h1>
             <p className="text-sm sm:text-base text-[var(--text-muted)]">
-              Browse completed modular kitchens, wardrobes, master suites, private home theaters, false ceilings, foyers, exteriors, and commercial offices—organized by category.
+              Browse completed modular kitchens, wardrobes, master suites, private home theaters, false ceilings, foyers, exteriors, and commercial offices, organized by category.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

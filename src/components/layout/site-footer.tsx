@@ -99,7 +99,7 @@ export function SiteFooter() {
             <BrandLogo tone="light" />
             <p className="text-xs sm:text-sm text-[var(--plum-100)] leading-relaxed">
               <strong className="text-[var(--gold-300)] font-semibold">We shape what you imagine.</strong>{" "}
-              Turnkey interior design and construction with 15 years of experience, in-house civil engineers and manufacturing plant—plus direct China imports of designer lighting and luxury furniture with complete on-site installation.
+              Turnkey interior design and construction with 15 years of experience, in-house civil engineers and manufacturing plant, plus direct China imports of designer lighting and luxury furniture with complete on-site installation.
             </p>
             <div className="space-y-2.5 pt-1 text-xs text-[var(--plum-100)]">
               <p className="flex items-start gap-2.5">

@@ -132,7 +132,7 @@ const localBusinessSchema = {
         "Space Dezain Turnkey Interiors",
       ],
       disambiguatingDescription:
-        "Space Dezain (www.spacedezain.com) is an independent turnkey interior design, civil construction, and all-kinds custom furniture manufacturing firm headquartered in Rudrapur, Uttarakhand, India—serving the entire states of Uttar Pradesh and Uttarakhand, with its in-house manufacturing plant in Bareilly, led by Interior Designer Vivek Gupta.",
+        "Space Dezain (www.spacedezain.com) is an independent turnkey interior design, civil construction, and all-kinds custom furniture manufacturing firm headquartered in Rudrapur, Uttarakhand, India, serving the entire states of Uttar Pradesh and Uttarakhand, with its in-house manufacturing plant in Bareilly, led by Interior Designer Vivek Gupta.",
       foundingDate: "2011",
       url: SITE_CONFIG.url,
       founder: {

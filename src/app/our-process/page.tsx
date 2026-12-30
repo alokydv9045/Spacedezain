@@ -54,7 +54,7 @@ export default function OurProcessPage() {
             In-House Plant + Civil Engineering in 6 Steps
           </h1>
           <p data-aeo-summary className="text-base text-[var(--text-muted)]">
-            Because we are direct manufacturers offering a single-window system, everything is handled under one roof—removing middlemen, saving time, and keeping your budget easy to manage.
+            Because we are direct manufacturers offering a single-window system, everything is handled under one roof, removing middlemen, saving time, and keeping your budget easy to manage.
           </p>
         </div>
 
@@ -105,7 +105,7 @@ export default function OurProcessPage() {
                 All-Kinds In-House Manufacturing Under One Roof
               </h2>
               <p className="text-sm text-[var(--plum-100)] mt-1">
-                Modular kitchen shutters, wardrobes, custom furniture joinery, and thousands of interior materials—delivered straight from our factory across Uttar Pradesh &amp; Uttarakhand.
+                Modular kitchen shutters, wardrobes, custom furniture joinery, and thousands of interior materials, delivered straight from our factory across Uttar Pradesh &amp; Uttarakhand.
               </p>
             </div>
           </div>

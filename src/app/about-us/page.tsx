@@ -31,7 +31,7 @@ const ENGINEERING_AND_PLANT = [
     icon: Factory,
     role: "Direct Manufacturing",
     title: "In-House Manufacturing Plant",
-    bio: "We manufacture modular kitchens, wardrobes, and all kinds of furniture under our own roof—removing middlemen and vendor commissions so every project is properly completed on time.",
+    bio: "We manufacture modular kitchens, wardrobes, and all kinds of furniture under our own roof, removing middlemen and vendor commissions so every project is properly completed on time.",
   },
 ];
 
@@ -87,10 +87,10 @@ export default function AboutUsPage() {
               We shape what you imagine
             </h1>
             <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
-              Space Dezain is a turnkey interior design and construction firm backed by 15 years of industry experience and a dedicated in-house team of qualified civil engineers and experienced designers—serving entire Uttar Pradesh and Uttarakhand. From structural layouts and exterior elevations to wall paneling, false ceilings, flooring, and custom joinery, every stage runs smoothly under one roof.
+              Space Dezain is a turnkey interior design and construction firm backed by 15 years of industry experience and a dedicated in-house team of qualified civil engineers and experienced designers, serving entire Uttar Pradesh and Uttarakhand. From structural layouts and exterior elevations to wall paneling, false ceilings, flooring, and custom joinery, every stage runs smoothly under one roof.
             </p>
             <p className="text-base text-[var(--text-muted)] leading-relaxed">
-              Alongside deep knowledge of thousands of interior materials, we operate our own Bareilly manufacturing plant for all kinds of custom manufacturing—modular kitchens, wardrobes, sofas, beds, doors, and commercial fixtures—backed by written Guarantee &amp; Warranty coverage on factory carcasses, branded hardware, genuine materials, and on-site workmanship. We also directly import premium furniture and designer lighting from China, handling everything from supply to complete on-site installation across all of Uttar Pradesh and Uttarakhand.
+              Alongside deep knowledge of thousands of interior materials, we operate our own Bareilly manufacturing plant for all kinds of custom manufacturing, modular kitchens, wardrobes, sofas, beds, doors, and commercial fixtures, backed by written Guarantee &amp; Warranty coverage on factory carcasses, branded hardware, genuine materials, and on-site workmanship. We also directly import premium furniture and designer lighting from China, handling everything from supply to complete on-site installation across all of Uttar Pradesh and Uttarakhand.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
@@ -205,13 +205,13 @@ export default function AboutUsPage() {
                   Vivek Gupta &amp; Design Team
                 </h2>
                 <p className="text-sm sm:text-base text-[var(--plum-100)] leading-relaxed max-w-3xl">
-                  With over two decades of hands-on practice, Founder Vivek Gupta personally oversees every major concept—blending spatial ergonomics, Vastu-aware planning, and deep mastery of thousands of interior materials with execution straight from our Bareilly manufacturing plant.
+                  With over two decades of hands-on practice, Founder Vivek Gupta personally oversees every major concept, blending spatial ergonomics, Vastu-aware planning, and deep mastery of thousands of interior materials with execution straight from our Bareilly manufacturing plant.
                 </p>
               </div>
 
               {/* Founder Quote Callout */}
               <blockquote className="border-l-2 border-[var(--gold-500)] bg-white/[0.04] rounded-r-2xl px-4 sm:px-5 py-3.5 text-sm italic text-[var(--plum-50)] leading-relaxed">
-                &ldquo;A great space shouldn&apos;t only look impressive in 3D—it should feel effortless to live in, age gracefully for decades, and be delivered transparently with zero broker markups.&rdquo;
+                &ldquo;A great space shouldn&apos;t only look impressive in 3D, it should feel effortless to live in, age gracefully for decades, and be delivered transparently with zero broker markups.&rdquo;
               </blockquote>
 
               {/* Authority Metrics Strip */}
@@ -303,7 +303,7 @@ export default function AboutUsPage() {
               Direct Manufacturer Advantage
             </h3>
             <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-              Everything runs through a single-window system directly from our factory—plus direct China imports of designer lighting and luxury furniture, handled through complete on-site installation.
+              Everything runs through a single-window system directly from our factory, plus direct China imports of designer lighting and luxury furniture, handled through complete on-site installation.
             </p>
           </div>
           <div className="space-y-2">

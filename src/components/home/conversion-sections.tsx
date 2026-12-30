@@ -118,7 +118,7 @@ export function ConversionSections() {
                 Compare Finishes: Sage Green &amp; Walnut vs. High-Gloss Slate Grey
               </h2>
               <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                Slide across to compare two modular kitchen finishes manufactured in our own plant—from warm sage-green cabinetry with tinted walnut pantry units to handleless high-gloss grey with fluted glass uppers.
+                Slide across to compare two modular kitchen finishes manufactured in our own plant, from warm sage-green cabinetry with tinted walnut pantry units to handleless high-gloss grey with fluted glass uppers.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button variant="primary" onClick={() => openQuoteDrawer("Before/After: Kitchen Quote")}>
