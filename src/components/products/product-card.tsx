@@ -20,7 +20,7 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
 
   const galleryImages = (
     product.gallery && product.gallery.length > 0 ? product.gallery : [product.image]
-  ).slice(0, 5);
+  ).slice(0, 6);
 
   const categoryHref = `/products/${product.categorySlug}`;
   const isSaved = wishlistSlugs.includes(product.slug);

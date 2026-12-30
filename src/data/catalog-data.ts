@@ -1133,7 +1133,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     variants: ["8×10 ft", "10×12 ft", "High Gloss Acrylic", "Satin PU"],
     productSummary:
       "Factory-calibrated L shaped modular kitchen with BWP 710 marine ply wet-zone carcasses, soft close tandem drawers, and corner S-carousel.",
-    image: "/images/kitchens/01-l-kitchen-wide-view.jpeg",
+    image: "/images/kitchens/teal-blue-shaker-modular-kitchen.webp",
     gallery: [
       "/images/kitchens/teal-blue-shaker-modular-kitchen.webp",
       "/images/kitchens/01-l-kitchen-wide-view.jpeg",
@@ -1154,7 +1154,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     variants: ["U Shaped 3-Wall", "Parallel Galley", "With Tall Pantry"],
     productSummary:
       "High-storage U shaped and parallel galley kitchen modules featuring tall appliance towers, bottle pull-outs, and BWP 710 sink cabinets.",
-    image: "/images/kitchens/u-shaped-modular-kitchen-taupe-sage-acrylic-cabinets.jpeg",
+    image: "/images/kitchens/walnut-wood-matte-taupe-u-shaped-kitchen.webp",
     gallery: [
       "/images/kitchens/walnut-wood-matte-taupe-u-shaped-kitchen.webp",
       "/images/kitchens/u-shaped-modular-kitchen-taupe-sage-acrylic-cabinets.jpeg",

@@ -565,14 +565,9 @@ export const SERVICES: ServiceItem[] = [
       "Complete modular kitchen design and manufacturing under one roof: automated factory fabrication on calibrated BWP 710 marine plywood and HDHMR cores with acrylic, PU, membrane, laminate & glass profile shutters, paired with civil alterations, concealed plumbing, chimney ducting, quartz/sintered-stone countertops, and built in appliance integration.",
     quickAnswer:
       "Complete single window modular kitchen manufacturing plus civil/MEP prep, chimney ducting, quartz countertops, and soft close tandem hardware (25 – 35 Days) across entire Uttar Pradesh & Uttarakhand.",
-    image: "/images/kitchens/modular-kitchen-island-glass-pantry-globe-pendant.jpeg",
+    image: "/images/kitchens/emerald-green-cream-island-modular-kitchen.webp",
     galleryTitle: "Modular Kitchen, Countertop & Island Gallery",
     galleryImages: [
-      {
-        src: "/images/kitchens/emerald-green-cream-island-modular-kitchen.webp",
-        alt: "Emerald green and cream high gloss modular island kitchen with brass trims and bar stools",
-        caption: "Emerald Green & Cream Island Modular Kitchen",
-      },
       {
         src: "/images/kitchens/navy-blue-ivory-island-modular-kitchen.webp",
         alt: "Navy blue and ivory gloss modular island kitchen with veined marble backsplash and pendant lights",
