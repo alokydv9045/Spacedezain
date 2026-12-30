@@ -29,24 +29,24 @@ export function FeaturedProjects({
       : projects.filter((p) => p.category === activeCat);
 
   return (
-    <section className="py-20 bg-[var(--bg)]">
+    <section className="py-12 sm:py-14 bg-[var(--bg)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
             <div>
               <span className="text-micro text-[var(--gold-700)]">
                 Completed &amp; Handed Over
               </span>
-              <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[var(--text)] mt-2">
+              <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[var(--text)] mt-1.5">
                 Projects We&apos;ve Built &amp; Delivered
               </h2>
-              <p className="text-sm text-[var(--text-muted)] mt-2 max-w-2xl">
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1.5 max-w-xl">
                 Real turnkey residences, modular kitchens, and commercial interiors we have already completed and handed over across Rudrapur, Bareilly, and UP &amp; Uttarakhand.
               </p>
             </div>
 
             {/* Animated Category Filter */}
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5 shrink-0">
               {CATEGORIES.map((cat) => {
                 const active = activeCat === cat;
                 return (
@@ -54,7 +54,7 @@ export function FeaturedProjects({
                     key={cat}
                     type="button"
                     onClick={() => setActiveCat(cat)}
-                    className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`relative rounded-full px-3 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       active
                         ? "text-white"
                         : "text-[var(--text)] bg-[var(--surface)] border border-[var(--border)] hover:bg-[var(--plum-50)]"
@@ -75,7 +75,7 @@ export function FeaturedProjects({
           </div>
         </Reveal>
 
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           <AnimatePresence mode="popLayout">
             {filtered.map((project, idx) => (
               <motion.div
@@ -89,7 +89,7 @@ export function FeaturedProjects({
               >
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="group relative block h-80 sm:h-96 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--plum-900)] hover:shadow-xl transition-shadow duration-300"
+                  className="group relative block h-56 sm:h-64 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--plum-900)] hover:shadow-xl transition-shadow duration-300"
                 >
                   <Image
                     src={project.image}
@@ -99,9 +99,9 @@ export function FeaturedProjects({
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#33071F]/92 via-[#33071F]/30 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-white/85 mb-2">
-                      <span className="rounded-full bg-[var(--gold-500)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--plum-900)]">
+                  <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 text-white">
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-white/85 mb-1.5">
+                      <span className="rounded-full bg-[var(--gold-500)] px-2 py-0.5 text-[10px] font-semibold text-[var(--plum-900)]">
                         {project.category}
                       </span>
                       <span className="inline-flex items-center gap-1">
@@ -110,12 +110,12 @@ export function FeaturedProjects({
                       </span>
                       <span>· {project.duration}</span>
                     </div>
-                    <div className="flex items-end justify-between gap-4">
-                      <h3 className="font-editorial text-2xl sm:text-3xl font-bold">
+                    <div className="flex items-end justify-between gap-3">
+                      <h3 className="font-editorial text-lg sm:text-xl font-bold leading-snug">
                         {project.title}
                       </h3>
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 backdrop-blur-sm group-hover:bg-[var(--gold-500)] group-hover:text-[var(--plum-900)] transition-all duration-300 group-hover:translate-x-0.5">
-                        <ArrowRight className="h-4 w-4" />
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 backdrop-blur-sm group-hover:bg-[var(--gold-500)] group-hover:text-[var(--plum-900)] transition-all duration-300 group-hover:translate-x-0.5">
+                        <ArrowRight className="h-3.5 w-3.5" />
                       </span>
                     </div>
                   </div>

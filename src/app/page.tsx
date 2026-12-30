@@ -3,7 +3,6 @@ import { HeroSection } from "@/components/home/hero-section";
 import { ServicesShowcase } from "@/components/home/services-showcase";
 import { CorporateClientsStrip } from "@/components/home/corporate-clients-strip";
 import { FactoryDirectSection } from "@/components/home/factory-direct-section";
-import { CatalogPreview } from "@/components/home/catalog-preview";
 import { FeaturedProjects } from "@/components/home/featured-projects";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PRODUCT_CATEGORY_PAGES } from "@/data/catalog-data";
@@ -104,7 +103,6 @@ export default function HomePage() {
       <ServicesShowcase />
       <CorporateClientsStrip />
       <FactoryDirectSection />
-      <CatalogPreview />
       <FeaturedProjects
         projects={PROJECTS.map((p) => ({
           slug: p.slug,

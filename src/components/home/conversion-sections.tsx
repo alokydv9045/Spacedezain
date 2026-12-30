@@ -19,7 +19,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import { useApp } from "@/components/providers/app-providers";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/Reveal";
-import { MATERIALS_SHOWCASE_BOARD, PROJECTS } from "@/data/site-data";
+import { PROJECTS } from "@/data/site-data";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/utils";
 
 const TESTIMONIALS = PROJECTS.filter((p) => p.testimonial).map((p) => ({
@@ -57,58 +57,9 @@ export function ConversionSections() {
 
   return (
     <>
-      {/* Materials & Finishes + Finish Compare */}
+      {/* Finish Compare */}
       <section className="py-16 sm:py-24 bg-[var(--surface)]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
-          {/* Materials & Finishes Visual Showcase */}
-          <div className="space-y-8">
-            <Reveal>
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div className="max-w-2xl">
-                  <span className="text-micro text-[var(--gold-700)]">
-                    Materials &amp; Finishes
-                  </span>
-                  <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[var(--text)] mt-2">
-                    Thousands of Architectural Finishes &amp; Core Substrates
-                  </h2>
-                </div>
-                <Link
-                  href="/products"
-                  className="text-sm font-semibold text-[var(--plum-700)] hover:underline shrink-0"
-                >
-                  Filter All Materials &rarr;
-                </Link>
-              </div>
-            </Reveal>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-              {MATERIALS_SHOWCASE_BOARD.map((mat, idx) => (
-                <Reveal key={mat.title} delay={idx * 0.05}>
-                  <Link
-                    href={`/products/${mat.categorySlug}`}
-                    className="group block rounded-2xl border border-[var(--border)] bg-[var(--bg)] overflow-hidden hover:border-[var(--plum-300)] hover:shadow-md transition-all"
-                  >
-                    <div className="relative h-44 w-full overflow-hidden">
-                      <Image
-                        src={mat.image}
-                        alt={mat.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 25vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="p-4 space-y-1">
-                      <p className="text-[11px] font-semibold text-[var(--gold-700)]">{mat.tags}</p>
-                      <h3 className="font-editorial text-lg font-bold text-[var(--text)] group-hover:text-[var(--plum-700)]">
-                        {mat.title}
-                      </h3>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <Reveal variant="left" className="lg:col-span-5 space-y-5">
               <span className="text-micro text-[var(--gold-700)]">
