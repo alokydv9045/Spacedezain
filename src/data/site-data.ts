@@ -569,6 +569,16 @@ export const SERVICES: ServiceItem[] = [
     galleryTitle: "Modular Kitchen, Countertop & Island Gallery",
     galleryImages: [
       {
+        src: "/images/kitchens/emerald-green-cream-island-modular-kitchen.webp",
+        alt: "Emerald green and cream high gloss modular island kitchen with brass trims and bar stools",
+        caption: "Emerald Green & Cream Island Modular Kitchen",
+      },
+      {
+        src: "/images/kitchens/navy-blue-ivory-island-modular-kitchen.webp",
+        alt: "Navy blue and ivory gloss modular island kitchen with veined marble backsplash and pendant lights",
+        caption: "Navy Blue & Ivory Island Kitchen with Built In Oven Column",
+      },
+      {
         src: "/images/kitchens/01-l-kitchen-wide-view.jpeg",
         alt: "Wide view of plant built L shaped modular kitchen",
         caption: "L Shaped Modular Kitchen — Wide Layout",

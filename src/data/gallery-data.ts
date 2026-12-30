@@ -82,6 +82,16 @@ export const GALLERY_PHOTO_CATEGORIES: readonly GalleryPhotoCategory[] = [
 export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   // Modular Kitchens (9)
   {
+    src: "/images/kitchens/emerald-green-cream-island-modular-kitchen.webp",
+    title: "Emerald Green & Cream Gloss Island Modular Kitchen",
+    category: "Modular Kitchens",
+  },
+  {
+    src: "/images/kitchens/navy-blue-ivory-island-modular-kitchen.webp",
+    title: "Navy Blue & Ivory Island Modular Kitchen with Brass Accents",
+    category: "Modular Kitchens",
+  },
+  {
     src: "/images/kitchens/kitchen-greige-led.png",
     title: "Gloss Greige Modular Kitchen with Plinth LED",
     category: "Modular Kitchens",

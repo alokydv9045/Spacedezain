@@ -1173,8 +1173,10 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     variants: ["6 ft Island", "8 ft Breakfast Island", "Waterfall Stone Top"],
     productSummary:
       "Open plan modular kitchen with central prep/breakfast island, fluted front cladding, pop up power sockets, and wide pan tandem drawers.",
-    image: "/images/kitchens/modular-kitchen-island-glass-pantry-globe-pendant.jpeg",
+    image: "/images/kitchens/emerald-green-cream-island-modular-kitchen.webp",
     gallery: [
+      "/images/kitchens/emerald-green-cream-island-modular-kitchen.webp",
+      "/images/kitchens/navy-blue-ivory-island-modular-kitchen.webp",
       "/images/kitchens/modular-kitchen-island-glass-pantry-globe-pendant.jpeg",
       "/images/catalog/kitchens-wardrobes/island_and_breakfast_counter-01.jpg",
     ],
