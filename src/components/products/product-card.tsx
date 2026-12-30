@@ -234,7 +234,7 @@ export function ProductCard({ product }: { product: ProductDetailItem }) {
                 <span className="absolute top-3 left-3 rounded-full bg-[var(--plum-900)]/90 px-3 py-1 text-[11px] font-semibold text-[var(--gold-300)]">
                   {product.sourcingOrigin === "Direct China Import"
                     ? "Direct China Import"
-                    : "In-House Plant"}
+                    : "In House Plant"}
                 </span>
               </div>
 

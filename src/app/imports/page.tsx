@@ -24,7 +24,7 @@ import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/utils";
 export const metadata = buildPageMetadata({
   title: "Direct China Imports — Furniture & Lighting",
   description:
-    "45+ curated direct China-imported luxury beds, marble center tables, carved living sets, chandeliers & decor with full on-site installation.",
+    "45+ curated direct China-imported luxury beds, marble center tables, carved living sets, chandeliers & decor with full on site installation.",
   path: "/imports",
   keywords: [
     "luxurious import from China",
@@ -41,7 +41,7 @@ const IMPORT_STATS = [
   { value: "47+", label: "Curated Import Models" },
   { value: "7", label: "Signature Collections" },
   { value: "220–240V", label: "India-Tested Lighting" },
-  { value: "100%", label: "Supply to On-Site Install" },
+  { value: "100%", label: "Supply to On Site Install" },
 ];
 
 const IMPORT_PILLARS = [
@@ -63,7 +63,7 @@ const IMPORT_PILLARS = [
     eyebrow: "Curated Luxury Living, Dining & Bedroom Suites",
     title: "Direct China-Imported Premium Furniture & Decor",
     description:
-      "Alongside our in-house Bareilly manufacturing plant, we directly import sculptural luxury beds, BM Casa & French carved living sets, onyx center tables, and Castilian crystal decor without showroom markups.",
+      "Alongside our in house Bareilly manufacturing plant, we directly import sculptural luxury beds, BM Casa & French carved living sets, onyx center tables, and Castilian crystal decor without showroom markups.",
     items: [
       "Architectural sculptural & brass-inlay master suite beds",
       "Onyx, Italian marble & smoked-glass center tables",
@@ -87,13 +87,13 @@ const importsSchema = {
     {
       "@type": "Service",
       "@id": `${SITE_CONFIG.url}/imports#service`,
-      name: "Luxurious Import from China — Furniture, Lighting & Decor with On-Site Installation",
+      name: "Luxurious Import from China — Furniture, Lighting & Decor with On Site Installation",
       serviceType: "Direct International Furniture & Designer Lighting Import & Installation",
       provider: { "@id": `${SITE_CONFIG.url}/#business` },
       areaServed: { "@type": "Country", name: "India" },
       url: `${SITE_CONFIG.url}/imports`,
       description:
-        "Space Dezain directly imports luxury furniture, sculptural beds, marble center tables, French carved salons, designer chandeliers, and crystal decor from China, handling supply through complete on-site installation.",
+        "Space Dezain directly imports luxury furniture, sculptural beds, marble center tables, French carved salons, designer chandeliers, and crystal decor from China, handling supply through complete on site installation.",
     },
     {
       "@type": "FAQPage",
@@ -122,7 +122,7 @@ export default function DirectImportsPage() {
           <Reveal variant="left" className="lg:col-span-6 space-y-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--gold-500)]/45 bg-[var(--plum-50)] px-3.5 py-1.5 text-xs font-semibold text-[var(--plum-700)]">
               <Globe className="h-3.5 w-3.5 text-[var(--gold-700)]" />
-              Direct China Sourcing · Supply to Complete On-Site Installation
+              Direct China Sourcing · Supply to Complete On Site Installation
             </span>
 
             <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[54px] font-bold text-[var(--text)] leading-[1.08]">
@@ -130,11 +130,11 @@ export default function DirectImportsPage() {
             </h1>
 
             <p data-aeo-summary className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
-              We directly import premium furniture, sculptural beds, Italian marble center tables, French carved living salons, designer chandeliers, and Castilian crystal decor from China, handling everything from factory sourcing and crate protection to complete on-site installation.
+              We directly import premium furniture, sculptural beds, Italian marble center tables, French carved living salons, designer chandeliers, and Castilian crystal decor from China, handling everything from factory sourcing and crate protection to complete on site installation.
             </p>
 
             <div className="rounded-2xl border border-[var(--plum-100)] bg-[var(--plum-50)]/75 p-4 text-sm text-[var(--plum-900)] font-medium">
-              Hum China se luxury furniture, designer lights aur decor direct import bhi karte hain, aur supply se lekar complete on-site installation tak sab khud handle karte hain.
+              Hum China se luxury furniture, designer lights aur decor direct import bhi karte hain, aur supply se lekar complete on site installation tak sab khud handle karte hain.
             </div>
 
             <div className="flex flex-wrap gap-3 pt-1">
@@ -144,7 +144,7 @@ export default function DirectImportsPage() {
               />
               <a
                 href={buildWhatsAppUrl(
-                  "Hi Space Dezain, I'm interested in your Luxurious Import from China collections (furniture, beds, center tables & designer lighting) with complete on-site installation."
+                  "Hi Space Dezain, I'm interested in your Luxurious Import from China collections (furniture, beds, center tables & designer lighting) with complete on site installation."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -176,7 +176,7 @@ export default function DirectImportsPage() {
                         Modern Living &amp; Center Tables
                       </span>
                       <p className="text-sm font-semibold mt-0.5">
-                        Zero Middlemen · White-Glove On-Site Assembly
+                        Zero Middlemen · White-Glove On Site Assembly
                       </p>
                     </div>
                     <ShieldCheck className="h-6 w-6 text-[var(--gold-500)] shrink-0" />
@@ -297,7 +297,7 @@ export default function DirectImportsPage() {
           </div>
         </section>
 
-        {/* 4-Step End-to-End Execution Process */}
+        {/* 4-Step End to End Execution Process */}
         <section className="rounded-3xl bg-[var(--plum-900)] text-white p-8 sm:p-12 border border-[var(--gold-500)]/35 space-y-8">
           <Reveal>
             <div className="max-w-2xl space-y-2">
@@ -306,7 +306,7 @@ export default function DirectImportsPage() {
                 Zero Hassle Execution
               </span>
               <h2 className="font-editorial text-3xl sm:text-4xl font-bold">
-                From China Sourcing to Complete On-Site Installation
+                From China Sourcing to Complete On Site Installation
               </h2>
               <p className="text-sm text-[var(--plum-100)]">
                 We don&apos;t drop crates at your gate, our electricians, carpenters, and site engineers uncrate, assemble, test, and install every fixture cleanly.
@@ -387,7 +387,7 @@ export default function DirectImportsPage() {
           <section className="rounded-3xl bg-[var(--plum-700)] border border-[var(--gold-500)]/45 p-8 sm:p-12 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xl">
             <div className="space-y-2 max-w-2xl">
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-300)]">
-                Single-Window Supply + Installation
+                Single Window Supply + Installation
               </span>
               <h2 className="font-editorial text-3xl sm:text-4xl font-bold">
                 Planning to import designer lights or luxury furniture for your project?
@@ -406,7 +406,7 @@ export default function DirectImportsPage() {
                 href="/manufacturing"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
               >
-                View In-House Plant
+                View In House Plant
               </Link>
             </div>
           </section>

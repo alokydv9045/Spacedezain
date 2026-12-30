@@ -10,7 +10,7 @@ import { useApp } from "@/components/providers/app-providers";
 
 const FACTORY_POINTS = [
   "All kinds of custom manufacturing: modular kitchens, wardrobes, sofas, beds, dining sets, doors, wall paneling & commercial fixtures",
-  "Direct China import of designer lighting & premium furniture, supply to complete on-site installation",
+  "Direct China import of designer lighting & premium furniture, supply to complete on site installation",
   "Zero middlemen and zero vendor commissions — keeping your budget easy to manage",
   "Active operations across entire Uttar Pradesh & Uttarakhand (Rudrapur, Haldwani, Dehradun, Bareilly, Lucknow & more)",
   "Deep knowledge of thousands of interior materials across paneling, ceilings, flooring & elevations",
@@ -25,7 +25,7 @@ export function FactoryDirectSection() {
         <Reveal variant="left" className="lg:col-span-6 space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-[var(--gold-500)]/40 bg-white/8 px-3.5 py-1.5 text-xs font-semibold text-[var(--gold-300)]">
             <Factory className="h-3.5 w-3.5 text-[var(--gold-500)]" />
-            Single-Window Factory-Direct System
+            Single Window Factory Direct System
           </div>
 
           <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
@@ -96,7 +96,7 @@ export function FactoryDirectSection() {
             <div className="border-t border-white/10 bg-[#33071F] p-5 sm:p-6 flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-300)]">
-                  In-House Plant &amp; Engineering
+                  In House Plant &amp; Engineering
                 </p>
                 <p className="text-sm font-semibold text-white mt-0.5">
                   Everything handled under one roof — design, civil &amp; manufacturing

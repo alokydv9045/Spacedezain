@@ -35,7 +35,7 @@ export function buildPageMetadata({
       "interior designer in Rudrapur",
       "Space Dezain Bareilly",
       "turnkey interior design and construction",
-      "in-house modular kitchen manufacturer",
+      "in house modular kitchen manufacturer",
       "custom furniture factory direct",
       ...keywords,
     ],

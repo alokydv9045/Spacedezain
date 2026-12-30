@@ -99,7 +99,7 @@ export function SiteFooter() {
             <BrandLogo tone="light" />
             <p className="text-xs sm:text-sm text-[var(--plum-100)] leading-relaxed">
               <strong className="text-[var(--gold-300)] font-semibold">We shape what you imagine.</strong>{" "}
-              Turnkey interior design and construction with 15 years of experience, in-house civil engineers and manufacturing plant, plus direct China imports of designer lighting and luxury furniture with complete on-site installation.
+              Turnkey interior design and construction with 15 years of experience, in house civil engineers and manufacturing plant, plus direct China imports of designer lighting and luxury furniture with complete on site installation.
             </p>
             <div className="space-y-2.5 pt-1 text-xs text-[var(--plum-100)]">
               <p className="flex items-start gap-2.5">
@@ -223,11 +223,11 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Col 4: Factory-Direct Offerings */}
+          {/* Col 4: Factory Direct Offerings */}
           <div className="lg:col-span-3 space-y-4">
             <div>
               <h3 className="text-sm font-semibold text-white pb-1.5 border-b-2 border-[var(--gold-500)] inline-block font-sans">
-                Factory-Direct Solutions
+                Factory Direct Solutions
               </h3>
             </div>
             <div className="space-y-3">

@@ -14,12 +14,12 @@ const WHY_US = [
       "Proven residential and commercial turnkey execution backed by qualified civil engineers and experienced interior designers working under one roof.",
     icon: <HardHat className="h-6 w-6" />,
     className: "md:col-span-2",
-    badge: "In-House Engineers & Designers",
+    badge: "In House Engineers & Designers",
   },
   {
     title: "Own Plant + Direct China Imports",
     description:
-      "Modular kitchens, wardrobes, and custom furniture built in our own factory, paired with direct China imports of designer lighting and luxury furniture with complete on-site installation.",
+      "Modular kitchens, wardrobes, and custom furniture built in our own factory, paired with direct China imports of designer lighting and luxury furniture with complete on site installation.",
     icon: <Factory className="h-6 w-6" />,
     className: "md:col-span-1",
     badge: "Factory + Direct Import",
@@ -33,7 +33,7 @@ const WHY_US = [
     badge: "9 Full Categories",
   },
   {
-    title: "Single-Window System — Zero Middlemen",
+    title: "Single Window System — Zero Middlemen",
     description:
       "Removing middlemen and vendor commissions keeps your budget easy to manage, saves valuable time, and ensures smooth, on-schedule execution.",
     icon: <IndianRupee className="h-6 w-6" />,
@@ -103,13 +103,13 @@ export function WhyUsAndProcess() {
         </div>
       </section>
 
-      {/* 6-Step Single-Window Timeline */}
+      {/* 6-Step Single Window Timeline */}
       <section className="py-20 bg-[var(--bg)] border-y border-[var(--border)]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="text-center max-w-2xl mx-auto mb-14">
               <span className="text-micro text-[var(--gold-700)]">
-                Single-Window Execution
+                Single Window Execution
               </span>
               <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[var(--text)] mt-2">
                 From Plot Size &amp; Floor Plan to Final Handover

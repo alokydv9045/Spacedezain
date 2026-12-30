@@ -8,9 +8,9 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/utils";
 
 export const metadata = buildPageMetadata({
-  title: "All-Kinds Interior & Furniture Manufacturing Plant",
+  title: "All Kinds Interior & Furniture Manufacturing Plant",
   description:
-    "Explore Space Dezain's in-house plant handling all kinds of custom manufacturing, modular kitchens, wardrobes, sofas, beds, doors, paneling & commercial fixtures across entire Uttar Pradesh and Uttarakhand.",
+    "Explore Space Dezain's in house plant handling all kinds of custom manufacturing, modular kitchens, wardrobes, sofas, beds, doors, paneling & commercial fixtures across entire Uttar Pradesh and Uttarakhand.",
   path: "/manufacturing",
   keywords: [
     "modular kitchen manufacturing plant",
@@ -25,7 +25,7 @@ const manufacturingSchema = {
   "@graph": [
     {
       "@type": "WebPage",
-      name: "Space Dezain In-House Manufacturing Facility",
+      name: "Space Dezain In House Manufacturing Facility",
       url: `${SITE_CONFIG.url}/manufacturing`,
       mainEntity: { "@id": `${SITE_CONFIG.url}/#business` },
     },
@@ -45,16 +45,16 @@ export default function ManufacturingFacilityPage() {
           <div className="lg:col-span-6 space-y-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--gold-500)]/40 bg-[var(--plum-50)] px-3.5 py-1.5 text-xs font-semibold text-[var(--plum-700)]">
               <Factory className="h-3.5 w-3.5 text-[var(--gold-700)]" />
-              Direct Manufacturer · Single-Window System
+              Direct Manufacturer · Single Window System
             </span>
             <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)] leading-tight">
-              In-House Plant for All Kinds of Custom Interior &amp; Furniture Manufacturing
+              In House Plant for All Kinds of Custom Interior &amp; Furniture Manufacturing
             </h1>
             <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
-              Space Dezain runs its own manufacturing facility alongside in-house civil engineers and interior designers, handling all kinds of custom manufacturing under one roof: modular kitchens, wardrobes, sofas, hydraulic beds, dining sets, office workstations, wooden &amp; WPC doors, fluted wall paneling, and bespoke commercial fixtures. We deliver and install across {SITE_CONFIG.serviceRadius} straight from our factory with zero middlemen.
+              Space Dezain runs its own manufacturing facility alongside in house civil engineers and interior designers, handling all kinds of custom manufacturing under one roof: modular kitchens, wardrobes, sofas, hydraulic beds, dining sets, office workstations, wooden &amp; WPC doors, fluted wall paneling, and bespoke commercial fixtures. We deliver and install across {SITE_CONFIG.serviceRadius} straight from our factory with zero middlemen.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
-              <ServiceQuoteButton label="Get Factory-Direct Quote" context="Manufacturing Page: Factory Quote" />
+              <ServiceQuoteButton label="Get Factory Direct Quote" context="Manufacturing Page: Factory Quote" />
               <Link
                 href="/products"
                 className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--text)] hover:bg-[var(--plum-50)] transition-colors"
@@ -78,7 +78,7 @@ export default function ManufacturingFacilityPage() {
             <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/15 bg-[#33071F]/90 backdrop-blur-md p-4 text-white flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-300)]">
-                  In-House Bareilly Plant
+                  In House Bareilly Plant
                 </p>
                 <p className="text-sm font-semibold mt-0.5">{SITE_CONFIG.plantAddress}</p>
               </div>
@@ -111,7 +111,7 @@ export default function ManufacturingFacilityPage() {
             <div className="md:col-span-6 relative h-72 sm:h-96 overflow-hidden rounded-3xl border border-[var(--border)] shadow-sm">
               <Image
                 src="/images/factory/factory-upholstery-sofa-workshop.jpeg"
-                alt="In-house sofa and custom upholstery workshop bay with timber frames and finished L-shaped sectional"
+                alt="In house sofa and custom upholstery workshop bay with timber frames and finished L-shaped sectional"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
@@ -152,17 +152,17 @@ export default function ManufacturingFacilityPage() {
         <section className="rounded-3xl bg-[var(--plum-900)] text-white p-8 sm:p-12 border border-[var(--gold-500)]/35 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-300)]">
-              Why Factory-Direct Matters
+              Why Factory Direct Matters
             </span>
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold">
-              Zero Middlemen, Calibrated Materials &amp; Single-Window Execution
+              Zero Middlemen, Calibrated Materials &amp; Single Window Execution
             </h2>
             <ul className="space-y-2.5 text-sm text-[var(--plum-100)]">
               {[
                 "Inspect BWP 710 plywood, HDHMR density, acrylic/PU finishes & hardware before order lock",
                 "Site civil work runs in parallel with factory joinery, saving weeks on handover schedules",
-                "Clear factory-direct pricing eliminates third-party dealer & broker commissions",
-                "Also includes direct China import of designer lighting & luxury furniture, from supply to complete on-site installation",
+                "Clear factory direct pricing eliminates third-party dealer & broker commissions",
+                "Also includes direct China import of designer lighting & luxury furniture, from supply to complete on site installation",
               ].map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5">
                   <CheckCircle2 className="h-4 w-4 text-[var(--gold-500)] shrink-0 mt-0.5" />
@@ -175,7 +175,7 @@ export default function ManufacturingFacilityPage() {
                 href="/imports"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--gold-300)] hover:text-white transition-colors"
               >
-                Explore Direct China Imports &amp; On-Site Installation
+                Explore Direct China Imports &amp; On Site Installation
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -211,7 +211,7 @@ export default function ManufacturingFacilityPage() {
           <div className="max-w-2xl space-y-2">
             <span className="text-micro text-[var(--gold-700)]">Direct Factory vs. Traditional Model</span>
             <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[var(--text)]">
-              Why Single-Window Manufacturing Beats Multi-Vendor Contracting
+              Why Single Window Manufacturing Beats Multi-Vendor Contracting
             </h2>
           </div>
           <div className="overflow-x-auto">

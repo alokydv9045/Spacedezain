@@ -102,7 +102,7 @@ export function CorporateClientsStrip({
                 Office &amp; Industrial Fit-Outs
               </p>
               <p className="text-[11px] text-[var(--plum-100)]">
-                Factory-direct furniture &amp; turnkey corporate interiors
+                Factory direct furniture &amp; turnkey corporate interiors
               </p>
             </div>
           </Link>

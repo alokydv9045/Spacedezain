@@ -197,7 +197,7 @@ export function ImportsShowcaseClient() {
 
                 <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2">
                   <span className="text-[11px] text-[var(--text-muted)]">
-                    Supply + On-Site Install
+                    Supply + On Site Install
                   </span>
                   <button
                     type="button"

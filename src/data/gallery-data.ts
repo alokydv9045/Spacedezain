@@ -150,7 +150,7 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: "/images/wardrobes/factory-built-four-door-modular-wardrobe-open-shelving.jpeg",
-    title: "Factory-Built 4-Door Modular Wardrobe in Plant",
+    title: "Factory Built 4-Door Modular Wardrobe in Plant",
     category: "Wardrobes & Closets",
   },
   {
@@ -160,7 +160,7 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: "/images/wardrobes/02-wardrobe-12ft-hanging-only.jpeg",
-    title: "12 ft Floor-to-Ceiling Hanging Wardrobe",
+    title: "12 ft Floor to Ceiling Hanging Wardrobe",
     category: "Wardrobes & Closets",
   },
 
@@ -515,7 +515,7 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: "/images/catalog/doors-windows/aluminium-slim-window.jpg",
-    title: "Ultra-Slim Black Aluminium Floor-to-Ceiling Sliding Windows",
+    title: "Ultra-Slim Black Aluminium Floor to Ceiling Sliding Windows",
     category: "Exteriors & Entrances",
   },
   {
@@ -600,7 +600,7 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: "/images/factory/factory-upholstery-sofa-workshop.jpeg",
-    title: "In-House Custom Sofa & Upholstery Workshop Bay",
+    title: "In House Custom Sofa & Upholstery Workshop Bay",
     category: "Manufacturing Plant",
   },
   {

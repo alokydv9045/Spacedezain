@@ -10,7 +10,7 @@ import { SITE_CONFIG } from "@/lib/utils";
 export const metadata = buildPageMetadata({
   title: "Client Testimonials & Project Reviews",
   description:
-    "Read residential, modular kitchen, and commercial interior client reviews backed by 15 years of turnkey civil & factory-direct delivery.",
+    "Read residential, modular kitchen, and commercial interior client reviews backed by 15 years of turnkey civil & factory direct delivery.",
   path: "/testimonials",
   keywords: [
     "Space Dezain reviews",
@@ -69,7 +69,7 @@ export default function TestimonialsPage() {
               Client Stories &amp; Delivered Spaces
             </h1>
             <p className="text-base text-[var(--text-muted)] leading-relaxed">
-              Feedback from residential homeowners, modular kitchen buyers, and commercial clients executed through Space Dezain&apos;s single-window engineering and manufacturing plant.
+              Feedback from residential homeowners, modular kitchen buyers, and commercial clients executed through Space Dezain&apos;s single window engineering and manufacturing plant.
             </p>
           </div>
           <ServiceQuoteButton

@@ -10,12 +10,12 @@ import { SITE_CONFIG } from "@/lib/utils";
 export const metadata = buildPageMetadata({
   title: "About Us — 15 Years Turnkey Design & Plant",
   description:
-    "15 years of turnkey interior design & civil engineering across entire Uttar Pradesh and Uttarakhand, led by Vivek Gupta, with our own all-kinds manufacturing plant.",
+    "15 years of turnkey interior design & civil engineering across entire Uttar Pradesh and Uttarakhand, led by Vivek Gupta, with our own all kinds manufacturing plant.",
   path: "/about-us",
   keywords: [
     "about Space Dezain",
     "Vivek Gupta interior designer",
-    "in-house civil engineers and interior designers",
+    "in house civil engineers and interior designers",
     "direct modular furniture manufacturing plant",
   ],
 });
@@ -23,14 +23,14 @@ export const metadata = buildPageMetadata({
 const ENGINEERING_AND_PLANT = [
   {
     icon: HardHat,
-    role: "In-House Civil Engineering",
+    role: "In House Civil Engineering",
     title: "Qualified Civil Engineers",
-    bio: "Every structural layout, masonry work, plumbing routing, electrical load plan, flooring level, and exterior elevation is supervised directly by our in-house civil engineering team.",
+    bio: "Every structural layout, masonry work, plumbing routing, electrical load plan, flooring level, and exterior elevation is supervised directly by our in house civil engineering team.",
   },
   {
     icon: Factory,
     role: "Direct Manufacturing",
-    title: "In-House Manufacturing Plant",
+    title: "In House Manufacturing Plant",
     bio: "We manufacture modular kitchens, wardrobes, and all kinds of furniture under our own roof, removing middlemen and vendor commissions so every project is properly completed on time.",
   },
 ];
@@ -87,10 +87,10 @@ export default function AboutUsPage() {
               We shape what you imagine
             </h1>
             <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
-              Space Dezain is a turnkey interior design and construction firm backed by 15 years of industry experience and a dedicated in-house team of qualified civil engineers and experienced designers, serving entire Uttar Pradesh and Uttarakhand. From structural layouts and exterior elevations to wall paneling, false ceilings, flooring, and custom joinery, every stage runs smoothly under one roof.
+              Space Dezain is a turnkey interior design and construction firm backed by 15 years of industry experience and a dedicated in house team of qualified civil engineers and experienced designers, serving entire Uttar Pradesh and Uttarakhand. From structural layouts and exterior elevations to wall paneling, false ceilings, flooring, and custom joinery, every stage runs smoothly under one roof.
             </p>
             <p className="text-base text-[var(--text-muted)] leading-relaxed">
-              Alongside deep knowledge of thousands of interior materials, we operate our own Bareilly manufacturing plant for all kinds of custom manufacturing, modular kitchens, wardrobes, sofas, beds, doors, and commercial fixtures, backed by written Guarantee &amp; Warranty coverage on factory carcasses, branded hardware, genuine materials, and on-site workmanship. We also directly import premium furniture and designer lighting from China, handling everything from supply to complete on-site installation across all of Uttar Pradesh and Uttarakhand.
+              Alongside deep knowledge of thousands of interior materials, we operate our own Bareilly manufacturing plant for all kinds of custom manufacturing, modular kitchens, wardrobes, sofas, beds, doors, and commercial fixtures, backed by written Guarantee &amp; Warranty coverage on factory carcasses, branded hardware, genuine materials, and on site workmanship. We also directly import premium furniture and designer lighting from China, handling everything from supply to complete on site installation across all of Uttar Pradesh and Uttarakhand.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
@@ -102,7 +102,7 @@ export default function AboutUsPage() {
               </div>
               <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
                 <p className="font-editorial text-2xl sm:text-3xl font-bold text-[var(--plum-700)]">
-                  In-House
+                  In House
                 </p>
                 <p className="text-xs text-[var(--text-muted)] mt-0.5">Manufacturing Plant</p>
               </div>
@@ -264,7 +264,7 @@ export default function AboutUsPage() {
               One Roof · Zero Middlemen
             </span>
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[var(--text)] mt-2">
-              In-House Civil Engineering &amp; Manufacturing Teams
+              In House Civil Engineering &amp; Manufacturing Teams
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -295,7 +295,7 @@ export default function AboutUsPage() {
           </div>
         </div>
 
-        {/* Single-Window Advantages */}
+        {/* Single Window Advantages */}
         <div className="rounded-3xl border border-[var(--border)] bg-[var(--plum-50)] p-8 sm:p-10 grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-2">
             <Factory className="h-6 w-6 text-[var(--plum-700)]" />
@@ -303,7 +303,7 @@ export default function AboutUsPage() {
               Direct Manufacturer Advantage
             </h3>
             <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-              Everything runs through a single-window system directly from our factory, plus direct China imports of designer lighting and luxury furniture, handled through complete on-site installation.
+              Everything runs through a single window system directly from our factory, plus direct China imports of designer lighting and luxury furniture, handled through complete on site installation.
             </p>
           </div>
           <div className="space-y-2">

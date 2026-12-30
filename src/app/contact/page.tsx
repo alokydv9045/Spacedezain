@@ -65,7 +65,7 @@ const TRUST_PILLARS = [
   },
   {
     icon: Users,
-    value: "In-House Team",
+    value: "In House Team",
     label: "Qualified civil engineers & designers",
   },
   {
@@ -79,7 +79,7 @@ const NEXT_STEPS = [
   {
     step: "01",
     title: "Direct Studio Call",
-    desc: "Our in-house architect or civil engineer speaks with you directly within 24 working hours — never a broker or call center.",
+    desc: "Our in house architect or civil engineer speaks with you directly within 24 working hours — never a broker or call center.",
   },
   {
     step: "02",
@@ -88,7 +88,7 @@ const NEXT_STEPS = [
   },
   {
     step: "03",
-    title: "Factory-Direct Proposal",
+    title: "Factory Direct Proposal",
     desc: "Receive an itemized BOQ straight from our Bareilly plant and studio with clear milestones and written warranty terms.",
   },
 ];
@@ -199,7 +199,7 @@ export default function ContactPage() {
                 <MapPin className="h-5 w-5 text-[var(--plum-700)] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--gold-700)]">
-                    In-House Manufacturing Plant
+                    In House Manufacturing Plant
                   </p>
                   <p className="text-xs sm:text-sm text-[var(--text)] mt-0.5 leading-relaxed">
                     {SITE_CONFIG.plantAddress}

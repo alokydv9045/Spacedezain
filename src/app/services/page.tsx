@@ -19,7 +19,7 @@ export const metadata = buildPageMetadata({
 const servicesHubSchema = buildCollectionJsonLd({
   name: "Space Dezain Turnkey Interior & Construction Services",
   description:
-    "Single-window turnkey design, civil execution, and plant-manufactured interior solutions for residential and commercial spaces.",
+    "Single window turnkey design, civil execution, and plant-manufactured interior solutions for residential and commercial spaces.",
   path: "/services",
   items: SERVICES.map((s) => ({
     name: s.title,

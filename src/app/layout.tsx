@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     template: "%s | Space Dezain",
   },
   description:
-    "Turnkey interior design and construction firm with 15 years of experience, in-house civil engineers & designers, and our own manufacturing plant for modular kitchens, wardrobes, custom furniture, wall paneling, ceilings, flooring, and exterior elevations.",
+    "Turnkey interior design and construction firm with 15 years of experience, in house civil engineers & designers, and our own manufacturing plant for modular kitchens, wardrobes, custom furniture, wall paneling, ceilings, flooring, and exterior elevations.",
   keywords: [
     "Space Dezain",
     "SpaceDezain",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     "interior designer in Bareilly",
     "modular kitchen manufacturer Bareilly",
     "turnkey interior design and construction",
-    "in-house modular kitchen manufacturer",
+    "in house modular kitchen manufacturer",
     "factory direct wardrobes and custom furniture",
     "direct China furniture import India",
     "imported designer lighting with installation",
@@ -99,7 +99,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Space Dezain | We Shape What You Imagine",
     description:
-      "Turnkey interior design & construction with 15 years experience, in-house civil engineers & designers, and direct factory manufacturing.",
+      "Turnkey interior design & construction with 15 years experience, in house civil engineers & designers, and direct factory manufacturing.",
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.name,
     locale: "en_IN",
@@ -110,7 +110,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Space Dezain | We Shape What You Imagine",
     description:
-      "Factory-direct modular kitchens, wardrobes, custom furniture, wall paneling, ceilings, flooring & exterior elevations through a single-window system.",
+      "Factory direct modular kitchens, wardrobes, custom furniture, wall paneling, ceilings, flooring & exterior elevations through a single window system.",
     images: ["/opengraph-image"],
   },
 };
@@ -132,7 +132,7 @@ const localBusinessSchema = {
         "Space Dezain Turnkey Interiors",
       ],
       disambiguatingDescription:
-        "Space Dezain (www.spacedezain.com) is an independent turnkey interior design, civil construction, and all-kinds custom furniture manufacturing firm headquartered in Rudrapur, Uttarakhand, India, serving the entire states of Uttar Pradesh and Uttarakhand, with its in-house manufacturing plant in Bareilly, led by Interior Designer Vivek Gupta.",
+        "Space Dezain (www.spacedezain.com) is an independent turnkey interior design, civil construction, and all kinds custom furniture manufacturing firm headquartered in Rudrapur, Uttarakhand, India, serving the entire states of Uttar Pradesh and Uttarakhand, with its in house manufacturing plant in Bareilly, led by Interior Designer Vivek Gupta.",
       foundingDate: "2011",
       url: SITE_CONFIG.url,
       founder: {
@@ -146,7 +146,7 @@ const localBusinessSchema = {
         url: `${SITE_CONFIG.url}/icon.png`,
       },
       description:
-        "Turnkey interior design and construction firm with 15 years of industry experience, serving entire Uttar Pradesh and Uttarakhand with in-house civil engineers, designers, and an all-kinds custom manufacturing plant.",
+        "Turnkey interior design and construction firm with 15 years of industry experience, serving entire Uttar Pradesh and Uttarakhand with in house civil engineers, designers, and an all kinds custom manufacturing plant.",
       slogan: SITE_CONFIG.tagline,
       telephone: [SITE_CONFIG.phone, SITE_CONFIG.phoneSecondary],
       email: SITE_CONFIG.email,
@@ -170,10 +170,10 @@ const localBusinessSchema = {
       },
       knowsAbout: [
         "Turnkey Interior Design & Civil Construction",
-        "In-House Modular Kitchen Manufacturing",
+        "In House Modular Kitchen Manufacturing",
         "Custom Wardrobes & Furniture",
         "Direct China Import of Designer Lighting & Furniture",
-        "Complete On-Site Lighting & Furniture Installation",
+        "Complete On Site Lighting & Furniture Installation",
         "Wall Paneling, Ceilings & Flooring",
         "Exterior Elevations",
       ],
@@ -209,7 +209,7 @@ const localBusinessSchema = {
       },
       department: {
         "@type": "LocalBusiness",
-        name: "Space Dezain In-House Manufacturing Plant",
+        name: "Space Dezain In House Manufacturing Plant",
         telephone: SITE_CONFIG.phone,
         address: {
           "@type": "PostalAddress",

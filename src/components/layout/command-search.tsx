@@ -68,7 +68,7 @@ export function CommandSearch() {
                   className="text-xs font-semibold text-[var(--gold-700)] px-2 py-1"
                 >
                   <Command.Item
-                    value="Direct China Imports Designer Lighting Luxury Furniture On-Site Installation"
+                    value="Direct China Imports Designer Lighting Luxury Furniture On Site Installation"
                     onSelect={() => go("/imports")}
                     className="flex items-center justify-between rounded-xl px-3 py-2 text-sm text-[var(--text)] aria-selected:bg-[var(--plum-50)] cursor-pointer"
                   >

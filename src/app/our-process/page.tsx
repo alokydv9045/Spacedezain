@@ -23,7 +23,7 @@ const processSchema = {
   "@graph": [
     {
       "@type": "HowTo",
-      name: "Space Dezain 6-Step Single-Window Turnkey Process",
+      name: "Space Dezain 6-Step Single Window Turnkey Process",
       description:
         "From plot size and floor plan consultation to factory production, site civil works, and handover.",
       step: PROCESS_STEPS.map((s, idx) => ({
@@ -48,13 +48,13 @@ export default function OurProcessPage() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-14">
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <span className="text-micro text-[var(--gold-700)]">
-            Single-Window System
+            Single Window System
           </span>
           <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
-            In-House Plant + Civil Engineering in 6 Steps
+            In House Plant + Civil Engineering in 6 Steps
           </h1>
           <p data-aeo-summary className="text-base text-[var(--text-muted)]">
-            Because we are direct manufacturers offering a single-window system, everything is handled under one roof, removing middlemen, saving time, and keeping your budget easy to manage.
+            Because we are direct manufacturers offering a single window system, everything is handled under one roof, removing middlemen, saving time, and keeping your budget easy to manage.
           </p>
         </div>
 
@@ -102,7 +102,7 @@ export default function OurProcessPage() {
             <Factory className="h-9 w-9 text-[var(--gold-500)] shrink-0 mt-1" />
             <div>
               <h2 className="font-editorial text-2xl font-bold">
-                All-Kinds In-House Manufacturing Under One Roof
+                All Kinds In House Manufacturing Under One Roof
               </h2>
               <p className="text-sm text-[var(--plum-100)] mt-1">
                 Modular kitchen shutters, wardrobes, custom furniture joinery, and thousands of interior materials, delivered straight from our factory across Uttar Pradesh &amp; Uttarakhand.

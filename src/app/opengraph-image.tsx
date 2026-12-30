@@ -75,7 +75,7 @@ export default function OpenGraphImage() {
               maxWidth: "960px",
             }}
           >
-            15 Years Experience · In-House Civil Engineers & Designers · Direct Manufacturing Plant
+            15 Years Experience · In House Civil Engineers & Designers · Direct Manufacturing Plant
           </p>
         </div>
 
@@ -93,7 +93,7 @@ export default function OpenGraphImage() {
           <span>·</span>
           <span>Wardrobes & Custom Furniture</span>
           <span>·</span>
-          <span>Single-Window Execution</span>
+          <span>Single Window Execution</span>
         </div>
       </div>
     ),

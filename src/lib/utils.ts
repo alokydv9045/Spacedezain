@@ -35,9 +35,9 @@ export const SITE_CONFIG = {
     googleProfile: "https://share.google/Cl3nEEJNc7ffvudyD",
   },
   trustNote:
-    "15 Years Experience · In-House Civil Engineers & Designers · Own Manufacturing Plant · Direct China Furniture & Designer Lighting Imports · Complete On-Site Installation",
+    "15 Years Experience · In House Civil Engineers & Designers · Own Manufacturing Plant · Direct China Furniture & Designer Lighting Imports · Complete On Site Installation",
   whatsappIntroMessage:
-    "We're Space Dezain, a turnkey interior design and construction firm with 15 years of experience and our own civil engineers and design team. With our in-house plant for modular kitchens, wardrobes and custom furniture, plus wall paneling, ceilings, flooring and exterior elevations, everything runs through a single window straight from our factory.\n\nWe also import designer lighting and furniture directly from China, handling everything from supply to complete on-site installation.\n\nPlanning a home or commercial project? I'd like to share my plot size / floor plan and schedule a free consultation or site visit.",
+    "We're Space Dezain, a turnkey interior design and construction firm with 15 years of experience and our own civil engineers and design team. With our in house plant for modular kitchens, wardrobes and custom furniture, plus wall paneling, ceilings, flooring and exterior elevations, everything runs through a single window straight from our factory.\n\nWe also import designer lighting and furniture directly from China, handling everything from supply to complete on site installation.\n\nPlanning a home or commercial project? I'd like to share my plot size / floor plan and schedule a free consultation or site visit.",
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {

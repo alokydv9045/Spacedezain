@@ -129,7 +129,7 @@ async function ServiceDetailContent({
           </div>
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 space-y-4">
             <h2 className="font-editorial text-2xl font-bold text-[var(--text)]">
-              Single-Window Deliverables
+              Single Window Deliverables
             </h2>
             <ul className="space-y-3">
               {svc.deliverables.map((item) => (
@@ -172,13 +172,13 @@ async function ServiceDetailContent({
           </div>
           <div className="lg:col-span-4 rounded-2xl border border-[var(--border)] bg-[var(--plum-50)]/60 p-6 sm:p-8 space-y-3">
             <p className="text-xs font-bold uppercase tracking-widest text-[var(--gold-700)]">
-              Single-Window Delivery
+              Single Window Delivery
             </p>
             <h2 className="font-editorial text-xl font-bold text-[var(--text)]">
               {svc.title}
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              Dedicated 2D/3D planning, factory-direct manufacturing, and on-time installation across entire Uttar Pradesh &amp; Uttarakhand.
+              Dedicated 2D/3D planning, factory direct manufacturing, and on-time installation across entire Uttar Pradesh &amp; Uttarakhand.
             </p>
             <div className="pt-2">
               <ServiceQuoteButton label="Get Free Quote" context={`Service Sidebar: ${svc.title}`} />

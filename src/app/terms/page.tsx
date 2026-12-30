@@ -6,7 +6,7 @@ import { SITE_CONFIG } from "@/lib/utils";
 export const metadata = buildPageMetadata({
   title: "Terms & Conditions — Service Scope",
   description:
-    "Terms governing Space Dezain consultations, site measurements, factory-built modular orders, and direct China import installations.",
+    "Terms governing Space Dezain consultations, site measurements, factory built modular orders, and direct China import installations.",
   path: "/terms",
   keywords: ["Space Dezain terms and conditions", "turnkey interior terms"],
 });
@@ -37,7 +37,7 @@ export default function TermsPage() {
             Terms &amp; Conditions
           </h1>
           <p data-aeo-summary className="text-sm text-[var(--text-muted)]">
-            Effective December 2026 · These terms outline how Space Dezain provides estimates, factory-built modular manufacturing, turnkey civil execution, and direct import installations.
+            Effective December 2026 · These terms outline how Space Dezain provides estimates, factory built modular manufacturing, turnkey civil execution, and direct import installations.
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export default function TermsPage() {
             1. Indicative Estimates &amp; Site Verification
           </h2>
           <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-            Price ranges, timelines, and material specs displayed on {SITE_CONFIG.domain} are indicative references. Final BOQs (Bill of Quantities), dimensions, and handover schedules are confirmed in writing after on-site civil inspection by our engineers and material sign-off.
+            Price ranges, timelines, and material specs displayed on {SITE_CONFIG.domain} are indicative references. Final BOQs (Bill of Quantities), dimensions, and handover schedules are confirmed in writing after on site civil inspection by our engineers and material sign-off.
           </p>
         </section>
 
@@ -55,7 +55,7 @@ export default function TermsPage() {
             2. Custom Manufacturing &amp; Direct Imports
           </h2>
           <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-            Modular kitchens, wardrobes, and custom furniture manufactured at our Bareilly plant ({SITE_CONFIG.plantAddress}) are built strictly to approved 2D/3D drawings. Direct China-imported furniture and designer lighting orders include supply, transit protection, and on-site installation by our team.
+            Modular kitchens, wardrobes, and custom furniture manufactured at our Bareilly plant ({SITE_CONFIG.plantAddress}) are built strictly to approved 2D/3D drawings. Direct China-imported furniture and designer lighting orders include supply, transit protection, and on site installation by our team.
           </p>
         </section>
 

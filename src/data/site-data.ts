@@ -65,7 +65,7 @@ export const HOMEPAGE_HIGHLIGHTS = [
     text: "Industry experience",
   },
   {
-    title: "In-house plant",
+    title: "In house plant",
     text: "Kitchens, wardrobes, furniture",
   },
   {
@@ -131,11 +131,11 @@ export const SERVICES: ServiceItem[] = [
     title: "Turnkey Interior Design & Construction",
     group: "Turnkey Residential",
     shortDesc:
-      "End-to-end plot-to-key execution led by in-house civil engineers, designers, and our own plant.",
+      "End to end plot to key execution led by in house civil engineers, designers, and our own plant.",
     overview:
-      "Complete turnkey interior design and civil construction under a single window, from structural layout, masonry, MEP, and exterior elevations to flooring, ceilings, doors/windows, and factory-built kitchens, wardrobes, and all kinds of furniture.",
+      "Complete turnkey interior design and civil construction under a single window, from structural layout, masonry, MEP, and exterior elevations to flooring, ceilings, doors/windows, and factory built kitchens, wardrobes, and all kinds of furniture.",
     quickAnswer:
-      "Single-window plot-to-key execution combining qualified civil engineers, 2D/3D designers, windows & exterior elevations, and parallel in-house manufacturing (6 – 16 Weeks) across entire Uttar Pradesh & Uttarakhand.",
+      "Single window plot to key execution combining qualified civil engineers, 2D/3D designers, windows & exterior elevations, and parallel in house manufacturing (6 – 16 Weeks) across entire Uttar Pradesh & Uttarakhand.",
     image: "/images/exteriors-and-entrances/shyama-shyam-garden-phase-2-entrance-gate-perspective-render.jpeg",
     galleryTitle: "Turnkey Villa, Elevation & Execution Gallery",
     galleryImages: [
@@ -161,7 +161,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/catalog/doors-windows/aluminium-slim-window.jpg",
-        alt: "Ultra-slim matte black aluminium floor-to-ceiling sliding glass windows",
+        alt: "Ultra-slim matte black aluminium floor to ceiling sliding glass windows",
         caption: "Slim Aluminium Acoustic Sliding Windows",
       },
       {
@@ -177,14 +177,14 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         q: "How do you keep turnkey projects completed on time?",
-        a: "Our on-site civil engineering work runs in parallel with modular kitchen, wardrobe, and furniture production at our in-house plant, eliminating typical contractor handoff delays.",
+        a: "Our on site civil engineering work runs in parallel with modular kitchen, wardrobe, and furniture production at our in house plant, eliminating typical contractor handoff delays.",
       },
       {
         q: "Do I need separate contractors for civil work, elevations, or furniture?",
-        a: "No. One single-window team handles 2D/3D drawings, civil execution, elevations, windows, lighting, and custom manufacturing under unified accountability.",
+        a: "No. One single window team handles 2D/3D drawings, civil execution, elevations, windows, lighting, and custom manufacturing under unified accountability.",
       },
     ],
-    priceRange: "Single-Window Turnkey",
+    priceRange: "Single Window Turnkey",
     timeline: "6 – 16 Weeks",
     subServices: [
       "Civil Structure, Masonry, Plumbing & Electrical Execution",
@@ -193,14 +193,14 @@ export const SERVICES: ServiceItem[] = [
       "Factory-Manufactured Kitchens, Wardrobes & Furniture",
     ],
     deliverables: [
-      "Dedicated In-House Civil Engineer + Interior Designer Pair",
+      "Dedicated In House Civil Engineer + Interior Designer Pair",
       "Zero Middleman Commissions — Direct Manufacturer Pricing",
       "Coordinated Milestone Schedule from Bare Shell to Handover",
       "Single-Point Accountability Across Civil & Interiors",
     ],
     seoTitle: "Turnkey Interior Design & Construction",
     seoDescription:
-      "Turnkey interior design & civil construction across entire Uttar Pradesh and Uttarakhand, backed by 15 years experience, in-house engineers, and direct factory manufacturing.",
+      "Turnkey interior design & civil construction across entire Uttar Pradesh and Uttarakhand, backed by 15 years experience, in house engineers, and direct factory manufacturing.",
     keywords: [
       "turnkey interior design and construction",
       "home construction and interior company",
@@ -217,7 +217,7 @@ export const SERVICES: ServiceItem[] = [
     overview:
       "Cohesive full-home design and execution across apartments, villas, and independent floors, combining bespoke sofas, beds, dining tables, wardrobes, WPC/marble wall paneling, gypsum cove ceilings, SPC/marble flooring, lighting, and custom drapes.",
     quickAnswer:
-      "Cohesive whole-home 2D/3D interior design uniting living, dining, foyer, bedrooms, wall paneling, ceilings, and all kinds of factory-built furniture (5 – 10 Weeks) across entire Uttar Pradesh & Uttarakhand.",
+      "Cohesive whole-home 2D/3D interior design uniting living, dining, foyer, bedrooms, wall paneling, ceilings, and all kinds of factory built furniture (5 – 10 Weeks) across entire Uttar Pradesh & Uttarakhand.",
     image: "/images/living-and-dining/residence-living-lounge.jpg",
     galleryTitle: "Full House Interior & Exterior Gallery",
     galleryImages: [
@@ -318,7 +318,7 @@ export const SERVICES: ServiceItem[] = [
       {
         src: "/images/wardrobes/walk-in-wardrobe-fluted-glass-profile-shutters.jpeg",
         alt: "Walk-in wardrobe with fluted glass aluminium-profile shutters",
-        caption: "Floor-to-Ceiling Fluted Glass Walk-In Wardrobe",
+        caption: "Floor to Ceiling Fluted Glass Walk-In Wardrobe",
         category: "Bedrooms & Wardrobes",
       },
       {
@@ -377,7 +377,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         q: "Can Direct China Import lights or statement furniture be included?",
-        a: "Yes. You can pair in-house manufacturing with China-imported chandeliers, pendants, and luxury center tables or beds, supplied and installed on-site by our team.",
+        a: "Yes. You can pair in house manufacturing with China-imported chandeliers, pendants, and luxury center tables or beds, supplied and installed on site by our team.",
       },
     ],
     priceRange: "Factory Direct",
@@ -390,13 +390,13 @@ export const SERVICES: ServiceItem[] = [
     ],
     deliverables: [
       "Full 3D Renders & Room-by-Room Material Boards",
-      "Factory-Built Custom Furniture Proportioned to Plan",
-      "Clean On-Site False Ceiling, Electrical & Painting Execution",
+      "Factory Built Custom Furniture Proportioned to Plan",
+      "Clean On Site False Ceiling, Electrical & Painting Execution",
       "Zero Vendor Markups Across 9 Product Categories",
     ],
     seoTitle: "Full House Interior Design & Furniture",
     seoDescription:
-      "Design and furnish your 2BHK, 3BHK, or villa across entire Uttar Pradesh and Uttarakhand with Space Dezain's in-house designers and custom furniture manufacturing plant.",
+      "Design and furnish your 2BHK, 3BHK, or villa across entire Uttar Pradesh and Uttarakhand with Space Dezain's in house designers and custom furniture manufacturing plant.",
     keywords: [
       "full house interior design",
       "complete home interior designer",
@@ -411,9 +411,9 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Master & kids' bedrooms with hydraulic beds, custom wardrobes, acoustic paneling & cove lighting.",
     overview:
-      "Peaceful, storage-rich bedrooms crafted under one roof: custom hydraulic king/queen beds, cushioned or backlit onyx headboards, floor-to-ceiling hinged or sliding wardrobes, walk-in closets, dressing consoles, wooden flooring, and warm 3000K lighting.",
+      "Peaceful, storage-rich bedrooms crafted under one roof: custom hydraulic king/queen beds, cushioned or backlit onyx headboards, floor to ceiling hinged or sliding wardrobes, walk-in closets, dressing consoles, wooden flooring, and warm 3000K lighting.",
     quickAnswer:
-      "Ergonomic master and kids' bedroom suites featuring factory-built hydraulic beds, sliding/walk-in wardrobes, backlit dressing vanities, and warm cove lighting (3 – 5 Weeks) with zero middleman markups.",
+      "Ergonomic master and kids' bedroom suites featuring factory built hydraulic beds, sliding/walk-in wardrobes, backlit dressing vanities, and warm cove lighting (3 – 5 Weeks) with zero middleman markups.",
     image: "/images/imports/BM_Casa/BM_A2318_01.jpg",
     galleryTitle: "Bedroom Interior Design & Suites Gallery",
     galleryImages: [
@@ -506,7 +506,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/wardrobes/factory-built-four-door-modular-wardrobe-open-shelving.jpeg",
-        alt: "Factory-built four-door modular wardrobe with integrated open shelving",
+        alt: "Factory built four-door modular wardrobe with integrated open shelving",
         caption: "Four-Door Modular Wardrobe & Open Display Unit",
         category: "Wardrobes & Vanities",
       },
@@ -520,7 +520,7 @@ export const SERVICES: ServiceItem[] = [
     faqs: [
       {
         q: "What is included in a complete bedroom interior design package?",
-        a: "Hydraulic king/queen beds, floor-to-ceiling wardrobes or walk-in closets, backlit dressing vanities, bedside tables, headboard wall paneling, false ceiling, and warm 3000K lighting.",
+        a: "Hydraulic king/queen beds, floor to ceiling wardrobes or walk-in closets, backlit dressing vanities, bedside tables, headboard wall paneling, false ceiling, and warm 3000K lighting.",
       },
       {
         q: "Which materials are best for bedroom wardrobes and beds?",
@@ -560,17 +560,17 @@ export const SERVICES: ServiceItem[] = [
     title: "Modular Kitchen & Design Services",
     group: "Modular & Furniture",
     shortDesc:
-      "Plant-built L/U/island modular kitchens plus civil, plumbing, electrical, countertops & appliance integration.",
+      "Plant built L/U/island modular kitchens plus civil, plumbing, electrical, countertops & appliance integration.",
     overview:
       "Complete modular kitchen design and manufacturing under one roof: automated factory fabrication on calibrated BWP 710 marine plywood and HDHMR cores with acrylic, PU, membrane, laminate & glass-profile shutters, paired with civil alterations, concealed plumbing, chimney ducting, quartz/sintered-stone countertops, and built-in appliance integration.",
     quickAnswer:
-      "Complete single-window modular kitchen manufacturing plus civil/MEP prep, chimney ducting, quartz countertops, and soft-close tandem hardware (25 – 35 Days) across entire Uttar Pradesh & Uttarakhand.",
+      "Complete single window modular kitchen manufacturing plus civil/MEP prep, chimney ducting, quartz countertops, and soft-close tandem hardware (25 – 35 Days) across entire Uttar Pradesh & Uttarakhand.",
     image: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
     galleryTitle: "Modular Kitchen, Countertop & Island Gallery",
     galleryImages: [
       {
         src: "/images/kitchens/01-l-kitchen-wide-view.jpeg",
-        alt: "Wide view of plant-built L-shaped modular kitchen",
+        alt: "Wide view of plant built L-shaped modular kitchen",
         caption: "L-Shaped Modular Kitchen — Wide Layout",
       },
       {
@@ -620,12 +620,12 @@ export const SERVICES: ServiceItem[] = [
         a: "We use waterproof BWP 710 marine plywood for wet sink and base carcasses, paired with high-density HDHMR boards for crisp, warp-free acrylic or PU shutters.",
       },
       {
-        q: "What shutter finishes do you manufacture in-house?",
+        q: "What shutter finishes do you manufacture in house?",
         a: "High-gloss zero-bubble acrylic, dust-free multi-coat satin/gloss PU paint, membrane, matte laminate, and slim aluminium fluted/tinted glass-profile uppers.",
       },
       {
         q: "Do you handle civil work, plumbing, chimney ducting, and stone countertops too?",
-        a: "Yes. Beyond factory-built cabinets, our civil engineers manage wall alterations, concealed plumbing, electrical load planning, chimney ducting, dado backsplashes, and quartz/sintered-stone waterfall counters.",
+        a: "Yes. Beyond factory built cabinets, our civil engineers manage wall alterations, concealed plumbing, electrical load planning, chimney ducting, dado backsplashes, and quartz/sintered-stone waterfall counters.",
       },
       {
         q: "Are tandem drawers, tall pantries, and built-in appliances integrated?",
@@ -649,12 +649,12 @@ export const SERVICES: ServiceItem[] = [
     ],
     seoTitle: "Modular Kitchen & Design Services",
     seoDescription:
-      "Complete plant-built modular kitchens plus civil, plumbing, electrical, quartz countertops & appliance integration at factory-direct pricing.",
+      "Complete plant built modular kitchens plus civil, plumbing, electrical, quartz countertops & appliance integration at factory direct pricing.",
     keywords: [
       "modular kitchen design",
       "kitchen design services",
       "kitchen renovation turnkey contractor",
-      "in-house modular kitchen factory",
+      "in house modular kitchen factory",
       "L shaped and island modular kitchen",
       "quartz and sintered stone kitchen counters",
     ],
@@ -713,7 +713,7 @@ export const SERVICES: ServiceItem[] = [
         a: "Our civil engineers prepare dedicated concealed plumbing slopes, waterproofing membranes, moisture-safe cabinetry, and slip-resistant flooring built for daily commercial use.",
       },
       {
-        q: "Can custom reception counters and styling stations be built in-house?",
+        q: "Can custom reception counters and styling stations be built in house?",
         a: "Yes. Reception desks, product display shelving, pedicure platforms, and brass-framed styling mirrors are pre-fabricated in our plant for a fast commercial opening.",
       },
     ],
@@ -750,7 +750,7 @@ export const SERVICES: ServiceItem[] = [
     overview:
       "Fast-track commercial interior design, custom office furniture manufacturing, and turnkey construction backed by 15 years of industry experience, featuring director desks, modular team workstations, conference tables, lockable pedestals, reception counters, acoustic glass-partition cabins, commercial flooring, and exterior elevations.",
     quickAnswer:
-      "Fast-track turnkey corporate offices and complete in-house office furniture manufacturing, executive desks, modular workstations, conference tables, storage credenzas, and acoustic cabins (4 – 10 Weeks).",
+      "Fast-track turnkey corporate offices and complete in house office furniture manufacturing, executive desks, modular workstations, conference tables, storage credenzas, and acoustic cabins (4 – 10 Weeks).",
     image: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
     galleryTitle: "Office Interiors & Custom Office Furniture Gallery",
     galleryImages: [
@@ -787,7 +787,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     faqs: [
       {
-        q: "Do you manufacture executive desks and modular office workstations in-house?",
+        q: "Do you manufacture executive desks and modular office workstations in house?",
         a: "Yes. Director desks, modular team workstations, lockable pedestals, conference tables, and reception counters are built to exact floor-plan dimensions in our plant.",
       },
       {
@@ -808,14 +808,14 @@ export const SERVICES: ServiceItem[] = [
       "Structured IT/Power Cabling, Lighting & Commercial Facades",
     ],
     deliverables: [
-      "All-Kinds Custom Office Furniture Manufactured In-House",
+      "All Kinds Custom Office Furniture Manufactured In House",
       "Parallel Civil Execution + Factory Workstation Production",
       "Heavy-Duty Commercial Laminates, Veneer & Aluminium Frames",
       "Minimal Lease Downtime & On-Time Milestone Handover",
     ],
     seoTitle: "Office & Commercial Turnkey Interiors",
     seoDescription:
-      "Turnkey office, showroom, and commercial interiors with factory-built executive desks, glass partitions, acoustic panels, and civil execution.",
+      "Turnkey office, showroom, and commercial interiors with factory built executive desks, glass partitions, acoustic panels, and civil execution.",
     keywords: [
       "office interior design",
       "commercial turnkey interior contractor",
@@ -830,7 +830,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "2D CAD floor plans, Vastu-aligned layouts, photorealistic 3D interior renders & exterior elevations.",
     overview:
-      "Complete architectural visualization before on-site execution begins. Led by Principal Interior Designer Vivek Gupta, our design studio produces detailed 2D CAD floor plans, working MEP/ceiling drawings, photorealistic 3D interior renders for every room, and modern 3D exterior elevations, ensuring zero guesswork on layout, materials, lighting, or budget across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand.",
+      "Complete architectural visualization before on site execution begins. Led by Principal Interior Designer Vivek Gupta, our design studio produces detailed 2D CAD floor plans, working MEP/ceiling drawings, photorealistic 3D interior renders for every room, and modern 3D exterior elevations, ensuring zero guesswork on layout, materials, lighting, or budget across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand.",
     quickAnswer:
       "Space Dezain delivers 2D CAD floor plans, Vastu-aligned space planning, photorealistic 3D interior renders, exterior elevations, and full working drawings (electrical, plumbing, false ceiling & furniture) in 7 – 15 days across UP & Uttarakhand.",
     image: "/images/services/designing-2d-3d/3d-living-render-studio.jpg",
@@ -884,7 +884,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         q: "Can we request changes in the 3D design before construction or manufacturing starts?",
-        a: "Yes. Every material, color palette, lighting tone, and furniture dimension is refined during the 3D visualization phase so on-site execution matches your approved render.",
+        a: "Yes. Every material, color palette, lighting tone, and furniture dimension is refined during the 3D visualization phase so on site execution matches your approved render.",
       },
       {
         q: "Do you provide standalone 2D/3D design even if execution is handled separately?",
@@ -924,7 +924,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Gypsum/POP cove ceilings, wooden slats, magnetic tracks, Italian marble, SPC & terrazzo flooring.",
     overview:
-      "Integrated ceiling and flooring execution coordinated by our in-house civil engineers and lighting designers. We deliver crack-free moisture-resistant gypsum and POP cove ceilings, wooden slat baffles, translucent stretch ceilings, and plaster-in 48V magnetic tracks paired with mirror-polished Italian marble, waterproof SPC herringbone planks, seamless terrazzo, and engineered oak flooring across Uttar Pradesh and Uttarakhand.",
+      "Integrated ceiling and flooring execution coordinated by our in house civil engineers and lighting designers. We deliver crack-free moisture-resistant gypsum and POP cove ceilings, wooden slat baffles, translucent stretch ceilings, and plaster-in 48V magnetic tracks paired with mirror-polished Italian marble, waterproof SPC herringbone planks, seamless terrazzo, and engineered oak flooring across Uttar Pradesh and Uttarakhand.",
     quickAnswer:
       "Turnkey false ceiling and flooring services, moisture-resistant gypsum/POP cove ceilings, wooden slat baffles, stretch ceilings, 48V magnetic tracks, Italian marble, SPC waterproof planks, terrazzo, and engineered hardwood (10 – 25 Days).",
     image: "/images/services/ceiling-and-flooring/gypsum-cove-living-ceiling.jpg",
@@ -967,7 +967,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         q: "Do you handle floor levelling, electrical wiring, and LED cove profiles together?",
-        a: "Yes. Our single-window team coordinates sub-floor screeding, waterproofing, epoxy grouting, ceiling GI framing, AC slot pelmets, and 3000K/4000K cove LED lighting seamlessly.",
+        a: "Yes. Our single window team coordinates sub-floor screeding, waterproofing, epoxy grouting, ceiling GI framing, AC slot pelmets, and 3000K/4000K cove LED lighting seamlessly.",
       },
     ],
     priceRange: "Supply & Site Installation",
@@ -1003,9 +1003,9 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Complete township & colony infrastructure: drainage, STP plant, road work, solar systems, parks & temple.",
     overview:
-      "Full-scale residential colony, gated township, and civil infrastructure development led by Space Dezain's qualified in-house civil engineers across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand. We execute every layer of modern colony development under one accountable contract, from underground drainage systems, STP plants, and RCC/bituminous road work to solar street lighting, landscaped parks, community temples, entrance gates, and boundary walls.",
+      "Full-scale residential colony, gated township, and civil infrastructure development led by Space Dezain's qualified in house civil engineers across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand. We execute every layer of modern colony development under one accountable contract, from underground drainage systems, STP plants, and RCC/bituminous road work to solar street lighting, landscaped parks, community temples, entrance gates, and boundary walls.",
     quickAnswer:
-      "Space Dezain provides end-to-end residential colony & township development across UP & Uttarakhand, covering underground drainage systems, STP plants, RCC road work, solar lighting systems, landscaped parks, temple construction, and complete civil infrastructure.",
+      "Space Dezain provides end to end residential colony & township development across UP & Uttarakhand, covering underground drainage systems, STP plants, RCC road work, solar lighting systems, landscaped parks, temple construction, and complete civil infrastructure.",
     image: "/images/services/colony-development/colony-stp-plant-utility.jpg",
     galleryTitle: "Colony & Township Infrastructure Development Gallery",
     galleryImages: [
@@ -1090,7 +1090,7 @@ export const SERVICES: ServiceItem[] = [
         a: "We serve developers, builders, housing societies, and landowners across Rudrapur, Bareilly, Haldwani, Kashipur, Pantnagar, Dehradun, Moradabad, Rampur, Lucknow, and entire Uttar Pradesh & Uttarakhand.",
       },
     ],
-    priceRange: "End-to-End Civil & Infrastructure",
+    priceRange: "End to End Civil & Infrastructure",
     timeline: "Project-Based Milestones",
     subServices: [
       "Drainage System: Underground stormwater drains, RCC box culverts, rainwater harvesting pits & slope-verified sewer lines",
@@ -1105,11 +1105,11 @@ export const SERVICES: ServiceItem[] = [
       "Site Survey, Master Layout Coordination & Civil Engineering Supervision",
       "Quality-Tested RCC, Drainage, STP & Solar Infrastructure Execution",
       "Milestone-Based Billing, Progress Tracking & Handover Documentation",
-      "Single-Window Contractor Accountability Across Entire UP & Uttarakhand",
+      "Single Window Contractor Accountability Across Entire UP & Uttarakhand",
     ],
     seoTitle: "Construction & Colony Development — UP & Uttarakhand",
     seoDescription:
-      "End-to-end colony development across Rudrapur, Bareilly, UP & Uttarakhand: drainage, STP plant, RCC road work, solar lighting, parks & temple construction.",
+      "End to end colony development across Rudrapur, Bareilly, UP & Uttarakhand: drainage, STP plant, RCC road work, solar lighting, parks & temple construction.",
     keywords: [
       "colony development contractor Uttarakhand",
       "township civil construction Rudrapur Bareilly",
@@ -1185,7 +1185,7 @@ export const SERVICES: ServiceItem[] = [
       "Acoustic Layout, Sightline Section & Reflected Ceiling Drawings",
       "Pre-Wired Concealed AV, HDMI, Subwoofer & Dimmer Conduits",
       "Zero-Echo Velvet/Fabric Acoustic Wall Treatment & Carpet Deck",
-      "Complete On-Site Recliner Assembly & Lighting Handover",
+      "Complete On Site Recliner Assembly & Lighting Handover",
     ],
     seoTitle: "Home Theater Interior Design — UP & Uttarakhand",
     seoDescription:
@@ -1462,7 +1462,7 @@ export const SERVICES: ServiceItem[] = [
       "3D Wall Elevation & Brass/LED Trim Detailing Drawings",
       "Moisture-Safe Sub-Frame & Laser-Aligned Dry-Fix Installation",
       "Zero-Joint Seam Finishing & Concealed Electrical/TV Routing",
-      "Material Authenticity & On-Site Workmanship Warranty Support",
+      "Material Authenticity & On Site Workmanship Warranty Support",
     ],
     seoTitle: "Wall Paneling & Luxury Feature Walls — UP & Uttarakhand",
     seoDescription:
@@ -1480,7 +1480,7 @@ export const SERVICES: ServiceItem[] = [
 export const WARRANTY_GUARANTEES = [
   {
     title: "Factory Carcass & Joinery Warranty",
-    badge: "In-House Plant",
+    badge: "In House Plant",
     description:
       "Covers BWP 710 marine plywood, HDHMR cores, modular kitchens, wardrobes, and custom furniture against manufacturing defects, delamination, and abnormal warping.",
   },
@@ -1491,7 +1491,7 @@ export const WARRANTY_GUARANTEES = [
       "Original manufacturer warranty coverage on soft-close hinges, tandem drawer channels, lift-up stays, sliding tracks, and biometric smart locks.",
   },
   {
-    title: "On-Site Workmanship Guarantee",
+    title: "On Site Workmanship Guarantee",
     badge: "Civil & Interior",
     description:
       "Post-handover service support covering carpentry alignment, electrical and plumbing joints, false ceiling finish cracks, and flooring installation quality.",
@@ -1503,7 +1503,7 @@ export const WARRANTY_GUARANTEES = [
       "100% genuine calibrated boards, WPC panels, quartz and marble slabs, plus tested 220–240V India-compatible lighting drivers, never hidden downgrades.",
   },
   {
-    title: "Timeline & Single-Window Commitment",
+    title: "Timeline & Single Window Commitment",
     badge: "Accountable Delivery",
     description:
       "Clear milestone schedules and direct factory-to-site coordination across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand.",
@@ -1540,10 +1540,10 @@ export const MANUFACTURING_CAPABILITIES = [
   },
   {
     code: "03",
-    title: "All-Kinds Custom Furniture, Doors & Upholstery Line",
+    title: "All Kinds Custom Furniture, Doors & Upholstery Line",
     description:
       "Complete custom manufacturing for sofas, hydraulic king/queen beds, dining tables, TV consoles, solid wood & WPC doors, fluted wall paneling, office workstations, and commercial salon/retail fixtures.",
-    spec: "All-kinds custom manufacturing · Made to your dimensions",
+    spec: "All kinds custom manufacturing · Made to your dimensions",
   },
   {
     code: "04",
@@ -1590,7 +1590,7 @@ export const PROJECTS: ProjectItem[] = [
     scopeLabel: "Full Turnkey Civil + Interior",
     bhkOrArea: "4 BHK Residence · 2,600 sq.ft",
     duration: "10 Weeks",
-    budgetRange: "Factory-Direct Turnkey",
+    budgetRange: "Factory Direct Turnkey",
     image: "/images/living-and-dining/living-tv-unit-fluted-panel-brass-inlay-door.jpeg",
     beforeImage: "/images/home-theaters/home-theater-recliner-seating-front-loungers.jpeg",
     galleryImages: [
@@ -1621,11 +1621,11 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     summary:
-      "End-to-end residential execution featuring book-matched marble walls, custom living room seating, recessed ceiling profiles, and factory-built wardrobes.",
+      "End to end residential execution featuring book-matched marble walls, custom living room seating, recessed ceiling profiles, and factory built wardrobes.",
     challenge:
       "Coordinating civil modifications, electrical automation, stone cladding, and bespoke furniture without contractor delays or cost escalations.",
     solution:
-      "Our in-house civil engineers executed structural and gypsum ceiling works on-site while our manufacturing plant built all kitchens, wardrobes, and sofas in parallel.",
+      "Our in house civil engineers executed structural and gypsum ceiling works on site while our manufacturing plant built all kitchens, wardrobes, and sofas in parallel.",
     materials: ["Book-Matched Marble", "BWP 710 Plywood", "Natural Wood Veneer", "Magnetic Track Lights"],
     testimonial: {
       quote:
@@ -1636,7 +1636,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "factory-built-greige-modular-kitchen",
-    title: "Factory-Built Gloss Greige Modular Kitchen",
+    title: "Factory Built Gloss Greige Modular Kitchen",
     category: "Modular Kitchen",
     style: "Minimalist",
     scopeLabel: "Modular Kitchen + Utility",
@@ -1648,12 +1648,12 @@ export const PROJECTS: ProjectItem[] = [
     galleryImages: [
       {
         src: "/images/kitchens/kitchen-greige-led.png",
-        alt: "Factory-built high-gloss greige L-shaped modular kitchen with plinth LED lighting",
+        alt: "Factory built high-gloss greige L-shaped modular kitchen with plinth LED lighting",
         caption: "Finished greige acrylic L-shaped kitchen with warm plinth and under-cabinet LEDs.",
       },
       {
         src: "/images/kitchens/01-l-kitchen-wide-view.jpeg",
-        alt: "Wide view of factory-built L-shaped modular kitchen",
+        alt: "Wide view of factory built L-shaped modular kitchen",
         caption: "Wide ergonomic triangle layout balancing prep, sink, and cooking zones.",
       },
       {
@@ -1781,7 +1781,7 @@ export const PROJECTS: ProjectItem[] = [
     challenge:
       "Delivering concealed wet-zone plumbing, heavy electrical load balancing, and custom brass joinery on a tight commercial opening deadline.",
     solution:
-      "Our civil engineers handled MEP and terrazzo flooring on-site while our factory pre-fabricated all mirror frames, counters, and storage cabinets.",
+      "Our civil engineers handled MEP and terrazzo flooring on site while our factory pre-fabricated all mirror frames, counters, and storage cabinets.",
     materials: ["Brushed Brass Inlays", "Terrazzo Flooring", "CRI 90+ LED Profiles", "PU Consoles"],
     testimonial: {
       quote:
@@ -1867,7 +1867,7 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_01.jpg",
         alt: "Custom executive office workstation desk and ergonomic seating",
-        caption: "Factory-built executive workstation engineered with concealed IT trays.",
+        caption: "Factory built executive workstation engineered with concealed IT trays.",
       },
       {
         src: "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_02.jpg",
@@ -1885,7 +1885,7 @@ export const PROJECTS: ProjectItem[] = [
     challenge:
       "Combining acoustic privacy, concealed IT cabling, and warm client-facing hospitality in a compact footprint.",
     solution:
-      "Combined WPC fluted acoustic wall panels with factory-built cable-managed desks and magnetic track/linear pendant lights.",
+      "Combined WPC fluted acoustic wall panels with factory built cable-managed desks and magnetic track/linear pendant lights.",
     materials: ["WPC Fluted Panels", "Natural Veneer", "Tinted Glass", "Linear LED Profiles"],
     testimonial: {
       quote:
@@ -1919,7 +1919,7 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: "/images/wardrobes/tall-glass-profile-wardrobe-warm-led-strip-lighting.jpeg",
         alt: "Tall glass-profile wardrobe with integrated warm 3000K LED strip lighting",
-        caption: "Floor-to-ceiling tinted glass bays lit with recessed sensor LED profiles.",
+        caption: "Floor to ceiling tinted glass bays lit with recessed sensor LED profiles.",
       },
       {
         src: "/images/wardrobes/tinted-glass-profile-wardrobe-bedroom-reflection.jpeg",
@@ -1928,8 +1928,8 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         src: "/images/wardrobes/factory-built-four-door-modular-wardrobe-open-shelving.jpeg",
-        alt: "Factory-built four-door modular wardrobe with internal shelving organizers",
-        caption: "Precision plant-built HDHMR carcass interiors with custom organizer trays.",
+        alt: "Factory built four-door modular wardrobe with internal shelving organizers",
+        caption: "Precision plant built HDHMR carcass interiors with custom organizer trays.",
       },
     ],
     summary:
@@ -2111,15 +2111,15 @@ export const PROCESS_STEPS = [
     duration: "Day 1–3",
     milestone: "Free Consultation / Site Visit",
     description:
-      "Share your plot size or floor plan and meet our in-house designers and civil engineers for material selection and space planning.",
+      "Share your plot size or floor plan and meet our in house designers and civil engineers for material selection and space planning.",
   },
   {
     step: "02",
     title: "Civil Assessment & Space Planning",
     duration: "Week 1",
-    milestone: "Single-Window Scope Lock",
+    milestone: "Single Window Scope Lock",
     description:
-      "Our civil engineers and design team map room proportions, structural walls, plumbing/electrical points, and a transparent factory-direct budget.",
+      "Our civil engineers and design team map room proportions, structural walls, plumbing/electrical points, and a transparent factory direct budget.",
   },
   {
     step: "03",
@@ -2139,7 +2139,7 @@ export const PROCESS_STEPS = [
   },
   {
     step: "05",
-    title: "In-House Factory Production & Site Civil Execution",
+    title: "In House Factory Production & Site Civil Execution",
     duration: "Week 4–9",
     milestone: "Parallel Execution",
     description:
@@ -2151,7 +2151,7 @@ export const PROCESS_STEPS = [
     duration: "Final Week",
     milestone: "Turnkey Handover",
     description:
-      "Clean on-site installation by factory technicians, multi-point civil & carpentry snag checks, and coordinated single-window handover.",
+      "Clean on site installation by factory technicians, multi-point civil & carpentry snag checks, and coordinated single window handover.",
   },
 ] as const;
 
@@ -2176,7 +2176,7 @@ export const DIRECT_IMPORT_WORKFLOW = [
   },
   {
     step: "04",
-    title: "Complete On-Site Installation",
+    title: "Complete On Site Installation",
     description:
       "Heavy-chandelier ceiling reinforcement, electrical hookup, furniture assembly, room placement, and final testing handled by our team.",
   },
@@ -2188,8 +2188,8 @@ export const IMPORT_FAQS = [
     a: "We directly import designer chandeliers, double-height cascades, alabaster/fluted pendants, wall sconces, 48V magnetic tracks, as well as luxury sofas, accent armchairs, sintered-stone/marble dining sets, and consoles.",
   },
   {
-    q: "Does Space Dezain handle shipping, customs, and complete on-site installation?",
-    a: "Yes. From China factory sourcing and protective export crating to safe delivery, ceiling reinforcement, electrical driver hookups, and furniture assembly on-site, our team handles everything end-to-end.",
+    q: "Does Space Dezain handle shipping, customs, and complete on site installation?",
+    a: "Yes. From China factory sourcing and protective export crating to safe delivery, ceiling reinforcement, electrical driver hookups, and furniture assembly on site, our team handles everything end-to-end.",
   },
   {
     q: "Are China-imported lights compatible with Indian 220–240V power?",
@@ -2197,18 +2197,18 @@ export const IMPORT_FAQS = [
   },
   {
     q: "Can we order imported designer lights or furniture without a full home renovation?",
-    a: "Yes. Homeowners, villas, salons, and commercial offices can book standalone imported lighting or furniture supply with complete on-site installation via our Direct Imports team.",
+    a: "Yes. Homeowners, villas, salons, and commercial offices can book standalone imported lighting or furniture supply with complete on site installation via our Direct Imports team.",
   },
 ] as const;
 
 export const FAQS = [
   {
     q: "What is Space Dezain (spacedezain.com)?",
-    a: "Space Dezain (www.spacedezain.com) is a single-window turnkey interior design, civil construction, and all-kinds custom manufacturing firm headquartered in Rudrapur, Uttarakhand, serving entire Uttar Pradesh and Uttarakhand. Led by Interior Designer Vivek Gupta with 15 years of experience, Space Dezain operates its own manufacturing plant in Bareilly and directly imports designer lighting and luxury furniture from China with complete on-site installation.",
+    a: "Space Dezain (www.spacedezain.com) is a single window turnkey interior design, civil construction, and all kinds custom manufacturing firm headquartered in Rudrapur, Uttarakhand, serving entire Uttar Pradesh and Uttarakhand. Led by Interior Designer Vivek Gupta with 15 years of experience, Space Dezain operates its own manufacturing plant in Bareilly and directly imports designer lighting and luxury furniture from China with complete on site installation.",
   },
   {
     q: "What makes Space Dezain different from typical interior designers or contractors?",
-    a: "We are a complete turnkey interior design and construction firm with 15 years of industry experience, our own in-house civil engineers and designers, and our own manufacturing plant for modular kitchens, wardrobes, and custom furniture. Everything runs through a single-window system directly from our factory, eliminating middlemen and vendor commissions.",
+    a: "We are a complete turnkey interior design and construction firm with 15 years of industry experience, our own in house civil engineers and designers, and our own manufacturing plant for modular kitchens, wardrobes, and custom furniture. Everything runs through a single window system directly from our factory, eliminating middlemen and vendor commissions.",
   },
   {
     q: "Which cities and areas does Space Dezain serve?",
@@ -2232,7 +2232,7 @@ export const FAQS = [
   },
   {
     q: "Do you supply and install custom furniture or kitchens without full house renovation?",
-    a: "Yes. Homeowners, interior buyers, and commercial clients can order standalone modular kitchens, wardrobes, custom sofas/beds/dining sets, WPC wall panels, false ceilings, or uPVC/aluminium windows directly from our product catalogue at factory-direct pricing.",
+    a: "Yes. Homeowners, interior buyers, and commercial clients can order standalone modular kitchens, wardrobes, custom sofas/beds/dining sets, WPC wall panels, false ceilings, or uPVC/aluminium windows directly from our product catalogue at factory direct pricing.",
   },
   {
     q: "How does your direct manufacturer pricing keep project budgets predictable?",
@@ -2240,11 +2240,11 @@ export const FAQS = [
   },
   {
     q: "What Guarantee and Warranty does Space Dezain provide on interiors and manufacturing?",
-    a: "Space Dezain provides Factory Carcass & Joinery Warranty on plant-built kitchens, wardrobes, and custom furniture, original Branded Hardware Warranty on soft-close hinges/channels/smart locks, On-Site Workmanship Guarantee on civil and installation work, and a 100% Material Authenticity Guarantee. Exact coverage durations are clearly documented in your signed project agreement.",
+    a: "Space Dezain provides Factory Carcass & Joinery Warranty on plant built kitchens, wardrobes, and custom furniture, original Branded Hardware Warranty on soft-close hinges/channels/smart locks, On Site Workmanship Guarantee on civil and installation work, and a 100% Material Authenticity Guarantee. Exact coverage durations are clearly documented in your signed project agreement.",
   },
   {
     q: "Do you handle colony development works like drainage, STP plant, roads, solar, parks, and temples?",
-    a: "Yes. Our in-house civil engineering team executes complete residential colony and township development across entire Uttar Pradesh and Uttarakhand, including underground drainage systems, STP plants, RCC/bituminous road work, solar street lighting, landscaped parks, temple construction, entrance gates, and boundary walls.",
+    a: "Yes. Our in house civil engineering team executes complete residential colony and township development across entire Uttar Pradesh and Uttarakhand, including underground drainage systems, STP plants, RCC/bituminous road work, solar street lighting, landscaped parks, temple construction, entrance gates, and boundary walls.",
   },
   ...IMPORT_FAQS,
 ] as const;
@@ -2262,10 +2262,10 @@ export const UI_COPY = {
   ctaHero: "Get a free consultation",
   ctaSharePlan: "Share floor plan",
   ctaProjects: "View Projects",
-  heroBadge: "15 Years Experience · In-House Plant · Single-Window Turnkey",
+  heroBadge: "15 Years Experience · In House Plant · Single Window Turnkey",
   heroTitle: "We shape what you imagine",
   heroSubtitle:
-    "Turnkey interior design, civil construction, and all-kinds custom manufacturing across entire Uttar Pradesh & Uttarakhand, backed by 15 years of experience and in-house engineers.",
+    "Turnkey interior design, civil construction, and all kinds custom manufacturing across entire Uttar Pradesh & Uttarakhand, backed by 15 years of experience and in house engineers.",
 } as const;
 
 export interface CorporateClient {

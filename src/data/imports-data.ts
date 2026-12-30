@@ -48,7 +48,7 @@ export const IMPORT_COLLECTIONS: ImportCollectionMeta[] = [
       "Nested Italian marble, onyx, and bent smoked-glass center tables paired with curved luxury sectionals for modern living lounges.",
     totalCatalogModels: 5,
     coverImage: "/images/imports/center-tables/center-table-001.jpg",
-    originNote: "Reinforced Crate Transit · On-Site Slab Placement",
+    originNote: "Reinforced Crate Transit · On Site Slab Placement",
   },
   {
     slug: "bm-casa",

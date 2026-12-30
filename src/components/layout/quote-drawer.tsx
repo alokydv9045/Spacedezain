@@ -143,13 +143,13 @@ export function QuoteDrawer() {
           <div className="flex items-start justify-between gap-4 mb-6">
             <div>
               <span className="text-xs font-semibold uppercase tracking-widest text-[var(--gold-700)]">
-                Single-Window Consultation &amp; Site Visit
+                Single Window Consultation &amp; Site Visit
               </span>
               <Dialog.Title className="font-editorial text-2xl font-bold text-[var(--text)] mt-1">
                 Book Consultation or Share Floor Plan
               </Dialog.Title>
               <Dialog.Description className="text-xs text-[var(--text-muted)] mt-1">
-                Meet our in-house civil engineers &amp; designers ({quoteContext}).
+                Meet our in house civil engineers &amp; designers ({quoteContext}).
               </Dialog.Description>
             </div>
             <Dialog.Close asChild>

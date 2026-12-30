@@ -144,7 +144,7 @@ async function ProjectDetailContent({
           </div>
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 space-y-2">
             <h2 className="font-editorial text-2xl font-bold text-[var(--text)]">
-              In-House Execution
+              In House Execution
             </h2>
             <p className="text-sm text-[var(--text-muted)] leading-relaxed">
               {project.solution}

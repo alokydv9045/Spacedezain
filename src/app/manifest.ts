@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Space Dezain — We shape what you imagine",
     short_name: "Space Dezain",
     description:
-      "Turnkey interior design and construction with 15 years of experience, in-house civil engineers & designers, and direct factory manufacturing.",
+      "Turnkey interior design and construction with 15 years of experience, in house civil engineers & designers, and direct factory manufacturing.",
     start_url: "/",
     display: "standalone",
     background_color: "#FCFAFB",

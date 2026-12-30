@@ -30,13 +30,13 @@ export function ServicesHubClient() {
       <Reveal>
         <div className="max-w-3xl space-y-4">
           <span className="text-micro text-[var(--gold-700)]">
-            Single-Window Interior &amp; Civil Services
+            Single Window Interior &amp; Civil Services
           </span>
           <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--text)]">
             Turnkey Interior Design, Construction &amp; Manufacturing
           </h1>
           <p className="text-base text-[var(--text-muted)] leading-relaxed">
-            Residential turnkey construction, full house and bedroom design, factory-built modular kitchens, kitchen civil/MEP upgrades, and commercial salon, spa &amp; office fit-outs under one roof.
+            Residential turnkey construction, full house and bedroom design, factory built modular kitchens, kitchen civil/MEP upgrades, and commercial salon, spa &amp; office fit-outs under one roof.
           </p>
         </div>
       </Reveal>

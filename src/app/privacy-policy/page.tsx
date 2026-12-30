@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
             2. How We Use Your Data &amp; Floor Plans
           </h2>
           <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-            Uploaded floor plans, plot dimensions, and contact details are reviewed solely by Space Dezain&apos;s in-house civil engineers and designers to prepare layout feasibility, material recommendations, and factory-direct quotes. We never sell or rent client contact data or architectural drawings to third-party brokers.
+            Uploaded floor plans, plot dimensions, and contact details are reviewed solely by Space Dezain&apos;s in house civil engineers and designers to prepare layout feasibility, material recommendations, and factory direct quotes. We never sell or rent client contact data or architectural drawings to third-party brokers.
           </p>
         </section>
 

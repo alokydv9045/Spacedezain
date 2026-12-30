@@ -10,7 +10,7 @@ import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Product & Interior Material Catalogue",
   description:
-    "Browse factory-built modular kitchens, wardrobes, furniture, WPC paneling, ceilings, flooring & lighting. Filter by room, material, and finish.",
+    "Browse factory built modular kitchens, wardrobes, furniture, WPC paneling, ceilings, flooring & lighting. Filter by room, material, and finish.",
   path: "/products",
   keywords: [
     "modular kitchen catalogue",
@@ -47,7 +47,7 @@ export default function ProductsHubPage() {
               Product Showroom &amp; Material Catalogue
             </h1>
             <p data-aeo-summary className="text-base text-[var(--text-muted)] leading-relaxed">
-              Explore physical furniture pieces, modular kitchens, wardrobes, waterproof doors, uPVC windows, fluted wall panels, false ceilings, flooring, and architectural lighting, manufactured in-house at our Bareilly plant and delivered across entire Uttar Pradesh and Uttarakhand with SKU specs, size options, finishes, and side-by-side comparison.
+              Explore physical furniture pieces, modular kitchens, wardrobes, waterproof doors, uPVC windows, fluted wall panels, false ceilings, flooring, and architectural lighting, manufactured in house at our Bareilly plant and delivered across entire Uttar Pradesh and Uttarakhand with SKU specs, size options, finishes, and side-by-side comparison.
             </p>
           </div>
         </div>

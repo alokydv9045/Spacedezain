@@ -114,8 +114,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       "Display shelves",
     ],
     description:
-      "Factory-built living room seating, solid-wood and HDHMR TV consoles, marble-top center tables, and display shelving proportioned precisely to your floor plan.",
-    factoryHighlight: "In-house upholstery & CNC joinery — zero middleman markup",
+      "Factory built living room seating, solid-wood and HDHMR TV consoles, marble-top center tables, and display shelving proportioned precisely to your floor plan.",
+    factoryHighlight: "In house upholstery & CNC joinery — zero middleman markup",
     image: "/images/living-and-dining/living-tv-unit-marble-cladding-fluted-wall-shelves.jpeg",
     rooms: ["Living Room"],
     materials: ["Solid Wood", "HDHMR", "BWP Plywood", "Quartz", "Glass"],
@@ -176,7 +176,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       "Filing cabinets",
     ],
     description:
-      "Clean wire-managed executive tables, compact study desks, floor-to-ceiling bookshelves, and lockable filing units for homes and commercial offices.",
+      "Clean wire-managed executive tables, compact study desks, floor to ceiling bookshelves, and lockable filing units for homes and commercial offices.",
     factoryHighlight: "Factory-finished edge-banding & concealed cable channels",
     image: "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_02.jpg",
     rooms: ["Office", "Kids' Room", "Master Bedroom"],
@@ -199,7 +199,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     description:
       "Precision-planned kitchen layouts engineered around the cooking work triangle, straight, L-shaped, U-shaped, parallel galley, and statement island kitchens.",
-    factoryHighlight: "Manufactured in our in-house automated plant",
+    factoryHighlight: "Manufactured in our in house automated plant",
     image: "/images/kitchens/kitchen-greige-led.png",
     rooms: ["Kitchen", "Dining"],
     materials: ["BWP Plywood", "HDHMR", "Quartz"],
@@ -261,7 +261,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       "Internal drawer organizers",
     ],
     description:
-      "Floor-to-ceiling hinged, sliding, and tinted glass-profile wardrobes with custom lofts, sensor lighting, saree/trouser pull-outs, and lockable drawer organizers.",
+      "Floor to ceiling hinged, sliding, and tinted glass-profile wardrobes with custom lofts, sensor lighting, saree/trouser pull-outs, and lockable drawer organizers.",
     factoryHighlight: "Made to exact room millimeter dimensions in our plant",
     image: "/images/wardrobes/01-wardrobe-13ft4in-with-window-drawers.jpeg",
     rooms: ["Master Bedroom", "Kids' Room"],
@@ -286,7 +286,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     description:
       "Grand solid-wood main entrances, calibrated flush/laminate/veneer bedroom doors, 100% waterproof WPC bathroom doors, and slim fluted-glass partitions.",
-    factoryHighlight: "Single-window supply + civil frame alignment",
+    factoryHighlight: "Single window supply + civil frame alignment",
     image: "/Interior_Product_Images/02_Shell_and_Wall_Paneling/01_Doors_and_Windows/Wooden_Doors/wooden_door_02.jpg",
     rooms: ["Living Room", "Master Bedroom", "Bathroom", "Office", "Balcony"],
     materials: ["Solid Wood", "WPC", "BWP Plywood", "Glass", "Aluminium"],
@@ -411,7 +411,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     description:
       "Crack-resistant gypsum and moulded POP ceilings, warm wooden slat soffits, weatherproof exterior/interior louvers, translucent stretch ceilings, and office acoustic grids.",
-    factoryHighlight: "Civil + MEP AC ducting & electrical coordinated in-house",
+    factoryHighlight: "Civil + MEP AC ducting & electrical coordinated in house",
     image: "/images/ceilings-and-lighting/double-stepped-gypsum-cove-ceiling-under-construction.jpeg",
     rooms: ["Living Room", "Master Bedroom", "Dining", "Office", "Balcony"],
     materials: ["WPC", "Solid Wood", "Aluminium"],
@@ -568,7 +568,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     description:
       "Engineered corporate desks, 10-seater conference tables, meeting tables, and sculpted reception counters with concealed power cable management.",
-    factoryHighlight: "Built in-house to exact cabin & floor-plan dimensions",
+    factoryHighlight: "Built in house to exact cabin & floor-plan dimensions",
     image: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
     rooms: ["Office"],
     materials: ["HDHMR", "BWP Plywood", "Aluminium"],
@@ -645,8 +645,8 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     slug: "furniture",
     category: "Furniture",
     title: "Furniture",
-    h1: "Custom Factory-Direct Home & Office Furniture",
-    eyebrow: "In-House Upholstery & CNC Joinery",
+    h1: "Custom Factory Direct Home & Office Furniture",
+    eyebrow: "In House Upholstery & CNC Joinery",
     intro:
       "Manufactured in our own plant to exact room dimensions, L-shaped and 3-seater sofas, hydraulic double beds, 4/6/8-seater dining sets, TV consoles, crockery units, and executive office desks without showroom markups.",
     heroImage: "/images/living-and-dining/02-dining-under-stair-storage-view.jpeg",
@@ -659,7 +659,7 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     ],
     seoTitle: "Custom Furniture — Sofas, Beds & Dining",
     seoDescription:
-      "Factory-direct custom sofas, hydraulic king/queen beds, TV consoles, dining tables, and office desks built in Space Dezain's plant.",
+      "Factory direct custom sofas, hydraulic king/queen beds, TV consoles, dining tables, and office desks built in Space Dezain's plant.",
     keywords: [
       "custom furniture manufacturer",
       "L shaped sofa manufacturer",
@@ -686,7 +686,7 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     ],
     seoTitle: "Modular Kitchens & Wardrobes Factory",
     seoDescription:
-      "Explore factory-built L-shaped, U-shaped & island modular kitchens plus hinged, sliding & walk-in wardrobes on BWP 710 & HDHMR.",
+      "Explore factory built L-shaped, U-shaped & island modular kitchens plus hinged, sliding & walk-in wardrobes on BWP 710 & HDHMR.",
     keywords: [
       "modular kitchen manufacturer",
       "L shaped modular kitchen price",
@@ -866,7 +866,7 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     category: "Office Furniture",
     title: "Office Furniture",
     h1: "Commercial Office Tables, Chairs, Partitions & Seating",
-    eyebrow: "Factory-Direct Corporate Fit-Outs",
+    eyebrow: "Factory Direct Corporate Fit-Outs",
     intro:
       "Complete commercial office furniture supplied and installed for corporate offices, showrooms, clinics, and institutions, covering office tables, conference & meeting tables, acoustic partitions, director/visitor/workstation/mesh chairs, official sofa sets, reception tables, benches, and stool series.",
     heroImage: "/images/catalog/office-furniture/conference-table.jpg",
@@ -903,9 +903,9 @@ export const CATEGORY_TO_SLUG: Record<CatalogCategory, ProductCategorySlug> = {
 };
 
 export type SourcingOrigin =
-  | "In-House Plant"
+  | "In House Plant"
   | "Direct China Import"
-  | "In-House + Direct Import";
+  | "In House + Direct Import";
 
 export type ProductAvailability = "Made to Order" | "Ready Stock" | "Direct Import";
 
@@ -1128,7 +1128,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
   {
     slug: "l-shaped-kitchen",
     sku: "SD-KIT-201",
-    name: "L-Shaped Plant-Built Modular Kitchen",
+    name: "L-Shaped Plant Built Modular Kitchen",
     groupId: "kit-layouts",
     variants: ["8×10 ft", "10×12 ft", "High-Gloss Acrylic", "Satin PU"],
     productSummary:
@@ -1206,7 +1206,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
   {
     slug: "sliding-wardrobe",
     sku: "SD-WRD-205",
-    name: "Floor-to-Ceiling Sliding Door Wardrobe",
+    name: "Floor to Ceiling Sliding Door Wardrobe",
     groupId: "kit-wardrobes",
     variants: ["6 ft 2-Door", "8 ft 2-Door", "10 ft+ With Loft"],
     productSummary:
@@ -1385,7 +1385,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     sku: "SD-DRW-304",
     name: "Slim-Profile Architectural Aluminium Window & Glass Door",
     groupId: "dw-windows",
-    variants: ["22mm Slim Slider", "Fluted Partition", "Balcony Floor-to-Ceiling"],
+    variants: ["22mm Slim Slider", "Fluted Partition", "Balcony Floor to Ceiling"],
     productSummary:
       "Ultra-slim 22mm powder-coated aluminium frame window and sliding glass partition with silent heavy-duty rollers and toughened clear/fluted glass.",
     image: "/images/catalog/doors-windows/aluminium-slim-window.jpg",
@@ -1398,7 +1398,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     finishOptions: "Matte Black, Champagne Gold, Textured Anodized",
     hardwareAndFit: "Multi-track silent rollers & flushed drainage sill",
     factoryLeadTime: "16 – 24 Days",
-    customSizing: "Floor-to-ceiling balcony sliders & acoustic partitions",
+    customSizing: "Floor to ceiling balcony sliders & acoustic partitions",
   },
   {
     slug: "digital-smart-lock",
@@ -2233,17 +2233,17 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     highlights: [
       "Directly imported from vetted China partner factories without middlemen",
       "Curated curved sectionals, sculptural lounge chairs & console units",
-      "Complete crate-to-room delivery, assembly & on-site placement",
+      "Complete crate-to-room delivery, assembly & on site placement",
     ],
     coreMaterial: "Kiln-Dried Frame + Bouclé / Top-Grain Leather + Stone",
     finishOptions: "Curated Matte, Natural Veneer, Brushed Brass & Stone",
-    hardwareAndFit: "Pre-dispatch QC, protective export crating & on-site assembly",
+    hardwareAndFit: "Pre-dispatch QC, protective export crating & on site assembly",
     factoryLeadTime: "3 – 5 Weeks (Import & Install)",
     customSizing: "Curated villa & apartment proportions matched to 3D layout",
     supplyAndInstall:
-      "Direct China sourcing, transit protection & complete on-site installation by Space Dezain",
+      "Direct China sourcing, transit protection & complete on site installation by Space Dezain",
     seoDescription:
-      "Direct China-imported luxury sofas, accent chairs, and statement furniture supplied and installed on-site by Space Dezain without middleman commissions.",
+      "Direct China-imported luxury sofas, accent chairs, and statement furniture supplied and installed on site by Space Dezain without middleman commissions.",
   },
   {
     slug: "imported-marble-dining-sets",
@@ -2259,7 +2259,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     highlights: [
       "Imported sintered-stone & natural marble tops with sculptural metal bases",
       "Paired with ergonomic luxury dining chairs in leatherette or bouclé",
-      "Full transit safety crating & room-level on-site setup",
+      "Full transit safety crating & room-level on site setup",
     ],
     coreMaterial: "Sintered Stone / Marble Slab + Powder-Coated Metal",
     finishOptions: "Honed Matte Stone, High-Gloss Marble & Brushed Gold",
@@ -2267,9 +2267,9 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     factoryLeadTime: "3 – 5 Weeks (Import & Install)",
     customSizing: "6-seater, 8-seater & 10-seater luxury dining formats",
     supplyAndInstall:
-      "Direct China sourcing, heavy-slab handling & complete on-site installation",
+      "Direct China sourcing, heavy-slab handling & complete on site installation",
     seoDescription:
-      "Shop direct China-imported sintered stone and marble dining table sets with luxury chairs, handled from supply to complete on-site installation.",
+      "Shop direct China-imported sintered stone and marble dining table sets with luxury chairs, handled from supply to complete on site installation.",
   },
   {
     slug: "imported-designer-chandeliers",
@@ -2290,7 +2290,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     highlights: [
       "Double-height crystal, alabaster & fluted glass chandeliers imported from China",
       "220–240V India electrical compatibility & warm 3000K dimmable drivers",
-      "Structural ceiling reinforcement, rigging & complete on-site installation",
+      "Structural ceiling reinforcement, rigging & complete on site installation",
     ],
     coreMaterial: "Optical Crystal / Alabaster / Brushed Brass Aluminium",
     finishOptions: "PVD Brushed Gold, Champagne Brass, Smoked & Clear Glass",
@@ -2298,9 +2298,9 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     factoryLeadTime: "2 – 4 Weeks (Supply & Rigging)",
     customSizing: "Dining spans, living lounges & double-height foyer cascades",
     supplyAndInstall:
-      "Direct China import, driver testing & complete on-site ceiling installation",
+      "Direct China import, driver testing & complete on site ceiling installation",
     seoDescription:
-      "Direct China-imported designer chandeliers, double-height foyer cascades, and luxury lighting supplied and installed on-site by Space Dezain.",
+      "Direct China-imported designer chandeliers, double-height foyer cascades, and luxury lighting supplied and installed on site by Space Dezain.",
   },
   {
     slug: "imported-architectural-lighting",
@@ -2321,7 +2321,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     highlights: [
       "Curated designer island pendants, bedside wall sconces & 48V magnetic tracks",
       "CRI 90+ warm architectural illumination matched to interior finishes",
-      "End-to-end electrical coordination & complete on-site installation",
+      "End to end electrical coordination & complete on site installation",
     ],
     coreMaterial: "Anodized Aluminium + Fluted Glass / Alabaster Diffusers",
     finishOptions: "Matte Black, Satin Brass, Warm Bronze",
@@ -2329,9 +2329,9 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     factoryLeadTime: "2 – 4 Weeks (Supply & Install)",
     customSizing: "Modular kitchen islands, bedroom sconces & salon stations",
     supplyAndInstall:
-      "Direct China import, lux coordination & complete on-site electrician fitment",
+      "Direct China import, lux coordination & complete on site electrician fitment",
     seoDescription:
-      "Import architectural pendants, designer wall sconces, and magnetic track lights directly from China with full on-site installation by Space Dezain.",
+      "Import architectural pendants, designer wall sconces, and magnetic track lights directly from China with full on site installation by Space Dezain.",
   },
   // Exterior Louvers & Facade Cladding
   {
@@ -2386,7 +2386,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     sku: "SD-LVR-1003",
     name: "Interior Slatted Louver Partition & Wall Panels",
     groupId: "ext-louvers",
-    variants: ["Floor-to-Ceiling Slat", "Room Divider Screen", "Backlit Feature"],
+    variants: ["Floor to Ceiling Slat", "Room Divider Screen", "Backlit Feature"],
     productSummary:
       "Precision architectural interior louver slats and vertical screen dividers that zone dining/living areas while keeping light and ventilation open.",
     image: "/images/new images/11_Louver-Panels-Interior/louver-panels-interior-01.jpg",
@@ -2397,7 +2397,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
       "/images/new images/11_Louver-Panels-Interior/louver-panels-interior-04.jpg",
       "/images/new images/11_Louver-Panels-Interior/louver-panels-interior-05.jpg",
     ],
-    highlights: ["Defines open spaces without blocking light", "Clean floor-to-ceiling anchored slats", "Matches TV units, doors & foyer ceilings"],
+    highlights: ["Defines open spaces without blocking light", "Clean floor to ceiling anchored slats", "Matches TV units, doors & foyer ceilings"],
     coreMaterial: "HDHMR / WPC Timber-Look Louver Profiles",
     finishOptions: "Warm Oak, Walnut, Matte Black & Fluted Teak",
     hardwareAndFit: "Top/bottom concealed aluminium anchor channels",
@@ -2766,7 +2766,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     groupId: "office-partitions",
     variants: ["Full-Height Fluted", "Brushed Bronze Frame", "With Acoustic Door"],
     productSummary:
-      "Floor-to-ceiling fluted clear-glass cabin partition framed in ultra-slim brushed bronze aluminium with matching full-height acoustic glass door.",
+      "Floor to ceiling fluted clear-glass cabin partition framed in ultra-slim brushed bronze aluminium with matching full-height acoustic glass door.",
     image: "/images/catalog/office-furniture/office-partition-03.jpg",
     gallery: ["/images/catalog/office-furniture/office-partition-03.jpg"],
     highlights: ["Daylight transmission with visual privacy", "Ultra-slim 25mm anodized aluminium profile", "Integrated acoustic sweep door seal"],
@@ -2774,7 +2774,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     finishOptions: "Brushed Bronze, Matte Black & Champagne",
     hardwareAndFit: "Concealed hydraulic patch-fit door hinges",
     factoryLeadTime: "12 – 18 Days",
-    customSizing: "Custom measured to floor-to-ceiling slab height",
+    customSizing: "Custom measured to floor to ceiling slab height",
   },
   {
     slug: "acoustic-desk-dividers",
@@ -2798,7 +2798,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     sku: "SD-OFF-917",
     name: "Slatted Walnut Office Divider Screen",
     groupId: "office-partitions",
-    variants: ["Floor-to-Ceiling Slat", "Half-Height Louver", "Reception Screen"],
+    variants: ["Floor to Ceiling Slat", "Half-Height Louver", "Reception Screen"],
     productSummary:
       "Architectural slatted walnut louver partition anchored by slim black rails, zoning reception lobbies and meeting pods while keeping airflow open.",
     image: "/images/catalog/office-furniture/office-partition-05.jpg",
@@ -2902,7 +2902,7 @@ const GROUP_LOOKUP = new Map(CATALOG_ITEMS.map((g) => [g.id, g]));
 export const PRODUCT_ITEMS: ProductDetailItem[] = RAW_PRODUCT_SEEDS.map((seed) => {
   const group = GROUP_LOOKUP.get(seed.groupId)!;
   const categorySlug = CATEGORY_TO_SLUG[group.category];
-  const origin: SourcingOrigin = seed.sourcingOrigin ?? "In-House Plant";
+  const origin: SourcingOrigin = seed.sourcingOrigin ?? "In House Plant";
   const availability: ProductAvailability =
     seed.availability ??
     (origin === "Direct China Import" ? "Direct Import" : "Made to Order");
@@ -2926,7 +2926,7 @@ export const PRODUCT_ITEMS: ProductDetailItem[] = RAW_PRODUCT_SEEDS.map((seed) =
       customSizing: seed.customSizing,
       supplyAndInstall:
         seed.supplyAndInstall ??
-        "In-house plant production & complete on-site installation",
+        "In house plant production & complete on site installation",
     },
     image: seed.image ?? group.image,
     gallery: seed.gallery,
@@ -2939,14 +2939,14 @@ export const PRODUCT_ITEMS: ProductDetailItem[] = RAW_PRODUCT_SEEDS.map((seed) =
         : `${seed.name} — Factory Direct ${group.category}`,
     seoDescription:
       seed.seoDescription ??
-      `${seed.name} manufactured & supplied by Space Dezain (${seed.coreMaterial}, ${seed.finishOptions}). Direct factory pricing with single-window installation.`,
+      `${seed.name} manufactured & supplied by Space Dezain (${seed.coreMaterial}, ${seed.finishOptions}). Direct factory pricing with single window installation.`,
     keywords: [
       seed.name,
       group.category,
       group.subGroup,
       seed.coreMaterial,
       ...(origin === "Direct China Import"
-        ? ["direct China import", "imported designer lighting furniture", "on-site installation"]
+        ? ["direct China import", "imported designer lighting furniture", "on site installation"]
         : []),
       ...group.materials,
       ...group.finishes,

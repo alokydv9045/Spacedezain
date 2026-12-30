@@ -40,7 +40,7 @@ const PRODUCT_MEGA_GROUPS = [
       },
       {
         title: "Modular Kitchens & Wardrobes",
-        subtitle: "Plant-Built Kitchens & Closets",
+        subtitle: "Plant Built Kitchens & Closets",
         href: "/products/modular-kitchens-wardrobes",
         image: "/images/kitchens/kitchen-greige-led.png",
       },
@@ -449,7 +449,7 @@ export function SiteHeader() {
                       Direct From Our Manufacturing Plant
                     </p>
                     <p className="text-xs text-[var(--plum-100)]">
-                      In-house civil engineers &amp; designers · Zero middleman commissions · Single-window delivery
+                      In house civil engineers &amp; designers · Zero middleman commissions · Single window delivery
                     </p>
                   </div>
                 </div>
@@ -549,7 +549,7 @@ export function SiteHeader() {
                       9 Product Categories &amp; Direct China Imports
                     </p>
                     <p className="text-xs text-[var(--plum-100)]">
-                      In-house plant furniture, kitchens &amp; wardrobes · Direct China lighting &amp; furniture with complete on-site installation
+                      In house plant furniture, kitchens &amp; wardrobes · Direct China lighting &amp; furniture with complete on site installation
                     </p>
                   </div>
                 </div>
