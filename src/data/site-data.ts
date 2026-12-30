@@ -80,7 +80,7 @@ export const HOMEPAGE_WHAT_WE_DO = [
     href: "/products/modular-kitchens-wardrobes",
     title: "Modular kitchens",
     description: "Built in our own plant.",
-    image: "/images/kitchens/02-l-kitchen-sink-window-view.jpeg",
+    image: "/images/kitchens/modular-kitchen-island-glass-pantry-globe-pendant.jpeg",
     catalogFilter: "Modular Kitchens & Wardrobes",
   },
   {
@@ -565,7 +565,7 @@ export const SERVICES: ServiceItem[] = [
       "Complete modular kitchen design and manufacturing under one roof: automated factory fabrication on calibrated BWP 710 marine plywood and HDHMR cores with acrylic, PU, membrane, laminate & glass profile shutters, paired with civil alterations, concealed plumbing, chimney ducting, quartz/sintered-stone countertops, and built in appliance integration.",
     quickAnswer:
       "Complete single window modular kitchen manufacturing plus civil/MEP prep, chimney ducting, quartz countertops, and soft close tandem hardware (25 – 35 Days) across entire Uttar Pradesh & Uttarakhand.",
-    image: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
+    image: "/images/kitchens/modular-kitchen-island-glass-pantry-globe-pendant.jpeg",
     galleryTitle: "Modular Kitchen, Countertop & Island Gallery",
     galleryImages: [
       {
@@ -589,11 +589,6 @@ export const SERVICES: ServiceItem[] = [
         caption: "Open Plan Kitchen Island & Pendant Lighting",
       },
       {
-        src: "/images/kitchens/02-l-kitchen-sink-window-view.jpeg",
-        alt: "L shaped modular kitchen sink and window counter view",
-        caption: "Wet-Zone Sink Module & Natural Daylight Counter",
-      },
-      {
         src: "/images/catalog/kitchens-wardrobes/kitchen-shutters-hardware.jpg",
         alt: "Fluted glass aluminium profile shutters and open soft close tandem cutlery drawer",
         caption: "Glass Profile Shutters & Soft Close Tandem Drawer",
@@ -607,11 +602,6 @@ export const SERVICES: ServiceItem[] = [
         src: "/images/catalog/flooring/quartz-countertop.jpg",
         alt: "Veined white and gold quartz waterfall kitchen island countertop",
         caption: "Stain Proof Quartz Waterfall Countertop Detail",
-      },
-      {
-        src: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
-        alt: "Modular kitchen hob, chimney, and refrigerator bay",
-        caption: "Integrated Hob, Chimney & Tall Appliance Zone",
       },
     ],
     faqs: [
@@ -1657,16 +1647,6 @@ export const PROJECTS: ProjectItem[] = [
         caption: "Wide ergonomic triangle layout balancing prep, sink, and cooking zones.",
       },
       {
-        src: "/images/kitchens/02-l-kitchen-sink-window-view.jpeg",
-        alt: "L shaped modular kitchen sink and daylight window bay",
-        caption: "BWP waterproof sink carcass aligned cleanly beneath the daylight window bay.",
-      },
-      {
-        src: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
-        alt: "L shaped modular kitchen hob and built in appliance tower",
-        caption: "Integrated hob chimney zone paired with a calibrated appliance tower.",
-      },
-      {
         src: "/images/catalog/kitchens-wardrobes/kitchen-shutters-hardware.jpg",
         alt: "Modular kitchen shutter finishes and soft close tandem hardware",
         caption: "Calibrated BWP carcasses fitted with soft close tandem drawers and pull-outs.",
@@ -2252,6 +2232,7 @@ export const FAQS = [
 export const UI_COPY = {
   navHome: "Home",
   navProjects: "Projects",
+  navGallery: "Gallery",
   navServices: "Services",
   navProducts: "Products",
   navImports: "Luxurious Import from China",

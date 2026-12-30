@@ -128,7 +128,7 @@ export function SiteHeader() {
 
   const navLinkClass = (active: boolean) =>
     cn(
-      "relative px-2 xl:px-2.5 py-2 text-xs xl:text-[13px] font-semibold rounded-lg transition-colors whitespace-nowrap",
+      "relative px-1.5 xl:px-2.5 py-2 text-[11px] xl:text-[13px] font-semibold rounded-lg transition-colors whitespace-nowrap",
       isOverHero
         ? active
           ? "text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]"
@@ -271,6 +271,44 @@ export function SiteHeader() {
           </div>
 
           <Link
+            href="/projects"
+            onMouseEnter={() => {
+              setMegaOpen(false);
+              setProductsOpen(false);
+            }}
+            className={navLinkClass(pathname.startsWith("/projects"))}
+          >
+            {pathname.startsWith("/projects") && (
+              <motion.span
+                layoutId="desktop-nav-active"
+                transition={ARCH_SPRING}
+                className={activePillClass}
+                aria-hidden="true"
+              />
+            )}
+            <span className="relative z-10">{t.navProjects}</span>
+          </Link>
+
+          <Link
+            href="/photos"
+            onMouseEnter={() => {
+              setMegaOpen(false);
+              setProductsOpen(false);
+            }}
+            className={navLinkClass(pathname.startsWith("/photos"))}
+          >
+            {pathname.startsWith("/photos") && (
+              <motion.span
+                layoutId="desktop-nav-active"
+                transition={ARCH_SPRING}
+                className={activePillClass}
+                aria-hidden="true"
+              />
+            )}
+            <span className="relative z-10">{t.navGallery}</span>
+          </Link>
+
+          <Link
             href="/imports"
             onMouseEnter={() => {
               setMegaOpen(false);
@@ -286,7 +324,10 @@ export function SiteHeader() {
                 aria-hidden="true"
               />
             )}
-            <span className="relative z-10">{t.navImports}</span>
+            <span className="relative z-10">
+              <span className="hidden xl:inline">{t.navImports}</span>
+              <span className="xl:hidden">China Import</span>
+            </span>
           </Link>
 
           <Link
@@ -595,6 +636,8 @@ export function SiteHeader() {
                 { href: "/", label: t.navHome },
                 { href: "/services", label: t.navServices },
                 { href: "/products", label: "Product Catalogue" },
+                { href: "/projects", label: t.navProjects },
+                { href: "/photos", label: t.navGallery },
                 { href: "/imports", label: t.navImports },
                 { href: "/manufacturing", label: "Manufacturing Facility" },
                 { href: "/our-process", label: "Our Process" },

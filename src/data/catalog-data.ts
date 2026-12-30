@@ -242,7 +242,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       "Soft close tandem drawer systems, tall pull out larders, magic-corner carousels, cutlery trays, and seamlessly integrated chimneys, hobs, and built in ovens.",
     factoryHighlight: "Pre-drilled CNC accuracy for smooth, rattle-free fittings",
-    image: "/images/kitchens/02-l-kitchen-sink-window-view.jpeg",
+    image: "/images/kitchens/kitchen-greige-led.png",
     rooms: ["Kitchen"],
     materials: ["Aluminium", "BWP Plywood", "Glass"],
     finishes: ["Matte", "High Gloss Acrylic"],
@@ -1136,8 +1136,6 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     image: "/images/kitchens/01-l-kitchen-wide-view.jpeg",
     gallery: [
       "/images/kitchens/01-l-kitchen-wide-view.jpeg",
-      "/images/kitchens/02-l-kitchen-sink-window-view.jpeg",
-      "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
       "/images/kitchens/kitchen-greige-led.png",
     ],
     highlights: ["Optimized cooking work triangle", "Zero bubble high gloss acrylic or PU shutters", "Corner carousel & tandem drawer integration"],

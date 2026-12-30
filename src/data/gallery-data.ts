@@ -116,16 +116,6 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     title: "Mint L Shaped Modular Kitchen — Wide View",
     category: "Modular Kitchens",
   },
-  {
-    src: "/images/kitchens/02-l-kitchen-sink-window-view.jpeg",
-    title: "Mint L Shaped Kitchen — Sink & Window Bay",
-    category: "Modular Kitchens",
-  },
-  {
-    src: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
-    title: "Mint L Shaped Kitchen — Hob & Appliance Tower",
-    category: "Modular Kitchens",
-  },
 
   // Wardrobes & Closets (7)
   {
