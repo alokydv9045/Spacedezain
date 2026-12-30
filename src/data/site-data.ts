@@ -852,6 +852,31 @@ export const SERVICES: ServiceItem[] = [
     galleryTitle: "2D CAD Plans & 3D Visualization Gallery",
     galleryImages: [
       {
+        src: "/images/services/designing-2d-3d/3d-luxury-apartment-open-concept-layout.webp",
+        alt: "Luxury apartment 3D open concept isometric floor plan showing living, dining, kitchen, home office and master suite",
+        caption: "3D Open Concept Luxury Apartment Layout",
+      },
+      {
+        src: "/images/services/designing-2d-3d/3d-modern-villa-isometric-cutaway-plan.webp",
+        alt: "Unique modern villa 3D isometric cutaway floor plan with courtyard pool, bedrooms and open kitchen",
+        caption: "3D Villa Isometric Cutaway House Plan",
+      },
+      {
+        src: "/images/services/designing-2d-3d/3d-2bhk-900sqft-floor-plan-dimensions.webp",
+        alt: "900 sq ft 2BHK modern Indian apartment 3D top view floor plan with exact room dimensions",
+        caption: "900 sq.ft 2BHK Dimensioned 3D Floor Plan",
+      },
+      {
+        src: "/images/services/designing-2d-3d/2d-north-facing-26x45-ground-floor-plan.webp",
+        alt: "26x45 feet north facing residential ground floor 2D CAD house plan with car porch, pooja room and dining",
+        caption: "26×45 ft North Facing 2D House Plan",
+      },
+      {
+        src: "/images/services/designing-2d-3d/2d-25x45-ground-floor-vastu-plan.webp",
+        alt: "25x45 feet ground floor 2D residential layout with parking, living hall, open kitchen and two bedrooms",
+        caption: "25×45 ft Ground Floor 2D CAD Layout",
+      },
+      {
         src: "/images/services/designing-2d-3d/2d-floor-plan-blueprint.jpg",
         alt: "2D CAD residential floor plan blueprint with architectural scale ruler and material swatches",
         caption: "2D CAD Floor Plans, Zoning & Dimensioned Layouts",
