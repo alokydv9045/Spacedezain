@@ -177,7 +177,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     description:
       "Clean wire-managed executive tables, compact study desks, floor to ceiling bookshelves, and lockable filing units for homes and commercial offices.",
-    factoryHighlight: "Factory-finished edge banding & concealed cable channels",
+    factoryHighlight: "Factory finished edge banding & concealed cable channels",
     image: "/Interior_Product_Images/01_Furniture_and_Joinery/01_Furniture/Office_Furniture/office_02.jpg",
     rooms: ["Office", "Kids' Room", "Master Bedroom"],
     materials: ["HDHMR", "BWP Plywood", "Solid Wood", "Aluminium"],
@@ -254,7 +254,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     subGroup: "Wardrobes",
     items: [
       "Hinged-door wardrobes",
-      "Sliding-door wardrobes",
+      "Sliding door wardrobes",
       "Glass profile shutters",
       "Walk in closet systems",
       "Loft cabinets",
@@ -306,7 +306,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     description:
       "Acoustic and thermal-insulated uPVC sliding/casement systems, ultra-slim architectural aluminium frames, bay windows, and built in pleated mosquito mesh.",
-    factoryHighlight: "Site-measured by our civil engineers for weatherproofing",
+    factoryHighlight: "Site measured by our civil engineers for weatherproofing",
     image: "/images/exteriors-and-entrances/modern-villa-exterior-facade-glass-balcony-dusk.jpeg",
     rooms: ["Living Room", "Master Bedroom", "Balcony", "Kitchen", "Office"],
     materials: ["uPVC", "Aluminium", "Glass"],
@@ -388,7 +388,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     description:
       "Breathable limewash textures, rustic architectural troweled paints, metallic accent washes, and bespoke washable vinyl murals.",
-    factoryHighlight: "Prepared by trained surface applicators under designer sign-off",
+    factoryHighlight: "Prepared by trained surface applicators under designer sign off",
     image: "/images/bedrooms/bedroom-botanical-wallpaper-linear-ceiling-light.jpeg",
     rooms: ["Living Room", "Master Bedroom", "Kids' Room", "Dining", "Office"],
     materials: ["HDHMR", "WPC"],
@@ -452,7 +452,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       "Laminate wooden flooring",
     ],
     description:
-      "Large format vitrified slabs, mirror-polished Italian marble, heavy duty granite, warm engineered wood, 100% waterproof SPC planks, and AC4/AC5 wooden laminates.",
+      "Large format vitrified slabs, mirror polished Italian marble, heavy duty granite, warm engineered wood, 100% waterproof SPC planks, and AC4/AC5 wooden laminates.",
     factoryHighlight: "Civil levelling, waterproofing & joint free laying included",
     image: "/images/catalog/flooring/italian-marble-floor.jpg",
     gallery: [
@@ -504,7 +504,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       "Floor lamps",
     ],
     description:
-      "Layered lighting plans combining 48V magnetic tracks, glare-free COB downlights, concealed profile strips, sculptural chandeliers, pendants, sconces, and floor lamps.",
+      "Layered lighting plans combining 48V magnetic tracks, glare free COB downlights, concealed profile strips, sculptural chandeliers, pendants, sconces, and floor lamps.",
     factoryHighlight: "Lux-planned electrical layouts by our design team",
     image: "/images/ceilings-and-lighting/ceiling-retractable-crystal-fandelier-cove-light.jpeg",
     rooms: ["Living Room", "Master Bedroom", "Dining", "Kitchen", "Office"],
@@ -525,7 +525,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       "Cushion covers",
     ],
     description:
-      "Tailored window treatments, roller and zebra blinds, double-layer sheer + blackout drapes, motorized curtain tracks, hand-tufted rugs, and coordinated cushions.",
+      "Tailored window treatments, roller and zebra blinds, double-layer sheer + blackout drapes, motorized curtain tracks, hand tufted rugs, and coordinated cushions.",
     factoryHighlight: "Exact window-drop measurement & complete hardware installation",
     image: "/images/bedrooms/bedroom-upholstered-headboard-bird-pendants.jpeg",
     rooms: ["Living Room", "Master Bedroom", "Kids' Room", "Dining", "Office", "Balcony"],
@@ -568,7 +568,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     description:
       "Engineered corporate desks, 10 seater conference tables, meeting tables, and sculpted reception counters with concealed power cable management.",
-    factoryHighlight: "Built in house to exact cabin & floor-plan dimensions",
+    factoryHighlight: "Built in house to exact cabin & floor plan dimensions",
     image: "/images/commercial-and-office/executive-office-cabin-glass-partition.jpg",
     rooms: ["Office"],
     materials: ["HDHMR", "BWP Plywood", "Aluminium"],
@@ -786,7 +786,7 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     h1: "Italian Marble, Waterproof SPC, Hardwood & Quartz Surfaces",
     eyebrow: "Level-Calibrated Flooring & Countertops",
     intro:
-      "Large format vitrified tiles, mirror-polished Italian marble, granite, engineered hardwood, waterproof SPC planks, plus stain proof quartz slabs, sintered stone counters, and mosaic backsplashes.",
+      "Large format vitrified tiles, mirror polished Italian marble, granite, engineered hardwood, waterproof SPC planks, plus stain proof quartz slabs, sintered stone counters, and mosaic backsplashes.",
     heroImage: "/images/foyer-hall-and-panels/elevator-granite-frame-stainless-doors.jpeg",
     subcategories: [
       "Italian marble and granite",
@@ -866,7 +866,7 @@ export const PRODUCT_CATEGORY_PAGES: ProductCategoryPageMeta[] = [
     category: "Office Furniture",
     title: "Office Furniture",
     h1: "Commercial Office Tables, Chairs, Partitions & Seating",
-    eyebrow: "Factory Direct Corporate Fit-Outs",
+    eyebrow: "Factory Direct Corporate Fit Outs",
     intro:
       "Complete commercial office furniture supplied and installed for corporate offices, showrooms, clinics, and institutions, covering office tables, conference & meeting tables, acoustic partitions, director/visitor/workstation/mesh chairs, official sofa sets, reception tables, benches, and stool series.",
     heroImage: "/images/catalog/office-furniture/conference-table.jpg",
@@ -1210,9 +1210,9 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     groupId: "kit-wardrobes",
     variants: ["6 ft 2-Door", "8 ft 2-Door", "10 ft+ With Loft"],
     productSummary:
-      "Space-saving sliding wardrobe on anti-jump soft close tracks with HDHMR/BWP carcasses, tinted glass or fluted inlays, and internal drawers.",
+      "Space saving sliding wardrobe on anti-jump soft close tracks with HDHMR/BWP carcasses, tinted glass or fluted inlays, and internal drawers.",
     image: "/images/wardrobes/tinted-glass-profile-wardrobe-bedroom-reflection.jpeg",
-    highlights: ["Space-saving soft close sliding tracks", "Integrated loft & internal drawer organizers", "Tinted glass / fluted laminate inlays"],
+    highlights: ["Space saving soft close sliding tracks", "Integrated loft & internal drawer organizers", "Tinted glass / fluted laminate inlays"],
     coreMaterial: "BWP Plywood / HDHMR + Aluminium Profile",
     finishOptions: "Matte, High Gloss Acrylic, PU, Glass, Fluted",
     hardwareAndFit: "Anti-jump soft close ceiling/floor sliding mechanism",
@@ -1258,7 +1258,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     finishOptions: "Natural Veneer, Matte PU, Fluted Glass",
     hardwareAndFit: "Concealed LED channels & pull out trouser/shoe racks",
     factoryLeadTime: "24 – 32 Days",
-    customSizing: "L-shape, parallel, or U-shape dressing room fit-outs",
+    customSizing: "L-shape, parallel, or U-shape dressing room fit outs",
   },
 
   // Doors & Windows
@@ -1270,7 +1270,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     availability: "Ready Stock",
     variants: ["30×81\"", "32×81\"", "36×84\"", "30mm / 35mm Thick"],
     productSummary:
-      "Solid extruded Wood-Polymer Composite (WPC) flush door engineered for 100% moisture, swelling, and termite immunity in bathrooms and bedrooms.",
+      "Solid extruded Wood Polymer Composite (WPC) flush door engineered for 100% moisture, swelling, and termite immunity in bathrooms and bedrooms.",
     image: "/images/catalog/wpc-door.jpg",
     highlights: ["Zero swelling, zero termite guarantee", "High screw-holding solid WPC density", "Matches room laminate or CNC grooves"],
     coreMaterial: "Solid Extruded WPC (Wood Polymer Composite)",
@@ -1420,7 +1420,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     finishOptions: "Matte Black, PVD Brushed Gold, Satin Nickel",
     hardwareAndFit: "Compatible with 35–65 mm wooden & WPC doors",
     factoryLeadTime: "3 – 7 Days (Installed)",
-    customSizing: "Main door, bedroom & office glass-door models",
+    customSizing: "Main door, bedroom & office glass door models",
   },
   {
     slug: "bedroom-flush-doors",
@@ -1509,9 +1509,9 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     groupId: "dw-doors",
     variants: ["36×84\"", "42×84\" Foyer", "Custom CNC Depth"],
     productSummary:
-      "Statement interior and foyer door crafted with deep CNC-routed radial mandala geometry and satin PU moisture-sealed finishing.",
+      "Statement interior and foyer door crafted with deep CNC routed radial mandala geometry and satin PU moisture-sealed finishing.",
     image: "/images/new images/03_Designer-Doors/designer-doors-01.jpg",
-    highlights: ["Deep CNC-routed radial mandala motif", "High density HDHMR & BWP core", "Satin PU moisture-sealed finishing"],
+    highlights: ["Deep CNC routed radial mandala motif", "High density HDHMR & BWP core", "Satin PU moisture-sealed finishing"],
     coreMaterial: "HDHMR / BWP Plywood Core + PU Finish",
     finishOptions: "Warm Taupe PU, Natural Veneer, Matte Gold",
     hardwareAndFit: "Heavy concealed hinges & magnetic latch ready",
@@ -1543,7 +1543,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     productSummary:
       "Architectural designer door combining soft arched CNC relief with vertical fluted timber textures for modern luxury homes.",
     image: "/images/new images/03_Designer-Doors/designer-doors-03.jpg",
-    highlights: ["Arched relief + vertical fluted battens", "Hand-sanded satin PU clear coat", "Termite & borer-resistant solid core"],
+    highlights: ["Arched relief + vertical fluted battens", "Hand sanded satin PU clear coat", "Termite & borer-resistant solid core"],
     coreMaterial: "HDHMR + Seasoned Hardwood Frame",
     finishOptions: "Natural Oak, Smoked Teak, Warm Beige PU",
     hardwareAndFit: "Mortise handle & heavy concealed hinges",
@@ -1585,14 +1585,14 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
   {
     slug: "metal-pivot-security-door",
     sku: "SD-DRW-320",
-    name: "Matte Black Steel & Brass-Inlay Metal Security Door",
+    name: "Matte Black Steel & Brass Inlay Metal Security Door",
     groupId: "dw-doors",
     variants: ["39×84\"", "42×96\" Pivot", "Double Leaf Entry", "Smart Lock Ready"],
     productSummary:
       "Heavy duty powder coated steel main entrance metal door featuring vertical brushed brass architectural pull handles, recessed bronze geometric inlays, multi point security deadbolts, and optional concealed warm frame LED.",
     image: "/images/catalog/doors-windows/metal-pivot-security-door.webp",
     gallery: ["/images/catalog/doors-windows/metal-pivot-security-door.webp"],
-    highlights: ["Heavy-gauge galvanized steel security core", "Termite proof, rust resistant powder coating", "Multi point locking & biometric smart lock compatible"],
+    highlights: ["Heavy gauge galvanized steel security core", "Termite proof, rust resistant powder coating", "Multi point locking & biometric smart lock compatible"],
     coreMaterial: "Galvanized Steel Sheet + Insulated Honeycomb Core",
     finishOptions: "Matte Black, Graphite Bronze, Antique Brass Inlay",
     hardwareAndFit: "Concealed pivot/heavy hinges & multi point deadbolt",
@@ -1818,7 +1818,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     groupId: "wall-luxury",
     variants: ["Brushed Gold", "Champagne Bronze", "Graphite Metal"],
     productSummary:
-      "High-impact metallic finish feature wall panels lending mirror-sharp modern luxury to hotel lobbies, salons, dining rooms, and executive receptions.",
+      "High impact metallic finish feature wall panels lending mirror-sharp modern luxury to hotel lobbies, salons, dining rooms, and executive receptions.",
     image: "/images/new images/06_metal_panels/Metalixo_page03.jpg",
     gallery: [
       "/images/new images/06_metal_panels/Metalixo_page03.jpg",
@@ -1855,7 +1855,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
       "/images/new images/08_3D-PU-Panels/3d-pu-panels-04.jpg",
       "/images/new images/08_3D-PU-Panels/3d-pu-panels-05.jpg",
     ],
-    highlights: ["Ultra-lightweight architectural relief texture", "Moisture-proof & paintable matte finish", "Fast dry fix with minimal wall load"],
+    highlights: ["Ultra-lightweight architectural relief texture", "Moisture proof & paintable matte finish", "Fast dry fix with minimal wall load"],
     coreMaterial: "High Density Polyurethane (PU)",
     finishOptions: "Stone Grey, Travertine Cream & Custom PU Paint",
     hardwareAndFit: "Construction adhesive + invisible seam filler",
@@ -1892,7 +1892,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     groupId: "wall-luxury",
     variants: ["Diamond Tufted", "Linear Ribbed", "Brass Trim Grid"],
     productSummary:
-      "Easy-clean faux-leather quilted wall panels tailored for luxury bedrooms, director offices, lounge bars, and high-traffic commercial lobbies.",
+      "Easy clean faux-leather quilted wall panels tailored for luxury bedrooms, director offices, lounge bars, and high traffic commercial lobbies.",
     image: "/images/new images/10_Leather-Panels/leather-panels-01.jpg",
     gallery: [
       "/images/new images/10_Leather-Panels/leather-panels-01.jpg",
@@ -1961,7 +1961,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     groupId: "ceil-accents",
     variants: ["Translucent Diffuser", "Printed Sky Stretch", "Flush 48V Groove"],
     productSummary:
-      "Uniformly backlit translucent stretch membrane ceiling and plaster-in aluminium 48V magnetic track channels for glare-free architectural light.",
+      "Uniformly backlit translucent stretch membrane ceiling and plaster-in aluminium 48V magnetic track channels for glare free architectural light.",
     image: "/images/catalog/ceilings/stretch-magnetic-ceiling.jpg",
     gallery: [
       "/images/catalog/ceilings/stretch-magnetic-ceiling.jpg",
@@ -2017,14 +2017,14 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     availability: "Ready Stock",
     variants: ["Italian Marble Slabs", "4×8 ft Vitrified", "Mirror / Satin Honed"],
     productSummary:
-      "Diamond-honed Italian marble and full body large format vitrified floor slabs finished with epoxy grouting and mirror resin polish.",
+      "Diamond honed Italian marble and full body large format vitrified floor slabs finished with epoxy grouting and mirror resin polish.",
     image: "/images/catalog/flooring/italian-marble-floor.jpg",
     gallery: [
       "/images/catalog/flooring/italian-marble-floor.jpg",
       "/images/foyer-hall-and-panels/foyer-lobby-marble-flooring-brass-inlay-doors-elevator.jpeg",
       "/images/catalog/flooring/marble_flooring-01.jpg",
     ],
-    highlights: ["Diamond-honed epoxy resin mirror polish", "Civil sub floor screed levelling & damp proofing", "Seamless monolithic slab look"],
+    highlights: ["Diamond honed epoxy resin mirror polish", "Civil sub floor screed levelling & damp proofing", "Seamless monolithic slab look"],
     coreMaterial: "Italian Marble / Full Body Vitrified Slabs",
     finishOptions: "High Gloss Mirror Polish, Satin Matte",
     hardwareAndFit: "Epoxy grouting & precision tile spacer installation",
@@ -2039,9 +2039,9 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     availability: "Ready Stock",
     variants: ["5mm + IXPE Pad", "Herringbone Oak", "Linear Walnut"],
     productSummary:
-      "100% waterproof Stone-Plastic Composite (SPC) click lock wooden planks with integrated acoustic IXPE underlay and scratch resistant oak/walnut wear layer.",
+      "100% waterproof Stone Plastic Composite (SPC) click lock wooden planks with integrated acoustic IXPE underlay and scratch resistant oak/walnut wear layer.",
     image: "/images/catalog/spc-flooring.jpg",
-    highlights: ["100% waterproof stone-plastic core", "Built in acoustic IXPE underlayment", "Scratch resistant warm oak/walnut grains"],
+    highlights: ["100% waterproof stone plastic core", "Built in acoustic IXPE underlayment", "Scratch resistant warm oak/walnut grains"],
     coreMaterial: "SPC (Stone Plastic Composite) / Engineered Timber",
     finishOptions: "Textured Woodgrain, Matte Natural Veneer",
     hardwareAndFit: "Click lock Unilin profile over laser levelled floor",
@@ -2077,8 +2077,8 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     productSummary:
       "Joint free poured terrazzo flooring blended with warm beige, terracotta, and cream marble aggregate chips, finished with fine brushed brass divider strips.",
     image: "/images/catalog/flooring/terrazzo-seamless-floor.jpg",
-    highlights: ["Monolithic seamless finish with zero grout lines", "Custom marble chip & warm earth-tone aggregate mix", "Fine brushed brass expansion divider inlays"],
-    coreMaterial: "Resin-Bound Terrazzo / Cementitious Marble Aggregate",
+    highlights: ["Monolithic seamless finish with zero grout lines", "Custom marble chip & warm earth tone aggregate mix", "Fine brushed brass expansion divider inlays"],
+    coreMaterial: "Resin Bound Terrazzo / Cementitious Marble Aggregate",
     finishOptions: "Satin Matte Honed, Low Sheen Sealed, High Gloss",
     hardwareAndFit: "Screed levelling, brass strip layout & diamond grinding",
     factoryLeadTime: "12 – 20 Days",
@@ -2149,7 +2149,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
       "Joint free architectural microcement flooring delivering a velvety matte mineral finish with subtle tonal clouding across open plan residences, studios, and boutique showrooms.",
     image: "/images/catalog/flooring/microcement-seamless-floor.webp",
     highlights: ["Zero grout lines for expansive visual continuity", "Water resistant sealed mineral surface (2–3 mm build)", "Ideal over existing tiles during clean renovations"],
-    coreMaterial: "Polymer-Modified Microcement + Matte PU Sealer",
+    coreMaterial: "Polymer Modified Microcement + Matte PU Sealer",
     finishOptions: "Warm Greige, Limestone Beige, Soft Taupe & Slate",
     hardwareAndFit: "Multi coat trowel application with anti-stain sealer",
     factoryLeadTime: "10 – 18 Days",
@@ -2170,7 +2170,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     highlights: ["Repositionable snap-in spots, linear bars & pendants", "CRI 90+ true color rendering for interiors", "Tunable warm-to-neutral dimming"],
     coreMaterial: "Powder Coated Aluminium Track + Optical Glass",
     finishOptions: "Matte Black, Brass-Tinted Reflector",
-    hardwareAndFit: "Plaster-in flush, surface-mounted, or suspended drivers",
+    hardwareAndFit: "Plaster-in flush, surface mounted, or suspended drivers",
     factoryLeadTime: "5 – 10 Days",
     customSizing: "Continuous L/U/rectangle ceiling track layouts",
   },
@@ -2342,7 +2342,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     availability: "Ready Stock",
     variants: ["Teak Tone", "Walnut Tone", "Charcoal Slate", "9.5 ft Length"],
     productSummary:
-      "Co extruded UV stabilized Wood-Polymer Composite (WPC) exterior louver profiles engineered to resist rain, sun fading, termites, and warping on villa facades.",
+      "Co extruded UV stabilized Wood Polymer Composite (WPC) exterior louver profiles engineered to resist rain, sun fading, termites, and warping on villa facades.",
     image: "/images/new images/03_WPC_exterior_louvers/ALW-401.jpg",
     gallery: [
       "/images/new images/03_WPC_exterior_louvers/ALW-401.jpg",
@@ -2374,8 +2374,8 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
       "/images/new images/12_Exterior-Louvers/exterior-louvers-04.jpg",
       "/images/new images/12_Exterior-Louvers/exterior-louvers-05.jpg",
     ],
-    highlights: ["Architectural sun-shading & heat reduction", "Seamless corners & edge capping profiles", "Built for North Indian monsoon & summer"],
-    coreMaterial: "Exterior-Grade WPC & Coated Aluminium Sub Frame",
+    highlights: ["Architectural sun shading & heat reduction", "Seamless corners & edge capping profiles", "Built for North Indian monsoon & summer"],
+    coreMaterial: "Exterior Grade WPC & Coated Aluminium Sub Frame",
     finishOptions: "Natural Teak, Smoked Walnut, Matte Espresso",
     hardwareAndFit: "Galvanized MS/aluminium framing & SS fasteners",
     factoryLeadTime: "10 – 18 Days",
@@ -2398,7 +2398,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
       "/images/new images/11_Louver-Panels-Interior/louver-panels-interior-05.jpg",
     ],
     highlights: ["Defines open spaces without blocking light", "Clean floor to ceiling anchored slats", "Matches TV units, doors & foyer ceilings"],
-    coreMaterial: "HDHMR / WPC Timber-Look Louver Profiles",
+    coreMaterial: "HDHMR / WPC Timber Look Louver Profiles",
     finishOptions: "Warm Oak, Walnut, Matte Black & Fluted Teak",
     hardwareAndFit: "Top/bottom concealed aluminium anchor channels",
     factoryLeadTime: "7 – 12 Days",
@@ -2556,7 +2556,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
       "/images/catalog/office-furniture/visitor-chair-04.jpg",
       "/images/catalog/office-furniture/visitor-chair-05.jpg",
     ],
-    highlights: ["Balanced bounce cantilever frame comfort", "Easy-clean leatherette & breathable upholstery", "Scratch-safe floor glide protectors"],
+    highlights: ["Balanced bounce cantilever frame comfort", "Easy clean leatherette & breathable upholstery", "Scratch-safe floor glide protectors"],
     coreMaterial: "Chrome-Plated Tubular Steel + Moulded Cushion",
     finishOptions: "Matte Black, Charcoal & Warm Brown",
     hardwareAndFit: "Reinforced weld frame with non slip glides",
@@ -2646,7 +2646,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
       "/images/new images/06_waiting_benches/REL-2532.jpg",
       "/images/new images/06_waiting_benches/REL-2533.jpg",
     ],
-    highlights: ["Heavy-gauge steel beam & chrome legs", "Cushioned or perforated easy-sanitize options", "Built for high-traffic daily waiting areas"],
+    highlights: ["Heavy gauge steel beam & chrome legs", "Cushioned or perforated easy-sanitize options", "Built for high traffic daily waiting areas"],
     coreMaterial: "Powder Coated Steel Beam + Chrome / PU Pads",
     finishOptions: "Black, Silver Chrome & Upholstered Pads",
     hardwareAndFit: "Anti skid adjustable leveller feet",
@@ -2691,7 +2691,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
       "/images/catalog/office-furniture/bar_and_counter_stool-01.jpg",
       "/images/catalog/office-furniture/bar_and_counter_stool-02.jpg",
     ],
-    highlights: ["Lightweight stackable & easy-clean shells", "Sturdy metal & wooden leg finishes", "Ideal for breakout zones, cafés & showrooms"],
+    highlights: ["Lightweight stackable & easy clean shells", "Sturdy metal & wooden leg finishes", "Ideal for breakout zones, cafés & showrooms"],
     coreMaterial: "Moulded Shell / Upholstered Seat + Steel/Wood Legs",
     finishOptions: "Matte Black, Mustard, Olive, Grey & Oak",
     hardwareAndFit: "Reinforced cross-brace & silent floor caps",
@@ -2712,7 +2712,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
       "/images/catalog/office-furniture/meeting-table-04.jpg",
       "/images/catalog/office-furniture/meeting-table-05.jpg",
     ],
-    highlights: ["Space-smart circular & rectangular footprints", "Scratch- and coffee-stain-resistant tabletop", "Matches workstation & lounge finishes"],
+    highlights: ["Space smart circular & rectangular footprints", "Scratch- and coffee-stain-resistant tabletop", "Matches workstation & lounge finishes"],
     coreMaterial: "Pre Lam HDHMR / Veneer Top + Powder Coated Base",
     finishOptions: "Oak, Walnut, Matte White & Charcoal",
     hardwareAndFit: "Stable weighted base with floor levellers",
@@ -2746,7 +2746,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     availability: "Ready Stock",
     variants: ["3 Seater Cushioned", "4 Seater Beam", "With Side Table"],
     productSummary:
-      "Commercial-grade lobby waiting beam seating engineered for corporate receptions, clinics, banks, and high-traffic visitor lounges.",
+      "Commercial grade lobby waiting beam seating engineered for corporate receptions, clinics, banks, and high traffic visitor lounges.",
     image: "/images/new images/06_waiting_benches/REL-2534.jpg",
     gallery: [
       "/images/new images/06_waiting_benches/REL-2534.jpg",
@@ -2783,7 +2783,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     groupId: "office-partitions",
     variants: ["Linear Desk Screen", "Clamp-On Panel", "Pin-Board Felt"],
     productSummary:
-      "Sound-absorbing woven fabric desk divider screens mounted cleanly between dual workstations to reduce ambient office chatter.",
+      "Sound absorbing woven fabric desk divider screens mounted cleanly between dual workstations to reduce ambient office chatter.",
     image: "/images/catalog/office-furniture/office-partition-04.jpg",
     gallery: ["/images/catalog/office-furniture/office-partition-04.jpg"],
     highlights: ["NRC acoustic PET/fabric noise dampening", "Zero-drill clamp brackets for desks", "Doubles as pin-up workstation board"],
@@ -2867,7 +2867,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
       "/images/catalog/office-furniture/lounge_chair-04.jpg",
       "/images/new images/04_cafe_chairs/REL-1812.jpg",
     ],
-    highlights: ["Wide cushioned shell comfort", "Compact footprint for breakout pods", "Commercial-grade stain-shield fabric"],
+    highlights: ["Wide cushioned shell comfort", "Compact footprint for breakout pods", "Commercial grade stain-shield fabric"],
     coreMaterial: "Moulded Cushion Shell + Powder Coated Legs",
     finishOptions: "Warm Grey, Mustard, Olive & Charcoal",
     hardwareAndFit: "Reinforced cross-frame with floor glides",

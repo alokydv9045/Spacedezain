@@ -242,7 +242,7 @@ export default function ManufacturingFacilityPage() {
                 <tr>
                   <th scope="row" className="py-3.5 pr-4 font-semibold text-[var(--text)]">Project Accountability</th>
                   <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">Single window ownership from civil layout to final installation</td>
-                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">Finger-pointing across separate kitchen, civil, and lighting vendors</td>
+                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">Finger pointing across separate kitchen, civil, and lighting vendors</td>
                 </tr>
                 <tr>
                   <th scope="row" className="py-3.5 pr-4 font-semibold text-[var(--text)]">Time Factor &amp; Delivery</th>

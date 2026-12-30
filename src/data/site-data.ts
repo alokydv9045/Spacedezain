@@ -317,7 +317,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/wardrobes/walk-in-wardrobe-fluted-glass-profile-shutters.jpeg",
-        alt: "Walk in wardrobe with fluted glass aluminium-profile shutters",
+        alt: "Walk in wardrobe with fluted glass aluminium profile shutters",
         caption: "Floor to Ceiling Fluted Glass Walk In Wardrobe",
         category: "Bedrooms & Wardrobes",
       },
@@ -411,7 +411,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Master & kids' bedrooms with hydraulic beds, custom wardrobes, acoustic paneling & cove lighting.",
     overview:
-      "Peaceful, storage-rich bedrooms crafted under one roof: custom hydraulic king/queen beds, cushioned or backlit onyx headboards, floor to ceiling hinged or sliding wardrobes, walk in closets, dressing consoles, wooden flooring, and warm 3000K lighting.",
+      "Peaceful, storage rich bedrooms crafted under one roof: custom hydraulic king/queen beds, cushioned or backlit onyx headboards, floor to ceiling hinged or sliding wardrobes, walk in closets, dressing consoles, wooden flooring, and warm 3000K lighting.",
     quickAnswer:
       "Ergonomic master and kids' bedroom suites featuring factory built hydraulic beds, sliding/walk-in wardrobes, backlit dressing vanities, and warm cove lighting (3 – 5 Weeks) with zero middleman markups.",
     image: "/images/imports/BM_Casa/BM_A2318_01.jpg",
@@ -528,7 +528,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         q: "Can you customize compact or oddly shaped bedrooms?",
-        a: "Yes. Every bed, wardrobe, loft, and study corner is factory-sized to your exact room millimeters so circulation stays open and storage is maximized.",
+        a: "Yes. Every bed, wardrobe, loft, and study corner is factory sized to your exact room millimeters so circulation stays open and storage is maximized.",
       },
     ],
     priceRange: "Factory Direct",
@@ -595,7 +595,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/catalog/kitchens-wardrobes/kitchen-shutters-hardware.jpg",
-        alt: "Fluted glass aluminium-profile shutters and open soft close tandem cutlery drawer",
+        alt: "Fluted glass aluminium profile shutters and open soft close tandem cutlery drawer",
         caption: "Glass Profile Shutters & Soft Close Tandem Drawer",
       },
       {
@@ -664,11 +664,11 @@ export const SERVICES: ServiceItem[] = [
     title: "Salon & Spa Interiors",
     group: "Commercial & Civil",
     shortDesc:
-      "High-craft turnkey fit-outs for hair salons, beauty studios, wellness spas & aesthetic clinics.",
+      "High-craft turnkey fit outs for hair salons, beauty studios, wellness spas & aesthetic clinics.",
     overview:
       "Specialized commercial salon and spa interiors balancing serene ambiance with heavy daily wet-zone performance, custom styling stations with brass inlay backlit mirrors, shampoo plumbing prep, terrazzo/waterproof flooring, acoustic ceilings, and crisp CRI 90+ lighting.",
     quickAnswer:
-      "High-craft commercial salon, beauty studio, and spa fit-outs featuring backlit brass styling stations, wet-zone shampoo plumbing, marble/terrazzo floors, and CRI 90+ true-color lighting (4 – 8 Weeks).",
+      "High-craft commercial salon, beauty studio, and spa fit outs featuring backlit brass styling stations, wet-zone shampoo plumbing, marble/terrazzo floors, and CRI 90+ true-color lighting (4 – 8 Weeks).",
     image: "/images/salon-and-spa/salon-styling-stations.jpg",
     galleryTitle: "Luxury Salon & Spa Interiors Gallery",
     galleryImages: [
@@ -710,7 +710,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         q: "How do you handle shampoo stations and wet-zone waterproofing?",
-        a: "Our civil engineers prepare dedicated concealed plumbing slopes, waterproofing membranes, moisture safe cabinetry, and slip-resistant flooring built for daily commercial use.",
+        a: "Our civil engineers prepare dedicated concealed plumbing slopes, waterproofing membranes, moisture safe cabinetry, and slip resistant flooring built for daily commercial use.",
       },
       {
         q: "Can custom reception counters and styling stations be built in house?",
@@ -721,7 +721,7 @@ export const SERVICES: ServiceItem[] = [
     timeline: "4 – 8 Weeks",
     subServices: [
       "Reception Lounge, Display Joinery & Custom Styling Stations",
-      "Shampoo Zone Plumbing, Waterproofing & Pedicure Fit-Outs",
+      "Shampoo Zone Plumbing, Waterproofing & Pedicure Fit Outs",
       "Brushed Brass Mirror Frames, Fluted Wall Cladding & Terrazzo",
       "True-Color CRI 90+ Vanity Lighting & HVAC Ceiling Grids",
     ],
@@ -788,11 +788,11 @@ export const SERVICES: ServiceItem[] = [
     faqs: [
       {
         q: "Do you manufacture executive desks and modular office workstations in house?",
-        a: "Yes. Director desks, modular team workstations, lockable pedestals, conference tables, and reception counters are built to exact floor-plan dimensions in our plant.",
+        a: "Yes. Director desks, modular team workstations, lockable pedestals, conference tables, and reception counters are built to exact floor plan dimensions in our plant.",
       },
       {
         q: "How do you ensure acoustic privacy in cabins and boardrooms?",
-        a: "We combine fluted acoustic slatted wood panels, insulated gypsum ceilings, and slim aluminium double glazed glass partitions to minimize cross-room noise.",
+        a: "We combine fluted acoustic slatted wood panels, insulated gypsum ceilings, and slim aluminium double glazed glass partitions to minimize cross room noise.",
       },
       {
         q: "Which corporate clients has Space Dezain delivered office work for?",
@@ -902,7 +902,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     deliverables: [
       "Dimensioned 2D CAD Plans Ready for Site Civil & MEP Teams",
-      "High-Resolution 3D Interior & Exterior Elevation Renders",
+      "High Resolution 3D Interior & Exterior Elevation Renders",
       "Factory-Ready Joinery Drawings for Kitchens, Wardrobes & Furniture",
       "Coordinated Material Finish Selection Before Production Begins",
     ],
@@ -924,7 +924,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Gypsum/POP cove ceilings, wooden slats, magnetic tracks, Italian marble, SPC & terrazzo flooring.",
     overview:
-      "Integrated ceiling and flooring execution coordinated by our in house civil engineers and lighting designers. We deliver crack free moisture resistant gypsum and POP cove ceilings, wooden slat baffles, translucent stretch ceilings, and plaster-in 48V magnetic tracks paired with mirror-polished Italian marble, waterproof SPC herringbone planks, seamless terrazzo, and engineered oak flooring across Uttar Pradesh and Uttarakhand.",
+      "Integrated ceiling and flooring execution coordinated by our in house civil engineers and lighting designers. We deliver crack free moisture resistant gypsum and POP cove ceilings, wooden slat baffles, translucent stretch ceilings, and plaster-in 48V magnetic tracks paired with mirror polished Italian marble, waterproof SPC herringbone planks, seamless terrazzo, and engineered oak flooring across Uttar Pradesh and Uttarakhand.",
     quickAnswer:
       "Turnkey false ceiling and flooring services, moisture resistant gypsum/POP cove ceilings, wooden slat baffles, stretch ceilings, 48V magnetic tracks, Italian marble, SPC waterproof planks, terrazzo, and engineered hardwood (10 – 25 Days).",
     image: "/images/services/ceiling-and-flooring/gypsum-cove-living-ceiling.jpg",
@@ -937,7 +937,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/services/ceiling-and-flooring/italian-marble-hall-flooring.jpg",
-        alt: "Mirror-polished Italian Statuario marble hall flooring with brushed brass geometric inlays",
+        alt: "Mirror polished Italian Statuario marble hall flooring with brushed brass geometric inlays",
         caption: "Italian Statuario Marble Flooring with Brass Border Inlays",
       },
       {
@@ -963,7 +963,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         q: "Is SPC waterproof flooring suitable for humid climates and bedrooms?",
-        a: "Yes. Stone-Plastic Composite (SPC) planks feature a 100% waterproof rigid core, integrated acoustic IXPE underlay, and scratch resistant woodgrain surfaces suitable for both residential bedrooms and commercial interiors.",
+        a: "Yes. Stone Plastic Composite (SPC) planks feature a 100% waterproof rigid core, integrated acoustic IXPE underlay, and scratch resistant woodgrain surfaces suitable for both residential bedrooms and commercial interiors.",
       },
       {
         q: "Do you handle floor levelling, electrical wiring, and LED cove profiles together?",
@@ -1135,7 +1135,7 @@ export const SERVICES: ServiceItem[] = [
       {
         src: "/images/home-theaters/home-theater-tier-recliners-brass-inlay-acoustic-paneling.jpeg",
         alt: "Private home theater with tiered motorized recliners and acoustic teal velvet paneling",
-        caption: "Tiered Motorized Recliners & Brass-Inlay Acoustic Walls",
+        caption: "Tiered Motorized Recliners & Brass Inlay Acoustic Walls",
       },
       {
         src: "/images/home-theaters/home-theater-screen-acoustic-teal-velvet-loungers.jpeg",
@@ -1149,8 +1149,8 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/home-theaters/home-theater-projector-screen-wide-angle-loungers.jpeg",
-        alt: "Wide-angle private home cinema layout showing projection throw and seating",
-        caption: "Wide-Angle Cinema Throw & Stepped Sightlines",
+        alt: "Wide angle private home cinema layout showing projection throw and seating",
+        caption: "Wide Angle Cinema Throw & Stepped Sightlines",
       },
       {
         src: "/images/home-theaters/home-theater-recliner-seating-front-loungers.jpeg",
@@ -1183,7 +1183,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     deliverables: [
       "Acoustic Layout, Sightline Section & Reflected Ceiling Drawings",
-      "Pre-Wired Concealed AV, HDMI, Subwoofer & Dimmer Conduits",
+      "Pre Wired Concealed AV, HDMI, Subwoofer & Dimmer Conduits",
       "Zero-Echo Velvet/Fabric Acoustic Wall Treatment & Carpet Deck",
       "Complete On Site Recliner Assembly & Lighting Handover",
     ],
@@ -1528,7 +1528,7 @@ export const MANUFACTURING_CAPABILITIES = [
     code: "01",
     title: "CNC Panel Sizing & Edge Banding",
     description:
-      "Automated cutting and zero-gap PUR edge banding on calibrated BWP 710 marine plywood and HDHMR cores for kitchens, wardrobes, and TV units.",
+      "Automated cutting and zero gap PUR edge banding on calibrated BWP 710 marine plywood and HDHMR cores for kitchens, wardrobes, and TV units.",
     spec: "Millimeter tolerance · Zero manual chipping",
   },
   {
@@ -1649,7 +1649,7 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: "/images/kitchens/kitchen-greige-led.png",
         alt: "Factory built high gloss greige L shaped modular kitchen with plinth LED lighting",
-        caption: "Finished greige acrylic L shaped kitchen with warm plinth and under-cabinet LEDs.",
+        caption: "Finished greige acrylic L shaped kitchen with warm plinth and under cabinet LEDs.",
       },
       {
         src: "/images/kitchens/01-l-kitchen-wide-view.jpeg",
@@ -1740,7 +1740,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "brass-terrazzo-commercial-salon",
-    title: "Commercial Salon & Studio Fit-Out",
+    title: "Commercial Salon & Studio Fit Out",
     category: "Commercial",
     style: "Modern",
     scopeLabel: "Commercial Turnkey",
@@ -1847,7 +1847,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Executive Office & Fluted Lounge",
     category: "Commercial",
     style: "Contemporary",
-    scopeLabel: "Office & Study Fit-Out",
+    scopeLabel: "Office & Study Fit Out",
     bhkOrArea: "650 sq.ft Executive Suite",
     duration: "3 Weeks",
     budgetRange: "Factory Direct",
@@ -1881,7 +1881,7 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     summary:
-      "Executive workspace pairing WPC fluted louvers, custom natural-veneer executive tables, ergonomic seating, and linear architectural lighting.",
+      "Executive workspace pairing WPC fluted louvers, custom natural veneer executive tables, ergonomic seating, and linear architectural lighting.",
     challenge:
       "Combining acoustic privacy, concealed IT cabling, and warm client-facing hospitality in a compact footprint.",
     solution:
@@ -1980,8 +1980,8 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         src: "/images/home-theaters/home-theater-projector-screen-wide-angle-loungers.jpeg",
-        alt: "Wide-angle private home cinema view showing projection screen and tiered loungers",
-        caption: "Wide-angle cinema elevation aligning projection throw with front loungers.",
+        alt: "Wide angle private home cinema view showing projection screen and tiered loungers",
+        caption: "Wide angle cinema elevation aligning projection throw with front loungers.",
       },
     ],
     summary:
@@ -2085,7 +2085,7 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: "/images/exteriors-and-entrances/villa-terrace-pergola.jpg",
         alt: "Luxury villa rooftop terrace with charcoal steel pergola, wood-slat soffit, and outdoor firepit lounge",
-        caption: "Golden-hour rooftop terrace pergola with wood-slat soffit, LED strips, and outdoor lounge.",
+        caption: "Golden hour rooftop terrace pergola with wood-slat soffit, LED strips, and outdoor lounge.",
       },
     ],
     summary:
@@ -2127,7 +2127,7 @@ export const PROCESS_STEPS = [
     duration: "Week 2–3",
     milestone: "Design Approval",
     description:
-      "Review 3D interior and exterior elevation views alongside complete civil, false-ceiling, lighting, and furniture working drawings.",
+      "Review 3D interior and exterior elevation views alongside complete civil, false ceiling, lighting, and furniture working drawings.",
   },
   {
     step: "04",

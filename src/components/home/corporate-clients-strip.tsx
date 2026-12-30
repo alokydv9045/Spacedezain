@@ -40,7 +40,7 @@ export function CorporateClientsStrip({
               Completed Office Furniture &amp; Interior Work For Leading Companies
             </h2>
             <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-              Trusted by India&apos;s top automotive, engineering, building-material, and FMCG enterprises for executive cabins, ergonomic workstations, conference fit-outs, and complete office interiors.
+              Trusted by India&apos;s top automotive, engineering, building material, and FMCG enterprises for executive cabins, ergonomic workstations, conference fit outs, and complete office interiors.
             </p>
           </div>
 
@@ -99,7 +99,7 @@ export function CorporateClientsStrip({
             </div>
             <div className="space-y-1">
               <p className="font-editorial text-lg font-bold leading-snug">
-                Office &amp; Industrial Fit-Outs
+                Office &amp; Industrial Fit Outs
               </p>
               <p className="text-[11px] text-[var(--plum-100)]">
                 Factory direct furniture &amp; turnkey corporate interiors

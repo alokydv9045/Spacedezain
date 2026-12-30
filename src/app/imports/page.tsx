@@ -65,7 +65,7 @@ const IMPORT_PILLARS = [
     description:
       "Alongside our in house Bareilly manufacturing plant, we directly import sculptural luxury beds, BM Casa & French carved living sets, onyx center tables, and Castilian crystal decor without showroom markups.",
     items: [
-      "Architectural sculptural & brass-inlay master suite beds",
+      "Architectural sculptural & brass inlay master suite beds",
       "Onyx, Italian marble & smoked glass center tables",
       "Massa Home, Massa Casa & Mansion Casa carved salons",
       "Castilian crystal bowls, urns & statement foyer decor",
@@ -187,7 +187,7 @@ export default function DirectImportsPage() {
               <div className="col-span-6 group relative h-44 sm:h-52 overflow-hidden rounded-2xl border border-[var(--border)] shadow-md">
                 <Image
                   src="/images/imports/luxury-beds/luxury-bed-010.jpg"
-                  alt="China-imported sculptural brass-inlay suede master bedroom bed"
+                  alt="China-imported sculptural brass inlay suede master bedroom bed"
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -243,7 +243,7 @@ export default function DirectImportsPage() {
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md">
-                Filter by collection below and click any piece to inspect high-resolution details or request direct import pricing.
+                Filter by collection below and click any piece to inspect high resolution details or request direct import pricing.
               </p>
             </div>
           </Reveal>

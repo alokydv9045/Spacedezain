@@ -1128,7 +1128,7 @@ export function AdminConsole({
                 {PROJECTS.length}
               </p>
               <p className="text-xs text-[var(--text-muted)]">
-                Full turnkey residential, kitchen &amp; commercial fit-out case studies.
+                Full turnkey residential, kitchen &amp; commercial fit out case studies.
               </p>
             </div>
           </div>

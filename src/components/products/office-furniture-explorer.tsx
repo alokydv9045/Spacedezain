@@ -122,7 +122,7 @@ export function OfficeFurnitureExplorer({
 
   return (
     <div className="space-y-8">
-      {/* Multi-Level Filter Bar */}
+      {/* Multi Level Filter Bar */}
       <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 shadow-xs space-y-4">
         {/* Level 1: Group Tabs */}
         <div

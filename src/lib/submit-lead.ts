@@ -6,7 +6,7 @@ export interface SubmitLeadResponse {
 }
 
 /**
- * Submits consultation / factory-visit / floor-plan lead payloads cleanly.
+ * Submits consultation / factory-visit / floor plan lead payloads cleanly.
  * Uses multipart/form-data when a floor plan binary is attached, or JSON otherwise.
  */
 export async function submitLeadRequest(

@@ -36,7 +36,7 @@ export function ServicesHubClient() {
             Turnkey Interior Design, Construction &amp; Manufacturing
           </h1>
           <p className="text-base text-[var(--text-muted)] leading-relaxed">
-            Residential turnkey construction, full house and bedroom design, factory built modular kitchens, kitchen civil/MEP upgrades, and commercial salon, spa &amp; office fit-outs under one roof.
+            Residential turnkey construction, full house and bedroom design, factory built modular kitchens, kitchen civil/MEP upgrades, and commercial salon, spa &amp; office fit outs under one roof.
           </p>
         </div>
       </Reveal>

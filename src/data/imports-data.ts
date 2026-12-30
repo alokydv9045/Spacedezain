@@ -112,7 +112,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   {
     id: "bed-010",
     src: "/images/imports/luxury-beds/luxury-bed-010.jpg",
-    title: "Obsidian Suede & Brass-Inlay Master Suite Bed",
+    title: "Obsidian Suede & Brass Inlay Master Suite Bed",
     collection: "luxury-beds",
     collectionLabel: "Luxury Beds",
     materialNote: "Sculptural Winged Headboard · Brushed Brass Trim",
@@ -155,7 +155,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
     title: "Noir Suede & Molten Gold Vein Panoramic Master Suite",
     collection: "luxury-beds",
     collectionLabel: "Luxury Beds",
-    materialNote: "Mirror-Inlaid Headboard · Brushed Gold Accent",
+    materialNote: "Mirror Inlaid Headboard · Brushed Gold Accent",
   },
   {
     id: "bed-034",
@@ -336,7 +336,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   {
     id: "mh-016",
     src: "/images/imports/massa-home-carving/massa-home-carving-016.jpg",
-    title: "Massa Home Carved Four-Poster Canopy Bed & Silk Drapery",
+    title: "Massa Home Carved Four Poster Canopy Bed & Silk Drapery",
     collection: "massa-home-carving",
     collectionLabel: "Massa Home",
     materialNote: "Antique Ivory Carving · Hand Draped Canopy",
@@ -486,7 +486,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   {
     id: "dec-018",
     src: "/images/imports/luxury-decor/luxury-decor-018.jpg",
-    title: "Castilian Diamond-Cut Crystal Trophy Vase with Bird Sculpture",
+    title: "Castilian Diamond Cut Crystal Trophy Vase with Bird Sculpture",
     collection: "luxury-decor",
     collectionLabel: "Luxury Decor",
     materialNote: "Porcelain Blossom Base · Cast Brass Finials",
