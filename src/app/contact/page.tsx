@@ -163,7 +163,7 @@ export default function ContactPage() {
                     Vivek Gupta
                   </h2>
                   <p className="text-xs text-[var(--plum-100)] leading-snug">
-                    20+ years hands-on experience in turnkey homes, commercial interiors &amp; plant manufacturing.
+                    20+ years hands on experience in turnkey homes, commercial interiors &amp; plant manufacturing.
                   </p>
                 </div>
               </div>
@@ -268,7 +268,7 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* Transparent 3-Step Process: What Happens Next */}
+        {/* Transparent 3 Step Process: What Happens Next */}
         <section className="rounded-3xl border border-[var(--border)] bg-[var(--plum-50)]/65 p-6 sm:p-10 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>

@@ -205,7 +205,7 @@ export default function AboutUsPage() {
                   Vivek Gupta &amp; Design Team
                 </h2>
                 <p className="text-sm sm:text-base text-[var(--plum-100)] leading-relaxed max-w-3xl">
-                  With over two decades of hands-on practice, Founder Vivek Gupta personally oversees every major concept, blending spatial ergonomics, Vastu-aware planning, and deep mastery of thousands of interior materials with execution straight from our Bareilly manufacturing plant.
+                  With over two decades of hands on practice, Founder Vivek Gupta personally oversees every major concept, blending spatial ergonomics, Vastu aware planning, and deep mastery of thousands of interior materials with execution straight from our Bareilly manufacturing plant.
                 </p>
               </div>
 
@@ -218,7 +218,7 @@ export default function AboutUsPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="rounded-xl border border-white/12 bg-white/[0.06] px-4 py-3">
                   <p className="font-editorial text-xl font-bold text-[var(--gold-300)]">20+ Years</p>
-                  <p className="text-[11px] text-[var(--plum-100)] mt-0.5">Hands-on design leadership</p>
+                  <p className="text-[11px] text-[var(--plum-100)] mt-0.5">Hands on design leadership</p>
                 </div>
                 <div className="rounded-xl border border-white/12 bg-white/[0.06] px-4 py-3">
                   <p className="font-editorial text-xl font-bold text-[var(--gold-300)]">100% Direct</p>
@@ -226,7 +226,7 @@ export default function AboutUsPage() {
                 </div>
                 <div className="rounded-xl border border-white/12 bg-white/[0.06] px-4 py-3">
                   <p className="font-editorial text-xl font-bold text-[var(--gold-300)]">UP &amp; UK</p>
-                  <p className="text-[11px] text-[var(--plum-100)] mt-0.5">Single-window turnkey delivery</p>
+                  <p className="text-[11px] text-[var(--plum-100)] mt-0.5">Single window turnkey delivery</p>
                 </div>
               </div>
 

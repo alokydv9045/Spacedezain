@@ -178,7 +178,7 @@ async function ServiceDetailContent({
               {svc.title}
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              Dedicated 2D/3D planning, factory direct manufacturing, and on-time installation across entire Uttar Pradesh &amp; Uttarakhand.
+              Dedicated 2D/3D planning, factory direct manufacturing, and on time installation across entire Uttar Pradesh &amp; Uttarakhand.
             </p>
             <div className="pt-2">
               <ServiceQuoteButton label="Get Free Quote" context={`Service Sidebar: ${svc.title}`} />

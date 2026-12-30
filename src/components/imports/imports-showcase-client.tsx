@@ -307,7 +307,7 @@ export function ImportsShowcaseClient() {
 
               {/* Mobile-friendly bottom action bar */}
               <div className="sm:hidden flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3 text-white">
-                <span className="text-[11px] text-white/70">Supply + On-Site Install</span>
+                <span className="text-[11px] text-white/70">Supply + On Site Install</span>
                 <button
                   type="button"
                   onClick={() => {

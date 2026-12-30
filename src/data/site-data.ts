@@ -156,8 +156,8 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/foyer-hall-and-panels/double-height-foyer-crystal-chandelier-3d-wall.jpeg",
-        alt: "Double-height foyer atrium with crystal chandelier and 3D backlit wall",
-        caption: "Double-Height Chandelier & 3D Foyer Atrium",
+        alt: "Double height foyer atrium with crystal chandelier and 3D backlit wall",
+        caption: "Double Height Chandelier & 3D Foyer Atrium",
       },
       {
         src: "/images/catalog/doors-windows/aluminium-slim-window.jpg",
@@ -166,8 +166,8 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/catalog/flooring/italian-marble-floor.jpg",
-        alt: "Book-matched Italian Statuario marble flooring with brass inlay strips",
-        caption: "Book-Matched Italian Marble & Brass Inlay Floor",
+        alt: "Book matched Italian Statuario marble flooring with brass inlay strips",
+        caption: "Book Matched Italian Marble & Brass Inlay Floor",
       },
     ],
     faqs: [
@@ -215,7 +215,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Complete residence interiors spanning living room, dining, bedrooms, ceilings, walls & furnishings.",
     overview:
-      "Cohesive full-home design and execution across apartments, villas, and independent floors, combining bespoke sofas, beds, dining tables, wardrobes, WPC/marble wall paneling, gypsum cove ceilings, SPC/marble flooring, lighting, and custom drapes.",
+      "Cohesive full home design and execution across apartments, villas, and independent floors, combining bespoke sofas, beds, dining tables, wardrobes, WPC/marble wall paneling, gypsum cove ceilings, SPC/marble flooring, lighting, and custom drapes.",
     quickAnswer:
       "Cohesive whole-home 2D/3D interior design uniting living, dining, foyer, bedrooms, wall paneling, ceilings, and all kinds of factory built furniture (5 – 10 Weeks) across entire Uttar Pradesh & Uttarakhand.",
     image: "/images/living-and-dining/residence-living-lounge.jpg",
@@ -249,7 +249,7 @@ export const SERVICES: ServiceItem[] = [
       {
         src: "/images/exteriors-and-entrances/main-entrance-double-wooden-door-fluted-ceiling-lanterns.jpeg",
         alt: "Grand double wooden main entrance door with fluted ceiling and warm lanterns",
-        caption: "Grand Double-Door Main Entrance & Fluted Ceiling Porch",
+        caption: "Grand Double Door Main Entrance & Fluted Ceiling Porch",
         category: "Exterior & Outdoor",
       },
       // Living & Dining
@@ -268,7 +268,7 @@ export const SERVICES: ServiceItem[] = [
       {
         src: "/images/living-and-dining/residence-living-lounge.jpg",
         alt: "Spacious contemporary residential living lounge with custom seating",
-        caption: "Open-Plan Contemporary Living Lounge",
+        caption: "Open Plan Contemporary Living Lounge",
         category: "Living & Dining",
       },
       {
@@ -279,20 +279,20 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/living-and-dining/01-dining-staircase-window-wide-view.jpeg",
-        alt: "Dining area with staircase view and full-height windows",
+        alt: "Dining area with staircase view and full height windows",
         caption: "Open Dining Space & Staircase Integration",
         category: "Living & Dining",
       },
-      // Foyer & Double-Height Hall
+      // Foyer & Double Height Hall
       {
         src: "/images/foyer-hall-and-panels/double-height-foyer-crystal-chandelier-3d-wall.jpeg",
-        alt: "Double-height home foyer with crystal chandelier and 3D sculpted feature wall",
-        caption: "Double-Height Foyer, Crystal Chandelier & 3D Wall",
+        alt: "Double height home foyer with crystal chandelier and 3D sculpted feature wall",
+        caption: "Double Height Foyer, Crystal Chandelier & 3D Wall",
         category: "Foyer & Hall",
       },
       {
         src: "/images/foyer-hall-and-panels/double-height-backlit-geometric-wall-chandelier.jpeg",
-        alt: "Backlit geometric feature wall in double-height residential hall",
+        alt: "Backlit geometric feature wall in double height residential hall",
         caption: "Backlit Geometric Hall Wall & Statement Chandelier",
         category: "Foyer & Hall",
       },
@@ -317,14 +317,14 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/wardrobes/walk-in-wardrobe-fluted-glass-profile-shutters.jpeg",
-        alt: "Walk-in wardrobe with fluted glass aluminium-profile shutters",
-        caption: "Floor to Ceiling Fluted Glass Walk-In Wardrobe",
+        alt: "Walk in wardrobe with fluted glass aluminium-profile shutters",
+        caption: "Floor to Ceiling Fluted Glass Walk In Wardrobe",
         category: "Bedrooms & Wardrobes",
       },
       {
         src: "/images/wardrobes/tall-glass-profile-wardrobe-warm-led-strip-lighting.jpeg",
-        alt: "Tall tinted glass-profile wardrobe with integrated warm LED lighting",
-        caption: "Backlit Tinted Glass-Profile Bedroom Wardrobe",
+        alt: "Tall tinted glass profile wardrobe with integrated warm LED lighting",
+        caption: "Backlit Tinted Glass Profile Bedroom Wardrobe",
         category: "Bedrooms & Wardrobes",
       },
       // Kitchen & Home Theater
@@ -389,7 +389,7 @@ export const SERVICES: ServiceItem[] = [
       "Architectural Lighting, Curtains, Blinds & Soft Furnishings",
     ],
     deliverables: [
-      "Full 3D Renders & Room-by-Room Material Boards",
+      "Full 3D Renders & Room by Room Material Boards",
       "Factory Built Custom Furniture Proportioned to Plan",
       "Clean On Site False Ceiling, Electrical & Painting Execution",
       "Zero Vendor Markups Across 9 Product Categories",
@@ -411,7 +411,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Master & kids' bedrooms with hydraulic beds, custom wardrobes, acoustic paneling & cove lighting.",
     overview:
-      "Peaceful, storage-rich bedrooms crafted under one roof: custom hydraulic king/queen beds, cushioned or backlit onyx headboards, floor to ceiling hinged or sliding wardrobes, walk-in closets, dressing consoles, wooden flooring, and warm 3000K lighting.",
+      "Peaceful, storage-rich bedrooms crafted under one roof: custom hydraulic king/queen beds, cushioned or backlit onyx headboards, floor to ceiling hinged or sliding wardrobes, walk in closets, dressing consoles, wooden flooring, and warm 3000K lighting.",
     quickAnswer:
       "Ergonomic master and kids' bedroom suites featuring factory built hydraulic beds, sliding/walk-in wardrobes, backlit dressing vanities, and warm cove lighting (3 – 5 Weeks) with zero middleman markups.",
     image: "/images/imports/BM_Casa/BM_A2318_01.jpg",
@@ -438,8 +438,8 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/imports/BM_Casa/BM_A2535B_01.jpg",
-        alt: "Modern low-profile designer bedroom suite with soft padded rails",
-        caption: "Low-Profile Designer Platform Bed Suite",
+        alt: "Modern low profile designer bedroom suite with soft padded rails",
+        caption: "Low Profile Designer Platform Bed Suite",
         category: "Designer Bed Suites",
       },
       {
@@ -458,7 +458,7 @@ export const SERVICES: ServiceItem[] = [
       {
         src: "/images/bedrooms/master-bedroom-diamond-upholstered-headboard-mosaic-mirror.jpeg",
         alt: "Master bedroom with diamond upholstered headboard and mosaic mirror accents",
-        caption: "Diamond-Tufted Master Suite & Mirror Wall",
+        caption: "Diamond Tufted Master Suite & Mirror Wall",
         category: "Completed Bedrooms",
       },
       {
@@ -494,14 +494,14 @@ export const SERVICES: ServiceItem[] = [
       // Wardrobes & Vanities
       {
         src: "/images/wardrobes/walk-in-wardrobe-glass-shutters-arched-vanity-mirror.jpeg",
-        alt: "Walk-in wardrobe with glass profile shutters and backlit arched vanity mirror",
-        caption: "Walk-In Closet with Arched Vanity Mirror",
+        alt: "Walk in wardrobe with glass profile shutters and backlit arched vanity mirror",
+        caption: "Walk In Closet with Arched Vanity Mirror",
         category: "Wardrobes & Vanities",
       },
       {
         src: "/images/wardrobes/tinted-glass-profile-wardrobe-bedroom-reflection.jpeg",
-        alt: "Full-height tinted glass-profile sliding wardrobe in modern bedroom",
-        caption: "Tinted Glass-Profile Bedroom Wardrobe",
+        alt: "Full height tinted glass profile sliding wardrobe in modern bedroom",
+        caption: "Tinted Glass Profile Bedroom Wardrobe",
         category: "Wardrobes & Vanities",
       },
       {
@@ -520,11 +520,11 @@ export const SERVICES: ServiceItem[] = [
     faqs: [
       {
         q: "What is included in a complete bedroom interior design package?",
-        a: "Hydraulic king/queen beds, floor to ceiling wardrobes or walk-in closets, backlit dressing vanities, bedside tables, headboard wall paneling, false ceiling, and warm 3000K lighting.",
+        a: "Hydraulic king/queen beds, floor to ceiling wardrobes or walk in closets, backlit dressing vanities, bedside tables, headboard wall paneling, false ceiling, and warm 3000K lighting.",
       },
       {
         q: "Which materials are best for bedroom wardrobes and beds?",
-        a: "We use calibrated BWP 710 marine plywood and HDHMR cores paired with matte PU, high-gloss acrylic, or slim aluminium tinted-glass shutters and soft-close hardware.",
+        a: "We use calibrated BWP 710 marine plywood and HDHMR cores paired with matte PU, high gloss acrylic, or slim aluminium tinted glass shutters and soft close hardware.",
       },
       {
         q: "Can you customize compact or oddly shaped bedrooms?",
@@ -535,19 +535,19 @@ export const SERVICES: ServiceItem[] = [
     timeline: "3 – 5 Weeks",
     subServices: [
       "King & Queen Hydraulic Storage Beds & Headboards",
-      "Hinged, Sliding & Glass-Profile Wardrobes with Lofts",
-      "Walk-In Closet Systems & Internal Drawer Organizers",
+      "Hinged, Sliding & Glass Profile Wardrobes with Lofts",
+      "Walk In Closet Systems & Internal Drawer Organizers",
       "Upholstered Headboards, WPC Louvers & Blackout Drapes",
     ],
     deliverables: [
-      "Millimeter-Accurate Site Measurement & Ergonomics",
-      "Moisture-Safe BWP 710 Plywood & HDHMR Carcasses",
+      "Millimeter Accurate Site Measurement & Ergonomics",
+      "Moisture Safe BWP 710 Plywood & HDHMR Carcasses",
       "Dressing Units, Bedside Tables & Study Corners",
       "Warm Cove Ceiling & Motorized Curtain Track Prep",
     ],
     seoTitle: "Bedroom Interior Design & Wardrobes",
     seoDescription:
-      "Bespoke master & kids' bedrooms with plant-made hydraulic beds, sliding wardrobes, acoustic headboards, and warm cove lighting.",
+      "Bespoke master & kids' bedrooms with plant made hydraulic beds, sliding wardrobes, acoustic headboards, and warm cove lighting.",
     keywords: [
       "bedroom interior design",
       "master bedroom wardrobe and bed",
@@ -562,41 +562,41 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Plant built L/U/island modular kitchens plus civil, plumbing, electrical, countertops & appliance integration.",
     overview:
-      "Complete modular kitchen design and manufacturing under one roof: automated factory fabrication on calibrated BWP 710 marine plywood and HDHMR cores with acrylic, PU, membrane, laminate & glass-profile shutters, paired with civil alterations, concealed plumbing, chimney ducting, quartz/sintered-stone countertops, and built-in appliance integration.",
+      "Complete modular kitchen design and manufacturing under one roof: automated factory fabrication on calibrated BWP 710 marine plywood and HDHMR cores with acrylic, PU, membrane, laminate & glass profile shutters, paired with civil alterations, concealed plumbing, chimney ducting, quartz/sintered-stone countertops, and built in appliance integration.",
     quickAnswer:
-      "Complete single window modular kitchen manufacturing plus civil/MEP prep, chimney ducting, quartz countertops, and soft-close tandem hardware (25 – 35 Days) across entire Uttar Pradesh & Uttarakhand.",
+      "Complete single window modular kitchen manufacturing plus civil/MEP prep, chimney ducting, quartz countertops, and soft close tandem hardware (25 – 35 Days) across entire Uttar Pradesh & Uttarakhand.",
     image: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
     galleryTitle: "Modular Kitchen, Countertop & Island Gallery",
     galleryImages: [
       {
         src: "/images/kitchens/01-l-kitchen-wide-view.jpeg",
-        alt: "Wide view of plant built L-shaped modular kitchen",
-        caption: "L-Shaped Modular Kitchen — Wide Layout",
+        alt: "Wide view of plant built L shaped modular kitchen",
+        caption: "L Shaped Modular Kitchen — Wide Layout",
       },
       {
         src: "/images/kitchens/u-shaped-modular-kitchen-taupe-sage-acrylic-cabinets.jpeg",
-        alt: "U-shaped modular kitchen with taupe and sage acrylic cabinets",
-        caption: "U-Shaped Taupe & Sage Acrylic Cabinetry",
+        alt: "U shaped modular kitchen with taupe and sage acrylic cabinets",
+        caption: "U Shaped Taupe & Sage Acrylic Cabinetry",
       },
       {
         src: "/images/kitchens/grey-high-gloss-modular-kitchen-fluted-glass-cabinets.jpeg",
-        alt: "High-gloss grey modular kitchen with fluted glass uppers",
-        caption: "High-Gloss Slate Grey & Fluted Glass Uppers",
+        alt: "High gloss grey modular kitchen with fluted glass uppers",
+        caption: "High Gloss Slate Grey & Fluted Glass Uppers",
       },
       {
         src: "/images/kitchens/modular-kitchen-island-glass-pantry-globe-pendant.jpeg",
         alt: "Island modular kitchen with glass pantry and globe pendant lighting",
-        caption: "Open-Plan Kitchen Island & Pendant Lighting",
+        caption: "Open Plan Kitchen Island & Pendant Lighting",
       },
       {
         src: "/images/kitchens/02-l-kitchen-sink-window-view.jpeg",
-        alt: "L-shaped modular kitchen sink and window counter view",
+        alt: "L shaped modular kitchen sink and window counter view",
         caption: "Wet-Zone Sink Module & Natural Daylight Counter",
       },
       {
         src: "/images/catalog/kitchens-wardrobes/kitchen-shutters-hardware.jpg",
-        alt: "Fluted glass aluminium-profile shutters and open soft-close tandem cutlery drawer",
-        caption: "Glass-Profile Shutters & Soft-Close Tandem Drawer",
+        alt: "Fluted glass aluminium-profile shutters and open soft close tandem cutlery drawer",
+        caption: "Glass Profile Shutters & Soft Close Tandem Drawer",
       },
       {
         src: "/images/kitchens/sage-green-modular-kitchen-dining-pantry-cove-ceiling.jpeg",
@@ -606,7 +606,7 @@ export const SERVICES: ServiceItem[] = [
       {
         src: "/images/catalog/flooring/quartz-countertop.jpg",
         alt: "Veined white and gold quartz waterfall kitchen island countertop",
-        caption: "Stain-Proof Quartz Waterfall Countertop Detail",
+        caption: "Stain Proof Quartz Waterfall Countertop Detail",
       },
       {
         src: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
@@ -617,33 +617,33 @@ export const SERVICES: ServiceItem[] = [
     faqs: [
       {
         q: "Which core material is best for modular kitchens in Indian homes?",
-        a: "We use waterproof BWP 710 marine plywood for wet sink and base carcasses, paired with high-density HDHMR boards for crisp, warp-free acrylic or PU shutters.",
+        a: "We use waterproof BWP 710 marine plywood for wet sink and base carcasses, paired with high density HDHMR boards for crisp, warp free acrylic or PU shutters.",
       },
       {
         q: "What shutter finishes do you manufacture in house?",
-        a: "High-gloss zero-bubble acrylic, dust-free multi-coat satin/gloss PU paint, membrane, matte laminate, and slim aluminium fluted/tinted glass-profile uppers.",
+        a: "High gloss zero bubble acrylic, dust free multi coat satin/gloss PU paint, membrane, matte laminate, and slim aluminium fluted/tinted glass profile uppers.",
       },
       {
         q: "Do you handle civil work, plumbing, chimney ducting, and stone countertops too?",
         a: "Yes. Beyond factory built cabinets, our civil engineers manage wall alterations, concealed plumbing, electrical load planning, chimney ducting, dado backsplashes, and quartz/sintered-stone waterfall counters.",
       },
       {
-        q: "Are tandem drawers, tall pantries, and built-in appliances integrated?",
-        a: "Yes. Every cutlery tandem box, corner S-carousel, tall pantry, built-in hob, oven, chimney, and dishwasher cutout is mapped into 2D/3D drawings before CNC cutting starts.",
+        q: "Are tandem drawers, tall pantries, and built in appliances integrated?",
+        a: "Yes. Every cutlery tandem box, corner S-carousel, tall pantry, built in hob, oven, chimney, and dishwasher cutout is mapped into 2D/3D drawings before CNC cutting starts.",
       },
     ],
     priceRange: "Factory Direct",
     timeline: "25 – 35 Days",
     subServices: [
-      "Straight, L-Shaped, U-Shaped, Parallel & Island Layouts",
+      "Straight, L Shaped, U Shaped, Parallel & Island Layouts",
       "Acrylic, PU-Painted, Membrane, Laminate & Glass Shutters",
-      "Tandem Drawers, Tall Pull-Out Pantries & Corner Carousels",
+      "Tandem Drawers, Tall Pull Out Pantries & Corner Carousels",
       "Civil Prep, Concealed Plumbing, Chimney Ducting & Appliance Load",
       "Quartz, Granite & Sintered Stone Countertops + Backsplashes",
     ],
     deliverables: [
       "Verified 2D/3D Kitchen, Civil & MEP Execution Drawings",
-      "Zero-Bubble CNC Edge-Banding & Precision Drilling",
+      "Zero Bubble CNC Edge Banding & Precision Drilling",
       "Direct Manufacturer Pricing — No Dealer Commission",
       "Professional Installation Ready for Daily Indian Cooking",
     ],
@@ -710,7 +710,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         q: "How do you handle shampoo stations and wet-zone waterproofing?",
-        a: "Our civil engineers prepare dedicated concealed plumbing slopes, waterproofing membranes, moisture-safe cabinetry, and slip-resistant flooring built for daily commercial use.",
+        a: "Our civil engineers prepare dedicated concealed plumbing slopes, waterproofing membranes, moisture safe cabinetry, and slip-resistant flooring built for daily commercial use.",
       },
       {
         q: "Can custom reception counters and styling stations be built in house?",
@@ -792,7 +792,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         q: "How do you ensure acoustic privacy in cabins and boardrooms?",
-        a: "We combine fluted acoustic slatted wood panels, insulated gypsum ceilings, and slim aluminium double-glazed glass partitions to minimize cross-room noise.",
+        a: "We combine fluted acoustic slatted wood panels, insulated gypsum ceilings, and slim aluminium double glazed glass partitions to minimize cross-room noise.",
       },
       {
         q: "Which corporate clients has Space Dezain delivered office work for?",
@@ -810,8 +810,8 @@ export const SERVICES: ServiceItem[] = [
     deliverables: [
       "All Kinds Custom Office Furniture Manufactured In House",
       "Parallel Civil Execution + Factory Workstation Production",
-      "Heavy-Duty Commercial Laminates, Veneer & Aluminium Frames",
-      "Minimal Lease Downtime & On-Time Milestone Handover",
+      "Heavy Duty Commercial Laminates, Veneer & Aluminium Frames",
+      "Minimal Lease Downtime & On Time Milestone Handover",
     ],
     seoTitle: "Office & Commercial Turnkey Interiors",
     seoDescription:
@@ -828,11 +828,11 @@ export const SERVICES: ServiceItem[] = [
     title: "2D & 3D Designing",
     group: "Turnkey Residential",
     shortDesc:
-      "2D CAD floor plans, Vastu-aligned layouts, photorealistic 3D interior renders & exterior elevations.",
+      "2D CAD floor plans, Vastu aligned layouts, photorealistic 3D interior renders & exterior elevations.",
     overview:
       "Complete architectural visualization before on site execution begins. Led by Principal Interior Designer Vivek Gupta, our design studio produces detailed 2D CAD floor plans, working MEP/ceiling drawings, photorealistic 3D interior renders for every room, and modern 3D exterior elevations, ensuring zero guesswork on layout, materials, lighting, or budget across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand.",
     quickAnswer:
-      "Space Dezain delivers 2D CAD floor plans, Vastu-aligned space planning, photorealistic 3D interior renders, exterior elevations, and full working drawings (electrical, plumbing, false ceiling & furniture) in 7 – 15 days across UP & Uttarakhand.",
+      "Space Dezain delivers 2D CAD floor plans, Vastu aligned space planning, photorealistic 3D interior renders, exterior elevations, and full working drawings (electrical, plumbing, false ceiling & furniture) in 7 – 15 days across UP & Uttarakhand.",
     image: "/images/services/designing-2d-3d/3d-living-render-studio.jpg",
     galleryTitle: "2D CAD Plans & 3D Visualization Gallery",
     galleryImages: [
@@ -853,7 +853,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/services/designing-2d-3d/3d-villa-exterior-render.jpg",
-        alt: "Contemporary 3-storey luxury North Indian residence 3D dusk exterior elevation render",
+        alt: "Contemporary 3 storey luxury North Indian residence 3D dusk exterior elevation render",
         caption: "3D Exterior Facade & Dusk Lighting Elevation",
       },
       {
@@ -863,7 +863,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/services/designing-2d-3d/2d-to-3d-modern-living-room.webp",
-        alt: "Modern living room side-by-side 2D blueprint layout and 3D interior render",
+        alt: "Modern living room side by side 2D blueprint layout and 3D interior render",
         caption: "2D Layout to 3D Modern Living Room Visualization",
       },
       {
@@ -894,7 +894,7 @@ export const SERVICES: ServiceItem[] = [
     priceRange: "Concept to Working Drawings",
     timeline: "7 – 15 Days",
     subServices: [
-      "2D CAD Space Planning, Furniture Layouts & Vastu-Friendly Floor Plans",
+      "2D CAD Space Planning, Furniture Layouts & Vastu Friendly Floor Plans",
       "Photorealistic 3D Interior Renders (Living, Kitchen, Bedrooms, Offices, Salons)",
       "3D Exterior Elevation & Facade Design Visualization",
       "Complete Working Drawings (Civil, Electrical, Plumbing, Ceiling & Lighting)",
@@ -924,16 +924,16 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Gypsum/POP cove ceilings, wooden slats, magnetic tracks, Italian marble, SPC & terrazzo flooring.",
     overview:
-      "Integrated ceiling and flooring execution coordinated by our in house civil engineers and lighting designers. We deliver crack-free moisture-resistant gypsum and POP cove ceilings, wooden slat baffles, translucent stretch ceilings, and plaster-in 48V magnetic tracks paired with mirror-polished Italian marble, waterproof SPC herringbone planks, seamless terrazzo, and engineered oak flooring across Uttar Pradesh and Uttarakhand.",
+      "Integrated ceiling and flooring execution coordinated by our in house civil engineers and lighting designers. We deliver crack free moisture resistant gypsum and POP cove ceilings, wooden slat baffles, translucent stretch ceilings, and plaster-in 48V magnetic tracks paired with mirror-polished Italian marble, waterproof SPC herringbone planks, seamless terrazzo, and engineered oak flooring across Uttar Pradesh and Uttarakhand.",
     quickAnswer:
-      "Turnkey false ceiling and flooring services, moisture-resistant gypsum/POP cove ceilings, wooden slat baffles, stretch ceilings, 48V magnetic tracks, Italian marble, SPC waterproof planks, terrazzo, and engineered hardwood (10 – 25 Days).",
+      "Turnkey false ceiling and flooring services, moisture resistant gypsum/POP cove ceilings, wooden slat baffles, stretch ceilings, 48V magnetic tracks, Italian marble, SPC waterproof planks, terrazzo, and engineered hardwood (10 – 25 Days).",
     image: "/images/services/ceiling-and-flooring/gypsum-cove-living-ceiling.jpg",
     galleryTitle: "False Ceiling & Flooring Execution Gallery",
     galleryImages: [
       {
         src: "/images/services/ceiling-and-flooring/gypsum-cove-living-ceiling.jpg",
-        alt: "Warm contemporary Indian living room with double-stepped gypsum cove false ceiling and linear LEDs",
-        caption: "Double-Stepped Gypsum Cove Ceiling & 3000K Linear LEDs",
+        alt: "Warm contemporary Indian living room with double stepped gypsum cove false ceiling and linear LEDs",
+        caption: "Double Stepped Gypsum Cove Ceiling & 3000K Linear LEDs",
       },
       {
         src: "/images/services/ceiling-and-flooring/italian-marble-hall-flooring.jpg",
@@ -959,31 +959,31 @@ export const SERVICES: ServiceItem[] = [
     faqs: [
       {
         q: "Which false ceiling option is best for Indian homes and commercial spaces?",
-        a: "Moisture-resistant gypsum boards over laser-levelled GI channels are ideal for living rooms and bedrooms, while wooden slat WPC baffles, acoustic PET ceilings, and translucent stretch ceilings work great for foyers, offices, and salons.",
+        a: "Moisture resistant gypsum boards over laser levelled GI channels are ideal for living rooms and bedrooms, while wooden slat WPC baffles, acoustic PET ceilings, and translucent stretch ceilings work great for foyers, offices, and salons.",
       },
       {
         q: "Is SPC waterproof flooring suitable for humid climates and bedrooms?",
-        a: "Yes. Stone-Plastic Composite (SPC) planks feature a 100% waterproof rigid core, integrated acoustic IXPE underlay, and scratch-resistant woodgrain surfaces suitable for both residential bedrooms and commercial interiors.",
+        a: "Yes. Stone-Plastic Composite (SPC) planks feature a 100% waterproof rigid core, integrated acoustic IXPE underlay, and scratch resistant woodgrain surfaces suitable for both residential bedrooms and commercial interiors.",
       },
       {
         q: "Do you handle floor levelling, electrical wiring, and LED cove profiles together?",
-        a: "Yes. Our single window team coordinates sub-floor screeding, waterproofing, epoxy grouting, ceiling GI framing, AC slot pelmets, and 3000K/4000K cove LED lighting seamlessly.",
+        a: "Yes. Our single window team coordinates sub floor screeding, waterproofing, epoxy grouting, ceiling GI framing, AC slot pelmets, and 3000K/4000K cove LED lighting seamlessly.",
       },
     ],
     priceRange: "Supply & Site Installation",
     timeline: "10 – 25 Days",
     subServices: [
-      "Moisture-Resistant Gypsum, POP Moulded & Multi-Stepped Cove Ceilings",
+      "Moisture Resistant Gypsum, POP Moulded & Multi-Stepped Cove Ceilings",
       "Wooden Slat, Exterior WPC Louver & Acoustic Baffle Ceiling Systems",
       "Translucent Stretch Ceilings & Flush 48V Magnetic Track Grooves",
-      "Italian Marble, Large-Format Vitrified Slabs & Diamond Mirror Polish",
+      "Italian Marble, Large Format Vitrified Slabs & Diamond Mirror Polish",
       "SPC Waterproof Planks, Seamless Terrazzo & Herringbone Engineered Oak",
     ],
     deliverables: [
       "Reflected Ceiling Plans (RCP) & Floor Layout Alignment Drawings",
-      "Laser-Levelled GI Framing & Crack-Free Joint Taping",
-      "Epoxy-Grouted Marble / SPC Precision Click-Lock Installation",
-      "Post-Handover Workmanship & Surface Finish Warranty Support",
+      "Laser Levelled GI Framing & Crack Free Joint Taping",
+      "Epoxy-Grouted Marble / SPC Precision Click Lock Installation",
+      "Post Handover Workmanship & Surface Finish Warranty Support",
     ],
     seoTitle: "False Ceiling & Flooring Contractor — UP & Uttarakhand",
     seoDescription:
@@ -1003,7 +1003,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Complete township & colony infrastructure: drainage, STP plant, road work, solar systems, parks & temple.",
     overview:
-      "Full-scale residential colony, gated township, and civil infrastructure development led by Space Dezain's qualified in house civil engineers across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand. We execute every layer of modern colony development under one accountable contract, from underground drainage systems, STP plants, and RCC/bituminous road work to solar street lighting, landscaped parks, community temples, entrance gates, and boundary walls.",
+      "Full scale residential colony, gated township, and civil infrastructure development led by Space Dezain's qualified in house civil engineers across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand. We execute every layer of modern colony development under one accountable contract, from underground drainage systems, STP plants, and RCC/bituminous road work to solar street lighting, landscaped parks, community temples, entrance gates, and boundary walls.",
     quickAnswer:
       "Space Dezain provides end to end residential colony & township development across UP & Uttarakhand, covering underground drainage systems, STP plants, RCC road work, solar lighting systems, landscaped parks, temple construction, and complete civil infrastructure.",
     image: "/images/services/colony-development/colony-stp-plant-utility.jpg",
@@ -1041,14 +1041,14 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/exteriors-and-entrances/colony-gate-clock-tower-neoclassical.webp",
-        alt: "Neoclassical triple-arch sandstone colony entrance gate with clock tower and boom barriers",
-        caption: "Neoclassical Clock-Tower Triple-Arch Colony Entrance Gate",
+        alt: "Neoclassical triple arch sandstone colony entrance gate with clock tower and boom barriers",
+        caption: "Neoclassical Clock Tower Triple Arch Colony Entrance Gate",
         category: "Colony Entrance Gates",
       },
       {
         src: "/images/exteriors-and-entrances/colony-gate-modern-cantilever-louver.webp",
         alt: "Modern cantilevered steel and vertical louver colony entrance gate with security cabin and water wall",
-        caption: "Modern Cantilevered Louver & Water-Wall Township Gate",
+        caption: "Modern Cantilevered Louver & Water Wall Township Gate",
         category: "Colony Entrance Gates",
       },
       {
@@ -1059,8 +1059,8 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/exteriors-and-entrances/colony-gate-heritage-dome-arch.webp",
-        alt: "Royal heritage arched colony gate with wrought-iron double gates and flanking domed gazebos",
-        caption: "Heritage Domed Gazebo & Wrought-Iron Estate Entrance Gate",
+        alt: "Royal heritage arched colony gate with wrought iron double gates and flanking domed gazebos",
+        caption: "Heritage Domed Gazebo & Wrought Iron Estate Entrance Gate",
         category: "Colony Entrance Gates",
       },
       {
@@ -1072,7 +1072,7 @@ export const SERVICES: ServiceItem[] = [
       {
         src: "/images/exteriors-and-entrances/colony-gate-travertine-jali-greenwall.webp",
         alt: "Contemporary travertine CNC jali colony entrance gate with living green wall and glass guard booth",
-        caption: "Contemporary Travertine Jali & Green-Wall Colony Gate",
+        caption: "Contemporary Travertine Jali & Green Wall Colony Gate",
         category: "Colony Entrance Gates",
       },
     ],
@@ -1091,11 +1091,11 @@ export const SERVICES: ServiceItem[] = [
       },
     ],
     priceRange: "End to End Civil & Infrastructure",
-    timeline: "Project-Based Milestones",
+    timeline: "Project Based Milestones",
     subServices: [
-      "Drainage System: Underground stormwater drains, RCC box culverts, rainwater harvesting pits & slope-verified sewer lines",
+      "Drainage System: Underground stormwater drains, RCC box culverts, rainwater harvesting pits & slope verified sewer lines",
       "STP Plant: Civil construction, electromechanical installation & commissioning of Sewage Treatment Plants",
-      "Road Work: RCC & bituminous internal colony roads, interlocking paver walkways, kerb stones & sub-base compaction",
+      "Road Work: RCC & bituminous internal colony roads, interlocking paver walkways, kerb stones & sub base compaction",
       "Solar System: Solar street lights, park solar lamps & common-area solar power infrastructure",
       "Parks & Landscaping: Landscaped colony parks, jogging tracks, gazebos, children's play areas & garden irrigation",
       "Temple Construction: Architectural design & civil construction of colony/society temples with marble & stone finishes",
@@ -1204,7 +1204,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "Fabric, Leather, Velvet, 3D PU, Charcoal, PS, Metal Finish, Fluted WPC/PVC, Interior & Exterior Louvers, Wood Veneer, PU Molding & UV Marble.",
     overview:
-      "Architectural and luxury wall paneling supply and dry-fix installation by Space Dezain across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand. Explore all 13 wall paneling & louver systems under one roof, Textured Fabric Panels, Leatherette Quilted Panels, Velvet Acoustic Panels, 3D Sculpted PU Panels, Charcoal Acoustic Louvers, PS (Polystyrene) Panels, Metal-Finish Panels, PVC/WPC Fluted Panels, Interior Louver Panels, Exterior Facade Louvers, Natural Wood Veneer & Timber Wall Panels, Classic PU Molding (Boiserie), and High-Gloss UV Marble & Book-Matched Backlit Onyx.",
+      "Architectural and luxury wall paneling supply and dry fix installation by Space Dezain across Rudrapur, Bareilly, and entire Uttar Pradesh & Uttarakhand. Explore all 13 wall paneling & louver systems under one roof, Textured Fabric Panels, Leatherette Quilted Panels, Velvet Acoustic Panels, 3D Sculpted PU Panels, Charcoal Acoustic Louvers, PS (Polystyrene) Panels, Metal-Finish Panels, PVC/WPC Fluted Panels, Interior Louver Panels, Exterior Facade Louvers, Natural Wood Veneer & Timber Wall Panels, Classic PU Molding (Boiserie), and High Gloss UV Marble & Book Matched Backlit Onyx.",
     quickAnswer:
       "Space Dezain supplies and installs all 13 wall paneling & louver systems across UP & Uttarakhand, Fabric, Leather, Velvet Acoustic, 3D PU, Charcoal, PS, Metal-Finish, Fluted WPC/PVC, Interior & Exterior Louvers, Wood Veneer, PU Molding (Boiserie), and UV Marble & Backlit Onyx (5 – 15 Days).",
     image: "/images/catalog/wall-paneling/acoustic-veneer-panel.jpg",
@@ -1333,7 +1333,7 @@ export const SERVICES: ServiceItem[] = [
       {
         src: "/images/new images/04_PVC_fluted_panels/CD-3401.jpg",
         alt: "PVC and WPC fluted vertical wall louver panels",
-        caption: "Fluted Panels — Zero-Termite WPC & PVC TV Walls",
+        caption: "Fluted Panels — Zero Termite WPC & PVC TV Walls",
         category: "Fluted Panels",
       },
       ...[6, 7, 8, 9, 10].map((n) => {
@@ -1363,7 +1363,7 @@ export const SERVICES: ServiceItem[] = [
         return {
           src: `/images/wall-paneling/exterior-louvers/exterior-louvers-${num}.jpg`,
           alt: `Weatherproof exterior WPC facade louver cladding ${num}`,
-          caption: `Exterior Louvers — UV & Weather-Resistant Facade ${num}`,
+          caption: `Exterior Louvers — UV & Weather Resistant Facade ${num}`,
           category: "Exterior Louvers",
         };
       }),
@@ -1391,7 +1391,7 @@ export const SERVICES: ServiceItem[] = [
       // 12. Classic PU Molding & Boiserie (4)
       {
         src: "/images/catalog/wall-paneling/pu-wall-molding.jpg",
-        alt: "Classic matte warm-ivory PU wall molding and boiserie feature wall",
+        alt: "Classic matte warm ivory PU wall molding and boiserie feature wall",
         caption: "PU Molding (Boiserie) — Symmetric Classic Frame Profiles",
         category: "PU Molding & Boiserie",
       },
@@ -1409,35 +1409,35 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         src: "/images/wall-paneling/pu-molding-boiserie/pu_molding_boiserie-03.jpg",
-        alt: "Full-height architectural PU frame molding hallway detail",
-        caption: "PU Molding (Boiserie) — Full-Height Frame Detailing 03",
+        alt: "Full height architectural PU frame molding hallway detail",
+        caption: "PU Molding (Boiserie) — Full Height Frame Detailing 03",
         category: "PU Molding & Boiserie",
       },
 
       // 13. Marble & UV Sheets (3)
       {
         src: "/images/catalog/wall-paneling/uv-marble-panel.jpg",
-        alt: "High-gloss UV marble wall panels with brushed brass T-profile trims",
-        caption: "UV Marble Sheets — Gloss Book-Matched Panels & Brass Trims",
+        alt: "High gloss UV marble wall panels with brushed brass T-profile trims",
+        caption: "UV Marble Sheets — Gloss Book Matched Panels & Brass Trims",
         category: "Marble & UV Sheets",
       },
       {
         src: "/images/catalog/wall-paneling/marble-wall-panel.jpg",
-        alt: "Book-matched backlit honey onyx and marble feature wall",
-        caption: "Book-Matched Marble & Backlit Onyx — Translucent Feature Wall",
+        alt: "Book matched backlit honey onyx and marble feature wall",
+        caption: "Book Matched Marble & Backlit Onyx — Translucent Feature Wall",
         category: "Marble & UV Sheets",
       },
       {
         src: "/images/wall-paneling/marble-feature-wall/marble_feature_wall-01.jpg",
-        alt: "Seamless book-matched Italian marble TV and lobby feature wall",
-        caption: "Marble Feature Wall — Book-Matched Statement Backdrop",
+        alt: "Seamless book matched Italian marble TV and lobby feature wall",
+        caption: "Marble Feature Wall — Book Matched Statement Backdrop",
         category: "Marble & UV Sheets",
       },
     ],
     faqs: [
       {
-        q: "Which wall paneling materials are waterproof and termite-proof for Indian homes?",
-        a: "WPC fluted panels, PVC fluted louvers, PS (polystyrene) panels, charcoal louvers, UV marble sheets, exterior WPC louvers, and high-density 3D PU panels are 100% waterproof, damp-resistant, and termite-proof, ideal for TV walls, lobbies, balconies, and damp-prone walls.",
+        q: "Which wall paneling materials are waterproof and termite proof for Indian homes?",
+        a: "WPC fluted panels, PVC fluted louvers, PS (polystyrene) panels, charcoal louvers, UV marble sheets, exterior WPC louvers, and high density 3D PU panels are 100% waterproof, damp resistant, and termite proof, ideal for TV walls, lobbies, balconies, and damp-prone walls.",
       },
       {
         q: "Where should Fabric, Leather, and Velvet panels be used vs Charcoal, Metal, or Exterior Louvers?",
@@ -1445,10 +1445,10 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         q: "How long does wall paneling installation take for a living room or bedroom?",
-        a: "Dry-fix Fabric, Leather, Velvet, WPC, Charcoal, PS, Metal, and UV Marble panel walls are typically completed in 3 – 7 days with minimal dust, while book-matched stone and PU spray boiserie take 7 – 15 days.",
+        a: "Dry fix Fabric, Leather, Velvet, WPC, Charcoal, PS, Metal, and UV Marble panel walls are typically completed in 3 – 7 days with minimal dust, while book matched stone and PU spray boiserie take 7 – 15 days.",
       },
     ],
-    priceRange: "Supply & Dry-Fix Install",
+    priceRange: "Supply & Dry Fix Install",
     timeline: "5 – 15 Days",
     subServices: [
       "Fabric Panels, Leatherette Quilted Panels & Velvet Acoustic Wall Panels",
@@ -1460,7 +1460,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     deliverables: [
       "3D Wall Elevation & Brass/LED Trim Detailing Drawings",
-      "Moisture-Safe Sub-Frame & Laser-Aligned Dry-Fix Installation",
+      "Moisture Safe Sub Frame & Laser Aligned Dry Fix Installation",
       "Zero-Joint Seam Finishing & Concealed Electrical/TV Routing",
       "Material Authenticity & On Site Workmanship Warranty Support",
     ],
@@ -1488,13 +1488,13 @@ export const WARRANTY_GUARANTEES = [
     title: "Branded Hardware Warranty",
     badge: "Genuine Fitments",
     description:
-      "Original manufacturer warranty coverage on soft-close hinges, tandem drawer channels, lift-up stays, sliding tracks, and biometric smart locks.",
+      "Original manufacturer warranty coverage on soft close hinges, tandem drawer channels, lift-up stays, sliding tracks, and biometric smart locks.",
   },
   {
     title: "On Site Workmanship Guarantee",
     badge: "Civil & Interior",
     description:
-      "Post-handover service support covering carpentry alignment, electrical and plumbing joints, false ceiling finish cracks, and flooring installation quality.",
+      "Post handover service support covering carpentry alignment, electrical and plumbing joints, false ceiling finish cracks, and flooring installation quality.",
   },
   {
     title: "Material Authenticity Guarantee",
@@ -1526,16 +1526,16 @@ export const LEGACY_SERVICE_REDIRECTS: Record<string, string> = {
 export const MANUFACTURING_CAPABILITIES = [
   {
     code: "01",
-    title: "CNC Panel Sizing & Edge-Banding",
+    title: "CNC Panel Sizing & Edge Banding",
     description:
-      "Automated cutting and zero-gap PUR edge-banding on calibrated BWP 710 marine plywood and HDHMR cores for kitchens, wardrobes, and TV units.",
+      "Automated cutting and zero-gap PUR edge banding on calibrated BWP 710 marine plywood and HDHMR cores for kitchens, wardrobes, and TV units.",
     spec: "Millimeter tolerance · Zero manual chipping",
   },
   {
     code: "02",
-    title: "Dust-Free PU, Acrylic & Veneer Finish Bay",
+    title: "Dust Free PU, Acrylic & Veneer Finish Bay",
     description:
-      "Dedicated surface finishing setup for multi-coat satin/high-gloss PU paint, zero-bubble acrylic lamination, membrane pressing, and natural wood veneer.",
+      "Dedicated surface finishing setup for multi coat satin/high-gloss PU paint, zero bubble acrylic lamination, membrane pressing, and natural wood veneer.",
     spec: "Uniform mirror / matte coat depth",
   },
   {
@@ -1549,7 +1549,7 @@ export const MANUFACTURING_CAPABILITIES = [
     code: "04",
     title: "Pre-Dispatch Dry Fit & Hardware Check",
     description:
-      "Tandem boxes, soft-close sliding channels, concealed hinges, and tall larder units are checked before dispatch, so site installation stays fast and clean.",
+      "Tandem boxes, soft close sliding channels, concealed hinges, and tall larder units are checked before dispatch, so site installation stays fast and clean.",
     spec: "Zero middleman markups · Direct plant supply",
   },
 ] as const;
@@ -1558,17 +1558,17 @@ export const MATERIALS_SHOWCASE_BOARD = [
   {
     title: "WPC Fluted & Charcoal Louvers",
     categorySlug: "wall-paneling",
-    tags: "Termite-Proof · Dry-Fix Cladding",
+    tags: "Termite Proof · Dry Fix Cladding",
     image: "/images/living-and-dining/living-tv-unit-fluted-panel-brass-inlay-door.jpeg",
   },
   {
-    title: "Book-Matched Marble & Backlit Panels",
+    title: "Book Matched Marble & Backlit Panels",
     categorySlug: "wall-paneling",
     tags: "Natural Stone · Ambient LED Wall",
     image: "/images/foyer-hall-and-panels/double-height-backlit-geometric-wall-chandelier.jpeg",
   },
   {
-    title: "High-Gloss Acrylic, PU & Glass Shutters",
+    title: "High Gloss Acrylic, PU & Glass Shutters",
     categorySlug: "modular-kitchens-wardrobes",
     tags: "BWP 710 Plywood · HDHMR Core",
     image: "/images/wardrobes/tall-glass-profile-wardrobe-warm-led-strip-lighting.jpeg",
@@ -1576,7 +1576,7 @@ export const MATERIALS_SHOWCASE_BOARD = [
   {
     title: "Italian Marble, SPC & Quartz Surfaces",
     categorySlug: "flooring-and-surfaces",
-    tags: "Waterproof Planks · Stain-Proof Stone",
+    tags: "Waterproof Planks · Stain Proof Stone",
     image: "/images/foyer-hall-and-panels/foyer-lobby-marble-flooring-brass-inlay-doors-elevator.jpeg",
   },
 ] as const;
@@ -1607,12 +1607,12 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: "/images/living-and-dining/modern-white-marble-tv-unit-fluted-wood-display-shelves.jpeg",
         alt: "White marble TV cladding with illuminated fluted wood display shelves",
-        caption: "Book-matched marble wall cladding with recessed LED display joinery.",
+        caption: "Book matched marble wall cladding with recessed LED display joinery.",
       },
       {
         src: "/images/living-and-dining/residence-living-lounge.jpg",
-        alt: "Warm contemporary luxury living lounge with book-matched marble wall, fluted WPC panels, and curved bouclé sofa",
-        caption: "Open living lounge pairing book-matched marble, walnut fluted WPC, and 3000K cove lighting.",
+        alt: "Warm contemporary luxury living lounge with book matched marble wall, fluted WPC panels, and curved bouclé sofa",
+        caption: "Open living lounge pairing book matched marble, walnut fluted WPC, and 3000K cove lighting.",
       },
       {
         src: "/images/foyer-hall-and-panels/residence-foyer-entry.jpg",
@@ -1621,12 +1621,12 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     summary:
-      "End to end residential execution featuring book-matched marble walls, custom living room seating, recessed ceiling profiles, and factory built wardrobes.",
+      "End to end residential execution featuring book matched marble walls, custom living room seating, recessed ceiling profiles, and factory built wardrobes.",
     challenge:
       "Coordinating civil modifications, electrical automation, stone cladding, and bespoke furniture without contractor delays or cost escalations.",
     solution:
       "Our in house civil engineers executed structural and gypsum ceiling works on site while our manufacturing plant built all kitchens, wardrobes, and sofas in parallel.",
-    materials: ["Book-Matched Marble", "BWP 710 Plywood", "Natural Wood Veneer", "Magnetic Track Lights"],
+    materials: ["Book Matched Marble", "BWP 710 Plywood", "Natural Wood Veneer", "Magnetic Track Lights"],
     testimonial: {
       quote:
         "We were honestly worried about coordinating civil work, false ceiling, and furniture separately. Vivek ji's team handled everything under one roof, the marble TV wall and fluted paneling turned out cleaner than our 3D renders, and handover happened right on the promised date.",
@@ -1640,7 +1640,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "Modular Kitchen",
     style: "Minimalist",
     scopeLabel: "Modular Kitchen + Utility",
-    bhkOrArea: "150 sq.ft L-Shaped Kitchen",
+    bhkOrArea: "150 sq.ft L Shaped Kitchen",
     duration: "28 Days",
     budgetRange: "Factory Direct",
     image: "/images/kitchens/kitchen-greige-led.png",
@@ -1648,37 +1648,37 @@ export const PROJECTS: ProjectItem[] = [
     galleryImages: [
       {
         src: "/images/kitchens/kitchen-greige-led.png",
-        alt: "Factory built high-gloss greige L-shaped modular kitchen with plinth LED lighting",
-        caption: "Finished greige acrylic L-shaped kitchen with warm plinth and under-cabinet LEDs.",
+        alt: "Factory built high gloss greige L shaped modular kitchen with plinth LED lighting",
+        caption: "Finished greige acrylic L shaped kitchen with warm plinth and under-cabinet LEDs.",
       },
       {
         src: "/images/kitchens/01-l-kitchen-wide-view.jpeg",
-        alt: "Wide view of factory built L-shaped modular kitchen",
+        alt: "Wide view of factory built L shaped modular kitchen",
         caption: "Wide ergonomic triangle layout balancing prep, sink, and cooking zones.",
       },
       {
         src: "/images/kitchens/02-l-kitchen-sink-window-view.jpeg",
-        alt: "L-shaped modular kitchen sink and daylight window bay",
+        alt: "L shaped modular kitchen sink and daylight window bay",
         caption: "BWP waterproof sink carcass aligned cleanly beneath the daylight window bay.",
       },
       {
         src: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
-        alt: "L-shaped modular kitchen hob and built-in appliance tower",
+        alt: "L shaped modular kitchen hob and built in appliance tower",
         caption: "Integrated hob chimney zone paired with a calibrated appliance tower.",
       },
       {
         src: "/images/catalog/kitchens-wardrobes/kitchen-shutters-hardware.jpg",
-        alt: "Modular kitchen shutter finishes and soft-close tandem hardware",
-        caption: "Calibrated BWP carcasses fitted with soft-close tandem drawers and pull-outs.",
+        alt: "Modular kitchen shutter finishes and soft close tandem hardware",
+        caption: "Calibrated BWP carcasses fitted with soft close tandem drawers and pull-outs.",
       },
     ],
     summary:
-      "Precision L-shaped modular kitchen manufactured in our plant with high-gloss acrylic shutters, black glass-profile uppers, quartz counters, and plinth LEDs.",
+      "Precision L shaped modular kitchen manufactured in our plant with high gloss acrylic shutters, black glass profile uppers, quartz counters, and plinth LEDs.",
     challenge:
-      "Delivering heavy-duty daily Indian cooking durability alongside a clean, handleless architectural aesthetic.",
+      "Delivering heavy duty daily Indian cooking durability alongside a clean, handleless architectural aesthetic.",
     solution:
-      "Used calibrated BWP plywood carcasses, zero-bubble acrylic fronts, tandem drawers, pull-out pantry units, and integrated chimney/hob plumbing.",
-    materials: ["BWP Plywood", "High-Gloss Acrylic", "Glass-Profile Shutters", "Quartz Countertop"],
+      "Used calibrated BWP plywood carcasses, zero bubble acrylic fronts, tandem drawers, pull out pantry units, and integrated chimney/hob plumbing.",
+    materials: ["BWP Plywood", "High Gloss Acrylic", "Glass Profile Shutters", "Quartz Countertop"],
     testimonial: {
       quote:
         "Finalizing the BWP plywood, acrylic shutter shades, and tandem hardware samples before production gave us full clarity. Installation took just a few days with zero mess, and every drawer closes smoothly even after heavy daily cooking.",
@@ -1691,7 +1691,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Backlit Marble & Tufted Master Suite",
     category: "Residential",
     style: "Modern",
-    scopeLabel: "Master Suite + Walk-in Closet",
+    scopeLabel: "Master Suite + Walk in Closet",
     bhkOrArea: "Master Bedroom Suite",
     duration: "4 Weeks",
     budgetRange: "Factory Direct",
@@ -1711,7 +1711,7 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: "/images/bedrooms/master-bedroom-diamond-upholstered-headboard-mosaic-mirror.jpeg",
         alt: "Diamond upholstered headboard with bronze mosaic mirror paneling",
-        caption: "Custom diamond-tufted headboard flanked by beveled mosaic mirror panels.",
+        caption: "Custom diamond tufted headboard flanked by beveled mosaic mirror panels.",
       },
       {
         src: "/images/bedrooms/bedroom-upholstered-suede-brass-inlay-feature-wall.jpeg",
@@ -1721,15 +1721,15 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: "/images/catalog/furniture/dressing-table-vanity.jpg",
         alt: "Custom master suite dressing vanity mirror and storage console",
-        caption: "Wall-mounted dressing console with warm backlit mirror and organized drawers.",
+        caption: "Wall mounted dressing console with warm backlit mirror and organized drawers.",
       },
     ],
     summary:
-      "Serene master bedroom integrating a backlit onyx/marble feature wall, custom hydraulic double bed, bedside units, and walk-in wardrobe.",
+      "Serene master bedroom integrating a backlit onyx/marble feature wall, custom hydraulic double bed, bedside units, and walk in wardrobe.",
     challenge:
       "Balancing warm hotel-suite lighting and generous hydraulic storage without crowding circulation around the bed.",
     solution:
-      "Fabricated a custom king hydraulic bed and sleek wall-mounted bedside tables in our plant, paired with recessed 3000K cove ceiling lighting.",
+      "Fabricated a custom king hydraulic bed and sleek wall mounted bedside tables in our plant, paired with recessed 3000K cove ceiling lighting.",
     materials: ["Backlit Onyx Panel", "Upholstered Headboard", "HDHMR", "PU Matte Finish"],
     testimonial: {
       quote:
@@ -1809,8 +1809,8 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         src: "/images/kitchens/u-shaped-modular-kitchen-taupe-sage-acrylic-cabinets.jpeg",
-        alt: "U-shaped taupe and sage green modular kitchen cabinets",
-        caption: "Balanced U-shaped storage wrapping around the central family dining bay.",
+        alt: "U shaped taupe and sage green modular kitchen cabinets",
+        caption: "Balanced U shaped storage wrapping around the central family dining bay.",
       },
       {
         src: "/images/kitchens/modular-kitchen-island-glass-pantry-globe-pendant.jpeg",
@@ -1824,12 +1824,12 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         src: "/images/catalog/flooring/quartz-countertop.jpg",
-        alt: "Stain-resistant veined quartz kitchen countertop slab",
-        caption: "Non-porous veined quartz worktops cut cleanly for daily Indian cooking.",
+        alt: "Stain resistant veined quartz kitchen countertop slab",
+        caption: "Non porous veined quartz worktops cut cleanly for daily Indian cooking.",
       },
     ],
     summary:
-      "Sage green upper and base cabinetry paired with a tinted walnut glass pantry, marble-veined backsplash, built-in appliance tower, and warm cove ceiling.",
+      "Sage green upper and base cabinetry paired with a tinted walnut glass pantry, marble-veined backsplash, built in appliance tower, and warm cove ceiling.",
     challenge:
       "Achieving uniform satin PU depth and durable moisture protection in an actively used family kitchen.",
     solution:
@@ -1896,7 +1896,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "walk-in-glass-wardrobe-master-suite",
-    title: "Walk-In Glass Closet & Arched Vanity Suite",
+    title: "Walk In Glass Closet & Arched Vanity Suite",
     category: "Residential",
     style: "Modern",
     scopeLabel: "Wardrobe & Dressing Suite",
@@ -1908,22 +1908,22 @@ export const PROJECTS: ProjectItem[] = [
     galleryImages: [
       {
         src: "/images/wardrobes/walk-in-wardrobe-glass-shutters-arched-vanity-mirror.jpeg",
-        alt: "Walk-in wardrobe with slim tinted glass shutters and arched vanity mirror",
-        caption: "L-shaped walk-in dressing room anchored by a backlit arched vanity console.",
+        alt: "Walk in wardrobe with slim tinted glass shutters and arched vanity mirror",
+        caption: "L shaped walk in dressing room anchored by a backlit arched vanity console.",
       },
       {
         src: "/images/wardrobes/walk-in-wardrobe-fluted-glass-profile-shutters.jpeg",
-        alt: "Walk-in closet with fluted glass aluminium profile shutters",
+        alt: "Walk in closet with fluted glass aluminium profile shutters",
         caption: "Slim aluminium fluted glass doors adding depth while concealing clutter.",
       },
       {
         src: "/images/wardrobes/tall-glass-profile-wardrobe-warm-led-strip-lighting.jpeg",
-        alt: "Tall glass-profile wardrobe with integrated warm 3000K LED strip lighting",
+        alt: "Tall glass profile wardrobe with integrated warm 3000K LED strip lighting",
         caption: "Floor to ceiling tinted glass bays lit with recessed sensor LED profiles.",
       },
       {
         src: "/images/wardrobes/tinted-glass-profile-wardrobe-bedroom-reflection.jpeg",
-        alt: "Tinted glass-profile wardrobe elevation inside master bedroom",
+        alt: "Tinted glass profile wardrobe elevation inside master bedroom",
         caption: "Reflective smoked glass shutters balancing brightness across the bedroom.",
       },
       {
@@ -1933,17 +1933,17 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     summary:
-      "L-shaped walk-in dressing room fabricated in our plant with slim aluminium tinted glass shutters, warm 3000K internal LED profiles, and a custom arched vanity mirror console.",
+      "L shaped walk in dressing room fabricated in our plant with slim aluminium tinted glass shutters, warm 3000K internal LED profiles, and a custom arched vanity mirror console.",
     challenge:
       "Maximizing vertical storage and display clarity inside a dedicated dressing room without making the space feel enclosed.",
     solution:
-      "Combined smoked glass-profile shutters, high-gloss overhead lofts, and warm internal strip lighting aligned with a bespoke arched dressing counter.",
-    materials: ["Tinted Glass Shutters", "HDHMR", "Warm 3000K LED", "High-Gloss Loft Laminate"],
+      "Combined smoked glass profile shutters, high gloss overhead lofts, and warm internal strip lighting aligned with a bespoke arched dressing counter.",
+    materials: ["Tinted Glass Shutters", "HDHMR", "Warm 3000K LED", "High Gloss Loft Laminate"],
     testimonial: {
       quote:
-        "The L-shaped walk-in wardrobe with warm sensor LEDs and arched vanity mirror used every corner of our dressing room smartly. The tinted glass shutters keep everything visible yet super tidy.",
+        "The L shaped walk in wardrobe with warm sensor LEDs and arched vanity mirror used every corner of our dressing room smartly. The tinted glass shutters keep everything visible yet super tidy.",
       author: "Sunita Arora",
-      role: "Walk-In Wardrobe Suite · Moradabad",
+      role: "Walk In Wardrobe Suite · Moradabad",
     },
   },
   {
@@ -2000,11 +2000,11 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "double-height-chandelier-foyer-villa",
-    title: "Double-Height Chandelier & 3D Backlit Foyer",
+    title: "Double Height Chandelier & 3D Backlit Foyer",
     category: "Turnkey & Exterior",
     style: "Modern",
     scopeLabel: "Foyer Architecture + Direct Import",
-    bhkOrArea: "Double-Height Villa Atrium",
+    bhkOrArea: "Double Height Villa Atrium",
     duration: "5 Weeks",
     budgetRange: "Turnkey + Direct Import",
     image: "/images/foyer-hall-and-panels/double-height-foyer-crystal-chandelier-3d-wall.jpeg",
@@ -2012,22 +2012,22 @@ export const PROJECTS: ProjectItem[] = [
     galleryImages: [
       {
         src: "/images/foyer-hall-and-panels/double-height-foyer-crystal-chandelier-3d-wall.jpeg",
-        alt: "Double-height villa foyer with crystal cascade chandelier and 3D backlit wall",
-        caption: "22 ft double-height villa atrium featuring a suspended crystal cascade chandelier.",
+        alt: "Double height villa foyer with crystal cascade chandelier and 3D backlit wall",
+        caption: "22 ft double height villa atrium featuring a suspended crystal cascade chandelier.",
       },
       {
         src: "/images/foyer-hall-and-panels/double-height-backlit-geometric-wall-chandelier.jpeg",
-        alt: "Backlit geometric 3D wall paneling in double-height foyer",
+        alt: "Backlit geometric 3D wall paneling in double height foyer",
         caption: "Staggered geometric 3D wall panels wired with concealed warm LED backlighting.",
       },
       {
         src: "/images/catalog/imports/imported-chandelier.jpg",
-        alt: "Direct China-imported multi-tier crystal chandelier detail",
+        alt: "Direct China-imported multi tier crystal chandelier detail",
         caption: "Direct-imported architectural chandelier engineered for Indian 220–240V supply.",
       },
       {
         src: "/images/catalog/wall-paneling/marble-wall-panel.jpg",
-        alt: "Large-format veined marble feature wall cladding",
+        alt: "Large format veined marble feature wall cladding",
         caption: "Seamless marble-veined wall cladding anchoring the ground foyer elevation.",
       },
       {
@@ -2037,15 +2037,15 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     summary:
-      "Dramatic double-height villa foyer pairing staggered backlit 3D wall panels, structural spider-glazed curtain wall, and a suspended China-imported crystal cascade chandelier.",
+      "Dramatic double height villa foyer pairing staggered backlit 3D wall panels, structural spider-glazed curtain wall, and a suspended China-imported crystal cascade chandelier.",
     challenge:
-      "Rigging a heavy multi-tier crystal chandelier at 22 ft height alongside concealed backlit wall panel wiring.",
+      "Rigging a heavy multi tier crystal chandelier at 22 ft height alongside concealed backlit wall panel wiring.",
     solution:
       "Engineered ceiling anchor plates during civil execution and installed the imported crystal chandelier and warm LED wall panels cleanly.",
     materials: ["3D Backlit Wall Panels", "Crystal Cascade Chandelier", "Toughened Curtain Glass", "Textured Plaster"],
     testimonial: {
       quote:
-        "Finding a reliable double-height chandelier locally was tough. Space Dezain imported it directly from China, reinforced the ceiling anchor properly during civil work, and installed everything cleanly with warm dimmable lighting.",
+        "Finding a reliable double height chandelier locally was tough. Space Dezain imported it directly from China, reinforced the ceiling anchor properly during civil work, and installed everything cleanly with warm dimmable lighting.",
       author: "Deepak Malhotra",
       role: "Direct China Import & Foyer · Rampur",
     },
@@ -2075,7 +2075,7 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: "/images/exteriors-and-entrances/main-entrance-double-wooden-door-fluted-ceiling-lanterns.jpeg",
         alt: "Villa main entrance double wooden door with fluted ceiling and lanterns",
-        caption: "Grand double-door wooden entry framed by a fluted soffit and warm lanterns.",
+        caption: "Grand double door wooden entry framed by a fluted soffit and warm lanterns.",
       },
       {
         src: "/images/exteriors-and-entrances/villa-elevation-daylight.jpg",
@@ -2151,7 +2151,7 @@ export const PROCESS_STEPS = [
     duration: "Final Week",
     milestone: "Turnkey Handover",
     description:
-      "Clean on site installation by factory technicians, multi-point civil & carpentry snag checks, and coordinated single window handover.",
+      "Clean on site installation by factory technicians, multi point civil & carpentry snag checks, and coordinated single window handover.",
   },
 ] as const;
 
@@ -2185,7 +2185,7 @@ export const DIRECT_IMPORT_WORKFLOW = [
 export const IMPORT_FAQS = [
   {
     q: "What lighting and furniture products do you import directly from China?",
-    a: "We directly import designer chandeliers, double-height cascades, alabaster/fluted pendants, wall sconces, 48V magnetic tracks, as well as luxury sofas, accent armchairs, sintered-stone/marble dining sets, and consoles.",
+    a: "We directly import designer chandeliers, double height cascades, alabaster/fluted pendants, wall sconces, 48V magnetic tracks, as well as luxury sofas, accent armchairs, sintered-stone/marble dining sets, and consoles.",
   },
   {
     q: "Does Space Dezain handle shipping, customs, and complete on site installation?",
@@ -2224,7 +2224,7 @@ export const FAQS = [
   },
   {
     q: "What product categories and finishes can we select from Space Dezain?",
-    a: "We offer deep expertise across 7 complete categories: Custom Furniture, Modular Kitchens & Wardrobes, Doors & Windows, Wall Paneling & Luxury Paneling (from WPC fluted panels to backlit onyx & book-matched marble), Ceiling Designs, Flooring & Surfaces (Italian marble, SPC, quartz, vitrified tiles), and Lighting & Furnishings.",
+    a: "We offer deep expertise across 7 complete categories: Custom Furniture, Modular Kitchens & Wardrobes, Doors & Windows, Wall Paneling & Luxury Paneling (from WPC fluted panels to backlit onyx & book matched marble), Ceiling Designs, Flooring & Surfaces (Italian marble, SPC, quartz, vitrified tiles), and Lighting & Furnishings.",
   },
   {
     q: "How do I start a consultation or get an estimate?",
@@ -2240,7 +2240,7 @@ export const FAQS = [
   },
   {
     q: "What Guarantee and Warranty does Space Dezain provide on interiors and manufacturing?",
-    a: "Space Dezain provides Factory Carcass & Joinery Warranty on plant built kitchens, wardrobes, and custom furniture, original Branded Hardware Warranty on soft-close hinges/channels/smart locks, On Site Workmanship Guarantee on civil and installation work, and a 100% Material Authenticity Guarantee. Exact coverage durations are clearly documented in your signed project agreement.",
+    a: "Space Dezain provides Factory Carcass & Joinery Warranty on plant built kitchens, wardrobes, and custom furniture, original Branded Hardware Warranty on soft close hinges/channels/smart locks, On Site Workmanship Guarantee on civil and installation work, and a 100% Material Authenticity Guarantee. Exact coverage durations are clearly documented in your signed project agreement.",
   },
   {
     q: "Do you handle colony development works like drainage, STP plant, roads, solar, parks, and temples?",

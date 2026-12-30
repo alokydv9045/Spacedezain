@@ -130,7 +130,7 @@ async function ProjectDetailContent({
           </div>
           <div>
             <p className="text-xs text-[var(--text-muted)]">System</p>
-            <p className="text-sm font-semibold mt-1 text-[var(--text)]">Single-Window Execution</p>
+            <p className="text-sm font-semibold mt-1 text-[var(--text)]">Single Window Execution</p>
           </div>
         </div>
 

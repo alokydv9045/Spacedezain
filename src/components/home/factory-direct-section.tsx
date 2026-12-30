@@ -77,7 +77,7 @@ export function FactoryDirectSection() {
               <div className="col-span-7 relative h-64 sm:h-[340px] overflow-hidden rounded-2xl">
                 <Image
                   src="/images/factory/factory-machinery-laminate-press-floor.jpeg"
-                  alt="Space Dezain Bareilly manufacturing plant floor with press, CNC and edge-banding lines"
+                  alt="Space Dezain Bareilly manufacturing plant floor with press, CNC and edge banding lines"
                   fill
                   sizes="(max-width: 1024px) 60vw, 30vw"
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-105"

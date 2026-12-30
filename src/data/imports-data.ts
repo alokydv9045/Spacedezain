@@ -34,18 +34,18 @@ export const IMPORT_COLLECTIONS: ImportCollectionMeta[] = [
     shortTitle: "Luxury Beds",
     eyebrow: "11 Highlighted Models",
     description:
-      "Oversized architectural headboards with brushed brass inlays, top-grain nubuck/velvet upholstery, and integrated designer bedside consoles.",
+      "Oversized architectural headboards with brushed brass inlays, top grain nubuck/velvet upholstery, and integrated designer bedside consoles.",
     totalCatalogModels: 11,
     coverImage: "/images/imports/luxury-beds/luxury-bed-010.jpg",
     originNote: "Direct Factory Import · Custom King / Super-King Sizing",
   },
   {
     slug: "center-tables",
-    title: "Marble & Smoked-Glass Center Tables",
+    title: "Marble & Smoked Glass Center Tables",
     shortTitle: "Center Tables",
     eyebrow: "5 Highlighted Models",
     description:
-      "Nested Italian marble, onyx, and bent smoked-glass center tables paired with curved luxury sectionals for modern living lounges.",
+      "Nested Italian marble, onyx, and bent smoked glass center tables paired with curved luxury sectionals for modern living lounges.",
     totalCatalogModels: 5,
     coverImage: "/images/imports/center-tables/center-table-001.jpg",
     originNote: "Reinforced Crate Transit · On Site Slab Placement",
@@ -67,10 +67,10 @@ export const IMPORT_COLLECTIONS: ImportCollectionMeta[] = [
     shortTitle: "Massa Home",
     eyebrow: "5 Highlighted Models",
     description:
-      "Palatial hand-carved European beechwood living & master suites, champagne gold leafing, velvet upholstery, and grand crystal chandelier pairings.",
+      "Palatial hand carved European beechwood living & master suites, champagne gold leafing, velvet upholstery, and grand crystal chandelier pairings.",
     totalCatalogModels: 5,
     coverImage: "/images/imports/massa-home-carving/massa-home-carving-003.jpg",
-    originNote: "Hand-Carved Timber · Villa & Double-Height Living",
+    originNote: "Hand Carved Timber · Villa & Double Height Living",
   },
   {
     slug: "massa-casa-carving",
@@ -100,7 +100,7 @@ export const IMPORT_COLLECTIONS: ImportCollectionMeta[] = [
     shortTitle: "Luxury Decor",
     eyebrow: "8 Highlighted Models",
     description:
-      "Hand-cut crystal bowls, sculptural brass bird centerpieces, frosted crystal vases, and collector tableware for dining & foyer styling.",
+      "Hand cut crystal bowls, sculptural brass bird centerpieces, frosted crystal vases, and collector tableware for dining & foyer styling.",
     totalCatalogModels: 8,
     coverImage: "/images/imports/luxury-decor/luxury-decor-001.jpg",
     originNote: "Curated Tabletop & Foyer Styling Objects",
@@ -128,7 +128,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   {
     id: "bed-004",
     src: "/images/imports/luxury-beds/luxury-bed-004.jpg",
-    title: "Ivory Velvet Bed with Gold-Leaf Fracture Wall Headboard",
+    title: "Ivory Velvet Bed with Gold Leaf Fracture Wall Headboard",
     collection: "luxury-beds",
     collectionLabel: "Luxury Beds",
     materialNote: "Full-Wall Headboard · Metallic Gold Resin Vein",
@@ -152,7 +152,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   {
     id: "bed-033",
     src: "/images/imports/luxury-beds/luxury-bed-033.jpg",
-    title: "Noir Suede & Molten Gold-Vein Panoramic Master Suite",
+    title: "Noir Suede & Molten Gold Vein Panoramic Master Suite",
     collection: "luxury-beds",
     collectionLabel: "Luxury Beds",
     materialNote: "Mirror-Inlaid Headboard · Brushed Gold Accent",
@@ -160,16 +160,16 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   {
     id: "bed-034",
     src: "/images/imports/luxury-beds/luxury-bed-034.jpg",
-    title: "Obsidian Low-Platform Bed with Gold-Leaf Fracture Back",
+    title: "Obsidian Low-Platform Bed with Gold Leaf Fracture Back",
     collection: "luxury-beds",
     collectionLabel: "Luxury Beds",
-    materialNote: "Full-Span Architectural Headboard · Satin Sheen",
+    materialNote: "Full Span Architectural Headboard · Satin Sheen",
   },
   // Eltop Designer Beds (Unique Selections)
   {
     id: "eltop-kintsukuroi-cream",
     src: "/images/imports/Eltop/Kintsukuroi_Bed_Cream_Room_01.jpg",
-    title: "Kintsukuroi Ivory & Gold-Vein Suite Bed",
+    title: "Kintsukuroi Ivory & Gold Vein Suite Bed",
     collection: "luxury-beds",
     collectionLabel: "Luxury Beds",
     materialNote: "Eltop Collection · Cream Upholstered Back · Gold Seam Detail",
@@ -177,7 +177,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   {
     id: "eltop-lovy",
     src: "/images/imports/Eltop/Lovy_01.jpg",
-    title: "Lovy Soft-Winged Upholstered Platform Bed",
+    title: "Lovy Soft Winged Upholstered Platform Bed",
     collection: "luxury-beds",
     collectionLabel: "Luxury Beds",
     materialNote: "Eltop Collection · Sculpted Wraparound Headboard",
@@ -188,7 +188,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
     title: "Jacqueline Curved Velvet Lounge Bed",
     collection: "luxury-beds",
     collectionLabel: "Luxury Beds",
-    materialNote: "Eltop Collection · Tailored Soft-Curve Silhouette",
+    materialNote: "Eltop Collection · Tailored Soft Curve Silhouette",
   },
   {
     id: "eltop-febo",
@@ -219,7 +219,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   {
     id: "ct-004",
     src: "/images/imports/center-tables/luxury-onyx-portoro-nested-table.webp",
-    title: "3-Piece Overlapping Onyx & Portoro Marble Center Table",
+    title: "3 Piece Overlapping Onyx & Portoro Marble Center Table",
     collection: "center-tables",
     collectionLabel: "Center Tables",
     materialNote: "Honed & Polished Stone Slabs · Architectural Frame",
@@ -230,7 +230,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
     title: "Emerald Vein Marble & Smoked Curved Glass Coffee Table",
     collection: "center-tables",
     collectionLabel: "Center Tables",
-    materialNote: "Book-Matched Green Marble · Tempered Glass Overlay",
+    materialNote: "Book Matched Green Marble · Tempered Glass Overlay",
   },
   {
     id: "ct-013",
@@ -245,10 +245,10 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   {
     id: "bm-002",
     src: "/images/imports/bm-casa-1/bm-casa-002.jpg",
-    title: "BM Casa Low-Profile Ivory Leather Architectural Bed",
+    title: "BM Casa Low Profile Ivory Leather Architectural Bed",
     collection: "bm-casa",
     collectionLabel: "BM Casa",
-    materialNote: "Top-Grain Ivory Leather · Brushed Steel Legs",
+    materialNote: "Top Grain Ivory Leather · Brushed Steel Legs",
   },
   {
     id: "bm-008",
@@ -256,7 +256,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
     title: "BM Casa Dual-Tone Ruched Leather Headboard Suite",
     collection: "bm-casa",
     collectionLabel: "BM Casa",
-    materialNote: "Two-Tone Greige & Taupe Leather · Soft Ruched Stitch",
+    materialNote: "Two Tone Greige & Taupe Leather · Soft Ruched Stitch",
   },
   {
     id: "bm-001",
@@ -264,7 +264,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
     title: "BM Casa Tufted White Leather Wingback Bed Frame",
     collection: "bm-casa",
     collectionLabel: "BM Casa",
-    materialNote: "Deep Diamond Button Tufting · Soft-Padded Rails",
+    materialNote: "Deep Diamond Button Tufting · Soft Padded Rails",
   },
   {
     id: "bm-016",
@@ -272,7 +272,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
     title: "BM Casa Taupe Tufted Leather Bed & Standing Valet Suite",
     collection: "bm-casa",
     collectionLabel: "BM Casa",
-    materialNote: "Full-Grain Taupe Leather · Matching Bedside Tables",
+    materialNote: "Full Grain Taupe Leather · Matching Bedside Tables",
   },
   {
     id: "bm-018",
@@ -289,7 +289,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
     title: "BM Casa A2262 Architectural Platform Bed",
     collection: "bm-casa",
     collectionLabel: "BM Casa",
-    materialNote: "Model A2262 · Contemporary Low-Profile Master Suite",
+    materialNote: "Model A2262 · Contemporary Low Profile Master Suite",
   },
   {
     id: "bm-a2232",
@@ -323,7 +323,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
     title: "Massa Home Champagne Carved Wingback Bed & Bench Suite",
     collection: "massa-home-carving",
     collectionLabel: "Massa Home",
-    materialNote: "Damask Silk Upholstery · 4-Door Carved Wardrobe",
+    materialNote: "Damask Silk Upholstery · 4 Door Carved Wardrobe",
   },
   {
     id: "mh-013",
@@ -331,7 +331,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
     title: "Massa Home Burr Walnut Curved Armoire & Ivory Bed Suite",
     collection: "massa-home-carving",
     collectionLabel: "Massa Home",
-    materialNote: "Book-Matched Burr Veneer · Gold-Trimmed Bench",
+    materialNote: "Book Matched Burr Veneer · Gold Trimmed Bench",
   },
   {
     id: "mh-016",
@@ -339,7 +339,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
     title: "Massa Home Carved Four-Poster Canopy Bed & Silk Drapery",
     collection: "massa-home-carving",
     collectionLabel: "Massa Home",
-    materialNote: "Antique Ivory Carving · Hand-Draped Canopy",
+    materialNote: "Antique Ivory Carving · Hand Draped Canopy",
   },
 
   // Massa Casa
@@ -354,10 +354,10 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   {
     id: "mc-010",
     src: "/images/imports/massa-casa-carving/massa-casa-carving-010.jpg",
-    title: "Massa Casa Royal Plum Tufted Sofa & Gold-Leaf Coffee Table",
+    title: "Massa Casa Royal Plum Tufted Sofa & Gold Leaf Coffee Table",
     collection: "massa-casa-carving",
     collectionLabel: "Massa Casa",
-    materialNote: "Deep Plum Velvet · Hand-Gilded Cabriole Legs",
+    materialNote: "Deep Plum Velvet · Hand Gilded Cabriole Legs",
   },
   {
     id: "mc-012",
@@ -378,7 +378,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
   {
     id: "mc-016",
     src: "/images/imports/massa-casa-carving/massa-casa-carving-016.jpg",
-    title: "Massa Casa Ivory & Gold-Trimmed Tufted Master Suite",
+    title: "Massa Casa Ivory & Gold Trimmed Tufted Master Suite",
     collection: "massa-casa-carving",
     collectionLabel: "Massa Casa",
     materialNote: "Inlaid Marquetry Nightstands · Carved Writing Desk",
@@ -431,7 +431,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
     title: "Mansion Casa Antique Ivory Carved Media Console & Vase",
     collection: "mansion-casa-carving",
     collectionLabel: "Mansion Casa",
-    materialNote: "Hand-Gilded Floral Motifs · Cabriole Legs",
+    materialNote: "Hand Gilded Floral Motifs · Cabriole Legs",
   },
 
   // Castilian Decor
@@ -441,12 +441,12 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
     title: "Castilian Cut-Crystal Centerpiece Bowl with Brass Songbirds",
     collection: "luxury-decor",
     collectionLabel: "Luxury Decor",
-    materialNote: "Lead-Free Cut Crystal · Cast Brass Pedestal",
+    materialNote: "Lead Free Cut Crystal · Cast Brass Pedestal",
   },
   {
     id: "dec-005",
     src: "/images/imports/luxury-decor/luxury-decor-005.jpg",
-    title: "Castilian Botanical Hand-Painted Crystal Floor Vase",
+    title: "Castilian Botanical Hand Painted Crystal Floor Vase",
     collection: "luxury-decor",
     collectionLabel: "Luxury Decor",
     materialNote: "Porcelain & Brass Base · 64 cm Tall Statement Vase",
@@ -465,7 +465,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
     title: "Castilian Lily-Etched Crystal Vase on Sage Porcelain Pedestal",
     collection: "luxury-decor",
     collectionLabel: "Luxury Decor",
-    materialNote: "Hand-Carved Crystal · Antique Brass Filigree",
+    materialNote: "Hand Carved Crystal · Antique Brass Filigree",
   },
   {
     id: "dec-014",
@@ -481,7 +481,7 @@ export const IMPORT_SHOWCASE_ITEMS: ImportShowcaseItem[] = [
     title: "Castilian Turquoise Floral Enamel & Brass-Cage Crystal Vase",
     collection: "luxury-decor",
     collectionLabel: "Luxury Decor",
-    materialNote: "Woven Brass Cage · Hand-Enamelled Base",
+    materialNote: "Woven Brass Cage · Hand Enamelled Base",
   },
   {
     id: "dec-018",

@@ -115,10 +115,10 @@ export function ConversionSections() {
                 In House Plant Precision
               </span>
               <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[var(--text)]">
-                Compare Finishes: Sage Green &amp; Walnut vs. High-Gloss Slate Grey
+                Compare Finishes: Sage Green &amp; Walnut vs. High Gloss Slate Grey
               </h2>
               <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                Slide across to compare two modular kitchen finishes manufactured in our own plant, from warm sage-green cabinetry with tinted walnut pantry units to handleless high-gloss grey with fluted glass uppers.
+                Slide across to compare two modular kitchen finishes manufactured in our own plant, from warm sage green cabinetry with tinted walnut pantry units to handleless high gloss grey with fluted glass uppers.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button variant="primary" onClick={() => openQuoteDrawer("Before/After: Kitchen Quote")}>
@@ -146,7 +146,7 @@ export function ConversionSections() {
                   itemTwo={
                     <ReactCompareSliderImage
                       src="/images/kitchens/grey-high-gloss-modular-kitchen-fluted-glass-cabinets.jpeg"
-                      alt="High-gloss slate grey modular kitchen with fluted glass-profile uppers manufactured by Space Dezain"
+                      alt="High gloss slate grey modular kitchen with fluted glass profile uppers manufactured by Space Dezain"
                     />
                   }
                 />

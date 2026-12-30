@@ -50,9 +50,9 @@ const IMPORT_PILLARS = [
     eyebrow: "Statement Architectural & Decorative Lights",
     title: "Direct China-Imported Designer Lighting",
     description:
-      "Double-height crystal & alabaster chandeliers, sculptural dining pendants, 48V magnetic tracks, and warm architectural wall sconces, tested for 220–240V India compatibility and rigged cleanly on-site.",
+      "Double height crystal & alabaster chandeliers, sculptural dining pendants, 48V magnetic tracks, and warm architectural wall sconces, tested for 220–240V India compatibility and rigged cleanly on-site.",
     items: [
-      "Double-height foyer chandeliers & staircase cascades",
+      "Double height foyer chandeliers & staircase cascades",
       "Alabaster, fluted glass & brushed brass dining pendants",
       "Designer bedside wall sconces & vanity mirror lights",
       "CRI 90+ magnetic tracks & recessed architectural profiles",
@@ -66,7 +66,7 @@ const IMPORT_PILLARS = [
       "Alongside our in house Bareilly manufacturing plant, we directly import sculptural luxury beds, BM Casa & French carved living sets, onyx center tables, and Castilian crystal decor without showroom markups.",
     items: [
       "Architectural sculptural & brass-inlay master suite beds",
-      "Onyx, Italian marble & smoked-glass center tables",
+      "Onyx, Italian marble & smoked glass center tables",
       "Massa Home, Massa Casa & Mansion Casa carved salons",
       "Castilian crystal bowls, urns & statement foyer decor",
     ],
@@ -297,7 +297,7 @@ export default function DirectImportsPage() {
           </div>
         </section>
 
-        {/* 4-Step End to End Execution Process */}
+        {/* 4 Step End to End Execution Process */}
         <section className="rounded-3xl bg-[var(--plum-900)] text-white p-8 sm:p-12 border border-[var(--gold-500)]/35 space-y-8">
           <Reveal>
             <div className="max-w-2xl space-y-2">
@@ -336,7 +336,7 @@ export default function DirectImportsPage() {
           </div>
         </section>
 
-        {/* Ready-to-Quote Import SKUs */}
+        {/* Ready to Quote Import SKUs */}
         <section className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>

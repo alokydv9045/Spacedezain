@@ -119,7 +119,7 @@ async function ProductCategoryContent({
                   </div>
                   <div className="flex items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
                     <Factory className="h-4 w-4 text-[var(--gold-700)] shrink-0" />
-                    <span className="text-xs font-semibold text-[var(--text)]">In-House Plant Built</span>
+                    <span className="text-xs font-semibold text-[var(--text)]">In House Plant Built</span>
                   </div>
                   <div className="flex items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
                     <ShieldCheck className="h-4 w-4 text-[var(--gold-700)] shrink-0" />

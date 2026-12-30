@@ -111,7 +111,7 @@ export default function ManufacturingFacilityPage() {
             <div className="md:col-span-6 relative h-72 sm:h-96 overflow-hidden rounded-3xl border border-[var(--border)] shadow-sm">
               <Image
                 src="/images/factory/factory-upholstery-sofa-workshop.jpeg"
-                alt="In house sofa and custom upholstery workshop bay with timber frames and finished L-shaped sectional"
+                alt="In house sofa and custom upholstery workshop bay with timber frames and finished L shaped sectional"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
@@ -211,7 +211,7 @@ export default function ManufacturingFacilityPage() {
           <div className="max-w-2xl space-y-2">
             <span className="text-micro text-[var(--gold-700)]">Direct Factory vs. Traditional Model</span>
             <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[var(--text)]">
-              Why Single Window Manufacturing Beats Multi-Vendor Contracting
+              Why Single Window Manufacturing Beats Multi Vendor Contracting
             </h2>
           </div>
           <div className="overflow-x-auto">
@@ -219,35 +219,35 @@ export default function ManufacturingFacilityPage() {
               <thead>
                 <tr className="border-b border-[var(--border)] text-[var(--plum-900)]">
                   <th className="py-3 pr-4 font-bold">Parameter</th>
-                  <th className="py-3 px-4 font-bold bg-[var(--plum-50)] rounded-tl-xl">Space Dezain (In-House Plant)</th>
+                  <th className="py-3 px-4 font-bold bg-[var(--plum-50)] rounded-tl-xl">Space Dezain (In House Plant)</th>
                   <th className="py-3 pl-4 font-bold text-[var(--text-muted)]">Traditional Contractor + Sub-Vendors</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border)]">
                 <tr>
                   <th scope="row" className="py-3.5 pr-4 font-semibold text-[var(--text)]">Pricing &amp; Margins</th>
-                  <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">Factory-direct pricing with zero middleman or broker commissions</td>
-                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">Layered dealer, carpenter, and sub-vendor markups</td>
+                  <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">Factory direct pricing with zero middleman or broker commissions</td>
+                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">Layered dealer, carpenter, and sub vendor markups</td>
                 </tr>
                 <tr>
                   <th scope="row" className="py-3.5 pr-4 font-semibold text-[var(--text)]">Engineering &amp; Design</th>
-                  <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">Qualified in-house civil engineers and interior designers</td>
-                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">Disconnected designer and site-level labour coordination</td>
+                  <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">Qualified in house civil engineers and interior designers</td>
+                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">Disconnected designer and site level labour coordination</td>
                 </tr>
                 <tr>
                   <th scope="row" className="py-3.5 pr-4 font-semibold text-[var(--text)]">Joinery &amp; Finish Precision</th>
-                  <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">CNC sizing, edge-banding, and PU/Acrylic finishing in Bareilly plant</td>
-                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">On-site hand cutting with dust, noise, and uneven edge finishes</td>
+                  <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">CNC sizing, edge banding, and PU/Acrylic finishing in Bareilly plant</td>
+                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">On site hand cutting with dust, noise, and uneven edge finishes</td>
                 </tr>
                 <tr>
                   <th scope="row" className="py-3.5 pr-4 font-semibold text-[var(--text)]">Project Accountability</th>
-                  <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">Single-window ownership from civil layout to final installation</td>
+                  <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">Single window ownership from civil layout to final installation</td>
                   <td className="py-3.5 pl-4 text-[var(--text-muted)]">Finger-pointing across separate kitchen, civil, and lighting vendors</td>
                 </tr>
                 <tr>
                   <th scope="row" className="py-3.5 pr-4 font-semibold text-[var(--text)]">Time Factor &amp; Delivery</th>
                   <td className="py-3.5 px-4 bg-[var(--plum-50)]/50 text-[var(--text)]">Parallel factory production alongside site work cuts delivery timelines with locked milestone dates</td>
-                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">Sequential on-site delays, labour dependency, and missed handover dates</td>
+                  <td className="py-3.5 pl-4 text-[var(--text-muted)]">Sequential on site delays, labour dependency, and missed handover dates</td>
                 </tr>
                 <tr>
                   <th scope="row" className="py-3.5 pr-4 font-semibold text-[var(--text)]">Transparency &amp; Billing</th>

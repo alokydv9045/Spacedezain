@@ -98,12 +98,12 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: "/images/kitchens/u-shaped-modular-kitchen-taupe-sage-acrylic-cabinets.jpeg",
-    title: "U-Shaped Taupe & Sage Acrylic Modular Kitchen",
+    title: "U Shaped Taupe & Sage Acrylic Modular Kitchen",
     category: "Modular Kitchens",
   },
   {
     src: "/images/kitchens/grey-high-gloss-modular-kitchen-fluted-glass-cabinets.jpeg",
-    title: "High-Gloss Grey Kitchen with Fluted Glass Uppers",
+    title: "High Gloss Grey Kitchen with Fluted Glass Uppers",
     category: "Modular Kitchens",
   },
   {
@@ -113,34 +113,34 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: "/images/kitchens/01-l-kitchen-wide-view.jpeg",
-    title: "Mint L-Shaped Modular Kitchen — Wide View",
+    title: "Mint L Shaped Modular Kitchen — Wide View",
     category: "Modular Kitchens",
   },
   {
     src: "/images/kitchens/02-l-kitchen-sink-window-view.jpeg",
-    title: "Mint L-Shaped Kitchen — Sink & Window Bay",
+    title: "Mint L Shaped Kitchen — Sink & Window Bay",
     category: "Modular Kitchens",
   },
   {
     src: "/images/kitchens/03-l-kitchen-hob-fridge-view.jpeg",
-    title: "Mint L-Shaped Kitchen — Hob & Appliance Tower",
+    title: "Mint L Shaped Kitchen — Hob & Appliance Tower",
     category: "Modular Kitchens",
   },
 
   // Wardrobes & Closets (7)
   {
     src: "/images/wardrobes/walk-in-wardrobe-fluted-glass-profile-shutters.jpeg",
-    title: "Walk-In Wardrobe with Fluted Glass Profile Shutters",
+    title: "Walk In Wardrobe with Fluted Glass Profile Shutters",
     category: "Wardrobes & Closets",
   },
   {
     src: "/images/wardrobes/walk-in-wardrobe-glass-shutters-arched-vanity-mirror.jpeg",
-    title: "Walk-In Glass Closet & Arched Vanity Mirror",
+    title: "Walk In Glass Closet & Arched Vanity Mirror",
     category: "Wardrobes & Closets",
   },
   {
     src: "/images/wardrobes/tall-glass-profile-wardrobe-warm-led-strip-lighting.jpeg",
-    title: "Tall Glass-Profile Wardrobe with Warm 3000K LED",
+    title: "Tall Glass Profile Wardrobe with Warm 3000K LED",
     category: "Wardrobes & Closets",
   },
   {
@@ -150,7 +150,7 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: "/images/wardrobes/factory-built-four-door-modular-wardrobe-open-shelving.jpeg",
-    title: "Factory Built 4-Door Modular Wardrobe in Plant",
+    title: "Factory Built 4 Door Modular Wardrobe in Plant",
     category: "Wardrobes & Closets",
   },
   {
@@ -234,7 +234,7 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: "/images/living-and-dining/residence-dining-marble.jpg",
-    title: "Calacatta Marble 6-Seater Dining Room & Brass Pendant",
+    title: "Calacatta Marble 6 Seater Dining Room & Brass Pendant",
     category: "Living & Dining",
   },
   {
@@ -313,7 +313,7 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: "/images/ceilings-and-lighting/double-stepped-gypsum-cove-ceiling-under-construction.jpeg",
-    title: "Double-Stepped Gypsum Cove Ceiling Framing",
+    title: "Double Stepped Gypsum Cove Ceiling Framing",
     category: "Ceilings & Lighting",
   },
   {
@@ -323,7 +323,7 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: "/images/ceilings-and-lighting/oval-multi-tier-pop-false-ceiling-under-construction.jpeg",
-    title: "Oval Multi-Tier POP False Ceiling Craftsmanship",
+    title: "Oval Multi Tier POP False Ceiling Craftsmanship",
     category: "Ceilings & Lighting",
   },
   {
@@ -333,7 +333,7 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: "/images/services/ceiling-and-flooring/gypsum-cove-living-ceiling.jpg",
-    title: "Double-Stepped Gypsum Cove Ceiling & 3000K Linear LEDs",
+    title: "Double Stepped Gypsum Cove Ceiling & 3000K Linear LEDs",
     category: "Ceilings & Lighting",
   },
   {
@@ -375,17 +375,17 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   // Foyers & Wall Panels (9)
   {
     src: "/images/foyer-hall-and-panels/residence-foyer-entry.jpg",
-    title: "Fluted Walnut Double-Door Foyer & Alabaster Sconces",
+    title: "Fluted Walnut Double Door Foyer & Alabaster Sconces",
     category: "Foyers & Wall Panels",
   },
   {
     src: "/images/foyer-hall-and-panels/double-height-foyer-crystal-chandelier-3d-wall.jpeg",
-    title: "Double-Height Crystal Chandelier & 3D Backlit Wall",
+    title: "Double Height Crystal Chandelier & 3D Backlit Wall",
     category: "Foyers & Wall Panels",
   },
   {
     src: "/images/foyer-hall-and-panels/double-height-backlit-geometric-wall-chandelier.jpeg",
-    title: "Double-Height Backlit Geometric Feature Wall",
+    title: "Double Height Backlit Geometric Feature Wall",
     category: "Foyers & Wall Panels",
   },
   {
@@ -485,22 +485,22 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: "/images/catalog/furniture/three-seater-sofa-01.jpg",
-    title: "Tailored 3-Seater Oatmeal Linen Lounge Sofa",
+    title: "Tailored 3 Seater Oatmeal Linen Lounge Sofa",
     category: "Living & Dining",
   },
   {
     src: "/images/catalog/furniture/three-seater-sofa-02.jpg",
-    title: "Bespoke Tufted Velvet 3-Seater Sofa with Brass Ferrules",
+    title: "Bespoke Tufted Velvet 3 Seater Sofa with Brass Ferrules",
     category: "Living & Dining",
   },
   {
     src: "/images/catalog/furniture/coffee-table-02.jpg",
-    title: "Nested Travertine & Smoked-Glass Center Tables",
+    title: "Nested Travertine & Smoked Glass Center Tables",
     category: "Living & Dining",
   },
   {
     src: "/images/catalog/kitchens-wardrobes/kitchen-shutters-hardware.jpg",
-    title: "Fluted Glass-Profile Shutters & Soft-Close Tandem Cutlery Drawer",
+    title: "Fluted Glass Profile Shutters & Soft Close Tandem Cutlery Drawer",
     category: "Modular Kitchens",
   },
   {
@@ -510,7 +510,7 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: "/images/catalog/wall-paneling/marble-wall-panel.jpg",
-    title: "Book-Matched Backlit Honey Onyx & Marble Feature Wall",
+    title: "Book Matched Backlit Honey Onyx & Marble Feature Wall",
     category: "Foyers & Wall Panels",
   },
   {
@@ -525,12 +525,12 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: "/images/catalog/wall-paneling/uv-marble-panel.jpg",
-    title: "High-Gloss UV Marble Wall Sheet with Brass T-Profile Trims",
+    title: "High Gloss UV Marble Wall Sheet with Brass T-Profile Trims",
     category: "Foyers & Wall Panels",
   },
   {
     src: "/images/catalog/wall-paneling/pu-wall-molding.jpg",
-    title: "Classic Warm-Ivory PU Wall Molding & Boiserie Drawing Room",
+    title: "Classic Warm Ivory PU Wall Molding & Boiserie Drawing Room",
     category: "Foyers & Wall Panels",
   },
   {
@@ -555,7 +555,7 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: "/images/catalog/flooring/italian-marble-floor.jpg",
-    title: "Book-Matched Italian Statuario Marble Flooring with Brass Inlay",
+    title: "Book Matched Italian Statuario Marble Flooring with Brass Inlay",
     category: "Foyers & Wall Panels",
   },
   {

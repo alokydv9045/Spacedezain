@@ -60,7 +60,7 @@ export function CommandSearch() {
 
               <Command.List data-lenis-prevent className="max-h-80 overflow-y-auto p-2 space-y-2">
                 <Command.Empty className="py-8 text-center text-sm text-[var(--text-muted)]">
-                  No matching item found. Try &ldquo;L-Shaped Kitchen&rdquo;, &ldquo;WPC Door&rdquo;, or &ldquo;Salon&rdquo;.
+                  No matching item found. Try &ldquo;L Shaped Kitchen&rdquo;, &ldquo;WPC Door&rdquo;, or &ldquo;Salon&rdquo;.
                 </Command.Empty>
 
                 <Command.Group
