@@ -60,7 +60,8 @@ export function ProjectVideosSection({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
         {PROJECT_VIDEOS.map((video, idx) => {
-          const isFeatured = idx === 0 && PROJECT_VIDEOS.length === 5;
+          const isFeatured =
+            idx === 0 && (PROJECT_VIDEOS.length === 5 || PROJECT_VIDEOS.length === 9);
           return (
             <motion.button
               key={video.id}

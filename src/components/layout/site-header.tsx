@@ -290,25 +290,6 @@ export function SiteHeader() {
           </Link>
 
           <Link
-            href="/photos"
-            onMouseEnter={() => {
-              setMegaOpen(false);
-              setProductsOpen(false);
-            }}
-            className={navLinkClass(pathname.startsWith("/photos"))}
-          >
-            {pathname.startsWith("/photos") && (
-              <motion.span
-                layoutId="desktop-nav-active"
-                transition={ARCH_SPRING}
-                className={activePillClass}
-                aria-hidden="true"
-              />
-            )}
-            <span className="relative z-10">{t.navGallery}</span>
-          </Link>
-
-          <Link
             href="/imports"
             onMouseEnter={() => {
               setMegaOpen(false);
@@ -637,7 +618,6 @@ export function SiteHeader() {
                 { href: "/services", label: t.navServices },
                 { href: "/products", label: "Product Catalogue" },
                 { href: "/projects", label: t.navProjects },
-                { href: "/photos", label: t.navGallery },
                 { href: "/imports", label: t.navImports },
                 { href: "/manufacturing", label: "Manufacturing Facility" },
                 { href: "/our-process", label: "Our Process" },

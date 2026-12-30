@@ -579,6 +579,26 @@ export const SERVICES: ServiceItem[] = [
         caption: "Navy Blue & Ivory Island Kitchen with Built In Oven Column",
       },
       {
+        src: "/images/kitchens/sage-glass-breakfast-bar-modular-kitchen.webp",
+        alt: "Sage green glossy modular kitchen with breakfast bar, plum velvet bar stools and timber arch frame",
+        caption: "Sage Green Gloss Kitchen with Breakfast Bar & Tall Fridge Unit",
+      },
+      {
+        src: "/images/kitchens/walnut-wood-matte-taupe-u-shaped-kitchen.webp",
+        alt: "U shaped modular kitchen with textured wood lower cabinets, matte taupe uppers and marble backsplash",
+        caption: "Walnut Wood & Matte Taupe U Shaped Modular Kitchen",
+      },
+      {
+        src: "/images/kitchens/grey-shaker-island-modular-kitchen.webp",
+        alt: "Warm grey shaker profile island kitchen with pendant lights, built in ovens and stainless hood",
+        caption: "Classic Warm Grey Shaker Island Kitchen",
+      },
+      {
+        src: "/images/kitchens/teal-blue-shaker-modular-kitchen.webp",
+        alt: "Teal blue shaker profile modular kitchen with glass display uppers and built in double oven tower",
+        caption: "Teal Blue Shaker Kitchen with Glass Uppers & Oven Tower",
+      },
+      {
         src: "/images/kitchens/01-l-kitchen-wide-view.jpeg",
         alt: "Wide view of plant built L shaped modular kitchen",
         caption: "L Shaped Modular Kitchen — Wide Layout",
@@ -2242,7 +2262,6 @@ export const FAQS = [
 export const UI_COPY = {
   navHome: "Home",
   navProjects: "Projects",
-  navGallery: "Gallery",
   navServices: "Services",
   navProducts: "Products",
   navImports: "Luxurious Import from China",

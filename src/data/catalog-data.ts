@@ -1135,6 +1135,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
       "Factory-calibrated L shaped modular kitchen with BWP 710 marine ply wet-zone carcasses, soft close tandem drawers, and corner S-carousel.",
     image: "/images/kitchens/01-l-kitchen-wide-view.jpeg",
     gallery: [
+      "/images/kitchens/teal-blue-shaker-modular-kitchen.webp",
       "/images/kitchens/01-l-kitchen-wide-view.jpeg",
       "/images/kitchens/kitchen-greige-led.png",
     ],
@@ -1155,6 +1156,7 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
       "High-storage U shaped and parallel galley kitchen modules featuring tall appliance towers, bottle pull-outs, and BWP 710 sink cabinets.",
     image: "/images/kitchens/u-shaped-modular-kitchen-taupe-sage-acrylic-cabinets.jpeg",
     gallery: [
+      "/images/kitchens/walnut-wood-matte-taupe-u-shaped-kitchen.webp",
       "/images/kitchens/u-shaped-modular-kitchen-taupe-sage-acrylic-cabinets.jpeg",
       "/images/kitchens/straight-kitchen-fluted-wood-elevation.jpeg",
     ],
@@ -1177,6 +1179,8 @@ const RAW_PRODUCT_SEEDS: RawProductSeed[] = [
     gallery: [
       "/images/kitchens/emerald-green-cream-island-modular-kitchen.webp",
       "/images/kitchens/navy-blue-ivory-island-modular-kitchen.webp",
+      "/images/kitchens/sage-glass-breakfast-bar-modular-kitchen.webp",
+      "/images/kitchens/grey-shaker-island-modular-kitchen.webp",
       "/images/kitchens/modular-kitchen-island-glass-pantry-globe-pendant.jpeg",
       "/images/catalog/kitchens-wardrobes/island_and_breakfast_counter-01.jpg",
     ],

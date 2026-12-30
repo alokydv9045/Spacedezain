@@ -57,6 +57,34 @@ export const PROJECT_VIDEOS: readonly ProjectVideoItem[] = [
     title: "Lighting, Ceiling & Joinery Showcase",
     tag: "Project Clip",
   },
+  {
+    id: "walkthrough-06",
+    src: "/video/project-walkthrough-06.mp4",
+    poster: "/images/video-posters/project-walkthrough-06.webp",
+    title: "Linear LED & Timber Louver Ceiling Detail",
+    tag: "Ceiling Work",
+  },
+  {
+    id: "walkthrough-07",
+    src: "/video/project-walkthrough-07.mp4",
+    poster: "/images/video-posters/project-walkthrough-07.webp",
+    title: "Double Height Foyer, Chandelier & Staircase Tour",
+    tag: "Luxury Villa",
+  },
+  {
+    id: "walkthrough-08",
+    src: "/video/project-walkthrough-08.mp4",
+    poster: "/images/video-posters/project-walkthrough-08.webp",
+    title: "Full Site Handover & Furniture Installation Walkthrough",
+    tag: "Site Install",
+  },
+  {
+    id: "walkthrough-09",
+    src: "/video/project-walkthrough-09.mp4",
+    poster: "/images/video-posters/project-walkthrough-09.webp",
+    title: "Modern Handleless Modular Kitchen Walkthrough",
+    tag: "Kitchen Tour",
+  },
 ];
 
 export interface GalleryPhotoItem {

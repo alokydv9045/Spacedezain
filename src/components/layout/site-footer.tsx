@@ -208,7 +208,6 @@ export function SiteFooter() {
                 { href: "/our-process", label: "Our Process" },
                 { href: "/testimonials", label: "Testimonials" },
                 { href: "/about-us", label: "About Us" },
-                { href: "/photos", label: "Gallery" },
                 { href: "/contact", label: "Contact" },
               ].map((link) => (
                 <li key={link.href}>

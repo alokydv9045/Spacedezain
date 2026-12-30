@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.url;
   const updatedAt = new Date("2026-12-28");
 
-  // 12 Core Main Pages (+ /photos visual archive)
+  // 12 Core Main Pages
   const mainRoutes: MetadataRoute.Sitemap = [
     {
       url: `${base}/`,
@@ -32,7 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/our-process`, lastModified: updatedAt, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/faqs`, lastModified: updatedAt, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/contact`, lastModified: updatedAt, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/photos`, lastModified: updatedAt, changeFrequency: "weekly", priority: 0.75 },
     { url: `${base}/privacy-policy`, lastModified: updatedAt, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/terms`, lastModified: updatedAt, changeFrequency: "yearly", priority: 0.3 },
   ];
